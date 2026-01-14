@@ -1,0 +1,35 @@
+/**
+ * Register hook
+ */
+
+import { useNavigate } from 'react-router-dom';
+import { useApiMutation, getApiErrorMessage } from '../../../core/hooks/useApi';
+import { useAuth } from '../../../core/hooks/useAuth';
+import { ROUTES } from '../../../shared/constants/routes';
+import type { RegisterFormValues, User } from '../types';
+
+export const useRegister = () => {
+  const { register } = useAuth();
+  const navigate = useNavigate();
+
+  return useApiMutation<User, Error, RegisterFormValues>({
+    mutationFn: async (values) => {
+      const response = await register(values);
+      if (!response.isSuccess || !response.value) {
+        throw new Error(response.error?.message || 'Registration failed');
+      }
+      return response.value;
+    },
+    onSuccess: (_, variables) => {
+      navigate(ROUTES.VERIFY_EMAIL, {
+        replace: true,
+        state: { email: variables.email },
+      });
+    },
+    onError: (error) => {
+      console.error('Registration failed', getApiErrorMessage(error));
+    },
+  });
+};
+
+export default useRegister;
