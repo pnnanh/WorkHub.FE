@@ -12,6 +12,7 @@ import {
   ResetPasswordPage,
   VerifyEmailPage,
 } from '../modules/auth/pages';
+import { ProfilePage, UsersListPage } from '../modules/users/pages';
 
 type RouteItem = {
   path: string;
@@ -28,8 +29,8 @@ export const publicRoutes: RouteItem[] = [
 
 export const privateRoutes: RouteItem[] = [
   { path: ROUTES.DASHBOARD, element: <div className="p-6">Dashboard</div> },
-  { path: ROUTES.PROFILE, element: <div className="p-6">Profile</div> },
-  { path: ROUTES.USERS, element: <div className="p-6">Users</div> },
+  { path: ROUTES.PROFILE, element: <ProfilePage /> },
+  { path: ROUTES.USERS, element: <UsersListPage /> },
   { path: ROUTES.ORGANIZATIONS, element: <div className="p-6">Organizations</div> },
   { path: ROUTES.TEAMS, element: <div className="p-6">Teams</div> },
   { path: ROUTES.TASKS, element: <div className="p-6">Tasks</div> },

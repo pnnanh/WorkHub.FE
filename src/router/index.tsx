@@ -14,6 +14,7 @@ import {
   ResetPasswordPage,
   VerifyEmailPage,
 } from '../modules/auth/pages';
+import { ProfilePage, UsersListPage } from '../modules/users/pages';
 
 // Temporary placeholder pages until feature modules are implemented
 const DashboardPage: React.FC = () => <div className="p-6">Dashboard</div>;
@@ -31,8 +32,8 @@ const AppRouter: React.FC = () => (
       <Route element={<PrivateRoute />}>
         <Route element={<AppLayout />}>
           <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
-          <Route path={ROUTES.PROFILE} element={<div className="p-6">Profile</div>} />
-          <Route path={ROUTES.USERS} element={<div className="p-6">Users</div>} />
+          <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+          <Route path={ROUTES.USERS} element={<UsersListPage />} />
           <Route path={ROUTES.ORGANIZATIONS} element={<div className="p-6">Organizations</div>} />
           <Route path={ROUTES.TEAMS} element={<div className="p-6">Teams</div>} />
           <Route path={ROUTES.TASKS} element={<div className="p-6">Tasks</div>} />
