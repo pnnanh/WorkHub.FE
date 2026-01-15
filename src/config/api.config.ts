@@ -42,6 +42,11 @@ export const API_CONFIG = {
   ],
 } as const;
 
+export const HubPaths = {
+  CHAT: '/hubs/chat',
+  NOTIFICATIONS: '/hubs/notifications',
+} as const;
+
 export const API_ENDPOINTS = {
   auth: {
     register: '/api/v1/auth/register',
