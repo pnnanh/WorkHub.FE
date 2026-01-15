@@ -15,6 +15,14 @@ import {
   VerifyEmailPage,
 } from '../modules/auth/pages';
 import { ProfilePage, UsersListPage } from '../modules/users/pages';
+import {
+  OrganizationsPage,
+  OrganizationPage,
+} from '../modules/organizations/pages';
+import { TeamsPage, TeamDetailPage } from '../modules/teams/pages';
+import { TasksPage, TaskDetailPage } from '../modules/tasks/pages';
+import { CalendarPage, EventDetailPage } from '../modules/calendar/pages';
+import { MeetingsPage, MeetingDetailPage } from '../modules/meetings/pages';
 
 // Temporary placeholder pages until feature modules are implemented
 const DashboardPage: React.FC = () => <div className="p-6">Dashboard</div>;
@@ -34,11 +42,16 @@ const AppRouter: React.FC = () => (
           <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
           <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
           <Route path={ROUTES.USERS} element={<UsersListPage />} />
-          <Route path={ROUTES.ORGANIZATIONS} element={<div className="p-6">Organizations</div>} />
-          <Route path={ROUTES.TEAMS} element={<div className="p-6">Teams</div>} />
-          <Route path={ROUTES.TASKS} element={<div className="p-6">Tasks</div>} />
-          <Route path={ROUTES.CALENDAR} element={<div className="p-6">Calendar</div>} />
-          <Route path={ROUTES.MEETINGS} element={<div className="p-6">Meetings</div>} />
+          <Route path={ROUTES.ORGANIZATIONS} element={<OrganizationsPage />} />
+          <Route path="/organizations/:id" element={<OrganizationPage />} />
+          <Route path={ROUTES.TEAMS} element={<TeamsPage />} />
+          <Route path="/teams/:id" element={<TeamDetailPage />} />
+          <Route path={ROUTES.TASKS} element={<TasksPage />} />
+          <Route path="/tasks/:id" element={<TaskDetailPage />} />
+          <Route path={ROUTES.CALENDAR} element={<CalendarPage />} />
+          <Route path="/calendar/:id" element={<EventDetailPage />} />
+          <Route path={ROUTES.MEETINGS} element={<MeetingsPage />} />
+          <Route path="/meetings/:id" element={<MeetingDetailPage />} />
           <Route path={ROUTES.CHAT} element={<div className="p-6">Chat</div>} />
           <Route path={ROUTES.NOTIFICATIONS} element={<div className="p-6">Notifications</div>} />
           <Route path={ROUTES.FILES} element={<div className="p-6">Files</div>} />
