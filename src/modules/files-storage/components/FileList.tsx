@@ -1,0 +1,164 @@
+import { useState } from 'react';
+import { FileIcon } from './FileIcon';
+import { Button } from '@/shared/components/ui/Button';
+import { useFileMutations } from '../hooks/useFileUpload';
+import { downloadFile } from '../api/files.api';
+import type { FileMetadata } from '../types/file.types';
+
+interface FileListProps {
+  files: FileMetadata[];
+  onFileClick?: (file: FileMetadata) => void;
+  viewMode?: 'grid' | 'list';
+}
+
+export const FileList = ({ files, onFileClick, viewMode = 'grid' }: FileListProps) => {
+  const { deleteFile, isDeleting } = useFileMutations();
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const formatFileSize = (bytes: number): string => {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return `${Math.round((bytes / Math.pow(k, i)) * 100) / 100} ${sizes[i]}`;
+  };
+
+  const formatDate = (dateStr: string): string => {
+    const date = new Date(dateStr);
+    return date.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
+  };
+
+  const handleDownload = async (file: FileMetadata, e: React.MouseEvent) => {
+    e.stopPropagation();
+    
+    try {
+      const blob = await downloadFile(file.id);
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = file.originalFileName;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (error) {
+      console.error('Download failed:', error);
+    }
+  };
+
+  const handleDelete = (fileId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    
+    if (window.confirm('Are you sure you want to delete this file?')) {
+      setDeletingId(fileId);
+      deleteFile(fileId);
+    }
+  };
+
+  if (files.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center py-12 text-gray-500">
+        <span className="text-6xl mb-4">📁</span>
+        <p className="text-lg">No files uploaded yet</p>
+      </div>
+    );
+  }
+
+  if (viewMode === 'grid') {
+    return (
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        {files.map((file) => (
+          <div
+            key={file.id}
+            onClick={() => onFileClick?.(file)}
+            className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition-shadow cursor-pointer"
+          >
+            <div className="flex flex-col items-center">
+              <FileIcon fileType={file.fileType} mimeType={file.mimeType} size="lg" />
+              
+              <p className="mt-3 text-sm font-medium text-gray-900 truncate w-full text-center">
+                {file.originalFileName}
+              </p>
+              
+              <p className="text-xs text-gray-500 mt-1">
+                {formatFileSize(file.fileSize)}
+              </p>
+              
+              <p className="text-xs text-gray-400 mt-1">
+                {formatDate(file.uploadedAt)}
+              </p>
+
+              <div className="flex gap-2 mt-3 w-full">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={(e) => handleDownload(file, e)}
+                  className="flex-1"
+                >
+                  Download
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={(e) => handleDelete(file.id, e)}
+                  disabled={isDeleting && deletingId === file.id}
+                  className="text-red-600 hover:text-red-700"
+                >
+                  Delete
+                </Button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  // List view
+  return (
+    <div className="bg-white border border-gray-200 rounded-lg divide-y">
+      {files.map((file) => (
+        <div
+          key={file.id}
+          onClick={() => onFileClick?.(file)}
+          className="flex items-center gap-4 p-4 hover:bg-gray-50 cursor-pointer"
+        >
+          <FileIcon fileType={file.fileType} mimeType={file.mimeType} size="md" />
+          
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium text-gray-900 truncate">
+              {file.originalFileName}
+            </p>
+            <p className="text-xs text-gray-500 mt-1">
+              {formatFileSize(file.fileSize)} • {formatDate(file.uploadedAt)}
+              {file.uploadedByName && ` • ${file.uploadedByName}`}
+            </p>
+          </div>
+
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={(e) => handleDownload(file, e)}
+            >
+              Download
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={(e) => handleDelete(file.id, e)}
+              disabled={isDeleting && deletingId === file.id}
+              className="text-red-600 hover:text-red-700"
+            >
+              Delete
+            </Button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};

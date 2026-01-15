@@ -51,12 +51,16 @@ export const NotificationBell = () => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
+        aria-label="Notifications"
+        aria-expanded={isOpen}
+        aria-haspopup="true"
       >
-        <span className="text-2xl">🔔</span>
+        <span className="text-2xl" aria-hidden="true">🔔</span>
         {unreadCount?.value && unreadCount.value > 0 && (
           <Badge
             color="red"
             className="absolute -top-1 -right-1 min-w-[20px] h-5 flex items-center justify-center text-xs"
+            aria-label={`${unreadCount.value} unread notifications`}
           >
             {unreadCount.value > 99 ? '99+' : unreadCount.value}
           </Badge>
