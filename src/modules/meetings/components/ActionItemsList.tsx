@@ -1,0 +1,52 @@
+import { Badge } from '@/shared/components/ui/Badge';
+import type { ActionItem } from '../types/meeting.types';
+import { ActionItemStatus } from '../types/meeting.types';
+
+interface ActionItemsListProps {
+  items: ActionItem[];
+}
+
+export const ActionItemsList = ({ items }: ActionItemsListProps) => {
+  const statusColors: Record<ActionItemStatus, string> = {
+    [ActionItemStatus.Open]: 'blue',
+    [ActionItemStatus.InProgress]: 'yellow',
+    [ActionItemStatus.Completed]: 'green',
+  };
+
+  const statusLabels: Record<ActionItemStatus, string> = {
+    [ActionItemStatus.Open]: 'Open',
+    [ActionItemStatus.InProgress]: 'In Progress',
+    [ActionItemStatus.Completed]: 'Completed',
+  };
+
+  if (items.length === 0) {
+    return (
+      <div className="text-center py-6 text-gray-500">
+        No action items yet
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-2">
+      {items.map((item) => (
+        <div key={item.id} className="flex items-start justify-between p-3 bg-gray-50 rounded-lg">
+          <div className="flex-1">
+            <p className="font-medium">{item.description}</p>
+            <div className="flex items-center gap-3 mt-2 text-sm text-gray-600">
+              {item.assignedToName && (
+                <span>👤 {item.assignedToName}</span>
+              )}
+              {item.dueDate && (
+                <span>📅 Due: {new Date(item.dueDate).toLocaleDateString()}</span>
+              )}
+            </div>
+          </div>
+          <Badge color={statusColors[item.status]}>
+            {statusLabels[item.status]}
+          </Badge>
+        </div>
+      ))}
+    </div>
+  );
+};
