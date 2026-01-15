@@ -30,7 +30,7 @@ export interface Notification {
   createdAt: string;
   readAt?: string;
   actionUrl?: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 // Request/Response Types

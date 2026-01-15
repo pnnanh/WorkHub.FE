@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useMemo } from 'react';
 import { Button } from '@/shared/components/ui/Button';
 import { FileIcon } from './FileIcon';
 import { getFileUrl } from '../api/files.api';
@@ -11,13 +11,7 @@ interface FilePreviewProps {
 }
 
 export const FilePreview = ({ file, isOpen, onClose }: FilePreviewProps) => {
-  const [previewUrl, setPreviewUrl] = useState<string>('');
-
-  useEffect(() => {
-    if (isOpen && file) {
-      setPreviewUrl(getFileUrl(file.id));
-    }
-  }, [isOpen, file]);
+  const previewUrl = useMemo(() => getFileUrl(file.id), [file.id]);
 
   if (!isOpen) return null;
 

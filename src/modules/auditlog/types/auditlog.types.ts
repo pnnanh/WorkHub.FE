@@ -45,7 +45,7 @@ export interface AuditLog {
   details?: string;
   oldValue?: string;
   newValue?: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 // Request Types

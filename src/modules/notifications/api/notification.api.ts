@@ -6,7 +6,7 @@ import type {
   MarkNotificationsReadRequest,
 } from '../types/notification.types';
 
-const BASE_PATH = '/notifications';
+const BASE_PATH = '/api/v1/notifications';
 
 // Get user notifications
 export const getNotifications = async (

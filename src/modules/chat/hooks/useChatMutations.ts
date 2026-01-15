@@ -22,7 +22,8 @@ export const useChatMutations = () => {
   const sendMessage = useApiMutation({
     mutationFn: ({ roomId, data }: { roomId: string; data: SendMessageRequest }) =>
       chatApi.sendMessage(roomId, data),
-    onSuccess: (_data, variables: { roomId: string; data: SendMessageRequest }) => {
+    onSuccess: (result, variables: { roomId: string; data: SendMessageRequest }) => {
+      void result;
       queryClient.invalidateQueries({ queryKey: ['chat', 'messages', variables.roomId] });
       queryClient.invalidateQueries({ queryKey: ['chat', 'rooms'] });
     },
@@ -54,7 +55,8 @@ export const useChatMutations = () => {
   const addMember = useApiMutation({
     mutationFn: ({ roomId, data }: { roomId: string; data: AddMemberRequest }) =>
       chatApi.addMember(roomId, data),
-    onSuccess: (_data, _variables: { roomId: string; data: AddMemberRequest }) => {
+    onSuccess: (result) => {
+      void result;
       queryClient.invalidateQueries({ queryKey: ['chat', 'rooms'] });
     },
   });

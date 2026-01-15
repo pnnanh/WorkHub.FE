@@ -26,14 +26,14 @@ export const FileUpload = ({
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const { upload, isUploading, uploadProgress, error } = useFileUpload();
 
-  const validateFile = (file: File): string | null => {
+  const validateFile = useCallback((file: File): string | null => {
     if (maxSize && file.size > maxSize) {
       return `File ${file.name} exceeds maximum size of ${Math.round(maxSize / 1024 / 1024)}MB`;
     }
     return null;
-  };
+  }, [maxSize]);
 
-  const handleFiles = (files: FileList | null) => {
+  const handleFiles = useCallback((files: FileList | null) => {
     if (!files) return;
 
     const fileArray = Array.from(files);
@@ -53,13 +53,13 @@ export const FileUpload = ({
     } else {
       setSelectedFiles((prev) => [...prev, ...validFiles]);
     }
-  };
+  }, [multiple, validateFile]);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     setIsDragOver(false);
     handleFiles(e.dataTransfer.files);
-  }, []);
+  }, [handleFiles]);
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
