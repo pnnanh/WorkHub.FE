@@ -1,0 +1,169 @@
+/**
+ * User Detail Page
+ * Displays detailed information about a specific user
+ */
+
+import React from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { getUserProfile } from '../api/users.api';
+import ROUTES from '../../../config/routes.config';
+
+const UserDetailPage: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+
+  const { data: user, isLoading, error } = useQuery({
+    queryKey: ['user', id],
+    queryFn: () => getUserProfile(id!).then((res) => res.value),
+    enabled: !!id,
+  });
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <p className="mt-4 text-gray-600">Loading user details...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !user) {
+    return (
+      <div className="p-6">
+        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+          <h3 className="text-red-800 font-semibold mb-2">Error Loading User</h3>
+          <p className="text-red-600">
+            {error ? 'Failed to load user details.' : 'User not found.'}
+          </p>
+          <button
+            onClick={() => navigate(ROUTES.USERS)}
+            className="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
+          >
+            Back to Users
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-6 max-w-4xl mx-auto">
+      {/* Header */}
+      <div className="mb-6 flex items-center justify-between">
+        <button
+          onClick={() => navigate(ROUTES.USERS)}
+          className="flex items-center text-gray-600 hover:text-gray-800"
+        >
+          <svg
+            className="w-5 h-5 mr-2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+          Back to Users
+        </button>
+      </div>
+
+      {/* Profile Card */}
+      <div className="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+        <div className="h-32 bg-gradient-to-r from-blue-500 to-blue-600"></div>
+        <div className="px-6 pb-6">
+          <div className="flex items-end -mt-16 mb-4">
+            <div className="w-32 h-32 rounded-full border-4 border-white bg-gray-200 flex items-center justify-center text-4xl font-bold text-gray-600">
+              {user.firstName?.charAt(0).toUpperCase()}
+              {user.lastName?.charAt(0).toUpperCase()}
+            </div>
+            <div className="ml-6 mb-4">
+              <h1 className="text-3xl font-bold text-gray-900">
+                {user.firstName} {user.lastName}
+              </h1>
+              <p className="text-gray-600">{user.email}</p>
+            </div>
+          </div>
+
+          {/* User Info Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <div>
+              <h3 className="text-sm font-semibold text-gray-500 uppercase mb-2">
+                Contact Information
+              </h3>
+              <div className="space-y-2">
+                <div>
+                  <span className="text-sm text-gray-500">Email:</span>
+                  <p className="text-gray-900">{user.email}</p>
+                </div>
+                {user.phoneNumber && (
+                  <div>
+                    <span className="text-sm text-gray-500">Phone:</span>
+                    <p className="text-gray-900">{user.phoneNumber}</p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-semibold text-gray-500 uppercase mb-2">
+                Account Details
+              </h3>
+              <div className="space-y-2">
+                <div>
+                  <span className="text-sm text-gray-500">Status:</span>
+                  <p className="text-gray-900">
+                    <span
+                      className={`inline-block px-2 py-1 rounded-full text-xs font-semibold ${
+                        user.status === 'Active'
+                          ? 'bg-green-100 text-green-800'
+                          : 'bg-red-100 text-red-800'
+                      }`}
+                    >
+                      {user.status}
+                    </span>
+                  </p>
+                </div>
+                <div>
+                  <span className="text-sm text-gray-500">Member Since:</span>
+                  <p className="text-gray-900">
+                    {user.createdAt && new Date(user.createdAt).toLocaleDateString()}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Additional Sections */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Teams */}
+        <div className="bg-white rounded-lg shadow-md p-6">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Teams</h3>
+          <p className="text-gray-500 text-sm">
+            Team membership information will be displayed here.
+          </p>
+        </div>
+
+        {/* Recent Activity */}
+        <div className="bg-white rounded-lg shadow-md p-6">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">
+            Recent Activity
+          </h3>
+          <p className="text-gray-500 text-sm">
+            Recent activity information will be displayed here.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default UserDetailPage;

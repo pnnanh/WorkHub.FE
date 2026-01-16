@@ -1,0 +1,135 @@
+/**
+ * My Tasks Page
+ * Displays tasks assigned to the current user
+ */
+
+import React from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { listTasks } from '../api/tasks.api';
+import { useAuth } from '../../../core/hooks/useAuth';
+import { Task, TaskStatus } from '../types/task.types';
+
+const MyTasksPage: React.FC = () => {
+  const { user } = useAuth();
+
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['tasks', 'my-tasks'],
+    queryFn: () =>
+      listTasks({
+        assignedToId: user?.id,
+        pageNumber: 1,
+        pageSize: 50,
+      }).then((res) => res.value),
+  });
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <p className="mt-4 text-gray-600">Loading your tasks...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="p-6">
+        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+          <h3 className="text-red-800 font-semibold mb-2">Error Loading Tasks</h3>
+          <p className="text-red-600">Failed to load your tasks. Please try again later.</p>
+        </div>
+      </div>
+    );
+  }
+
+  const tasks = data?.items || [];
+  const totalCount = data?.totalCount || 0;
+
+  return (
+    <div className="p-6">
+      {/* Header */}
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold text-gray-900">My Tasks</h1>
+        <p className="text-gray-600 mt-1">
+          {totalCount} {totalCount === 1 ? 'task' : 'tasks'} assigned to you
+        </p>
+      </div>
+
+      {/* Task Statistics */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div className="bg-white rounded-lg shadow-md p-4">
+          <div className="text-sm text-gray-500 mb-1">Total Tasks</div>
+          <div className="text-2xl font-bold text-gray-900">{totalCount}</div>
+        </div>
+        <div className="bg-white rounded-lg shadow-md p-4">
+          <div className="text-sm text-gray-500 mb-1">In Progress</div>
+          <div className="text-2xl font-bold text-blue-600">
+            {tasks.filter((t: Task) => t.status === TaskStatus.InProgress).length}
+          </div>
+        </div>
+        <div className="bg-white rounded-lg shadow-md p-4">
+          <div className="text-sm text-gray-500 mb-1">Completed</div>
+          <div className="text-2xl font-bold text-green-600">
+            {tasks.filter((t: Task) => t.status === TaskStatus.Done).length}
+          </div>
+        </div>
+        <div className="bg-white rounded-lg shadow-md p-4">
+          <div className="text-sm text-gray-500 mb-1">To Do</div>
+          <div className="text-2xl font-bold text-yellow-600">
+            {tasks.filter((t: Task) => t.status === TaskStatus.ToDo).length}
+          </div>
+        </div>
+      </div>
+
+      {/* Task List */}
+      {tasks.length > 0 ? (
+        <div className="bg-white rounded-lg shadow-md overflow-hidden">
+          <div className="divide-y divide-gray-200">
+            {tasks.map((task: Task) => (
+              <div key={task.id} className="p-4 hover:bg-gray-50">
+                <h3 className="text-lg font-medium text-gray-900">{task.title}</h3>
+                <p className="text-sm text-gray-600 mt-1">{task.description}</p>
+                <div className="mt-2 flex items-center gap-4">
+                  <span className={`inline-block px-2 py-1 rounded-full text-xs font-semibold ${
+                    task.status === TaskStatus.Done ? 'bg-green-100 text-green-800' :
+                    task.status === TaskStatus.InProgress ? 'bg-blue-100 text-blue-800' :
+                    'bg-yellow-100 text-yellow-800'
+                  }`}>
+                    {task.status}
+                  </span>
+                  {task.priority && (
+                    <span className="text-sm text-gray-500">Priority: {task.priority}</span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="bg-white rounded-lg shadow-md p-8 text-center">
+          <svg
+            className="mx-auto h-12 w-12 text-gray-400 mb-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">No Tasks Assigned</h3>
+          <p className="text-gray-600">
+            You don't have any tasks assigned to you at the moment.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default MyTasksPage;
