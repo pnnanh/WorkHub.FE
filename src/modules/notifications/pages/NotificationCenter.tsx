@@ -4,12 +4,11 @@ import { NotificationItem } from '../components/NotificationItem';
 import { useNotifications } from '../hooks/useNotifications';
 import { useNotificationMutations } from '../hooks/useNotificationMutations';
 import { useNotificationHub } from '../hooks/useNotificationHub';
-import { NotificationType } from '../types/notification.types';
 import type { Notification } from '../types/notification.types';
 
 export const NotificationCenter = () => {
   const [filterRead, setFilterRead] = useState<boolean | undefined>(undefined);
-  const [_filterType, _setFilterType] = useState<NotificationType | undefined>(undefined);
+  // TODO: add type filtering UI (NotificationType) when needed
 
   const { data: notificationsResponse, isLoading } = useNotifications({
     isRead: filterRead,
