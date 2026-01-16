@@ -14,21 +14,33 @@ import {
   ResetPasswordPage,
   VerifyEmailPage,
 } from '../modules/auth/pages';
+import {
+  UnauthorizedPage,
+  ForbiddenPage,
+  NotFoundPage,
+  ServerErrorPage,
+  ErrorBoundary,
+} from '../shared/components/errors';
 
 // Lazy-loaded pages for real route-level code splitting
 const ProfilePage = lazy(() => import('../modules/users/pages').then((m) => ({ default: m.ProfilePage })));
 const UsersListPage = lazy(() => import('../modules/users/pages').then((m) => ({ default: m.UsersListPage })));
+const UserDetailPage = lazy(() => import('../modules/users/pages').then((m) => ({ default: m.UserDetailPage })));
 
 const OrganizationsPage = lazy(() =>
   import('../modules/organizations/pages').then((m) => ({ default: m.OrganizationsPage }))
 );
 const OrganizationPage = lazy(() => import('../modules/organizations/pages').then((m) => ({ default: m.OrganizationPage })));
+const OrganizationSettingsPage = lazy(() =>
+  import('../modules/organizations/pages').then((m) => ({ default: m.OrganizationSettingsPage }))
+);
 
 const TeamsPage = lazy(() => import('../modules/teams/pages').then((m) => ({ default: m.TeamsPage })));
 const TeamDetailPage = lazy(() => import('../modules/teams/pages').then((m) => ({ default: m.TeamDetailPage })));
 
 const TasksPage = lazy(() => import('../modules/tasks/pages').then((m) => ({ default: m.TasksPage })));
 const TaskDetailPage = lazy(() => import('../modules/tasks/pages').then((m) => ({ default: m.TaskDetailPage })));
+const MyTasksPage = lazy(() => import('../modules/tasks/pages').then((m) => ({ default: m.MyTasksPage })));
 
 const CalendarPage = lazy(() => import('../modules/calendar/pages').then((m) => ({ default: m.CalendarPage })));
 const EventDetailPage = lazy(() => import('../modules/calendar/pages').then((m) => ({ default: m.EventDetailPage })));
@@ -42,10 +54,10 @@ const NotificationCenter = lazy(() =>
 );
 const FilesPage = lazy(() => import('../modules/files-storage/pages/FilesPage').then((m) => ({ default: m.FilesPage })));
 const AuditLogPage = lazy(() => import('../modules/auditlog/pages/AuditLogPage').then((m) => ({ default: m.AuditLogPage })));
+const SettingsPage = lazy(() => import('../modules/settings/pages/SettingsPage'));
 
 // Temporary placeholder pages until feature modules are implemented
 const DashboardPage: React.FC = () => <div className="p-6">Dashboard</div>;
-const NotFoundPage: React.FC = () => <div className="p-6">Page not found</div>;
 
 const PageLoader: React.FC = () => (
   <div className="flex items-center justify-center h-screen">
@@ -64,39 +76,76 @@ const LazyComponent = ({ Component }: { Component: React.LazyExoticComponent<Rea
 
 const AppRouter: React.FC = () => (
   <BrowserRouter>
-    <Routes>
-      <Route path={ROUTES.LOGIN} element={<LoginPage />} />
-      <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
-      <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
-      <Route path={ROUTES.RESET_PASSWORD} element={<ResetPasswordPage />} />
-      <Route path={ROUTES.VERIFY_EMAIL} element={<VerifyEmailPage />} />
+    <ErrorBoundary>
+      <Routes>
+        {/* Public Auth Routes */}
+        <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+        <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+        <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
+        <Route path={ROUTES.RESET_PASSWORD} element={<ResetPasswordPage />} />
+        <Route path={ROUTES.VERIFY_EMAIL} element={<VerifyEmailPage />} />
 
-      <Route element={<PrivateRoute />}>
-        <Route element={<AppLayout />}>
-          <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
-          <Route path={ROUTES.PROFILE} element={<LazyComponent Component={ProfilePage} />} />
-          <Route path={ROUTES.USERS} element={<LazyComponent Component={UsersListPage} />} />
-          <Route path={ROUTES.ORGANIZATIONS} element={<LazyComponent Component={OrganizationsPage} />} />
-          <Route path={ROUTES.ORGANIZATION_DETAIL} element={<LazyComponent Component={OrganizationPage} />} />
-          <Route path={ROUTES.TEAMS} element={<LazyComponent Component={TeamsPage} />} />
-          <Route path={ROUTES.TEAM_DETAIL} element={<LazyComponent Component={TeamDetailPage} />} />
-          <Route path={ROUTES.TASKS} element={<LazyComponent Component={TasksPage} />} />
-          <Route path={ROUTES.TASK_DETAIL} element={<LazyComponent Component={TaskDetailPage} />} />
-          <Route path={ROUTES.CALENDAR} element={<LazyComponent Component={CalendarPage} />} />
-          <Route path={ROUTES.CALENDAR + '/:id'} element={<LazyComponent Component={EventDetailPage} />} />
-          <Route path={ROUTES.MEETINGS} element={<LazyComponent Component={MeetingsPage} />} />
-          <Route path={ROUTES.MEETING_DETAIL} element={<LazyComponent Component={MeetingDetailPage} />} />
-          <Route path={ROUTES.CHAT} element={<LazyComponent Component={ChatPage} />} />
-          <Route path={ROUTES.NOTIFICATIONS} element={<LazyComponent Component={NotificationCenter} />} />
-          <Route path={ROUTES.FILES} element={<LazyComponent Component={FilesPage} />} />
-          <Route path={ROUTES.AUDIT_LOG} element={<LazyComponent Component={AuditLogPage} />} />
-          <Route path={ROUTES.SETTINGS} element={<div className="p-6">Settings</div>} />
+        {/* Protected Routes */}
+        <Route element={<PrivateRoute />}>
+          <Route element={<AppLayout />}>
+            {/* Dashboard */}
+            <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
+            
+            {/* User Management */}
+            <Route path={ROUTES.PROFILE} element={<LazyComponent Component={ProfilePage} />} />
+            <Route path={ROUTES.USERS} element={<LazyComponent Component={UsersListPage} />} />
+            <Route path={ROUTES.USER_DETAIL} element={<LazyComponent Component={UserDetailPage} />} />
+            
+            {/* Organization Management */}
+            <Route path={ROUTES.ORGANIZATIONS} element={<LazyComponent Component={OrganizationsPage} />} />
+            <Route path={ROUTES.ORGANIZATION_DETAIL} element={<LazyComponent Component={OrganizationPage} />} />
+            <Route path={ROUTES.ORGANIZATION_SETTINGS} element={<LazyComponent Component={OrganizationSettingsPage} />} />
+            
+            {/* Team Management */}
+            <Route path={ROUTES.TEAMS} element={<LazyComponent Component={TeamsPage} />} />
+            <Route path={ROUTES.TEAM_DETAIL} element={<LazyComponent Component={TeamDetailPage} />} />
+            
+            {/* Task Management */}
+            <Route path={ROUTES.TASKS} element={<LazyComponent Component={TasksPage} />} />
+            <Route path={ROUTES.MY_TASKS} element={<LazyComponent Component={MyTasksPage} />} />
+            <Route path={ROUTES.TASK_DETAIL} element={<LazyComponent Component={TaskDetailPage} />} />
+            
+            {/* Calendar & Events */}
+            <Route path={ROUTES.CALENDAR} element={<LazyComponent Component={CalendarPage} />} />
+            <Route path={ROUTES.CALENDAR + '/:id'} element={<LazyComponent Component={EventDetailPage} />} />
+            
+            {/* Meetings */}
+            <Route path={ROUTES.MEETINGS} element={<LazyComponent Component={MeetingsPage} />} />
+            <Route path={ROUTES.MEETING_DETAIL} element={<LazyComponent Component={MeetingDetailPage} />} />
+            
+            {/* Chat */}
+            <Route path={ROUTES.CHAT} element={<LazyComponent Component={ChatPage} />} />
+            
+            {/* Notifications */}
+            <Route path={ROUTES.NOTIFICATIONS} element={<LazyComponent Component={NotificationCenter} />} />
+            
+            {/* File Storage */}
+            <Route path={ROUTES.FILES} element={<LazyComponent Component={FilesPage} />} />
+            
+            {/* Audit Log */}
+            <Route path={ROUTES.AUDIT_LOG} element={<LazyComponent Component={AuditLogPage} />} />
+            
+            {/* Settings */}
+            <Route path={ROUTES.SETTINGS} element={<LazyComponent Component={SettingsPage} />} />
+          </Route>
         </Route>
-      </Route>
 
-      <Route path="/" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+        {/* Root Redirect */}
+        <Route path="/" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+        
+        {/* Error Pages */}
+        <Route path={ROUTES.UNAUTHORIZED} element={<UnauthorizedPage />} />
+        <Route path={ROUTES.FORBIDDEN} element={<ForbiddenPage />} />
+        <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
+        <Route path={ROUTES.SERVER_ERROR} element={<ServerErrorPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </ErrorBoundary>
   </BrowserRouter>
 );
 
