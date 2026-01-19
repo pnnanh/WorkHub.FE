@@ -3,27 +3,34 @@
  */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router-dom';
 import ROUTES from '../../../config/routes.config';
 
 const navItems = [
-  { label: 'Dashboard', to: ROUTES.DASHBOARD },
-  { label: 'Users', to: ROUTES.USERS },
-  { label: 'Organizations', to: ROUTES.ORGANIZATIONS },
-  { label: 'Teams', to: ROUTES.TEAMS },
-  { label: 'Tasks', to: ROUTES.TASKS },
-  { label: 'Calendar', to: ROUTES.CALENDAR },
-  { label: 'Meetings', to: ROUTES.MEETINGS },
-  { label: 'Chat', to: ROUTES.CHAT },
-  { label: 'Notifications', to: ROUTES.NOTIFICATIONS },
-  { label: 'Files', to: ROUTES.FILES },
-  { label: 'Audit Log', to: ROUTES.AUDIT_LOG },
+  { labelKey: 'navigation.dashboard', to: ROUTES.DASHBOARD },
+  { labelKey: 'navigation.users', to: ROUTES.USERS },
+  { labelKey: 'navigation.organizations', to: ROUTES.ORGANIZATIONS },
+  { labelKey: 'navigation.teams', to: ROUTES.TEAMS },
+  { labelKey: 'navigation.tasks', to: ROUTES.TASKS },
+  { labelKey: 'navigation.calendar', to: ROUTES.CALENDAR },
+  { labelKey: 'navigation.meetings', to: ROUTES.MEETINGS },
+  { labelKey: 'navigation.chat', to: ROUTES.CHAT },
+  { labelKey: 'navigation.notifications', to: ROUTES.NOTIFICATIONS },
+  { labelKey: 'navigation.files', to: ROUTES.FILES },
+  { labelKey: 'navigation.auditLog', to: ROUTES.AUDIT_LOG },
+  { labelKey: 'navigation.settings', to: ROUTES.SETTINGS },
 ];
 
 const Sidebar: React.FC = () => {
+  const { t } = useTranslation('common');
+
   return (
-    <aside className="w-56 border-r border-slate-200 bg-white px-4 py-6">
-      <nav className="space-y-2">
+    <aside
+      className="w-56 border-r border-slate-200 bg-white px-4 py-6"
+      aria-label={t('accessibility.navigation')}
+    >
+      <nav className="space-y-2" aria-label={t('accessibility.navigation')}>
         {navItems.map((item) => (
           <NavLink
             key={item.to}
@@ -34,7 +41,7 @@ const Sidebar: React.FC = () => {
               }`
             }
           >
-            {item.label}
+            {t(item.labelKey)}
           </NavLink>
         ))}
       </nav>

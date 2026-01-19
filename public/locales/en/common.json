@@ -1,0 +1,98 @@
+{
+  "app": {
+    "name": "WorkHub",
+    "tagline": "Company management and collaboration platform"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "update": "Update",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "actions": "Actions",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "close": "Close",
+    "view": "View",
+    "download": "Download",
+    "upload": "Upload",
+    "share": "Share",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "settings": "Settings",
+    "profile": "Profile",
+    "logout": "Logout",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "organizations": "Organizations",
+    "teams": "Teams",
+    "tasks": "Tasks",
+    "calendar": "Calendar",
+    "meetings": "Meetings",
+    "chat": "Chat",
+    "files": "Files",
+    "notifications": "Notifications",
+    "auditLog": "Audit Log",
+    "settings": "Settings"
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Please enter a valid email address",
+    "minLength": "Must be at least {{count}} characters",
+    "maxLength": "Must be no more than {{count}} characters",
+    "passwordMismatch": "Passwords do not match",
+    "invalidFormat": "Invalid format"
+  },
+  "errors": {
+    "unauthorized": "You are not authorized to access this resource",
+    "forbidden": "Access denied",
+    "notFound": "The requested resource was not found",
+    "serverError": "An internal server error occurred",
+    "networkError": "Network error. Please check your connection",
+    "unknown": "An unknown error occurred"
+  },
+  "time": {
+    "now": "Just now",
+    "minutesAgo": "{{count}} minute ago",
+    "minutesAgo_other": "{{count}} minutes ago",
+    "hoursAgo": "{{count}} hour ago",
+    "hoursAgo_other": "{{count}} hours ago",
+    "daysAgo": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago",
+    "weeksAgo": "{{count}} week ago",
+    "weeksAgo_other": "{{count}} weeks ago"
+  },
+  "pagination": {
+    "showing": "Showing {{from}} to {{to}} of {{total}} results",
+    "page": "Page {{page}} of {{totalPages}}",
+    "perPage": "{{count}} per page"
+  },
+  "accessibility": {
+    "preferences": "Accessibility settings",
+    "navigation": "Main navigation",
+    "skipToContent": "Skip to main content",
+    "highContrast": "High contrast",
+    "reduceMotion": "Reduce motion",
+    "announceContrastOn": "High contrast enabled",
+    "announceContrastOff": "High contrast disabled",
+    "announceMotionOn": "Reduced motion enabled",
+    "announceMotionOff": "Reduced motion disabled",
+    "shortcutContrast": "Alt+Shift+H to toggle high contrast",
+    "shortcutMotion": "Alt+Shift+R to toggle reduced motion",
+    "shortcutSkip": "Alt+Shift+S to skip to content"
+  }
+}

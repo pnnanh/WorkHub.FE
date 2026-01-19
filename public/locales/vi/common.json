@@ -1,0 +1,98 @@
+{
+  "app": {
+    "name": "WorkHub",
+    "tagline": "Nền tảng quản lý và cộng tác doanh nghiệp"
+  },
+  "common": {
+    "loading": "Đang tải...",
+    "error": "Lỗi",
+    "success": "Thành công",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "create": "Tạo mới",
+    "update": "Cập nhật",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "sort": "Sắp xếp",
+    "actions": "Hành động",
+    "confirm": "Xác nhận",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "previous": "Trước",
+    "submit": "Gửi",
+    "close": "Đóng",
+    "view": "Xem",
+    "download": "Tải xuống",
+    "upload": "Tải lên",
+    "share": "Chia sẻ",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép!",
+    "settings": "Cài đặt",
+    "profile": "Hồ sơ",
+    "logout": "Đăng xuất",
+    "yes": "Có",
+    "no": "Không"
+  },
+  "navigation": {
+    "dashboard": "Bảng điều khiển",
+    "users": "Người dùng",
+    "organizations": "Tổ chức",
+    "teams": "Nhóm",
+    "tasks": "Nhiệm vụ",
+    "calendar": "Lịch",
+    "meetings": "Cuộc họp",
+    "chat": "Trò chuyện",
+    "files": "Tệp",
+    "notifications": "Thông báo",
+    "auditLog": "Nhật ký kiểm toán",
+    "settings": "Cài đặt"
+  },
+  "validation": {
+    "required": "Trường này là bắt buộc",
+    "email": "Vui lòng nhập địa chỉ email hợp lệ",
+    "minLength": "Phải có ít nhất {{count}} ký tự",
+    "maxLength": "Không được quá {{count}} ký tự",
+    "passwordMismatch": "Mật khẩu không khớp",
+    "invalidFormat": "Định dạng không hợp lệ"
+  },
+  "errors": {
+    "unauthorized": "Bạn không được phép truy cập tài nguyên này",
+    "forbidden": "Truy cập bị từ chối",
+    "notFound": "Không tìm thấy tài nguyên được yêu cầu",
+    "serverError": "Đã xảy ra lỗi máy chủ nội bộ",
+    "networkError": "Lỗi mạng. Vui lòng kiểm tra kết nối",
+    "unknown": "Đã xảy ra lỗi không xác định"
+  },
+  "time": {
+    "now": "Vừa xong",
+    "minutesAgo": "{{count}} phút trước",
+    "minutesAgo_other": "{{count}} phút trước",
+    "hoursAgo": "{{count}} giờ trước",
+    "hoursAgo_other": "{{count}} giờ trước",
+    "daysAgo": "{{count}} ngày trước",
+    "daysAgo_other": "{{count}} ngày trước",
+    "weeksAgo": "{{count}} tuần trước",
+    "weeksAgo_other": "{{count}} tuần trước"
+  },
+  "pagination": {
+    "showing": "Hiển thị {{from}} đến {{to}} trong tổng số {{total}} kết quả",
+    "page": "Trang {{page}} / {{totalPages}}",
+    "perPage": "{{count}} mỗi trang"
+  },
+  "accessibility": {
+    "preferences": "Cài đặt trợ năng",
+    "navigation": "Điều hướng chính",
+    "skipToContent": "Bỏ qua tới nội dung chính",
+    "highContrast": "Chế độ tương phản cao",
+    "reduceMotion": "Giảm chuyển động",
+    "announceContrastOn": "Đã bật chế độ tương phản cao",
+    "announceContrastOff": "Đã tắt chế độ tương phản cao",
+    "announceMotionOn": "Đã bật giảm chuyển động",
+    "announceMotionOff": "Đã tắt giảm chuyển động",
+    "shortcutContrast": "Alt+Shift+H để bật/tắt tương phản cao",
+    "shortcutMotion": "Alt+Shift+R để bật/tắt giảm chuyển động",
+    "shortcutSkip": "Alt+Shift+S để bỏ qua tới nội dung"
+  }
+}
