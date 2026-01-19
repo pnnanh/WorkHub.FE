@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { renderHook, waitFor } from '@/test/test-utils';
 import { useNotifications } from '../useNotifications';
 import { NotificationType, NotificationPriority } from '../../types/notification.types';
 import { describe, expect, it } from 'vitest';

@@ -33,6 +33,19 @@
     }
   },
   "include": ["src"],
-  "exclude": ["src/**/__tests__", "src/**/*.test.ts", "src/**/*.test.tsx"],
+  "exclude": [
+    "src/**/__tests__",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx"
+    // "src/test/msw/handlers/auth.handlers.ts",
+    // "src/test/msw/handlers/organizations.handlers.ts",
+    // "src/test/msw/handlers/teams.handlers.ts",
+    // "src/test/msw/handlers/tasks.handlers.ts",
+    // "src/test/msw/handlers/users.handlers.ts",
+    // "src/test/msw/handlers/calendar.handlers.ts",
+    // "src/test/msw/handlers/meetings.handlers.ts",
+    // "src/test/msw/handlers/chat.handlers.ts",
+    // "src/test/msw/handlers/auditlog.handlers.ts"
+  ],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

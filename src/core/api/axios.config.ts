@@ -11,6 +11,18 @@ import { toApiError } from '../utils/error.utils';
 import type { ApiResponse } from '../types/api.types';
 
 /**
+ * Request deduplication cache
+ */
+const pendingRequests = new Map<string, Promise<AxiosResponse>>();
+
+/**
+ * Generate cache key for request deduplication
+ */
+function getRequestKey(config: InternalAxiosRequestConfig): string {
+  return `${config.method}:${config.url}:${JSON.stringify(config.params)}`;
+}
+
+/**
  * Create Axios instance
  */
 const axiosInstance: AxiosInstance = axios.create({
@@ -22,7 +34,7 @@ const axiosInstance: AxiosInstance = axios.create({
 });
 
 /**
- * Request interceptor - Add auth token to requests
+ * Request interceptor - Add auth token and handle deduplication
  */
 axiosInstance.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
@@ -34,6 +46,22 @@ axiosInstance.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`;
     }
 
+    // Request deduplication for GET requests
+    if (config.method?.toUpperCase() === 'GET') {
+      const requestKey = getRequestKey(config);
+      const pendingRequest = pendingRequests.get(requestKey);
+
+      if (pendingRequest) {
+        // Return existing pending request
+        return Promise.reject({
+          config,
+          message: 'Duplicate request',
+          __DUPLICATE__: true,
+          pendingRequest,
+        });
+      }
+    }
+
     return config;
   },
   (error: AxiosError) => {
@@ -42,17 +70,34 @@ axiosInstance.interceptors.request.use(
 );
 
 /**
- * Response interceptor - Handle errors and token refresh
+ * Response interceptor - Handle errors, token refresh, and cache management
  */
 axiosInstance.interceptors.response.use(
   (response: AxiosResponse) => {
+    // Clean up pending request cache for successful GET requests
+    if (response.config.method?.toUpperCase() === 'GET') {
+      const requestKey = getRequestKey(response.config);
+      pendingRequests.delete(requestKey);
+    }
+
     return response;
   },
-  async (error: AxiosError) => {
+  async (error: AxiosError & { __DUPLICATE__?: boolean; pendingRequest?: Promise<AxiosResponse> }) => {
+    // Handle duplicate request
+    if (error.__DUPLICATE__ && error.pendingRequest) {
+      return error.pendingRequest;
+    }
+
     const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean };
 
+    // Clean up pending request cache on error
+    if (originalRequest?.method?.toUpperCase() === 'GET') {
+      const requestKey = getRequestKey(originalRequest);
+      pendingRequests.delete(requestKey);
+    }
+
     // Handle 401 Unauthorized - Token expired
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
       originalRequest._retry = true;
 
       try {
