@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { renderHook, waitFor } from '@/test/test-utils';
 import { useFileUpload } from '../useFileUpload';
 import { FileVisibility } from '../../types/file.types';
 import { describe, expect, it } from 'vitest';
