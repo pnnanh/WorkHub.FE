@@ -11,6 +11,7 @@ interface TaskCommentsProps {
   comments: TaskComment[];
   onAddComment: (content: string) => void;
   onDeleteComment?: (commentId: string) => void;
+  onUpdateComment?: (commentId: string, content: string) => void;
   isAdding?: boolean;
 }
 
@@ -18,14 +19,35 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
   comments,
   onAddComment,
   onDeleteComment,
+  onUpdateComment,
   isAdding,
 }) => {
   const [newComment, setNewComment] = useState('');
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editContent, setEditContent] = useState('');
 
   const handleSubmit = () => {
     if (newComment.trim()) {
       onAddComment(newComment);
       setNewComment('');
+    }
+  };
+
+  const startEdit = (comment: TaskComment) => {
+    setEditingId(comment.id);
+    setEditContent(comment.content);
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setEditContent('');
+  };
+
+  const saveEdit = () => {
+    if (editingId && editContent.trim() && onUpdateComment) {
+      onUpdateComment(editingId, editContent);
+      setEditingId(null);
+      setEditContent('');
     }
   };
 
@@ -50,16 +72,46 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
                       {new Date(comment.createdAt).toLocaleString()}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-slate-700">{comment.content}</p>
+
+                  {editingId === comment.id ? (
+                    <div className="mt-2 space-y-2">
+                      <Textarea
+                        value={editContent}
+                        onChange={(e) => setEditContent(e.target.value)}
+                        rows={2}
+                        className="w-full text-sm"
+                      />
+                      <div className="flex gap-2">
+                        <Button size="sm" onClick={saveEdit} disabled={!editContent.trim()}>Save</Button>
+                        <Button size="sm" variant="ghost" onClick={cancelEdit}>Cancel</Button>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="mt-1 text-sm text-slate-700 whitespace-pre-wrap">{comment.content}</p>
+                  )}
                 </div>
-                {onDeleteComment && (
-                  <Button
-                    variant="destructive"
-                    size="sm"
-                    onClick={() => onDeleteComment(comment.id)}
-                  >
-                    Delete
-                  </Button>
+
+                {editingId !== comment.id && (
+                  <div className="flex items-center gap-1 ml-4">
+                    {onUpdateComment && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => startEdit(comment)}
+                      >
+                        Edit
+                      </Button>
+                    )}
+                    {onDeleteComment && (
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        onClick={() => onDeleteComment(comment.id)}
+                      >
+                        Delete
+                      </Button>
+                    )}
+                  </div>
                 )}
               </div>
             </div>

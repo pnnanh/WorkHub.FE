@@ -5,11 +5,21 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useTask } from '../hooks';
-import { TaskComments } from '../components';
-import { useAddComment, useDeleteComment, useChangeTaskStatus } from '../hooks/useTaskMutations';
+import { TaskComments, Checklist } from '../components';
+import {
+  useAddComment,
+  useUpdateComment,
+  useDeleteComment,
+  useChangeTaskStatus,
+  useAddChecklistItem,
+  useToggleChecklistItem,
+  useAddReminder,
+} from '../hooks/useTaskMutations';
 import Alert from '../../../shared/components/ui/Alert';
 import Spinner from '../../../shared/components/ui/Spinner';
 import Card, { CardContent, CardHeader, CardTitle } from '../../../shared/components/ui/Card';
+import Button from '../../../shared/components/ui/Button';
+import Input from '../../../shared/components/ui/Input';
 import Badge from '../../../shared/components/ui/Badge';
 import Select from '../../../shared/components/ui/Select';
 import { TaskStatus, TaskPriority } from '../types';
@@ -34,11 +44,23 @@ const TaskDetailPage: React.FC = () => {
 
   const { data: task, isPending, error, refetch } = useTask(id);
   const { mutateAsync: addComment, isPending: isAddingComment } = useAddComment(id);
+  const { mutateAsync: updateComment } = useUpdateComment(id);
   const { mutateAsync: deleteComment } = useDeleteComment(id);
   const { mutateAsync: changeStatus } = useChangeTaskStatus(id);
+  const { mutateAsync: addChecklistItem, isPending: isAddingChecklist } = useAddChecklistItem(id);
+  const { mutateAsync: toggleChecklistItem } = useToggleChecklistItem(id);
+  const { mutateAsync: addReminder, isPending: isAddingReminder } = useAddReminder(id);
+
+  const [isSettingReminder, setIsSettingReminder] = React.useState(false);
+  const [reminderDate, setReminderDate] = React.useState('');
 
   const handleAddComment = async (content: string) => {
     await addComment({ content });
+    refetch();
+  };
+
+  const handleUpdateComment = async (commentId: string, content: string) => {
+    await updateComment({ commentId, payload: { content } });
     refetch();
   };
 
@@ -50,6 +72,24 @@ const TaskDetailPage: React.FC = () => {
   const handleStatusChange = async (status: TaskStatus) => {
     await changeStatus({ status });
     refetch();
+  };
+
+  const handleAddChecklist = async (description: string) => {
+    await addChecklistItem({ description });
+    refetch();
+  };
+
+  const handleToggleChecklist = async (itemId: string) => {
+    await toggleChecklistItem(itemId);
+    refetch();
+  };
+
+  const handleSetReminder = async () => {
+    if (!reminderDate) return;
+    await addReminder({ reminderAt: new Date(reminderDate).toISOString() });
+    setIsSettingReminder(false);
+    setReminderDate('');
+    // Ideally show success toast
   };
 
   if (isPending) return <div className="p-6"><Spinner /></div>;
@@ -121,7 +161,40 @@ const TaskDetailPage: React.FC = () => {
                 {new Date(task.createdAt).toLocaleString()}
               </span>
             </div>
+
+            <div className="col-span-2 pt-2 border-t border-slate-100">
+              <div className="flex items-center gap-4">
+                <span className="font-semibold text-slate-900">Reminder:</span>
+                {!isSettingReminder ? (
+                  <Button variant="outline" size="sm" onClick={() => setIsSettingReminder(true)}>
+                    Set Reminder
+                  </Button>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <Input
+                      type="datetime-local"
+                      value={reminderDate}
+                      onChange={(e) => setReminderDate(e.target.value)}
+                      className="w-auto h-8 text-sm py-1"
+                    />
+                    <Button size="sm" onClick={handleSetReminder} isLoading={isAddingReminder}>Save</Button>
+                    <Button size="sm" variant="ghost" onClick={() => setIsSettingReminder(false)}>Cancel</Button>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="pt-6">
+          <Checklist
+            items={task.checklistItems || []}
+            onAdd={handleAddChecklist}
+            onToggle={handleToggleChecklist}
+            isAdding={isAddingChecklist}
+          />
         </CardContent>
       </Card>
 
@@ -130,6 +203,7 @@ const TaskDetailPage: React.FC = () => {
           <TaskComments
             comments={task.comments || []}
             onAddComment={handleAddComment}
+            onUpdateComment={handleUpdateComment}
             onDeleteComment={handleDeleteComment}
             isAdding={isAddingComment}
           />

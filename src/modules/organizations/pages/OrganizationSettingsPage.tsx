@@ -8,6 +8,11 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getOrganization } from '../api/organizations.api';
 import ROUTES, { buildRoute } from '../../../config/routes.config';
+import { useUpdateOrganization, useRemoveMember } from '../hooks/useOrganizationMutations';
+import useOrganizationMembers from '../hooks/useOrganizationMembers';
+import MemberList from '../components/MemberList';
+import Spinner from '../../../shared/components/ui/Spinner';
+import Button from '../../../shared/components/ui/Button';
 
 type SettingsTab = 'general' | 'members' | 'permissions' | 'integrations' | 'billing';
 
@@ -15,12 +20,50 @@ const OrganizationSettingsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<SettingsTab>('general');
+  const updateOrganization = useUpdateOrganization(id);
+  const removeMember = useRemoveMember(id);
 
   const { data: organization, isLoading } = useQuery({
     queryKey: ['organization', id],
     queryFn: () => getOrganization(id!).then((res) => res.value),
     enabled: !!id,
   });
+
+  const { data: membersData, isLoading: membersLoading } = useOrganizationMembers(id, {
+    pageSize: 50,
+  });
+
+  const handleRemoveMember = async (userId: string) => {
+    if (window.confirm('Are you sure you want to remove this member?')) {
+      await removeMember.mutateAsync(userId);
+    }
+  };
+
+  const [formData, setFormData] = useState({
+    name: '',
+    description: '',
+    industry: '',
+  });
+
+  // Sync state when data loads
+  React.useEffect(() => {
+    if (organization) {
+      setFormData({
+        name: organization.name || '',
+        description: organization.description || '',
+        industry: organization.industry || '',
+      });
+    }
+  }, [organization]);
+
+  const handleUpdateGeneral = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await updateOrganization.mutateAsync(formData);
+    } catch (err) {
+      console.error('Update failed:', err);
+    }
+  };
 
   const tabs: { key: SettingsTab; label: string; icon: string }[] = [
     { key: 'general', label: 'General', icon: '⚙️' },
@@ -82,11 +125,10 @@ const OrganizationSettingsPage: React.FC = () => {
               <button
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}
-                className={`px-6 py-4 text-sm font-medium border-b-2 transition-colors ${
-                  activeTab === tab.key
-                    ? 'border-blue-600 text-blue-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }`}
+                className={`px-6 py-4 text-sm font-medium border-b-2 transition-colors ${activeTab === tab.key
+                  ? 'border-blue-600 text-blue-600'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  }`}
               >
                 <span className="mr-2">{tab.icon}</span>
                 {tab.label}
@@ -98,7 +140,7 @@ const OrganizationSettingsPage: React.FC = () => {
         {/* Tab Content */}
         <div className="p-6">
           {activeTab === 'general' && (
-            <div>
+            <form onSubmit={handleUpdateGeneral}>
               <h2 className="text-xl font-semibold text-gray-900 mb-4">General Settings</h2>
               <div className="space-y-4">
                 <div>
@@ -107,7 +149,8 @@ const OrganizationSettingsPage: React.FC = () => {
                   </label>
                   <input
                     type="text"
-                    defaultValue={organization.name}
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   />
                 </div>
@@ -117,7 +160,8 @@ const OrganizationSettingsPage: React.FC = () => {
                   </label>
                   <textarea
                     rows={4}
-                    defaultValue={organization.description}
+                    value={formData.description}
+                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   />
                 </div>
@@ -127,26 +171,42 @@ const OrganizationSettingsPage: React.FC = () => {
                   </label>
                   <input
                     type="text"
-                    defaultValue={organization.industry}
+                    value={formData.industry}
+                    onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   />
                 </div>
                 <div className="flex justify-end pt-4">
-                  <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-                    Save Changes
+                  <button
+                    type="submit"
+                    disabled={updateOrganization.isPending}
+                    className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+                  >
+                    {updateOrganization.isPending ? 'Saving...' : 'Save Changes'}
                   </button>
                 </div>
               </div>
-            </div>
+            </form>
           )}
 
           {activeTab === 'members' && (
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Member Management</h2>
-              <p className="text-gray-600">
-                Manage organization members, roles, and permissions.
-              </p>
-              {/* TODO: Implement member management UI */}
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-xl font-semibold text-gray-900">Member Management</h2>
+                <Button size="sm">Add Member</Button>
+              </div>
+
+              {membersLoading ? (
+                <div className="flex justify-center p-8">
+                  <Spinner />
+                </div>
+              ) : (
+                <MemberList
+                  members={membersData?.items || []}
+                  onRemove={handleRemoveMember}
+                  isRemoving={removeMember.isPending}
+                />
+              )}
             </div>
           )}
 

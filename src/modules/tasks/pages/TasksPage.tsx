@@ -14,13 +14,17 @@ import Modal from '../../../shared/components/ui/Modal';
 import Select from '../../../shared/components/ui/Select';
 import { useCreateTask } from '../hooks/useTaskMutations';
 import { TaskStatus, TaskPriority, type CreateTaskFormValues } from '../types';
+import { useUsers } from '../../users/hooks';
 
 const TasksPage: React.FC = () => {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<TaskStatus | ''>('');
   const [priorityFilter, setPriorityFilter] = useState<TaskPriority | ''>('');
+  const [assigneeFilter, setAssigneeFilter] = useState('');
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+
+  const { data: usersData } = useUsers({ pageSize: 50 });
 
   // TODO: Get organizationId from context or user selection
   const organizationId = '';
@@ -30,6 +34,7 @@ const TasksPage: React.FC = () => {
     search: search || undefined,
     status: statusFilter || undefined,
     priority: priorityFilter || undefined,
+    assigneeId: assigneeFilter || undefined,
     teamId: teamId || undefined,
   });
 
@@ -73,6 +78,14 @@ const TasksPage: React.FC = () => {
           <option value={TaskPriority.Medium}>Medium</option>
           <option value={TaskPriority.High}>High</option>
           <option value={TaskPriority.Urgent}>Urgent</option>
+        </Select>
+        <Select value={assigneeFilter} onChange={(e) => setAssigneeFilter(e.target.value)}>
+          <option value="">All Assignees</option>
+          {usersData?.items.map((user) => (
+            <option key={user.id} value={user.id}>
+              {user.firstName} {user.lastName} ({user.email})
+            </option>
+          ))}
         </Select>
         <Button variant="outline" onClick={() => refetch()}>
           Refresh

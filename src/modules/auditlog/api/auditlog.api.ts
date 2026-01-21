@@ -1,4 +1,5 @@
 import { request } from '@/core/api/axios.config';
+import { API_ENDPOINTS } from '@/config/api.config';
 import type { ApiResponse, PaginatedResponse } from '@/core/types/api.types';
 import type {
   AuditLog,
@@ -6,14 +7,12 @@ import type {
   SearchAuditLogsParams,
 } from '../types/auditlog.types';
 
-const BASE_PATH = '/api/v1/audit';
-
 // Get audit logs
 export const getAuditLogs = async (
   params?: GetAuditLogsParams
 ): Promise<ApiResponse<PaginatedResponse<AuditLog>>> => {
   return request<PaginatedResponse<AuditLog>>({
-    url: BASE_PATH,
+    url: API_ENDPOINTS.auditLog.log,
     method: 'GET',
     params: params as Record<string, unknown>,
   });
@@ -25,7 +24,7 @@ export const getEntityAudit = async (
   entityId: string
 ): Promise<ApiResponse<AuditLog[]>> => {
   return request<AuditLog[]>({
-    url: `${BASE_PATH}/entities/${entityType}/${entityId}`,
+    url: API_ENDPOINTS.auditLog.getEntityAudit(entityType, entityId),
     method: 'GET',
   });
 };
@@ -36,7 +35,7 @@ export const getUserActivity = async (
   params?: { startDate?: string; endDate?: string; pageNumber?: number; pageSize?: number }
 ): Promise<ApiResponse<PaginatedResponse<AuditLog>>> => {
   return request<PaginatedResponse<AuditLog>>({
-    url: `${BASE_PATH}/users/${userId}/activity`,
+    url: API_ENDPOINTS.auditLog.getUserActivity(userId),
     method: 'GET',
     params: params as Record<string, unknown>,
   });
@@ -47,7 +46,7 @@ export const searchAuditLogs = async (
   params: SearchAuditLogsParams
 ): Promise<ApiResponse<PaginatedResponse<AuditLog>>> => {
   return request<PaginatedResponse<AuditLog>>({
-    url: `${BASE_PATH}/search`,
+    url: API_ENDPOINTS.auditLog.search,
     method: 'GET',
     params: params as unknown as Record<string, unknown>,
   });

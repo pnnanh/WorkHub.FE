@@ -8,16 +8,40 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getUserProfile } from '../api/users.api';
 import ROUTES from '../../../config/routes.config';
+import { useAuth } from '../../../core/hooks/useAuth';
+import { UserRole } from '../../../core/types/auth.types';
+import { UserStatus } from '../types';
+import { useActivateUser, useDeactivateUser } from '../hooks';
+import Button from '../../../shared/components/ui/Button';
 
 const UserDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { user: currentUser } = useAuth();
+
+  const activateUser = useActivateUser(id);
+  const deactivateUser = useDeactivateUser(id);
+
+  const isAdmin = currentUser?.roles.includes(UserRole.Admin);
 
   const { data: user, isLoading, error } = useQuery({
     queryKey: ['user', id],
     queryFn: () => getUserProfile(id!).then((res) => res.value),
     enabled: !!id,
   });
+
+  const handleActivate = async () => {
+    if (window.confirm('Are you sure you want to activate this user?')) {
+      await activateUser.mutateAsync();
+    }
+  };
+
+  const handleDeactivate = async () => {
+    const reason = window.prompt('Please enter a reason for deactivation:');
+    if (reason !== null) {
+      await deactivateUser.mutateAsync({ reason });
+    }
+  };
 
   if (isLoading) {
     return (
@@ -72,6 +96,30 @@ const UserDetailPage: React.FC = () => {
           </svg>
           Back to Users
         </button>
+
+        {isAdmin && user.id !== currentUser?.id && (
+          <div className="flex gap-2">
+            {user.status === UserStatus.Active ? (
+              <Button
+                variant="destructive"
+                size="sm"
+                onClick={handleDeactivate}
+                isLoading={deactivateUser.isPending}
+              >
+                Deactivate User
+              </Button>
+            ) : (
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={handleActivate}
+                isLoading={activateUser.isPending}
+              >
+                Activate User
+              </Button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Profile Card */}
@@ -120,11 +168,10 @@ const UserDetailPage: React.FC = () => {
                   <span className="text-sm text-gray-500">Status:</span>
                   <p className="text-gray-900">
                     <span
-                      className={`inline-block px-2 py-1 rounded-full text-xs font-semibold ${
-                        user.status === 'Active'
-                          ? 'bg-green-100 text-green-800'
-                          : 'bg-red-100 text-red-800'
-                      }`}
+                      className={`inline-block px-2 py-1 rounded-full text-xs font-semibold ${user.status === 'Active'
+                        ? 'bg-green-100 text-green-800'
+                        : 'bg-red-100 text-red-800'
+                        }`}
                     >
                       {user.status}
                     </span>

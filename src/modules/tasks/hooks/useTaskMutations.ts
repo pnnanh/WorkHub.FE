@@ -13,6 +13,8 @@ import {
   deleteComment,
   addChecklistItem,
   toggleChecklistItem,
+  addReminder,
+  deleteReminder,
 } from '../api';
 import type {
   CreateTaskRequest,
@@ -24,6 +26,7 @@ import type {
   AddChecklistItemRequest,
   Task,
   TaskComment,
+  AddReminderRequest,
 } from '../types';
 
 export const useCreateTask = () => {
@@ -154,6 +157,36 @@ export const useToggleChecklistItem = (taskId?: string) => {
       const response = await toggleChecklistItem(taskId, itemId);
       if (!response.isSuccess) {
         throw new Error(response.error?.message || 'Failed to toggle checklist item');
+      }
+    },
+    meta: {
+      invalidateQueries: [['task', taskId]],
+    },
+  });
+};
+
+export const useAddReminder = (taskId?: string) => {
+  return useApiMutation<void, Error, AddReminderRequest>({
+    mutationFn: async (payload) => {
+      if (!taskId) throw new Error('Task ID is required');
+      const response = await addReminder(taskId, payload);
+      if (!response.isSuccess) {
+        throw new Error(response.error?.message || 'Failed to add reminder');
+      }
+    },
+    meta: {
+      invalidateQueries: [['task', taskId]],
+    },
+  });
+};
+
+export const useDeleteReminder = (taskId?: string) => {
+  return useApiMutation<void, Error, void>({
+    mutationFn: async () => {
+      if (!taskId) throw new Error('Task ID is required');
+      const response = await deleteReminder(taskId);
+      if (!response.isSuccess) {
+        throw new Error(response.error?.message || 'Failed to delete reminder');
       }
     },
     meta: {

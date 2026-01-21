@@ -6,15 +6,30 @@ import ErrorMessage from '@/shared/components/feedback/ErrorMessage';
 import { AgendaList } from '../components/AgendaList';
 import { MinutesEditor } from '../components/MinutesEditor';
 import { ActionItemsList } from '../components/ActionItemsList';
+import { AddAgendaItemForm } from '../components/AddAgendaItemForm';
 import { useMeeting } from '../hooks/useMeeting';
 import { useMeetingMutations } from '../hooks/useMeetingMutations';
-import { MeetingStatus, AttendeeResponseStatus, type MeetingAttendee } from '../types/meeting.types';
+import {
+  MeetingStatus,
+  AttendeeResponseStatus,
+  type MeetingAttendee,
+  type AddAgendaItemRequest
+} from '../types/meeting.types';
+import { useAuth } from '@/core/hooks/useAuth';
 
 export const MeetingDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { data, isLoading, error } = useMeeting(id!);
-  const { startMeeting, endMeeting, addMinutes } = useMeetingMutations();
+  const {
+    startMeeting,
+    endMeeting,
+    addMinutes,
+    respondToMeeting,
+    cancelMeeting,
+    addAgendaItem
+  } = useMeetingMutations();
 
   const handleStartMeeting = async () => {
     try {
@@ -33,6 +48,32 @@ export const MeetingDetailPage = () => {
     }
   };
 
+  const handleCancelMeeting = async () => {
+    if (!confirm('Are you sure you want to cancel this meeting?')) return;
+    try {
+      await cancelMeeting.mutateAsync(id!);
+    } catch (err) {
+      console.error('Failed to cancel meeting:', err);
+    }
+  };
+
+  const handleRespond = async (status: AttendeeResponseStatus) => {
+    try {
+      await respondToMeeting.mutateAsync({ meetingId: id!, data: { status } });
+    } catch (err) {
+      console.error('Failed to respond to meeting:', err);
+    }
+  };
+
+  const handleAddAgendaItem = async (data: AddAgendaItemRequest) => {
+    try {
+      await addAgendaItem.mutateAsync({ meetingId: id!, data });
+    } catch (err) {
+      console.error('Failed to add agenda item:', err);
+      throw err; // Re-throw to let form handle error state if needed
+    }
+  };
+
   const handleSaveMinutes = async (minutes: string) => {
     try {
       await addMinutes.mutateAsync({ meetingId: id!, data: { minutes } });
@@ -46,6 +87,8 @@ export const MeetingDetailPage = () => {
   if (!data?.value) return <ErrorMessage message="Meeting not found" />;
 
   const meeting = data.value;
+  const isOrganizer = user?.id === meeting.organizerId;
+  const attendeeRecord = meeting.attendees.find(a => a.userId === user?.id);
 
   const statusColors: Record<MeetingStatus, string> = {
     [MeetingStatus.Scheduled]: 'blue',
@@ -90,15 +133,61 @@ export const MeetingDetailPage = () => {
           ← Back to Meetings
         </Button>
         <div className="flex gap-2">
-          {meeting.status === MeetingStatus.Scheduled && (
-            <Button onClick={handleStartMeeting} isLoading={startMeeting.isPending}>
-              Start Meeting
-            </Button>
+          {/* Organizer Controls */}
+          {isOrganizer && meeting.status === MeetingStatus.Scheduled && (
+            <>
+              <Button onClick={handleStartMeeting} isLoading={startMeeting.isPending}>
+                Start Meeting
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={handleCancelMeeting}
+                isLoading={cancelMeeting.isPending}
+              >
+                Cancel Meeting
+              </Button>
+            </>
           )}
-          {meeting.status === MeetingStatus.InProgress && (
+          {isOrganizer && meeting.status === MeetingStatus.InProgress && (
             <Button onClick={handleEndMeeting} isLoading={endMeeting.isPending}>
               End Meeting
             </Button>
+          )}
+
+          {/* Attendee Response Controls */}
+          {attendeeRecord && meeting.status === MeetingStatus.Scheduled && !isOrganizer && (
+            <div className="flex gap-2">
+              {attendeeRecord.responseStatus !== AttendeeResponseStatus.Accepted && (
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => handleRespond(AttendeeResponseStatus.Accepted)}
+                  isLoading={respondToMeeting.isPending}
+                >
+                  Accept
+                </Button>
+              )}
+              {attendeeRecord.responseStatus !== AttendeeResponseStatus.Declined && (
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  onClick={() => handleRespond(AttendeeResponseStatus.Declined)}
+                  isLoading={respondToMeeting.isPending}
+                >
+                  Decline
+                </Button>
+              )}
+              {attendeeRecord.responseStatus !== AttendeeResponseStatus.Tentative && (
+                <Button
+                  variant="secondary" // or outline/ghost
+                  size="sm"
+                  onClick={() => handleRespond(AttendeeResponseStatus.Tentative)}
+                  isLoading={respondToMeeting.isPending}
+                >
+                  Tentative
+                </Button>
+              )}
+            </div>
           )}
         </div>
       </div>
@@ -174,10 +263,22 @@ export const MeetingDetailPage = () => {
         </div>
       )}
 
-      {meeting.agendaItems && meeting.agendaItems.length > 0 && (
+      {(meeting.agendaItems?.length > 0 || (isOrganizer && meeting.status === MeetingStatus.Scheduled)) && (
         <div className="bg-white p-6 rounded-lg shadow">
           <h2 className="text-lg font-semibold mb-4">Agenda</h2>
-          <AgendaList items={meeting.agendaItems} />
+          {meeting.agendaItems && meeting.agendaItems.length > 0 ? (
+            <AgendaList items={meeting.agendaItems} />
+          ) : (
+            <p className="text-gray-500 mb-4">No agenda items yet.</p>
+          )}
+
+          {isOrganizer && meeting.status === MeetingStatus.Scheduled && (
+            <AddAgendaItemForm
+              onAdd={handleAddAgendaItem}
+              isLoading={addAgendaItem.isPending}
+              nextOrder={(meeting.agendaItems?.length || 0) + 1}
+            />
+          )}
         </div>
       )}
 
