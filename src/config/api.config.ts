@@ -7,12 +7,12 @@ export const API_CONFIG = {
   // Base URLs
   BASE_URL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5188',
   API_VERSION: 'v1',
-  
+
   // Endpoints
   get API_BASE() {
     return `${this.BASE_URL}/api/${this.API_VERSION}`;
   },
-  
+
   // SignalR Hubs
   get CHAT_HUB_URL() {
     return `${this.BASE_URL}/hubs/chat`;
@@ -20,14 +20,14 @@ export const API_CONFIG = {
   get NOTIFICATION_HUB_URL() {
     return `${this.BASE_URL}/hubs/notifications`;
   },
-  
+
   // Timeouts (in milliseconds)
   TIMEOUT: 30000, // 30 seconds
-  
+
   // Retry settings
   MAX_RETRIES: 3,
   RETRY_DELAY: 1000, // 1 second
-  
+
   // File upload
   MAX_FILE_SIZE: 10 * 1024 * 1024, // 10MB
   ALLOWED_FILE_TYPES: [
@@ -71,9 +71,9 @@ export const API_ENDPOINTS = {
     get: (id: string) => `/api/v1/organizations/${id}`,
     list: '/api/v1/organizations',
     addMember: (id: string) => `/api/v1/organizations/${id}/members`,
-    removeMember: (id: string, userId: string) => 
+    removeMember: (id: string, userId: string) =>
       `/api/v1/organizations/${id}/members/${userId}`,
-    updateRole: (id: string, userId: string) => 
+    updateRole: (id: string, userId: string) =>
       `/api/v1/organizations/${id}/members/${userId}/role`,
     members: (id: string) => `/api/v1/organizations/${id}/members`,
     archive: (id: string) => `/api/v1/organizations/${id}`,
@@ -96,13 +96,15 @@ export const API_ENDPOINTS = {
     assign: (id: string) => `/api/v1/tasks/${id}/assign`,
     changeStatus: (id: string) => `/api/v1/tasks/${id}/status`,
     addComment: (id: string) => `/api/v1/tasks/${id}/comments`,
-    updateComment: (id: string, commentId: string) => 
+    updateComment: (id: string, commentId: string) =>
       `/api/v1/tasks/${id}/comments/${commentId}`,
-    deleteComment: (id: string, commentId: string) => 
+    deleteComment: (id: string, commentId: string) =>
       `/api/v1/tasks/${id}/comments/${commentId}`,
     addChecklist: (id: string) => `/api/v1/tasks/${id}/checklist`,
-    toggleChecklistItem: (id: string, itemId: string) => 
+    toggleChecklistItem: (id: string, itemId: string) =>
       `/api/v1/tasks/${id}/checklist/${itemId}/toggle`,
+    addReminder: (id: string) => `/api/v1/tasks/${id}/reminder`,
+    deleteReminder: (id: string) => `/api/v1/tasks/${id}/reminder`,
     list: '/api/v1/tasks',
   },
   calendar: {
@@ -110,7 +112,7 @@ export const API_ENDPOINTS = {
     updateEvent: (id: string) => `/api/v1/calendar/events/${id}`,
     deleteEvent: (id: string) => `/api/v1/calendar/events/${id}`,
     addAttendee: (id: string) => `/api/v1/calendar/events/${id}/attendees`,
-    removeAttendee: (id: string, userId: string) => 
+    removeAttendee: (id: string, userId: string) =>
       `/api/v1/calendar/events/${id}/attendees/${userId}`,
     getCalendar: '/api/v1/calendar',
     getEvent: (id: string) => `/api/v1/calendar/events/${id}`,
@@ -120,12 +122,15 @@ export const API_ENDPOINTS = {
   meetings: {
     create: '/api/v1/meetings',
     addAttendee: (id: string) => `/api/v1/meetings/${id}/attendees`,
-    removeAttendee: (id: string, userId: string) => 
+    removeAttendee: (id: string, userId: string) =>
       `/api/v1/meetings/${id}/attendees/${userId}`,
     reschedule: (id: string) => `/api/v1/meetings/${id}/reschedule`,
     start: (id: string) => `/api/v1/meetings/${id}/start`,
     end: (id: string) => `/api/v1/meetings/${id}/end`,
     addMinutes: (id: string) => `/api/v1/meetings/${id}/minutes`,
+    addAgenda: (id: string) => `/api/v1/meetings/${id}/agenda`,
+    respond: (id: string) => `/api/v1/meetings/${id}/response`,
+    cancel: (id: string) => `/api/v1/meetings/${id}/cancel`,
     get: (id: string) => `/api/v1/meetings/${id}`,
     list: '/api/v1/meetings',
   },
@@ -135,7 +140,7 @@ export const API_ENDPOINTS = {
     editMessage: (id: string) => `/api/v1/chat/messages/${id}`,
     deleteMessage: (id: string) => `/api/v1/chat/messages/${id}`,
     addMember: (id: string) => `/api/v1/chat/rooms/${id}/members`,
-    removeMember: (id: string, userId: string) => 
+    removeMember: (id: string, userId: string) =>
       `/api/v1/chat/rooms/${id}/members/${userId}`,
     getHistory: (id: string) => `/api/v1/chat/rooms/${id}/messages`,
   },
@@ -143,6 +148,7 @@ export const API_ENDPOINTS = {
     send: '/api/v1/notifications/send',
     list: '/api/v1/notifications',
     markAsRead: (id: string) => `/api/v1/notifications/${id}/read`,
+    markMultipleRead: '/api/v1/notifications/read',
     markAllAsRead: '/api/v1/notifications/read-all',
     delete: (id: string) => `/api/v1/notifications/${id}`,
     unreadCount: '/api/v1/notifications/unread-count',

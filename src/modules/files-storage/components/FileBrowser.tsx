@@ -4,17 +4,19 @@ import { FileList } from '../components/FileList';
 import { FilePreview } from '../components/FilePreview';
 import { Button } from '@/shared/components/ui/Button';
 import { useFiles } from '../hooks/useFiles';
-import type { FileMetadata, GetFilesParams } from '../types/file.types';
+import { FileType, FileMetadata, GetFilesParams } from '../types/file.types';
 
 interface FileBrowserProps {
   entityType?: string;
   entityId?: string;
+  fileType?: FileType;
   showUpload?: boolean;
 }
 
 export const FileBrowser = ({
   entityType,
   entityId,
+  fileType,
   showUpload = true,
 }: FileBrowserProps) => {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -25,6 +27,7 @@ export const FileBrowser = ({
   const params: GetFilesParams = {
     entityType,
     entityId,
+    fileType,
     search: searchQuery || undefined,
     pageSize: 50,
   };
@@ -68,21 +71,19 @@ export const FileBrowser = ({
           <div className="flex border border-gray-300 rounded-lg overflow-hidden">
             <button
               onClick={() => setViewMode('grid')}
-              className={`px-3 py-2 text-sm ${
-                viewMode === 'grid'
+              className={`px-3 py-2 text-sm ${viewMode === 'grid'
                   ? 'bg-blue-600 text-white'
                   : 'bg-white text-gray-700 hover:bg-gray-50'
-              }`}
+                }`}
             >
               Grid
             </button>
             <button
               onClick={() => setViewMode('list')}
-              className={`px-3 py-2 text-sm border-l ${
-                viewMode === 'list'
+              className={`px-3 py-2 text-sm border-l ${viewMode === 'list'
                   ? 'bg-blue-600 text-white'
                   : 'bg-white text-gray-700 hover:bg-gray-50'
-              }`}
+                }`}
             >
               List
             </button>

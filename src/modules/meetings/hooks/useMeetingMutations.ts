@@ -7,6 +7,7 @@ import type {
   AddAttendeeRequest,
   AddAgendaItemRequest,
   AddMinutesRequest,
+  RespondMeetingRequest,
 } from '../types/meeting.types';
 
 export const useMeetingMutations = () => {
@@ -70,6 +71,24 @@ export const useMeetingMutations = () => {
     },
   });
 
+  const respondToMeeting = useApiMutation({
+    mutationFn: ({ meetingId, data }: { meetingId: string; data: RespondMeetingRequest }) =>
+      meetingsApi.respondToMeeting(meetingId, data),
+    onSuccess: (_data, variables: { meetingId: string; data: RespondMeetingRequest }) => {
+      queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
+      queryClient.invalidateQueries({ queryKey: ['calendar'] });
+    },
+  });
+
+  const cancelMeeting = useApiMutation({
+    mutationFn: (meetingId: string) => meetingsApi.cancelMeeting(meetingId),
+    onSuccess: (_data, meetingId: string) => {
+      queryClient.invalidateQueries({ queryKey: ['meetings'] });
+      queryClient.invalidateQueries({ queryKey: ['meetings', meetingId] });
+      queryClient.invalidateQueries({ queryKey: ['calendar'] });
+    },
+  });
+
   return {
     createMeeting,
     rescheduleMeeting,
@@ -78,5 +97,7 @@ export const useMeetingMutations = () => {
     startMeeting,
     endMeeting,
     addMinutes,
+    respondToMeeting,
+    cancelMeeting,
   };
 };

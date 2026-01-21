@@ -1,4 +1,5 @@
 import { request } from '@/core/api/axios.config';
+import { API_CONFIG, API_ENDPOINTS } from '@/config/api.config';
 import type { ApiResponse, PaginatedResponse } from '@/core/types/api.types';
 import type {
   FileMetadata,
@@ -7,15 +8,13 @@ import type {
   GetFilesParams,
 } from '../types/file.types';
 
-const BASE_PATH = '/api/v1/files';
-
 // Upload file
 export const uploadFile = async (
   uploadRequest: FileUploadRequest
 ): Promise<ApiResponse<FileUploadResponse>> => {
   const formData = new FormData();
   formData.append('file', uploadRequest.file);
-  
+
   if (uploadRequest.entityType) {
     formData.append('entityType', uploadRequest.entityType);
   }
@@ -33,7 +32,7 @@ export const uploadFile = async (
   }
 
   return request<FileUploadResponse>({
-    url: `${BASE_PATH}/upload`,
+    url: API_ENDPOINTS.files.upload,
     method: 'POST',
     data: formData,
     headers: {
@@ -45,7 +44,7 @@ export const uploadFile = async (
 // Get file metadata
 export const getFileMetadata = async (fileId: string): Promise<ApiResponse<FileMetadata>> => {
   return request<FileMetadata>({
-    url: `${BASE_PATH}/${fileId}`,
+    url: API_ENDPOINTS.files.getMetadata(fileId),
     method: 'GET',
   });
 };
@@ -55,7 +54,7 @@ export const getFiles = async (
   params?: GetFilesParams
 ): Promise<ApiResponse<PaginatedResponse<FileMetadata>>> => {
   return request<PaginatedResponse<FileMetadata>>({
-    url: BASE_PATH,
+    url: API_ENDPOINTS.files.list,
     method: 'GET',
     params: params as Record<string, unknown>,
   });
@@ -67,14 +66,14 @@ export const getEntityFiles = async (
   entityId: string
 ): Promise<ApiResponse<FileMetadata[]>> => {
   return request<FileMetadata[]>({
-    url: `${BASE_PATH}/entity/${entityType}/${entityId}`,
+    url: API_ENDPOINTS.files.getEntityFiles(entityType, entityId),
     method: 'GET',
   });
 };
 
 // Download file
 export const downloadFile = async (fileId: string): Promise<Blob> => {
-  const response = await fetch(`${BASE_PATH}/${fileId}/download`, {
+  const response = await fetch(`${API_CONFIG.BASE_URL}${API_ENDPOINTS.files.download(fileId)}`, {
     method: 'GET',
     headers: {
       Authorization: `Bearer ${localStorage.getItem('accessToken')}`,
@@ -91,12 +90,12 @@ export const downloadFile = async (fileId: string): Promise<Blob> => {
 // Delete file
 export const deleteFile = async (fileId: string): Promise<ApiResponse<void>> => {
   return request<void>({
-    url: `${BASE_PATH}/${fileId}`,
+    url: API_ENDPOINTS.files.delete(fileId),
     method: 'DELETE',
   });
 };
 
 // Get file URL for preview
 export const getFileUrl = (fileId: string): string => {
-  return `${BASE_PATH}/${fileId}/download`;
+  return `${API_CONFIG.BASE_URL}${API_ENDPOINTS.files.download(fileId)}`;
 };

@@ -110,6 +110,10 @@ export interface AddMinutesRequest {
   }[];
 }
 
+export interface RespondMeetingRequest {
+  status: AttendeeResponseStatus;
+}
+
 export interface GetMeetingsParams {
   startDate?: string;
   endDate?: string;

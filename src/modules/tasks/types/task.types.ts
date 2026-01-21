@@ -101,6 +101,10 @@ export interface AddChecklistItemRequest {
   description: string;
 }
 
+export interface AddReminderRequest {
+  reminderAt: string;
+}
+
 export interface TasksQueryParams extends PaginationParams {
   teamId?: string;
   assigneeId?: string;

@@ -1,4 +1,5 @@
 import { request } from '@/core/api/axios.config';
+import { API_ENDPOINTS } from '@/config/api.config';
 import type { ApiResponse } from '@/core/types/api.types';
 import type {
   Notification,
@@ -6,14 +7,12 @@ import type {
   MarkNotificationsReadRequest,
 } from '../types/notification.types';
 
-const BASE_PATH = '/api/v1/notifications';
-
 // Get user notifications
 export const getNotifications = async (
   params?: GetNotificationsParams
 ): Promise<ApiResponse<Notification[]>> => {
   return request<Notification[]>({
-    url: BASE_PATH,
+    url: API_ENDPOINTS.notifications.list,
     method: 'GET',
     params: params as Record<string, unknown>,
   });
@@ -22,7 +21,7 @@ export const getNotifications = async (
 // Get unread count
 export const getUnreadCount = async (): Promise<ApiResponse<number>> => {
   return request<number>({
-    url: `${BASE_PATH}/unread/count`,
+    url: API_ENDPOINTS.notifications.unreadCount,
     method: 'GET',
   });
 };
@@ -30,7 +29,7 @@ export const getUnreadCount = async (): Promise<ApiResponse<number>> => {
 // Mark single notification as read
 export const markAsRead = async (notificationId: string): Promise<ApiResponse<void>> => {
   return request<void>({
-    url: `${BASE_PATH}/${notificationId}/read`,
+    url: API_ENDPOINTS.notifications.markAsRead(notificationId),
     method: 'PUT',
   });
 };
@@ -40,7 +39,7 @@ export const markMultipleAsRead = async (
   data: MarkNotificationsReadRequest
 ): Promise<ApiResponse<void>> => {
   return request<void>({
-    url: `${BASE_PATH}/read`,
+    url: API_ENDPOINTS.notifications.markMultipleRead,
     method: 'PUT',
     data,
   });
@@ -49,7 +48,7 @@ export const markMultipleAsRead = async (
 // Mark all notifications as read
 export const markAllAsRead = async (): Promise<ApiResponse<void>> => {
   return request<void>({
-    url: `${BASE_PATH}/read/all`,
+    url: API_ENDPOINTS.notifications.markAllAsRead,
     method: 'PUT',
   });
 };
@@ -57,7 +56,7 @@ export const markAllAsRead = async (): Promise<ApiResponse<void>> => {
 // Delete notification
 export const deleteNotification = async (notificationId: string): Promise<ApiResponse<void>> => {
   return request<void>({
-    url: `${BASE_PATH}/${notificationId}`,
+    url: API_ENDPOINTS.notifications.delete(notificationId),
     method: 'DELETE',
   });
 };
@@ -65,7 +64,7 @@ export const deleteNotification = async (notificationId: string): Promise<ApiRes
 // Clear all notifications
 export const clearAllNotifications = async (): Promise<ApiResponse<void>> => {
   return request<void>({
-    url: BASE_PATH,
+    url: API_ENDPOINTS.notifications.list,
     method: 'DELETE',
   });
 };

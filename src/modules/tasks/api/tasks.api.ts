@@ -17,6 +17,7 @@ import type {
   AddChecklistItemRequest,
   TasksQueryParams,
   TaskComment,
+  AddReminderRequest,
 } from '../types';
 
 export const createTask = (payload: CreateTaskRequest): Promise<ApiResponse<Task>> =>
@@ -118,4 +119,20 @@ export const toggleChecklistItem = (
   request<void>({
     url: API_ENDPOINTS.tasks.toggleChecklistItem(taskId, itemId),
     method: 'PUT',
+  });
+
+export const addReminder = (
+  id: string,
+  payload: AddReminderRequest
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.addReminder(id),
+    method: 'POST',
+    data: payload,
+  });
+
+export const deleteReminder = (id: string): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.deleteReminder(id),
+    method: 'DELETE',
   });

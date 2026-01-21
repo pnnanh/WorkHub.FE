@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { MessageBubble } from './MessageBubble';
 import { MessageInput } from './MessageInput';
+import { Button } from '@/shared/components/ui/Button';
 import type { Message, ChatRoom } from '../types/chat.types';
 
 interface ChatWindowProps {
@@ -12,6 +13,8 @@ interface ChatWindowProps {
   onTyping: (isTyping: boolean) => void;
   onEditMessage?: (messageId: string) => void;
   onDeleteMessage?: (messageId: string) => void;
+  onAddMember?: () => void;
+  onLeaveRoom?: () => void;
 }
 
 export const ChatWindow = ({
@@ -23,6 +26,8 @@ export const ChatWindow = ({
   onTyping,
   onEditMessage,
   onDeleteMessage,
+  onAddMember,
+  onLeaveRoom,
 }: ChatWindowProps) => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -37,9 +42,23 @@ export const ChatWindow = ({
   return (
     <div className="flex-1 flex flex-col h-full">
       {/* Header */}
-      <div className="border-b p-4 bg-white">
-        <h2 className="text-lg font-semibold">{room.name || 'Chat'}</h2>
-        <p className="text-sm text-gray-500">{room.members.length} members</p>
+      <div className="border-b p-4 bg-white flex justify-between items-center">
+        <div>
+          <h2 className="text-lg font-semibold">{room.name || 'Chat'}</h2>
+          <p className="text-sm text-gray-500">{room.members.length} members</p>
+        </div>
+        <div className="flex gap-2">
+          {onAddMember && (
+            <Button variant="outline" size="sm" onClick={onAddMember}>
+              Add Member
+            </Button>
+          )}
+          {onLeaveRoom && (
+            <Button variant="ghost" size="sm" onClick={onLeaveRoom} className="text-red-600 hover:bg-red-50">
+              Leave
+            </Button>
+          )}
+        </div>
       </div>
 
       {/* Messages */}
