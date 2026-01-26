@@ -159,26 +159,39 @@ export const request = async <T>(config: {
   data?: unknown;
   params?: Record<string, unknown>;
   headers?: Record<string, string>;
+  responseType?: 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream';
 }): Promise<ApiResponse<T>> => {
   try {
-    const response = await axiosInstance.request<ApiResponse<T>>({
+    const response = await axiosInstance.request<any>({
       url: config.url,
       method: config.method || 'GET',
       data: config.data,
       params: config.params,
       headers: config.headers,
+      responseType: config.responseType,
     });
+
+    // If response type is blob or other non-json, it won't be an ApiResponse
+    if (config.responseType && config.responseType !== 'json') {
+      return {
+        value: response.data as T,
+        isSuccess: true,
+        isFailure: false,
+        error: null,
+      };
+    }
 
     return response.data;
   } catch (error) {
     const apiError = toApiError(error);
     return {
-      value: null,
+      value: null as unknown as T,
       isSuccess: false,
       isFailure: true,
       error: apiError,
     };
   }
 };
+
 
 export default axiosInstance;

@@ -55,6 +55,12 @@ export const archiveTeam = (id: string): Promise<ApiResponse<void>> =>
     method: 'DELETE',
   });
 
+export const unarchiveTeam = (id: string): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.teams.unarchive(id),
+    method: 'PUT',
+  });
+
 export const addTeamMember = (
   id: string,
   payload: AddTeamMemberRequest
@@ -90,3 +96,17 @@ export const getTeamMembers = (
     method: 'GET',
     params,
   });
+
+export const getTeamStatistics = (id: string): Promise<ApiResponse<any>> =>
+  request<any>({
+    url: API_ENDPOINTS.teams.statistics(id),
+    method: 'GET',
+  });
+
+export const searchTeams = (query: string): Promise<ApiResponse<PaginatedResponse<Team>>> =>
+  request<PaginatedResponse<Team>>({
+    url: API_ENDPOINTS.teams.search,
+    method: 'GET',
+    params: { query },
+  });
+

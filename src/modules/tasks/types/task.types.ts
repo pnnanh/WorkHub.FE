@@ -30,6 +30,7 @@ export interface Task extends BaseEntity {
   creatorId: string;
   assigneeId?: string;
   dueDate?: string;
+  reminderAt?: string;
   completedAt?: string;
   // Joined fields
   creatorName?: string;
@@ -40,6 +41,7 @@ export interface Task extends BaseEntity {
 export interface TaskDetails extends Task {
   comments?: TaskComment[];
   checklistItems?: TaskChecklistItem[];
+  attachments?: TaskAttachment[];
 }
 
 export interface TaskComment {
@@ -61,7 +63,44 @@ export interface TaskChecklistItem {
   taskId: string;
   description: string;
   isCompleted: boolean;
+  completedAt?: string;
+  completedBy?: string;
+  order: number;
   createdAt: string;
+}
+
+export interface TaskAttachment {
+  id: string;
+  taskId: string;
+  fileId: string;
+  fileName: string;
+  fileSize: number;
+  contentType: string;
+  uploadedById: string;
+  uploadedAt: string;
+}
+
+export interface TaskStatistics {
+  totalTasks: number;
+  todoCount: number;
+  inProgressCount: number;
+  inReviewCount: number;
+  doneCount: number;
+  cancelledCount: number;
+  overdueCount: number;
+  dueTodayCount: number;
+  dueThisWeekCount: number;
+}
+
+export interface TaskHistoryEntry {
+  id: string;
+  taskId: string;
+  userId: string;
+  userName?: string;
+  action: string;
+  oldValue?: string;
+  newValue?: string;
+  timestamp: string;
 }
 
 export interface CreateTaskRequest {
@@ -75,9 +114,9 @@ export interface CreateTaskRequest {
 }
 
 export interface UpdateTaskRequest {
-  title: string;
+  title?: string;
   description?: string;
-  priority: TaskPriority;
+  priority?: TaskPriority;
   dueDate?: string;
 }
 
@@ -86,11 +125,12 @@ export interface AssignTaskRequest {
 }
 
 export interface ChangeStatusRequest {
-  status: TaskStatus;
+  newStatus: TaskStatus;
 }
 
 export interface AddCommentRequest {
   content: string;
+  mentions?: string[];
 }
 
 export interface UpdateCommentRequest {
@@ -105,7 +145,12 @@ export interface AddReminderRequest {
   reminderAt: string;
 }
 
+export interface AddAttachmentRequest {
+  fileId: string;
+}
+
 export interface TasksQueryParams extends PaginationParams {
+  organizationId?: string;
   teamId?: string;
   assigneeId?: string;
   status?: TaskStatus;
@@ -116,7 +161,16 @@ export interface TasksQueryParams extends PaginationParams {
   [key: string]: unknown;
 }
 
+export interface TaskSearchParams extends PaginationParams {
+  query: string;
+  organizationId?: string;
+  [key: string]: unknown;
+}
+
 export type TaskResponse = ApiResponse<Task>;
 export type TaskDetailsResponse = ApiResponse<TaskDetails>;
 export type TasksListResponse = ApiResponse<PaginatedResponse<Task>>;
 export type TaskCommentsListResponse = ApiResponse<TaskComment[]>;
+export type TaskStatisticsResponse = ApiResponse<TaskStatistics>;
+export type TaskHistoryResponse = ApiResponse<TaskHistoryEntry[]>;
+

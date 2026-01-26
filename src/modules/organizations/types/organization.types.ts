@@ -42,6 +42,27 @@ export interface OrganizationMember {
   lastName?: string;
 }
 
+export interface OrganizationInvitation {
+  id: string;
+  organizationId: string;
+  email: string;
+  role: OrganizationMemberRole;
+  status: 'Pending' | 'Accepted' | 'Expired' | 'Cancelled';
+  invitedById: string;
+  invitedByName?: string;
+  createdAt: string;
+  expiresAt: string;
+}
+
+export interface OrganizationStatistics {
+  memberCount: number;
+  teamCount: number;
+  taskCount: number;
+  activeTaskCount: number;
+  completedTaskCount: number;
+  meetingCount: number;
+}
+
 export interface CreateOrganizationRequest {
   name: string;
   description?: string;
@@ -65,6 +86,15 @@ export interface UpdateMemberRoleRequest {
   role: OrganizationMemberRole;
 }
 
+export interface TransferOwnershipRequest {
+  newOwnerId: string;
+}
+
+export interface BulkInviteRequest {
+  emails: string[];
+  role: OrganizationMemberRole;
+}
+
 export interface OrganizationsQueryParams extends PaginationParams {
   search?: string;
   status?: OrganizationStatus;
@@ -77,7 +107,15 @@ export interface OrganizationMembersQueryParams extends PaginationParams {
   [key: string]: unknown;
 }
 
+export interface InvitationsQueryParams extends PaginationParams {
+  status?: 'Pending' | 'Accepted' | 'Expired' | 'Cancelled';
+  [key: string]: unknown;
+}
+
 export type OrganizationResponse = ApiResponse<Organization>;
 export type OrganizationDetailsResponse = ApiResponse<OrganizationDetails>;
 export type OrganizationsListResponse = ApiResponse<PaginatedResponse<Organization>>;
 export type OrganizationMembersListResponse = ApiResponse<PaginatedResponse<OrganizationMember>>;
+export type OrganizationInvitationsListResponse = ApiResponse<PaginatedResponse<OrganizationInvitation>>;
+export type OrganizationStatisticsResponse = ApiResponse<OrganizationStatistics>;
+

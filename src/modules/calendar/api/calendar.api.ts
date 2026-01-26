@@ -1,5 +1,7 @@
 import { request } from '@/core/api/axios.config';
-import type {  CalendarEvent,
+import { API_ENDPOINTS } from '@/config/api.config';
+import type {
+  CalendarEvent,
   CalendarEventDetails,
   CreateEventRequest,
   UpdateEventRequest,
@@ -8,58 +10,60 @@ import type {  CalendarEvent,
   GetCalendarParams,
   SuggestTimesParams,
   TimeSlot,
+  AttendeeResponseStatus,
+  EventAttendee,
 } from '../types/calendar.types';
 
 export const calendarApi = {
   createEvent: (data: CreateEventRequest) =>
     request<CalendarEventDetails>({
-      url: '/api/v1/calendar/events',
+      url: API_ENDPOINTS.calendar.createEvent,
       method: 'POST',
       data,
     }),
 
   updateEvent: (id: string, data: UpdateEventRequest) =>
     request<CalendarEventDetails>({
-      url: `/api/v1/calendar/events/${id}`,
+      url: API_ENDPOINTS.calendar.updateEvent(id),
       method: 'PUT',
       data,
     }),
 
   deleteEvent: (id: string) =>
     request<void>({
-      url: `/api/v1/calendar/events/${id}`,
+      url: API_ENDPOINTS.calendar.deleteEvent(id),
       method: 'DELETE',
     }),
 
   getEvent: (id: string) =>
     request<CalendarEventDetails>({
-      url: `/api/v1/calendar/events/${id}`,
+      url: API_ENDPOINTS.calendar.getEvent(id),
       method: 'GET',
     }),
 
   getCalendar: (params: GetCalendarParams) =>
     request<CalendarEvent[]>({
-      url: '/api/v1/calendar',
+      url: API_ENDPOINTS.calendar.getCalendar,
       method: 'GET',
       params: params as unknown as Record<string, unknown>,
     }),
 
   addAttendee: (eventId: string, data: AddAttendeeRequest) =>
     request<void>({
-      url: `/api/v1/calendar/events/${eventId}/attendees`,
+      url: API_ENDPOINTS.calendar.addAttendee(eventId),
       method: 'POST',
       data,
     }),
 
   removeAttendee: (eventId: string, userId: string) =>
     request<void>({
-      url: `/api/v1/calendar/events/${eventId}/attendees/${userId}`,
+      url: API_ENDPOINTS.calendar.removeAttendee(eventId, userId),
       method: 'DELETE',
     }),
 
   suggestTimes: (params: SuggestTimesParams) =>
     request<TimeSlot[]>({
-      url: '/api/v1/calendar/suggest-times',
+      url: API_ENDPOINTS.calendar.suggestTimes,
       method: 'GET',
       params: {
         ...params,
@@ -69,8 +73,36 @@ export const calendarApi = {
 
   markLeave: (data: MarkLeaveRequest) =>
     request<CalendarEventDetails>({
-      url: '/api/v1/calendar/leave',
+      url: API_ENDPOINTS.calendar.markLeave,
       method: 'POST',
       data,
     }),
+
+  respondToEvent: (id: string, status: AttendeeResponseStatus) =>
+    request<void>({
+      url: API_ENDPOINTS.calendar.respondToEvent(id),
+      method: 'PUT',
+      data: { status },
+    }),
+
+  getAttendees: (id: string) =>
+    request<EventAttendee[]>({
+      url: API_ENDPOINTS.calendar.getAttendees(id),
+      method: 'GET',
+    }),
+
+  checkConflicts: (params: { startTime: string; endTime: string }) =>
+    request<boolean>({
+      url: API_ENDPOINTS.calendar.conflictCheck,
+      method: 'GET',
+      params,
+    }),
+
+  getUserAvailability: (params: { userId: string; date: string }) =>
+    request<TimeSlot[]>({
+      url: API_ENDPOINTS.calendar.availability,
+      method: 'GET',
+      params,
+    }),
 };
+

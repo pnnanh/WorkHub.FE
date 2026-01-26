@@ -12,10 +12,12 @@ interface ChecklistProps {
     items: TaskChecklistItem[];
     onAdd: (description: string) => void;
     onToggle: (id: string) => void;
+    onDelete?: (id: string) => void;
     isAdding?: boolean;
+    disabled?: boolean;
 }
 
-const Checklist: React.FC<ChecklistProps> = ({ items, onAdd, onToggle, isAdding }) => {
+const Checklist: React.FC<ChecklistProps> = ({ items, onAdd, onToggle, onDelete, isAdding, disabled }) => {
     const [newItem, setNewItem] = useState('');
 
     const handleSubmit = (e?: React.FormEvent) => {
@@ -28,6 +30,9 @@ const Checklist: React.FC<ChecklistProps> = ({ items, onAdd, onToggle, isAdding 
 
     const completedCount = items.filter((i) => i.isCompleted).length;
     const progress = items.length > 0 ? Math.round((completedCount / items.length) * 100) : 0;
+
+    // Sort items by order
+    const sortedItems = [...items].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
     return (
         <div className="space-y-4">
@@ -50,29 +55,38 @@ const Checklist: React.FC<ChecklistProps> = ({ items, onAdd, onToggle, isAdding 
             )}
 
             <div className="space-y-1">
-                {items.map((item) => (
-                    <ChecklistItem key={item.id} item={item} onToggle={onToggle} />
+                {sortedItems.map((item) => (
+                    <ChecklistItem
+                        key={item.id}
+                        item={item}
+                        onToggle={onToggle}
+                        onDelete={onDelete}
+                        disabled={disabled}
+                    />
                 ))}
             </div>
 
-            <form onSubmit={handleSubmit} className="flex gap-2">
-                <Input
-                    value={newItem}
-                    onChange={(e) => setNewItem(e.target.value)}
-                    placeholder="Add an item..."
-                    className="flex-1"
-                />
-                <Button
-                    type="submit"
-                    isLoading={isAdding}
-                    disabled={!newItem.trim() || isAdding}
-                    size="sm"
-                >
-                    Add
-                </Button>
-            </form>
+            {!disabled && (
+                <form onSubmit={handleSubmit} className="flex gap-2">
+                    <Input
+                        value={newItem}
+                        onChange={(e) => setNewItem(e.target.value)}
+                        placeholder="Add an item..."
+                        className="flex-1"
+                    />
+                    <Button
+                        type="submit"
+                        isLoading={isAdding}
+                        disabled={!newItem.trim() || isAdding}
+                        size="sm"
+                    >
+                        Add
+                    </Button>
+                </form>
+            )}
         </div>
     );
 };
 
 export default Checklist;
+

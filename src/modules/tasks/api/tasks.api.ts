@@ -18,6 +18,12 @@ import type {
   TasksQueryParams,
   TaskComment,
   AddReminderRequest,
+  TaskSearchParams,
+  TaskStatistics,
+  TaskHistoryEntry,
+  TaskChecklistItem,
+  TaskAttachment,
+  AddAttachmentRequest,
 } from '../types';
 
 export const createTask = (payload: CreateTaskRequest): Promise<ApiResponse<Task>> =>
@@ -62,6 +68,13 @@ export const assignTask = (
     data: payload,
   });
 
+// Unassign task
+export const unassignTask = (id: string): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.unassign(id),
+    method: 'PUT',
+  });
+
 export const changeTaskStatus = (
   id: string,
   payload: ChangeStatusRequest
@@ -72,6 +85,14 @@ export const changeTaskStatus = (
     data: payload,
   });
 
+// Complete task (shortcut for status = Done)
+export const completeTask = (id: string): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.complete(id),
+    method: 'POST',
+  });
+
+// Comments
 export const addComment = (
   id: string,
   payload: AddCommentRequest
@@ -80,6 +101,12 @@ export const addComment = (
     url: API_ENDPOINTS.tasks.addComment(id),
     method: 'POST',
     data: payload,
+  });
+
+export const getComments = (id: string): Promise<ApiResponse<TaskComment[]>> =>
+  request<TaskComment[]>({
+    url: API_ENDPOINTS.tasks.getComments(id),
+    method: 'GET',
   });
 
 export const updateComment = (
@@ -102,11 +129,12 @@ export const deleteComment = (
     method: 'DELETE',
   });
 
+// Checklist
 export const addChecklistItem = (
   id: string,
   payload: AddChecklistItemRequest
-): Promise<ApiResponse<void>> =>
-  request<void>({
+): Promise<ApiResponse<TaskChecklistItem>> =>
+  request<TaskChecklistItem>({
     url: API_ENDPOINTS.tasks.addChecklist(id),
     method: 'POST',
     data: payload,
@@ -121,6 +149,16 @@ export const toggleChecklistItem = (
     method: 'PUT',
   });
 
+export const deleteChecklistItem = (
+  taskId: string,
+  itemId: string
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.deleteChecklistItem(taskId, itemId),
+    method: 'DELETE',
+  });
+
+// Reminders
 export const addReminder = (
   id: string,
   payload: AddReminderRequest
@@ -136,3 +174,63 @@ export const deleteReminder = (id: string): Promise<ApiResponse<void>> =>
     url: API_ENDPOINTS.tasks.deleteReminder(id),
     method: 'DELETE',
   });
+
+// Search tasks
+export const searchTasks = (
+  params: TaskSearchParams
+): Promise<ApiResponse<PaginatedResponse<Task>>> =>
+  request<PaginatedResponse<Task>>({
+    url: API_ENDPOINTS.tasks.search,
+    method: 'GET',
+    params,
+  });
+
+// Get overdue tasks
+export const getOverdueTasks = (): Promise<ApiResponse<Task[]>> =>
+  request<Task[]>({
+    url: API_ENDPOINTS.tasks.overdue,
+    method: 'GET',
+  });
+
+// Get task statistics
+export const getTaskStatistics = (
+  organizationId?: string,
+  teamId?: string
+): Promise<ApiResponse<TaskStatistics>> =>
+  request<TaskStatistics>({
+    url: API_ENDPOINTS.tasks.statistics,
+    method: 'GET',
+    params: { organizationId, teamId },
+  });
+
+// Get task history
+export const getTaskHistory = (id: string): Promise<ApiResponse<TaskHistoryEntry[]>> =>
+  request<TaskHistoryEntry[]>({
+    url: API_ENDPOINTS.tasks.history(id),
+    method: 'GET',
+  });
+
+// Duplicate task
+export const duplicateTask = (id: string): Promise<ApiResponse<Task>> =>
+  request<Task>({
+    url: API_ENDPOINTS.tasks.duplicate(id),
+    method: 'POST',
+  });
+
+// Attachments
+export const getTaskAttachments = (id: string): Promise<ApiResponse<TaskAttachment[]>> =>
+  request<TaskAttachment[]>({
+    url: API_ENDPOINTS.tasks.getAttachments(id),
+    method: 'GET',
+  });
+
+export const addTaskAttachment = (
+  id: string,
+  payload: AddAttachmentRequest
+): Promise<ApiResponse<TaskAttachment>> =>
+  request<TaskAttachment>({
+    url: API_ENDPOINTS.tasks.addAttachment(id),
+    method: 'POST',
+    data: payload,
+  });
+

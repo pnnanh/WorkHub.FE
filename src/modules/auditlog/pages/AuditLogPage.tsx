@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { AuditLogTable } from '../components/AuditLogTable';
 import { AuditLogFilters } from '../components/AuditLogFilters';
 import { AuditLogDetail } from '../components/AuditLogDetail';
-import { useAuditLog } from '../hooks/useAuditLog';
+import { useAuditLog, useExportAuditLogs } from '../hooks/useAuditLog';
 import type { AuditLog, GetAuditLogsParams } from '../types/auditlog.types';
+import { Button } from '@/shared/components/ui/Button';
 
 export const AuditLogPage = () => {
   const [selectedLog, setSelectedLog] = useState<AuditLog | null>(null);
@@ -13,13 +14,16 @@ export const AuditLogPage = () => {
   });
 
   const { data: logsResponse, isLoading } = useAuditLog(filters);
+  const { mutateAsync: exportLogs, isPending: isExporting } = useExportAuditLogs();
+
+
   const logs = logsResponse?.value?.items || [];
 
   const handleFilterChange = (newFilters: Partial<GetAuditLogsParams>) => {
     setFilters({
       ...filters,
       ...newFilters,
-      pageNumber: 1, // Reset to first page on filter change
+      pageNumber: 1,
     });
   };
 
@@ -27,44 +31,112 @@ export const AuditLogPage = () => {
     setSelectedLog(log);
   };
 
+  const handleExport = async () => {
+    try {
+      const response = await exportLogs({
+        query: '', // Fallback or use current filters translated to search
+        ...filters as any
+      });
+
+      if (response.isSuccess && response.value) {
+        const url = window.URL.createObjectURL(response.value);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', `audit-log-${new Date().toISOString().split('T')[0]}.xlsx`);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+    } catch (error) {
+      console.error('Export failed:', error);
+    }
+  };
+
   return (
-    <div className="max-w-7xl mx-auto p-6">
-      {/* Header */}
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Audit Log</h1>
-        <p className="text-gray-600 mt-2">
-          View all system activities and user actions
-        </p>
-      </div>
+    <div className="relative min-h-screen bg-slate-50/50">
+      {/* Background decoration */}
+      <div className="absolute inset-0 bg-[grid-slate-200/[0.04]] bg-[size:32px_32px] pointer-events-none" />
 
-      {/* Filters */}
-      <div className="mb-6">
-        <AuditLogFilters onFilterChange={handleFilterChange} />
-      </div>
+      <div className="relative max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+        {/* Header */}
+        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 bg-slate-900 rounded-xl shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">Security & Audit</h1>
+            </div>
+            <p className="text-lg text-slate-500 font-medium">
+              Comprehensive trace of all activities across your organization.
+            </p>
+          </div>
 
-      {/* Stats */}
-      {logsResponse?.value && (
-        <div className="mb-4 text-sm text-gray-600">
-          Showing {logs.length} of {logsResponse.value.totalCount} logs
-          {filters.action !== undefined && ' (filtered)'}
+          <div className="flex items-center gap-3">
+            <Button
+              variant="outline"
+              onClick={handleExport}
+              isLoading={isExporting}
+              className="bg-white"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Export Report
+            </Button>
+          </div>
         </div>
-      )}
 
-      {/* Table */}
-      <AuditLogTable
-        logs={logs}
-        onRowClick={handleRowClick}
-        isLoading={isLoading}
-      />
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* Sidebar Filters */}
+          <aside className="lg:col-span-1">
+            <div className="sticky top-8">
+              <AuditLogFilters onFilterChange={handleFilterChange} />
+            </div>
+          </aside>
 
-      {/* Detail Modal */}
-      {selectedLog && (
-        <AuditLogDetail
-          log={selectedLog}
-          isOpen={!!selectedLog}
-          onClose={() => setSelectedLog(null)}
-        />
-      )}
+          {/* Table Section */}
+          <main className="lg:col-span-3 space-y-4">
+            <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
+              <div className="px-6 py-4 border-b border-slate-50 bg-slate-50/50 flex items-center justify-between">
+                <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Activity Feed</h3>
+                {logsResponse?.value && (
+                  <span className="text-xs font-bold text-slate-400">
+                    Found {logsResponse.value.totalCount} records
+                  </span>
+                )}
+              </div>
+
+              <AuditLogTable
+                logs={logs}
+                onRowClick={handleRowClick}
+                isLoading={isLoading}
+              />
+            </div>
+
+            {/* Pagination Placeholder/Controls would go here */}
+            <div className="flex justify-center pt-4">
+              <p className="text-xs text-slate-400 font-medium italic">
+                Showing latest system activities
+              </p>
+            </div>
+          </main>
+        </div>
+
+        {/* Detail Modal */}
+        {selectedLog && (
+          <AuditLogDetail
+            log={selectedLog}
+            isOpen={!!selectedLog}
+            onClose={() => setSelectedLog(null)}
+          />
+        )}
+      </div>
     </div>
   );
 };
+
+export default AuditLogPage;
+
