@@ -15,6 +15,11 @@ import type {
   OrganizationsQueryParams,
   OrganizationMembersQueryParams,
   OrganizationMember,
+  TransferOwnershipRequest,
+  BulkInviteRequest,
+  OrganizationInvitation,
+  InvitationsQueryParams,
+  OrganizationStatistics,
 } from '../types';
 
 export const createOrganization = (
@@ -96,3 +101,66 @@ export const getOrganizationMembers = (
     method: 'GET',
     params,
   });
+
+// Transfer ownership
+export const transferOwnership = (
+  id: string,
+  payload: TransferOwnershipRequest
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.organizations.transferOwnership(id),
+    method: 'PUT',
+    data: payload,
+  });
+
+// Bulk invite members
+export const bulkInviteMembers = (
+  id: string,
+  payload: BulkInviteRequest
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.organizations.bulkInvite(id),
+    method: 'POST',
+    data: payload,
+  });
+
+// Get pending invitations
+export const getInvitations = (
+  id: string,
+  params?: InvitationsQueryParams
+): Promise<ApiResponse<PaginatedResponse<OrganizationInvitation>>> =>
+  request<PaginatedResponse<OrganizationInvitation>>({
+    url: API_ENDPOINTS.organizations.invitations(id),
+    method: 'GET',
+    params,
+  });
+
+// Cancel invitation
+export const cancelInvitation = (
+  organizationId: string,
+  inviteId: string
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.organizations.cancelInvitation(organizationId, inviteId),
+    method: 'DELETE',
+  });
+
+// Resend invitation
+export const resendInvitation = (
+  organizationId: string,
+  inviteId: string
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.organizations.resendInvitation(organizationId, inviteId),
+    method: 'POST',
+  });
+
+// Get organization statistics
+export const getOrganizationStatistics = (
+  id: string
+): Promise<ApiResponse<OrganizationStatistics>> =>
+  request<OrganizationStatistics>({
+    url: API_ENDPOINTS.organizations.statistics(id),
+    method: 'GET',
+  });
+

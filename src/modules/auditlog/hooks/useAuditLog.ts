@@ -1,5 +1,5 @@
-import { useApiQuery } from '@/core/hooks/useApi';
-import { getAuditLogs, getEntityAudit, getUserActivity, searchAuditLogs } from '../api/auditlog.api';
+import { useApiQuery, useApiMutation } from '@/core/hooks/useApi';
+import { getAuditLogs, getEntityAudit, getUserActivity, searchAuditLogs, exportAuditLogs } from '../api/auditlog.api';
 import type { GetAuditLogsParams, SearchAuditLogsParams } from '../types/auditlog.types';
 
 export const useAuditLog = (params?: GetAuditLogsParams) => {
@@ -35,3 +35,10 @@ export const useSearchAuditLogs = (params: SearchAuditLogsParams) => {
     enabled: !!params.query,
   });
 };
+
+export const useExportAuditLogs = () => {
+  return useApiMutation({
+    mutationFn: (params: SearchAuditLogsParams) => exportAuditLogs(params),
+  });
+};
+

@@ -13,6 +13,12 @@ import type {
   DeactivateUserRequest,
 } from '../types';
 
+export const getCurrentUser = (): Promise<ApiResponse<UserProfile>> =>
+  request<UserProfile>({
+    url: API_ENDPOINTS.users.me,
+    method: 'GET',
+  });
+
 export const getUserProfile = (id: string): Promise<ApiResponse<UserProfile>> =>
   request<UserProfile>({
     url: API_ENDPOINTS.users.profile(id),
@@ -45,6 +51,12 @@ export const activateUser = (id: string): Promise<ApiResponse<void>> =>
     method: 'PUT',
   });
 
+export const suspendUser = (id: string): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.users.suspend(id),
+    method: 'PUT',
+  });
+
 export const listUsers = (
   params?: UsersQueryParams
 ): Promise<ApiResponse<PaginatedResponse<UserListItem>>> =>
@@ -53,3 +65,24 @@ export const listUsers = (
     method: 'GET',
     params,
   });
+
+export const searchUsers = (query: string): Promise<ApiResponse<PaginatedResponse<UserListItem>>> =>
+  request<PaginatedResponse<UserListItem>>({
+    url: API_ENDPOINTS.users.search,
+    method: 'GET',
+    params: { query },
+  });
+
+export const updatePreferences = (preferences: any): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.users.updatePreferences,
+    method: 'PUT',
+    data: preferences,
+  });
+
+export const getUserPreferences = (id: string): Promise<ApiResponse<any>> =>
+  request<any>({
+    url: API_ENDPOINTS.users.getPreferences(id),
+    method: 'GET',
+  });
+

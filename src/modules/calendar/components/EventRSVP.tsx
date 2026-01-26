@@ -1,0 +1,69 @@
+import React from 'react';
+import { Button } from '@/shared/components/ui/Button';
+import { AttendeeResponseStatus } from '../types/calendar.types';
+import clsx from 'clsx';
+
+interface EventRSVPProps {
+    currentStatus?: AttendeeResponseStatus;
+    onRespond: (status: AttendeeResponseStatus) => void;
+    isLoading?: boolean;
+}
+
+export const EventRSVP: React.FC<EventRSVPProps> = ({
+    currentStatus,
+    onRespond,
+    isLoading,
+}) => {
+    const options = [
+        {
+            status: AttendeeResponseStatus.Accepted,
+            label: 'Accept',
+            color: 'bg-green-600 hover:bg-green-700 text-white',
+            activeColor: 'ring-2 ring-green-500 ring-offset-2 bg-green-700 text-white',
+        },
+        {
+            status: AttendeeResponseStatus.Tentative,
+            label: 'Maybe',
+            color: 'bg-yellow-500 hover:bg-yellow-600 text-white',
+            activeColor: 'ring-2 ring-yellow-400 ring-offset-2 bg-yellow-600 text-white',
+        },
+        {
+            status: AttendeeResponseStatus.Declined,
+            label: 'Decline',
+            color: 'bg-red-600 hover:bg-red-700 text-white',
+            activeColor: 'ring-2 ring-red-500 ring-offset-2 bg-red-700 text-white',
+        },
+    ];
+
+    return (
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-6">
+            <h3 className="text-sm font-semibold text-slate-900 mb-4 uppercase tracking-wider">
+                Your Response
+            </h3>
+            <div className="flex flex-wrap gap-3">
+                {options.map((option) => (
+                    <Button
+                        key={option.status}
+                        onClick={() => onRespond(option.status)}
+                        isLoading={isLoading && currentStatus === option.status}
+                        disabled={isLoading}
+                        className={clsx(
+                            'px-6 py-2 transition-all duration-200',
+                            currentStatus === option.status ? option.activeColor : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+                        )}
+                        variant="ghost"
+                    >
+                        {option.label}
+                    </Button>
+                ))}
+            </div>
+            {currentStatus !== undefined && currentStatus !== AttendeeResponseStatus.Pending && (
+                <p className="mt-3 text-xs text-slate-500">
+                    You responded: <span className="font-medium">{AttendeeResponseStatus[currentStatus]}</span>
+                </p>
+            )}
+        </div>
+    );
+};
+
+export default EventRSVP;

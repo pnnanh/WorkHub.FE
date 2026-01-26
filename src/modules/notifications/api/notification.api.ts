@@ -64,7 +64,33 @@ export const deleteNotification = async (notificationId: string): Promise<ApiRes
 // Clear all notifications
 export const clearAllNotifications = async (): Promise<ApiResponse<void>> => {
   return request<void>({
-    url: API_ENDPOINTS.notifications.list,
+    url: API_ENDPOINTS.notifications.clear,
     method: 'DELETE',
   });
 };
+
+// Update notification settings
+export const updateNotificationSettings = async (settings: any): Promise<ApiResponse<void>> => {
+  return request<void>({
+    url: API_ENDPOINTS.notifications.updateSettings,
+    method: 'PUT',
+    data: settings,
+  });
+};
+
+// Get notification settings
+export const getNotificationSettings = async (userId: string): Promise<ApiResponse<any>> => {
+  return request<any>({
+    url: API_ENDPOINTS.notifications.getSettings(userId),
+    method: 'GET',
+  });
+};
+
+// Get notification statistics
+export const getNotificationStatistics = async (): Promise<ApiResponse<any>> => {
+  return request<any>({
+    url: API_ENDPOINTS.notifications.statistics,
+    method: 'GET',
+  });
+};
+

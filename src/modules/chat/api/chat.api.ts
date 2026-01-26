@@ -1,4 +1,5 @@
 import { request } from '@/core/api/axios.config';
+import { API_ENDPOINTS } from '@/config/api.config';
 import { PaginatedResponse } from '@/core/types/api.types';
 import type {
   ChatRoom,
@@ -10,51 +11,80 @@ import type {
   AddMemberRequest,
   GetMessagesParams,
   SearchMessagesParams,
+  RoomMember,
+  RoomMemberRole,
 } from '../types/chat.types';
 
 export const chatApi = {
   // Room management
   createRoom: (data: CreateRoomRequest) =>
     request<ChatRoom>({
-      url: '/api/v1/chat/rooms',
+      url: API_ENDPOINTS.chat.createRoom,
       method: 'POST',
       data,
     }),
 
   getRooms: () =>
     request<ChatRoom[]>({
-      url: '/api/v1/chat/rooms',
+      url: API_ENDPOINTS.chat.getRooms,
       method: 'GET',
     }),
 
   getRoom: (roomId: string) =>
     request<ChatRoom>({
-      url: `/api/v1/chat/rooms/${roomId}`,
+      url: API_ENDPOINTS.chat.getRoom(roomId),
       method: 'GET',
+    }),
+
+  updateRoom: (roomId: string, data: Partial<CreateRoomRequest>) =>
+    request<ChatRoom>({
+      url: API_ENDPOINTS.chat.updateRoom(roomId),
+      method: 'PUT',
+      data,
+    }),
+
+  transferCreator: (roomId: string, newCreatorId: string) =>
+    request<void>({
+      url: API_ENDPOINTS.chat.transferCreator(roomId),
+      method: 'PUT',
+      data: { newCreatorId },
     }),
 
   addMember: (roomId: string, data: AddMemberRequest) =>
     request<void>({
-      url: `/api/v1/chat/rooms/${roomId}/members`,
+      url: API_ENDPOINTS.chat.addMember(roomId),
       method: 'POST',
       data,
     }),
 
   removeMember: (roomId: string, userId: string) =>
     request<void>({
-      url: `/api/v1/chat/rooms/${roomId}/members/${userId}`,
+      url: API_ENDPOINTS.chat.removeMember(roomId, userId),
       method: 'DELETE',
+    }),
+
+  getMembers: (roomId: string) =>
+    request<RoomMember[]>({
+      url: API_ENDPOINTS.chat.getMembers(roomId),
+      method: 'GET',
+    }),
+
+  changeMemberRole: (roomId: string, userId: string, role: RoomMemberRole) =>
+    request<void>({
+      url: API_ENDPOINTS.chat.changeMemberRole(roomId, userId),
+      method: 'PUT',
+      data: { role },
     }),
 
   leaveRoom: (roomId: string) =>
     request<void>({
-      url: `/api/v1/chat/rooms/${roomId}/leave`,
+      url: API_ENDPOINTS.chat.leaveRoom(roomId),
       method: 'POST',
     }),
 
   markRead: (roomId: string, messageId: string) =>
     request<void>({
-      url: `/api/v1/chat/rooms/${roomId}/read`,
+      url: API_ENDPOINTS.chat.markRead(roomId),
       method: 'PUT',
       data: { lastReadMessageId: messageId },
     }),
@@ -62,42 +92,43 @@ export const chatApi = {
   // Message management
   sendMessage: (roomId: string, data: SendMessageRequest) =>
     request<Message>({
-      url: `/api/v1/chat/rooms/${roomId}/messages`,
+      url: API_ENDPOINTS.chat.sendMessage(roomId),
       method: 'POST',
       data,
     }),
 
   getMessages: (roomId: string, params?: GetMessagesParams) =>
     request<Message[]>({
-      url: `/api/v1/chat/rooms/${roomId}/messages`,
+      url: API_ENDPOINTS.chat.getHistory(roomId),
       method: 'GET',
       params: params as unknown as Record<string, unknown>,
     }),
 
   editMessage: (messageId: string, data: EditMessageRequest) =>
     request<Message>({
-      url: `/api/v1/chat/messages/${messageId}`,
+      url: API_ENDPOINTS.chat.editMessage(messageId),
       method: 'PUT',
       data,
     }),
 
   deleteMessage: (messageId: string) =>
     request<void>({
-      url: `/api/v1/chat/messages/${messageId}`,
+      url: API_ENDPOINTS.chat.deleteMessage(messageId),
       method: 'DELETE',
     }),
 
   reactToMessage: (messageId: string, data: ReactToMessageRequest) =>
     request<void>({
-      url: `/api/v1/chat/messages/${messageId}/react`,
+      url: API_ENDPOINTS.chat.reactToMessage(messageId),
       method: 'POST',
       data,
     }),
 
   searchMessages: (roomId: string, params: SearchMessagesParams) =>
     request<PaginatedResponse<Message>>({
-      url: `/api/v1/chat/rooms/${roomId}/search`,
+      url: API_ENDPOINTS.chat.searchMessages(roomId),
       method: 'GET',
       params: params as unknown as Record<string, unknown>,
     }),
 };
+

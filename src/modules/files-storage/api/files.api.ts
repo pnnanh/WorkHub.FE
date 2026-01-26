@@ -49,6 +49,15 @@ export const getFileMetadata = async (fileId: string): Promise<ApiResponse<FileM
   });
 };
 
+// Update file metadata
+export const updateFileMetadata = async (fileId: string, data: Partial<FileMetadata>): Promise<ApiResponse<FileMetadata>> => {
+  return request<FileMetadata>({
+    url: API_ENDPOINTS.files.updateMetadata(fileId),
+    method: 'PUT',
+    data,
+  });
+};
+
 // Get files list
 export const getFiles = async (
   params?: GetFilesParams
@@ -57,6 +66,15 @@ export const getFiles = async (
     url: API_ENDPOINTS.files.list,
     method: 'GET',
     params: params as Record<string, unknown>,
+  });
+};
+
+// Get recent files
+export const getRecentFiles = async (limit: number = 10): Promise<ApiResponse<FileMetadata[]>> => {
+  return request<FileMetadata[]>({
+    url: API_ENDPOINTS.files.recent,
+    method: 'GET',
+    params: { limit },
   });
 };
 
@@ -87,6 +105,14 @@ export const downloadFile = async (fileId: string): Promise<Blob> => {
   return response.blob();
 };
 
+// Get temporary file URL
+export const getTemporaryFileUrl = async (fileId: string): Promise<ApiResponse<{ url: string }>> => {
+  return request<{ url: string }>({
+    url: API_ENDPOINTS.files.getUrl(fileId),
+    method: 'GET',
+  });
+};
+
 // Delete file
 export const deleteFile = async (fileId: string): Promise<ApiResponse<void>> => {
   return request<void>({
@@ -95,7 +121,25 @@ export const deleteFile = async (fileId: string): Promise<ApiResponse<void>> => 
   });
 };
 
+// Share file
+export const shareFile = async (fileId: string, payload: { userIds: string[]; permissions: string }): Promise<ApiResponse<void>> => {
+  return request<void>({
+    url: API_ENDPOINTS.files.share(fileId),
+    method: 'POST',
+    data: payload,
+  });
+};
+
+// Get storage statistics
+export const getStorageStatistics = async (): Promise<ApiResponse<any>> => {
+  return request<any>({
+    url: API_ENDPOINTS.files.statistics,
+    method: 'GET',
+  });
+};
+
 // Get file URL for preview
 export const getFileUrl = (fileId: string): string => {
   return `${API_CONFIG.BASE_URL}${API_ENDPOINTS.files.download(fileId)}`;
 };
+

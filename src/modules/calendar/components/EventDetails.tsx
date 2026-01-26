@@ -1,12 +1,21 @@
 import { Badge } from '@/shared/components/ui/Badge';
-import type { CalendarEventDetails } from '../types/calendar.types';
-import { EventType, AttendeeResponseStatus } from '../types/calendar.types';
+import { EventRSVP } from './EventRSVP';
+import type { CalendarEventDetails, AttendeeResponseStatus } from '../types/calendar.types';
+import { EventType } from '../types/calendar.types';
 
 interface EventDetailsProps {
   event: CalendarEventDetails;
+  currentUserId?: string;
+  onRespond?: (status: AttendeeResponseStatus) => void;
+  isResponding?: boolean;
 }
 
-export const EventDetails = ({ event }: EventDetailsProps) => {
+export const EventDetails = ({
+  event,
+  currentUserId,
+  onRespond,
+  isResponding
+}: EventDetailsProps) => {
   const eventTypeColors: Record<EventType, string> = {
     [EventType.Meeting]: 'blue',
     [EventType.Personal]: 'green',
@@ -21,18 +30,18 @@ export const EventDetails = ({ event }: EventDetailsProps) => {
     [EventType.TaskDeadline]: 'Deadline',
   };
 
-  const responseStatusColors: Record<AttendeeResponseStatus, string> = {
-    [AttendeeResponseStatus.Pending]: 'gray',
-    [AttendeeResponseStatus.Accepted]: 'green',
-    [AttendeeResponseStatus.Declined]: 'red',
-    [AttendeeResponseStatus.Tentative]: 'yellow',
+  const responseStatusColors: any = {
+    0: 'gray',   // Pending
+    1: 'green',  // Accepted
+    2: 'red',    // Declined
+    3: 'yellow', // Tentative
   };
 
-  const responseStatusLabels: Record<AttendeeResponseStatus, string> = {
-    [AttendeeResponseStatus.Pending]: 'Pending',
-    [AttendeeResponseStatus.Accepted]: 'Accepted',
-    [AttendeeResponseStatus.Declined]: 'Declined',
-    [AttendeeResponseStatus.Tentative]: 'Tentative',
+  const responseStatusLabels: any = {
+    0: 'Pending',
+    1: 'Accepted',
+    2: 'Declined',
+    3: 'Tentative',
   };
 
   const formatDateTime = (dateStr: string) => {
@@ -43,55 +52,98 @@ export const EventDetails = ({ event }: EventDetailsProps) => {
     });
   };
 
+  const currentUserAttendee = currentUserId
+    ? event.attendees.find(a => a.userId === currentUserId)
+    : null;
+
   return (
-    <div className="space-y-6">
-      <div>
-        <div className="flex items-center gap-3 mb-4">
-          <h1 className="text-2xl font-bold">{event.title}</h1>
-          <Badge color={eventTypeColors[event.eventType]}>
-            {eventTypeLabels[event.eventType]}
-          </Badge>
+    <div className="space-y-8">
+      <div className="bg-white rounded-2xl border border-slate-100 p-8 shadow-sm">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div className="flex items-center gap-4">
+            <div className={`p-3 rounded-2xl bg-${eventTypeColors[event.eventType]}-50 text-${eventTypeColors[event.eventType]}-600`}>
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <h1 className="text-3xl font-extrabold text-slate-900 leading-tight">{event.title}</h1>
+              <div className="flex items-center gap-2 mt-1">
+                <Badge color={eventTypeColors[event.eventType]}>
+                  {eventTypeLabels[event.eventType]}
+                </Badge>
+              </div>
+            </div>
+          </div>
         </div>
 
         {event.description && (
-          <p className="text-gray-600 mb-4">{event.description}</p>
+          <div className="bg-slate-50 rounded-xl p-5 mb-8 border border-slate-100">
+            <p className="text-slate-700 leading-relaxed whitespace-pre-wrap">{event.description}</p>
+          </div>
         )}
 
-        <div className="grid grid-cols-2 gap-4 text-sm">
-          <div>
-            <span className="font-semibold">Start:</span>{' '}
-            {event.isAllDay ? 'All Day' : formatDateTime(event.startTime)}
-          </div>
-          <div>
-            <span className="font-semibold">End:</span>{' '}
-            {event.isAllDay ? 'All Day' : formatDateTime(event.endTime)}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-8 border-b border-slate-100 text-sm">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <p className="text-slate-400 font-medium uppercase tracking-tighter text-[10px]">Time</p>
+              <p className="text-slate-900 font-semibold">
+                {event.isAllDay ? 'All Day' : `${formatDateTime(event.startTime)} - ${formatDateTime(event.endTime)}`}
+              </p>
+            </div>
           </div>
           {event.location && (
-            <div>
-              <span className="font-semibold">Location:</span> {event.location}
-            </div>
-          )}
-          {event.creatorName && (
-            <div>
-              <span className="font-semibold">Organizer:</span> {event.creatorName}
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                </svg>
+              </div>
+              <div>
+                <p className="text-slate-400 font-medium uppercase tracking-tighter text-[10px]">Location</p>
+                <p className="text-slate-900 font-semibold">{event.location}</p>
+              </div>
             </div>
           )}
         </div>
+
+        {/* RSVP Section */}
+        {currentUserAttendee && onRespond && (
+          <div className="mt-8">
+            <EventRSVP
+              currentStatus={currentUserAttendee.responseStatus}
+              onRespond={onRespond}
+              isLoading={isResponding}
+            />
+          </div>
+        )}
       </div>
 
       {event.attendees && event.attendees.length > 0 && (
-        <div>
-          <h2 className="text-lg font-semibold mb-3">Attendees ({event.attendees.length})</h2>
-          <div className="space-y-2">
+        <div className="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+          <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="text-lg font-bold text-slate-900">Guest List ({event.attendees.length})</h2>
+          </div>
+          <div className="divide-y divide-slate-100">
             {event.attendees.map((attendee) => (
               <div
                 key={attendee.id}
-                className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+                className="flex items-center justify-between p-4 hover:bg-slate-50 transition-colors"
               >
-                <div>
-                  <div className="font-medium">{attendee.userName || attendee.userId}</div>
-                  <div className="text-xs text-gray-500">
-                    Added: {new Date(attendee.addedAt).toLocaleDateString()}
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-500">
+                    {attendee.userName?.charAt(0) || '?'}
+                  </div>
+                  <div>
+                    <div className="font-semibold text-slate-800">{attendee.userName || attendee.userId}</div>
+                    <div className="text-[10px] text-slate-400 uppercase tracking-wider">
+                      Invited: {new Date(attendee.addedAt).toLocaleDateString()}
+                    </div>
                   </div>
                 </div>
                 <Badge color={responseStatusColors[attendee.responseStatus]}>
@@ -105,3 +157,4 @@ export const EventDetails = ({ event }: EventDetailsProps) => {
     </div>
   );
 };
+

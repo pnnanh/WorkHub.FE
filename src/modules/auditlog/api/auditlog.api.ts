@@ -51,3 +51,17 @@ export const searchAuditLogs = async (
     params: params as unknown as Record<string, unknown>,
   });
 };
+
+// Export audit logs
+export const exportAuditLogs = async (
+  params: SearchAuditLogsParams
+): Promise<ApiResponse<Blob>> => {
+  return request<Blob>({
+    url: API_ENDPOINTS.auditLog.export,
+    method: 'GET',
+    params: params as unknown as Record<string, unknown>,
+    responseType: 'blob',
+  });
+};
+
+
