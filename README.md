@@ -43,6 +43,7 @@ Copy `.env.example` to `.env.development`:
 VITE_API_BASE_URL=http://localhost:5188
 VITE_SIGNALR_HUB_URL=http://localhost:5188
 VITE_APP_NAME=WorkHub
+VITE_TELEMETRY_URL=
 ``
 
 ## Project Structure
@@ -90,7 +91,7 @@ src/
 1. Start backend API (http://localhost:5188)
 2. Start frontend dev server (`npm run dev`)
 3. Open http://localhost:3000
-4. Start coding! ??
+4. Start coding!
 
 ## Backend API
 

@@ -11,6 +11,7 @@ import type {
   UpdateProfileRequest,
   UsersQueryParams,
   DeactivateUserRequest,
+  UserPreferences,
 } from '../types';
 
 export const getCurrentUser = (): Promise<ApiResponse<UserProfile>> =>
@@ -73,15 +74,15 @@ export const searchUsers = (query: string): Promise<ApiResponse<PaginatedRespons
     params: { query },
   });
 
-export const updatePreferences = (preferences: any): Promise<ApiResponse<void>> =>
+export const updatePreferences = (preferences: UserPreferences): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.users.updatePreferences,
     method: 'PUT',
     data: preferences,
   });
 
-export const getUserPreferences = (id: string): Promise<ApiResponse<any>> =>
-  request<any>({
+export const getUserPreferences = (id: string): Promise<ApiResponse<UserPreferences>> =>
+  request<UserPreferences>({
     url: API_ENDPOINTS.users.getPreferences(id),
     method: 'GET',
   });

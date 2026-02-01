@@ -6,6 +6,7 @@ import type {
   UpdateEventRequest,
   AddAttendeeRequest,
   MarkLeaveRequest,
+  AttendeeResponseStatus,
 } from '../types/calendar.types';
 
 export const useCalendarMutations = () => {
@@ -59,6 +60,15 @@ export const useCalendarMutations = () => {
     },
   });
 
+  const respondToEvent = useApiMutation({
+    mutationFn: ({ eventId, status }: { eventId: string; status: AttendeeResponseStatus }) =>
+      calendarApi.respondToEvent(eventId, status),
+    onSuccess: (_data, variables: { eventId: string; status: AttendeeResponseStatus }) => {
+      queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
+      queryClient.invalidateQueries({ queryKey: ['calendar', 'events', variables.eventId] });
+    },
+  });
+
   return {
     createEvent,
     updateEvent,
@@ -66,5 +76,6 @@ export const useCalendarMutations = () => {
     addAttendee,
     removeAttendee,
     markLeave,
+    respondToEvent,
   };
 };

@@ -7,6 +7,7 @@ import {
   createTeam,
   updateTeam,
   archiveTeam,
+  unarchiveTeam,
   addTeamMember,
   removeTeamMember,
   transferLead,
@@ -60,6 +61,21 @@ export const useArchiveTeam = (id?: string) => {
     },
     meta: {
       invalidateQueries: [['team', id], ['teams']],
+    },
+  });
+};
+
+export const useUnarchiveTeam = () => {
+  return useApiMutation<void, Error, string>({
+    mutationFn: async (teamId) => {
+      if (!teamId) throw new Error('Team ID is required');
+      const response = await unarchiveTeam(teamId);
+      if (!response.isSuccess) {
+        throw new Error(response.error?.message || 'Failed to unarchive team');
+      }
+    },
+    meta: {
+      invalidateQueries: [['teams']],
     },
   });
 };

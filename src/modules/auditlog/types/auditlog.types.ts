@@ -70,3 +70,14 @@ export interface SearchAuditLogsParams {
   pageNumber?: number;
   pageSize?: number;
 }
+
+export interface CreateAuditLogRequest {
+  action: AuditAction;
+  entityType: EntityType;
+  entityId: string;
+  entityName?: string;
+  details?: string;
+  oldValue?: string;
+  newValue?: string;
+  metadata?: Record<string, unknown>;
+}

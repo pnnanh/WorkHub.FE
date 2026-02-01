@@ -176,7 +176,7 @@ export const API_ENDPOINTS = {
     updateAgenda: (id: string, itemId: string) => `/api/v1/meetings/${id}/agenda/${itemId}`,
     deleteAgenda: (id: string, itemId: string) => `/api/v1/meetings/${id}/agenda/${itemId}`,
     respond: (id: string) => `/api/v1/meetings/${id}/respond`, // Fixed path
-    cancel: (id: string) => `/api/v1/meetings/${id}/cancel`,
+    cancel: (id: string) => `/api/v1/meetings/${id}`,
   },
   chat: {
     createRoom: '/api/v1/chat/rooms',

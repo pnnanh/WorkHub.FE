@@ -4,7 +4,7 @@ This document provides a comprehensive reference for all API endpoints in the Wo
 
 ---
 
-## ?? Overview
+## Overview
 
 | Base URL | `https://localhost:7117/api/v1` |
 |----------|--------------------------------|
@@ -37,7 +37,7 @@ This document provides a comprehensive reference for all API endpoints in the Wo
 
 ---
 
-## ?? Authentication Module
+## Authentication Module
 
 Base path: `/api/v1/auth`
 
@@ -106,7 +106,7 @@ Content-Type: application/json
 
 ---
 
-## ?? Users Module
+## Users Module
 
 Base path: `/api/v1/users`
 
@@ -163,7 +163,7 @@ Content-Type: application/json
 
 ---
 
-## ?? Organization Module
+## Organization Module
 
 Base path: `/api/v1/organizations`
 
@@ -222,7 +222,7 @@ Content-Type: application/json
 
 ---
 
-## ?? Teams Module
+## Teams Module
 
 Base path: `/api/v1/teams`
 
@@ -353,11 +353,11 @@ Content-Type: application/json
 }
 ```
 
-**Status Workflow:** `Todo` ? `InProgress` ? `InReview` ? `Done`
+**Status Workflow:** `Todo` → `InProgress` → `InReview` → `Done` (or `Cancelled`)
 
 ---
 
-## ?? Calendar Module
+## Calendar Module
 
 Base path: `/api/v1/calendar`
 
@@ -404,7 +404,7 @@ Authorization: Bearer {accessToken}
 
 ---
 
-## ?? Meetings Module
+## Meetings Module
 
 Base path: `/api/v1/meetings`
 
@@ -453,7 +453,7 @@ Content-Type: application/json
 
 ---
 
-## ?? Chat Module
+## Chat Module
 
 Base path: `/api/v1/chat`
 
@@ -492,7 +492,7 @@ Content-Type: application/json
 
 ---
 
-## ?? Notifications Module
+## Notifications Module
 
 Base path: `/api/v1/notifications`
 
@@ -519,7 +519,7 @@ Authorization: Bearer {accessToken}
 
 ---
 
-## ?? FileStorage Module
+## FileStorage Module
 
 Base path: `/api/v1/files`
 
@@ -552,7 +552,7 @@ accessControl: Private
 
 ---
 
-## ?? AuditLog Module
+## AuditLog Module
 
 Base path: `/api/v1/audit`
 
@@ -574,7 +574,7 @@ Authorization: Bearer {accessToken}
 
 ---
 
-## ?? SignalR Hubs
+## SignalR Hubs
 
 ### Chat Hub
 - **URL:** `/hubs/chat`
@@ -605,7 +605,7 @@ await connection.start();
 
 ---
 
-## ?? Error Codes
+## Error Codes
 
 | Code | Description |
 |------|-------------|

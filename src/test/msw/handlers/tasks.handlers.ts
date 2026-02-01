@@ -135,8 +135,10 @@ export const taskHandlers = [
     const updatedTask: TaskDetails = {
       ...mockTasks[taskIndex],
       ...body,
+      status: body.newStatus ?? mockTasks[taskIndex].status,
       updatedAt: new Date().toISOString(),
-      completedAt: body.status === TaskStatus.Done ? new Date().toISOString() : mockTasks[taskIndex].completedAt,
+      completedAt:
+        body.newStatus === TaskStatus.Done ? new Date().toISOString() : mockTasks[taskIndex].completedAt,
     };
 
     mockTasks[taskIndex] = updatedTask;

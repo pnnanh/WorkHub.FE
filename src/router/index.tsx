@@ -56,9 +56,7 @@ const NotificationCenter = lazy(() =>
 const FilesPage = lazy(() => import('../modules/files-storage/pages/FilesPage').then((m) => ({ default: m.FilesPage })));
 const AuditLogPage = lazy(() => import('../modules/auditlog/pages/AuditLogPage').then((m) => ({ default: m.AuditLogPage })));
 const SettingsPage = lazy(() => import('../modules/settings/pages/SettingsPage'));
-
-// Temporary placeholder pages until feature modules are implemented
-const DashboardPage: React.FC = () => <div className="p-6">Dashboard</div>;
+const DashboardPage = lazy(() => import('../modules/dashboard/pages').then((m) => ({ default: m.DashboardPage })));
 
 const PageLoader: React.FC = () => (
   <div className="flex items-center justify-center h-screen">

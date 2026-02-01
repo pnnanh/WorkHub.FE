@@ -45,3 +45,14 @@ export interface GetNotificationsParams {
 export interface MarkNotificationsReadRequest {
   notificationIds: string[];
 }
+
+export interface SendNotificationRequest {
+  userId?: string;
+  userIds?: string[];
+  type: NotificationType;
+  priority?: NotificationPriority;
+  title: string;
+  message: string;
+  actionUrl?: string;
+  metadata?: Record<string, unknown>;
+}

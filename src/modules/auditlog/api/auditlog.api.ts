@@ -5,6 +5,7 @@ import type {
   AuditLog,
   GetAuditLogsParams,
   SearchAuditLogsParams,
+  CreateAuditLogRequest,
 } from '../types/auditlog.types';
 
 // Get audit logs
@@ -15,6 +16,17 @@ export const getAuditLogs = async (
     url: API_ENDPOINTS.auditLog.log,
     method: 'GET',
     params: params as Record<string, unknown>,
+  });
+};
+
+// Create audit log entry
+export const createAuditLog = async (
+  data: CreateAuditLogRequest
+): Promise<ApiResponse<AuditLog>> => {
+  return request<AuditLog>({
+    url: API_ENDPOINTS.auditLog.log,
+    method: 'POST',
+    data,
   });
 };
 

@@ -3,10 +3,35 @@
  * Manage privacy, security, and data preferences
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useAuth } from '../../../core/hooks/useAuth';
+import { useUpdatePreferences, useUserPreferences } from '../../users/hooks';
 
 const PrivacySettings: React.FC = () => {
   const [twoFactorEnabled, setTwoFactorEnabled] = useState(false);
+  const { user } = useAuth();
+  const { data: preferences, isLoading, error } = useUserPreferences(user?.id);
+  const updatePreferences = useUpdatePreferences();
+
+  const [profileVisibility, setProfileVisibility] = useState(true);
+  const [showOnlineStatus, setShowOnlineStatus] = useState(true);
+  const [activityStatus, setActivityStatus] = useState(true);
+
+  useEffect(() => {
+    if (preferences) {
+      setProfileVisibility(preferences.profileVisibility ?? true);
+      setShowOnlineStatus(preferences.showOnlineStatus ?? true);
+      setActivityStatus(preferences.activityStatus ?? true);
+    }
+  }, [preferences]);
+
+  const handleSave = async () => {
+    await updatePreferences.mutateAsync({
+      profileVisibility,
+      showOnlineStatus,
+      activityStatus,
+    });
+  };
 
   return (
     <div className="space-y-8">
@@ -50,6 +75,8 @@ const PrivacySettings: React.FC = () => {
 
       <div>
         <h2 className="text-xl font-semibold text-gray-900 mb-4">Privacy</h2>
+        {error && <div className="text-sm text-red-600 mb-3">{error.message}</div>}
+        {isLoading && <div className="text-sm text-gray-500 mb-3">Loading privacy settings...</div>}
         <div className="space-y-3">
           <label className="flex items-center justify-between">
             <div>
@@ -60,7 +87,8 @@ const PrivacySettings: React.FC = () => {
             </div>
             <input
               type="checkbox"
-              defaultChecked
+              checked={profileVisibility}
+              onChange={(e) => setProfileVisibility(e.target.checked)}
               className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
             />
           </label>
@@ -74,7 +102,8 @@ const PrivacySettings: React.FC = () => {
             </div>
             <input
               type="checkbox"
-              defaultChecked
+              checked={showOnlineStatus}
+              onChange={(e) => setShowOnlineStatus(e.target.checked)}
               className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
             />
           </label>
@@ -88,7 +117,8 @@ const PrivacySettings: React.FC = () => {
             </div>
             <input
               type="checkbox"
-              defaultChecked
+              checked={activityStatus}
+              onChange={(e) => setActivityStatus(e.target.checked)}
               className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
             />
           </label>
@@ -121,8 +151,12 @@ const PrivacySettings: React.FC = () => {
       </div>
 
       <div className="flex justify-end pt-4">
-        <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-          Save Privacy Settings
+        <button
+          onClick={handleSave}
+          className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          disabled={updatePreferences.isPending}
+        >
+          {updatePreferences.isPending ? 'Saving...' : 'Save Privacy Settings'}
         </button>
       </div>
     </div>

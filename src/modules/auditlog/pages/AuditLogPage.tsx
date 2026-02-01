@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { AuditLogTable } from '../components/AuditLogTable';
 import { AuditLogFilters } from '../components/AuditLogFilters';
 import { AuditLogDetail } from '../components/AuditLogDetail';
-import { useAuditLog, useExportAuditLogs } from '../hooks/useAuditLog';
+import { useAuditLog, useExportAuditLogs, useSearchAuditLogs } from '../hooks/useAuditLog';
 import type { AuditLog, GetAuditLogsParams } from '../types/auditlog.types';
 import { Button } from '@/shared/components/ui/Button';
+import Input from '@/shared/components/ui/Input';
 
 export const AuditLogPage = () => {
   const [selectedLog, setSelectedLog] = useState<AuditLog | null>(null);
@@ -12,11 +13,22 @@ export const AuditLogPage = () => {
     pageSize: 50,
     pageNumber: 1,
   });
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const { data: logsResponse, isLoading } = useAuditLog(filters);
+  const listQuery = useAuditLog(filters);
+  const searchQueryResult = useSearchAuditLogs({
+    query: searchQuery.trim(),
+    action: filters.action,
+    entityType: filters.entityType,
+    startDate: filters.startDate,
+    endDate: filters.endDate,
+    pageNumber: filters.pageNumber,
+    pageSize: filters.pageSize,
+  });
   const { mutateAsync: exportLogs, isPending: isExporting } = useExportAuditLogs();
 
-
+  const isSearching = searchQuery.trim().length > 0;
+  const logsResponse = isSearching ? searchQueryResult.data : listQuery.data;
   const logs = logsResponse?.value?.items || [];
 
   const handleFilterChange = (newFilters: Partial<GetAuditLogsParams>) => {
@@ -34,8 +46,13 @@ export const AuditLogPage = () => {
   const handleExport = async () => {
     try {
       const response = await exportLogs({
-        query: '', // Fallback or use current filters translated to search
-        ...filters as any
+        query: searchQuery.trim() || '',
+        action: filters.action,
+        entityType: filters.entityType,
+        startDate: filters.startDate,
+        endDate: filters.endDate,
+        pageNumber: filters.pageNumber,
+        pageSize: filters.pageSize,
       });
 
       if (response.isSuccess && response.value) {
@@ -102,25 +119,61 @@ export const AuditLogPage = () => {
             <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
               <div className="px-6 py-4 border-b border-slate-50 bg-slate-50/50 flex items-center justify-between">
                 <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Activity Feed</h3>
-                {logsResponse?.value && (
-                  <span className="text-xs font-bold text-slate-400">
-                    Found {logsResponse.value.totalCount} records
-                  </span>
-                )}
+                <div className="flex items-center gap-3">
+                  <Input
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search logs..."
+                    className="w-56"
+                  />
+                  {logsResponse?.value && (
+                    <span className="text-xs font-bold text-slate-400">
+                      Found {logsResponse.value.totalCount} records
+                    </span>
+                  )}
+                </div>
               </div>
 
               <AuditLogTable
                 logs={logs}
                 onRowClick={handleRowClick}
-                isLoading={isLoading}
+                isLoading={listQuery.isLoading || searchQueryResult.isLoading}
               />
             </div>
 
-            {/* Pagination Placeholder/Controls would go here */}
-            <div className="flex justify-center pt-4">
-              <p className="text-xs text-slate-400 font-medium italic">
+            <div className="flex items-center justify-between pt-4">
+              <div className="text-xs text-slate-400 font-medium italic">
                 Showing latest system activities
-              </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    setFilters((prev) => ({
+                      ...prev,
+                      pageNumber: Math.max(1, (prev.pageNumber || 1) - 1),
+                    }))
+                  }
+                >
+                  Previous
+                </Button>
+                <span className="text-xs text-slate-500">
+                  Page {filters.pageNumber || 1}
+                </span>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    setFilters((prev) => ({
+                      ...prev,
+                      pageNumber: (prev.pageNumber || 1) + 1,
+                    }))
+                  }
+                >
+                  Next
+                </Button>
+              </div>
             </div>
           </main>
         </div>

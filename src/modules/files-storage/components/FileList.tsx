@@ -9,9 +9,11 @@ interface FileListProps {
   files: FileMetadata[];
   onFileClick?: (file: FileMetadata) => void;
   viewMode?: 'grid' | 'list';
+  onShare?: (file: FileMetadata, event: React.MouseEvent) => void;
+  onEditMetadata?: (file: FileMetadata, event: React.MouseEvent) => void;
 }
 
-export const FileList = ({ files, onFileClick, viewMode = 'grid' }: FileListProps) => {
+export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEditMetadata }: FileListProps) => {
   const { deleteFile, isDeleting } = useFileMutations();
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
@@ -111,6 +113,28 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid' }: FileListProp
                   Delete
                 </Button>
               </div>
+              <div className="flex gap-2 mt-2 w-full">
+                {onShare && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={(e) => onShare(file, e)}
+                    className="flex-1"
+                  >
+                    Share
+                  </Button>
+                )}
+                {onEditMetadata && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={(e) => onEditMetadata(file, e)}
+                    className="flex-1"
+                  >
+                    Edit
+                  </Button>
+                )}
+              </div>
             </div>
           </div>
         ))}
@@ -147,6 +171,16 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid' }: FileListProp
             >
               Download
             </Button>
+            {onShare && (
+              <Button size="sm" variant="secondary" onClick={(e) => onShare(file, e)}>
+                Share
+              </Button>
+            )}
+            {onEditMetadata && (
+              <Button size="sm" variant="secondary" onClick={(e) => onEditMetadata(file, e)}>
+                Edit
+              </Button>
+            )}
             <Button
               size="sm"
               variant="outline"

@@ -3,11 +3,16 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/shared/components/ui/Button';
 import { Modal } from '@/shared/components/ui/Modal';
 import { Select } from '@/shared/components/ui/Select';
+import Input from '@/shared/components/ui/Input';
+import Card, { CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
 import Loading from '@/shared/components/feedback/Loading';
 import ErrorMessage from '@/shared/components/feedback/ErrorMessage';
 import { MeetingCard } from '../components/MeetingCard';
 import { MeetingForm } from '../components/MeetingForm';
+import { UpcomingMeetings } from '../components/UpcomingMeetings';
 import { useMeetings } from '../hooks/useMeetings';
+import { useSearchMeetings } from '../hooks/useSearchMeetings';
+import { useUpcomingMeetings } from '../hooks/useUpcomingMeetings';
 import { useMeetingMutations } from '../hooks/useMeetingMutations';
 import { MeetingStatus, type Meeting } from '../types/meeting.types';
 import type { CreateMeetingFormData } from '../validators/meeting.validators';
@@ -16,10 +21,16 @@ export const MeetingsPage = () => {
   const navigate = useNavigate();
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [statusFilter, setStatusFilter] = useState<MeetingStatus | ''>('');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const { data, isLoading, error } = useMeetings({
+  const listQuery = useMeetings({
     status: statusFilter || undefined,
   });
+  const searchQueryResult = useSearchMeetings(
+    { query: searchQuery.trim(), status: statusFilter || undefined },
+    searchQuery.trim().length > 0
+  );
+  const upcomingQuery = useUpcomingMeetings(5);
   const { createMeeting } = useMeetingMutations();
 
   const handleCreateMeeting = async (formData: CreateMeetingFormData) => {
@@ -35,10 +46,13 @@ export const MeetingsPage = () => {
     navigate(`/meetings/${meetingId}`);
   };
 
-  if (isLoading) return <Loading />;
-  if (error) return <ErrorMessage message="Failed to load meetings" />;
+  if (listQuery.isLoading) return <Loading />;
+  if (listQuery.error) return <ErrorMessage message="Failed to load meetings" />;
 
-  const meetings = data?.value?.items || [];
+  const isSearching = searchQuery.trim().length > 0;
+  const meetings = isSearching
+    ? searchQueryResult.data?.items || []
+    : listQuery.data?.value?.items || [];
 
   return (
     <div className="space-y-6">
@@ -61,11 +75,31 @@ export const MeetingsPage = () => {
             <option value={MeetingStatus.Cancelled}>Cancelled</option>
           </Select>
         </div>
+        <div className="space-y-1">
+          <label className="text-sm font-medium">Search</label>
+          <Input
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search meetings..."
+          />
+        </div>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Upcoming Meetings</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {upcomingQuery.error && (
+            <div className="text-sm text-rose-600">{upcomingQuery.error.message}</div>
+          )}
+          <UpcomingMeetings meetings={upcomingQuery.data || []} isLoading={upcomingQuery.isLoading} />
+        </CardContent>
+      </Card>
 
       {meetings.length === 0 ? (
         <div className="text-center py-12 text-gray-500">
-          No meetings found
+          {isSearching ? 'No meetings match your search' : 'No meetings found'}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

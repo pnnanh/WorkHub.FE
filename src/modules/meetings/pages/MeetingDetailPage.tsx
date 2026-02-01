@@ -1,6 +1,9 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { Badge } from '@/shared/components/ui/Badge';
 import { Button } from '@/shared/components/ui/Button';
+import { Modal } from '@/shared/components/ui/Modal';
+import Input from '@/shared/components/ui/Input';
+import Select from '@/shared/components/ui/Select';
 import Loading from '@/shared/components/feedback/Loading';
 import ErrorMessage from '@/shared/components/feedback/ErrorMessage';
 import { AgendaList } from '../components/AgendaList';
@@ -16,20 +19,32 @@ import {
   type AddAgendaItemRequest
 } from '../types/meeting.types';
 import { useAuth } from '@/core/hooks/useAuth';
+import { useUsers } from '../../users/hooks';
+import React from 'react';
 
 export const MeetingDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
   const { data, isLoading, error } = useMeeting(id!);
+  const { data: usersData } = useUsers({ pageSize: 50 });
   const {
     startMeeting,
     endMeeting,
     addMinutes,
     respondToMeeting,
     cancelMeeting,
-    addAgendaItem
+    addAgendaItem,
+    rescheduleMeeting,
+    addAttendee,
+    removeAttendee,
   } = useMeetingMutations();
+
+  const [showRescheduleModal, setShowRescheduleModal] = React.useState(false);
+  const [rescheduleStart, setRescheduleStart] = React.useState('');
+  const [rescheduleEnd, setRescheduleEnd] = React.useState('');
+  const [selectedUserId, setSelectedUserId] = React.useState('');
+  const [isRequired, setIsRequired] = React.useState(false);
 
   const handleStartMeeting = async () => {
     try {
@@ -82,6 +97,47 @@ export const MeetingDetailPage = () => {
     }
   };
 
+  const handleReschedule = async () => {
+    if (!id || !rescheduleStart || !rescheduleEnd) return;
+    try {
+      await rescheduleMeeting.mutateAsync({
+        id,
+        data: {
+          startTime: new Date(rescheduleStart).toISOString(),
+          endTime: new Date(rescheduleEnd).toISOString(),
+        },
+      });
+      setShowRescheduleModal(false);
+      setRescheduleStart('');
+      setRescheduleEnd('');
+    } catch (err) {
+      console.error('Failed to reschedule meeting:', err);
+    }
+  };
+
+  const handleAddAttendee = async () => {
+    if (!id || !selectedUserId) return;
+    try {
+      await addAttendee.mutateAsync({
+        meetingId: id,
+        data: { userId: selectedUserId, isRequired },
+      });
+      setSelectedUserId('');
+      setIsRequired(false);
+    } catch (err) {
+      console.error('Failed to add attendee:', err);
+    }
+  };
+
+  const handleRemoveAttendee = async (userId: string) => {
+    if (!id) return;
+    try {
+      await removeAttendee.mutateAsync({ meetingId: id, userId });
+    } catch (err) {
+      console.error('Failed to remove attendee:', err);
+    }
+  };
+
   if (isLoading) return <Loading />;
   if (error) return <ErrorMessage message="Failed to load meeting details" />;
   if (!data?.value) return <ErrorMessage message="Meeting not found" />;
@@ -89,6 +145,7 @@ export const MeetingDetailPage = () => {
   const meeting = data.value;
   const isOrganizer = user?.id === meeting.organizerId;
   const attendeeRecord = meeting.attendees.find(a => a.userId === user?.id);
+  const attendeeUserIds = new Set(meeting.attendees.map((a) => a.userId));
 
   const statusColors: Record<MeetingStatus, string> = {
     [MeetingStatus.Scheduled]: 'blue',
@@ -138,6 +195,13 @@ export const MeetingDetailPage = () => {
             <>
               <Button onClick={handleStartMeeting} isLoading={startMeeting.isPending}>
                 Start Meeting
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => setShowRescheduleModal(true)}
+                isLoading={rescheduleMeeting.isPending}
+              >
+                Reschedule
               </Button>
               <Button
                 variant="destructive"
@@ -257,8 +321,51 @@ export const MeetingDetailPage = () => {
                 <Badge color={responseStatusColors[attendee.responseStatus as AttendeeResponseStatus]}>
                   {responseStatusLabels[attendee.responseStatus as AttendeeResponseStatus]}
                 </Badge>
+                {isOrganizer && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => handleRemoveAttendee(attendee.userId)}
+                    isLoading={removeAttendee.isPending}
+                  >
+                    Remove
+                  </Button>
+                )}
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {isOrganizer && meeting.status === MeetingStatus.Scheduled && (
+        <div className="bg-white p-6 rounded-lg shadow space-y-4">
+          <h2 className="text-lg font-semibold">Manage Attendees</h2>
+          <div className="flex flex-col gap-3 md:flex-row md:items-center">
+            <Select value={selectedUserId} onChange={(e) => setSelectedUserId(e.target.value)}>
+              <option value="">Select a user</option>
+              {usersData?.items
+                .filter((userItem) => !attendeeUserIds.has(userItem.id))
+                .map((userItem) => (
+                  <option key={userItem.id} value={userItem.id}>
+                    {userItem.firstName} {userItem.lastName} ({userItem.email})
+                  </option>
+                ))}
+            </Select>
+            <label className="flex items-center gap-2 text-sm text-slate-700">
+              <input
+                type="checkbox"
+                checked={isRequired}
+                onChange={(e) => setIsRequired(e.target.checked)}
+              />
+              Required
+            </label>
+            <Button
+              onClick={handleAddAttendee}
+              disabled={!selectedUserId}
+              isLoading={addAttendee.isPending}
+            >
+              Add Attendee
+            </Button>
           </div>
         </div>
       )}
@@ -298,6 +405,41 @@ export const MeetingDetailPage = () => {
           <ActionItemsList items={meeting.actionItems} />
         </div>
       )}
+
+      <Modal
+        open={showRescheduleModal}
+        onClose={() => setShowRescheduleModal(false)}
+        title="Reschedule Meeting"
+        footer={
+          <div className="flex justify-end gap-2">
+            <Button variant="secondary" onClick={() => setShowRescheduleModal(false)}>
+              Cancel
+            </Button>
+            <Button onClick={handleReschedule} isLoading={rescheduleMeeting.isPending}>
+              Save
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-4">
+          <div>
+            <label className="mb-1 block text-sm font-medium text-slate-700">Start time</label>
+            <Input
+              type="datetime-local"
+              value={rescheduleStart}
+              onChange={(e) => setRescheduleStart(e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium text-slate-700">End time</label>
+            <Input
+              type="datetime-local"
+              value={rescheduleEnd}
+              onChange={(e) => setRescheduleEnd(e.target.value)}
+            />
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

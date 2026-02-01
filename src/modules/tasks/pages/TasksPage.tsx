@@ -2,9 +2,9 @@
  * Tasks List Page
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useTasks } from '../hooks';
+import { useTasks, useTaskStatistics, useOverdueTasks } from '../hooks';
 import { TaskList, TaskForm } from '../components';
 import Alert from '../../../shared/components/ui/Alert';
 import Spinner from '../../../shared/components/ui/Spinner';
@@ -12,9 +12,11 @@ import Button from '../../../shared/components/ui/Button';
 import Input from '../../../shared/components/ui/Input';
 import Modal from '../../../shared/components/ui/Modal';
 import Select from '../../../shared/components/ui/Select';
+import Card, { CardContent, CardHeader, CardTitle } from '../../../shared/components/ui/Card';
 import { useCreateTask } from '../hooks/useTaskMutations';
 import { TaskStatus, TaskPriority, type CreateTaskFormValues } from '../types';
 import { useUsers } from '../../users/hooks';
+import { useOrganizations } from '../../organizations/hooks';
 
 const TasksPage: React.FC = () => {
   const navigate = useNavigate();
@@ -23,20 +25,34 @@ const TasksPage: React.FC = () => {
   const [priorityFilter, setPriorityFilter] = useState<TaskPriority | ''>('');
   const [assigneeFilter, setAssigneeFilter] = useState('');
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [organizationId, setOrganizationId] = useState('');
 
   const { data: usersData } = useUsers({ pageSize: 50 });
+  const { data: organizationsData } = useOrganizations({ pageSize: 50 });
 
-  // TODO: Get organizationId from context or user selection
-  const organizationId = '';
   const teamId = '';
 
+  useEffect(() => {
+    if (!organizationId && organizationsData?.items?.length) {
+      setOrganizationId(organizationsData.items[0].id);
+    }
+  }, [organizationId, organizationsData]);
+
   const { data, isPending, error, refetch } = useTasks({
+    organizationId: organizationId || undefined,
     search: search || undefined,
     status: statusFilter || undefined,
     priority: priorityFilter || undefined,
     assigneeId: assigneeFilter || undefined,
     teamId: teamId || undefined,
   });
+
+  const { data: stats, isPending: isStatsLoading, error: statsError } = useTaskStatistics(
+    organizationId || undefined,
+    teamId || undefined
+  );
+
+  const { data: overdueTasks, isPending: isOverdueLoading, error: overdueError } = useOverdueTasks();
 
   const { mutateAsync: createTask, isPending: isCreating } = useCreateTask();
 
@@ -58,7 +74,69 @@ const TasksPage: React.FC = () => {
         </Button>
       </div>
 
+      <Card>
+        <CardHeader>
+          <CardTitle>Task Overview</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {statsError && <Alert variant="error" description={statsError.message} />}
+          {isStatsLoading && (
+            <div className="flex items-center justify-center py-6">
+              <Spinner />
+            </div>
+          )}
+          {stats && !isStatsLoading && (
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <div className="text-sm text-slate-500">Total</div>
+                <div className="text-2xl font-semibold text-slate-900">{stats.totalTasks}</div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <div className="text-sm text-slate-500">To Do</div>
+                <div className="text-2xl font-semibold text-slate-900">{stats.todoCount}</div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <div className="text-sm text-slate-500">In Progress</div>
+                <div className="text-2xl font-semibold text-slate-900">{stats.inProgressCount}</div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <div className="text-sm text-slate-500">In Review</div>
+                <div className="text-2xl font-semibold text-slate-900">{stats.inReviewCount}</div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <div className="text-sm text-slate-500">Done</div>
+                <div className="text-2xl font-semibold text-slate-900">{stats.doneCount}</div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <div className="text-sm text-slate-500">Cancelled</div>
+                <div className="text-2xl font-semibold text-slate-900">{stats.cancelledCount}</div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-rose-50 p-4">
+                <div className="text-sm text-rose-600">Overdue</div>
+                <div className="text-2xl font-semibold text-rose-700">{stats.overdueCount}</div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-amber-50 p-4">
+                <div className="text-sm text-amber-600">Due Today</div>
+                <div className="text-2xl font-semibold text-amber-700">{stats.dueTodayCount}</div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-blue-50 p-4">
+                <div className="text-sm text-blue-600">Due This Week</div>
+                <div className="text-2xl font-semibold text-blue-700">{stats.dueThisWeekCount}</div>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
       <div className="flex items-center gap-4">
+        <Select value={organizationId} onChange={(e) => setOrganizationId(e.target.value)}>
+          <option value="">Select organization</option>
+          {organizationsData?.items?.map((org) => (
+            <option key={org.id} value={org.id}>
+              {org.name}
+            </option>
+          ))}
+        </Select>
         <Input
           placeholder="Search tasks..."
           value={search}
@@ -102,6 +180,26 @@ const TasksPage: React.FC = () => {
           No tasks found
         </div>
       )}
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Overdue Tasks</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {overdueError && <Alert variant="error" description={overdueError.message} />}
+          {isOverdueLoading && (
+            <div className="flex items-center justify-center py-6">
+              <Spinner />
+            </div>
+          )}
+          {!isOverdueLoading && overdueTasks && overdueTasks.length > 0 && (
+            <TaskList tasks={overdueTasks} onViewTask={(id) => navigate(`/tasks/${id}`)} />
+          )}
+          {!isOverdueLoading && overdueTasks && overdueTasks.length === 0 && (
+            <div className="text-center py-8 text-slate-500">No overdue tasks</div>
+          )}
+        </CardContent>
+      </Card>
 
       {organizationId && (
         <Modal

@@ -15,6 +15,8 @@ import {
   toggleChecklistItem,
   addReminder,
   deleteReminder,
+  addTaskAttachment,
+  duplicateTask,
 } from '../api';
 import type {
   CreateTaskRequest,
@@ -27,6 +29,8 @@ import type {
   Task,
   TaskComment,
   AddReminderRequest,
+  TaskAttachment,
+  AddAttachmentRequest,
 } from '../types';
 
 export const useCreateTask = () => {
@@ -191,6 +195,37 @@ export const useDeleteReminder = (taskId?: string) => {
     },
     meta: {
       invalidateQueries: [['task', taskId]],
+    },
+  });
+};
+
+export const useAddTaskAttachment = (taskId?: string) => {
+  return useApiMutation<TaskAttachment, Error, AddAttachmentRequest>({
+    mutationFn: async (payload) => {
+      if (!taskId) throw new Error('Task ID is required');
+      const response = await addTaskAttachment(taskId, payload);
+      if (!response.isSuccess || !response.value) {
+        throw new Error(response.error?.message || 'Failed to add attachment');
+      }
+      return response.value;
+    },
+    meta: {
+      invalidateQueries: [['task', taskId], ['task-attachments', taskId]],
+    },
+  });
+};
+
+export const useDuplicateTask = () => {
+  return useApiMutation<Task, Error, string>({
+    mutationFn: async (taskId) => {
+      const response = await duplicateTask(taskId);
+      if (!response.isSuccess || !response.value) {
+        throw new Error(response.error?.message || 'Failed to duplicate task');
+      }
+      return response.value;
+    },
+    meta: {
+      invalidateQueries: [['tasks']],
     },
   });
 };

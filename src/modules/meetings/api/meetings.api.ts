@@ -152,7 +152,7 @@ export const meetingsApi = {
   cancelMeeting: (meetingId: string) =>
     request<MeetingDetails>({
       url: API_ENDPOINTS.meetings.cancel(meetingId),
-      method: 'POST',
+      method: 'DELETE',
     }),
 };
 
