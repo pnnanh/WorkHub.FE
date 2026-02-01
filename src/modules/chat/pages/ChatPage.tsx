@@ -8,11 +8,17 @@ import { useChatRooms } from '../hooks/useChatRooms';
 import { useChatMessages } from '../hooks/useChatMessages';
 import { useChatHub } from '../hooks/useChatHub';
 import { useChatMutations } from '../hooks/useChatMutations';
+import { useAuth } from '@/core/hooks/useAuth';
+import Modal from '@/shared/components/ui/Modal';
+import Button from '@/shared/components/ui/Button';
 
 export const ChatPage = () => {
   const [selectedRoomId, setSelectedRoomId] = useState<string | undefined>();
   const [isAddMemberOpen, setIsAddMemberOpen] = useState(false);
-  const [currentUserId] = useState('current-user-id'); // TODO: Get from auth context
+  const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
+  const [editContent, setEditContent] = useState('');
+  const { user } = useAuth();
+  const currentUserId = user?.id || '';
 
   // Fetch rooms
   const { data: roomsResponse, isLoading: roomsLoading } = useChatRooms();
@@ -35,6 +41,7 @@ export const ChatPage = () => {
 
   // Combine API messages with real-time messages
   const allMessages = [...messagesFromApi, ...realtimeMessages];
+  const editingMessage = allMessages.find((message) => message.id === editingMessageId);
 
   // Mutations
   const {
@@ -122,6 +129,23 @@ export const ChatPage = () => {
 
   const typingUserNames = Array.from(typingUsers.values());
 
+  const handleOpenEdit = (messageId: string) => {
+    const message = allMessages.find((item) => item.id === messageId);
+    if (!message || message.isDeleted) return;
+    setEditingMessageId(messageId);
+    setEditContent(message.content);
+  };
+
+  const handleSaveEdit = async () => {
+    if (!editingMessageId) return;
+    await editMessageMutation.mutateAsync({
+      messageId: editingMessageId,
+      data: { content: editContent },
+    });
+    setEditingMessageId(null);
+    setEditContent('');
+  };
+
   if (roomsLoading) {
     return (
       <div className="flex items-center justify-center h-full">
@@ -156,12 +180,7 @@ export const ChatPage = () => {
               typingUsers={typingUserNames}
               onSendMessage={handleSendMessage}
               onTyping={handleTyping}
-              onEditMessage={(messageId) =>
-                editMessageMutation.mutate({
-                  messageId,
-                  data: { content: 'Edited content' }, // TODO: Add edit dialog
-                })
-              }
+              onEditMessage={handleOpenEdit}
               onDeleteMessage={(messageId) => deleteMessageMutation.mutate(messageId)}
               onAddMember={() => setIsAddMemberOpen(true)}
               onLeaveRoom={handleLeaveRoom}
@@ -193,6 +212,35 @@ export const ChatPage = () => {
           </div>
         </div>
       )}
+
+      <Modal
+        open={Boolean(editingMessageId)}
+        onClose={() => setEditingMessageId(null)}
+        title="Edit Message"
+        footer={
+          <div className="flex justify-end gap-2">
+            <Button variant="secondary" onClick={() => setEditingMessageId(null)}>
+              Cancel
+            </Button>
+            <Button onClick={handleSaveEdit} isLoading={editMessageMutation.isPending}>
+              Save
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-3">
+          <label className="text-sm font-medium text-slate-700">Message</label>
+          <textarea
+            value={editContent}
+            onChange={(e) => setEditContent(e.target.value)}
+            rows={4}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          {editingMessage?.isDeleted && (
+            <div className="text-xs text-rose-600">This message was deleted.</div>
+          )}
+        </div>
+      </Modal>
     </div>
   );
 };

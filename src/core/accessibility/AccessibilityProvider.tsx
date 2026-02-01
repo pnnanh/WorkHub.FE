@@ -10,6 +10,8 @@ interface AccessibilityPreferences {
   reducedMotion: boolean;
   toggleHighContrast: () => void;
   toggleReducedMotion: () => void;
+  setHighContrastEnabled: (value: boolean) => void;
+  setReducedMotionEnabled: (value: boolean) => void;
   focusSkipLink: () => void;
 }
 
@@ -74,6 +76,8 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const toggleHighContrast = useCallback(() => setHighContrast((prev) => !prev), []);
   const toggleReducedMotion = useCallback(() => setReducedMotion((prev) => !prev), []);
+  const setHighContrastEnabled = useCallback((value: boolean) => setHighContrast(value), []);
+  const setReducedMotionEnabled = useCallback((value: boolean) => setReducedMotion(value), []);
 
   const focusSkipLink = useCallback(() => {
     if (typeof document === 'undefined') return;
@@ -114,9 +118,21 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
       reducedMotion,
       toggleHighContrast,
       toggleReducedMotion,
+      setHighContrastEnabled,
+      setReducedMotionEnabled,
       focusSkipLink,
     }),
-    [dir, focusSkipLink, highContrast, normalizedLang, reducedMotion, toggleHighContrast, toggleReducedMotion]
+    [
+      dir,
+      focusSkipLink,
+      highContrast,
+      normalizedLang,
+      reducedMotion,
+      toggleHighContrast,
+      toggleReducedMotion,
+      setHighContrastEnabled,
+      setReducedMotionEnabled,
+    ]
   );
 
   return <AccessibilityContext.Provider value={value}>{children}</AccessibilityContext.Provider>;

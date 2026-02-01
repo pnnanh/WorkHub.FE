@@ -2,6 +2,8 @@
  * Performance monitoring utilities
  */
 
+import { trackMetric } from './telemetry';
+
 export interface PerformanceMetric {
   name: string;
   value: number;
@@ -182,13 +184,8 @@ export class PerformanceMonitor {
    * Send metric to analytics service
    */
   private static sendToAnalytics(_metric: PerformanceMetric) {
-    // TODO: Integrate with your analytics service (e.g., Google Analytics, Sentry)
-    // Example:
-    // window.gtag?.('event', 'performance_metric', {
-    //   metric_name: _metric.name,
-    //   metric_value: _metric.value,
-    //   metric_rating: _metric.rating,
-    // });
+    // Lightweight telemetry hook (configure VITE_TELEMETRY_URL to enable)
+    trackMetric(_metric.name, _metric.value, _metric.rating);
   }
 
   /**

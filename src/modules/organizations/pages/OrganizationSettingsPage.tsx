@@ -9,10 +9,17 @@ import { useQuery } from '@tanstack/react-query';
 import { getOrganization } from '../api/organizations.api';
 import ROUTES, { buildRoute } from '../../../config/routes.config';
 import { useUpdateOrganization, useRemoveMember } from '../hooks/useOrganizationMutations';
+import { bulkInviteMembers, cancelInvitation, resendInvitation, transferOwnership, addOrganizationMember } from '../api/organizations.api';
 import useOrganizationMembers from '../hooks/useOrganizationMembers';
+import useOrganizationInvitations from '../hooks/useOrganizationInvitations';
+import useOrganizationStatistics from '../hooks/useOrganizationStatistics';
 import MemberList from '../components/MemberList';
 import Spinner from '../../../shared/components/ui/Spinner';
 import Button from '../../../shared/components/ui/Button';
+import Select from '../../../shared/components/ui/Select';
+import Card, { CardContent, CardHeader, CardTitle } from '../../../shared/components/ui/Card';
+import { OrganizationMemberRole } from '../types/organization.types';
+import { useUsers } from '../../users/hooks';
 
 type SettingsTab = 'general' | 'members' | 'permissions' | 'integrations' | 'billing';
 
@@ -33,6 +40,13 @@ const OrganizationSettingsPage: React.FC = () => {
     pageSize: 50,
   });
 
+  const { data: invitationsData, isLoading: invitationsLoading, refetch: refetchInvitations } =
+    useOrganizationInvitations(id, { pageSize: 50 });
+
+  const { data: statsData, isLoading: statsLoading } = useOrganizationStatistics(id);
+
+  const { data: usersData } = useUsers({ pageSize: 50 });
+
   const handleRemoveMember = async (userId: string) => {
     if (window.confirm('Are you sure you want to remove this member?')) {
       await removeMember.mutateAsync(userId);
@@ -44,6 +58,15 @@ const OrganizationSettingsPage: React.FC = () => {
     description: '',
     industry: '',
   });
+
+  const [inviteEmails, setInviteEmails] = useState('');
+  const [inviteRole, setInviteRole] = useState<OrganizationMemberRole>(OrganizationMemberRole.Member);
+  const [newOwnerId, setNewOwnerId] = useState('');
+  const [isInviting, setIsInviting] = useState(false);
+  const [isTransferring, setIsTransferring] = useState(false);
+  const [addMemberUserId, setAddMemberUserId] = useState('');
+  const [addMemberRole, setAddMemberRole] = useState<OrganizationMemberRole>(OrganizationMemberRole.Member);
+  const [isAddingMember, setIsAddingMember] = useState(false);
 
   // Sync state when data loads
   React.useEffect(() => {
@@ -62,6 +85,63 @@ const OrganizationSettingsPage: React.FC = () => {
       await updateOrganization.mutateAsync(formData);
     } catch (err) {
       console.error('Update failed:', err);
+    }
+  };
+
+  const handleBulkInvite = async () => {
+    if (!id) return;
+    const emails = inviteEmails
+      .split(/[\n,;]+/)
+      .map((email) => email.trim())
+      .filter(Boolean);
+    if (emails.length === 0) return;
+
+    try {
+      setIsInviting(true);
+      await bulkInviteMembers(id, { emails, role: inviteRole });
+      setInviteEmails('');
+      refetchInvitations();
+    } catch (err) {
+      console.error('Failed to invite members:', err);
+    } finally {
+      setIsInviting(false);
+    }
+  };
+
+  const handleCancelInvite = async (inviteId: string) => {
+    if (!id) return;
+    await cancelInvitation(id, inviteId);
+    refetchInvitations();
+  };
+
+  const handleResendInvite = async (inviteId: string) => {
+    if (!id) return;
+    await resendInvitation(id, inviteId);
+  };
+
+  const handleTransferOwnership = async () => {
+    if (!id || !newOwnerId) return;
+    try {
+      setIsTransferring(true);
+      await transferOwnership(id, { newOwnerId });
+      setNewOwnerId('');
+    } catch (err) {
+      console.error('Failed to transfer ownership:', err);
+    } finally {
+      setIsTransferring(false);
+    }
+  };
+
+  const handleAddMember = async () => {
+    if (!id || !addMemberUserId) return;
+    try {
+      setIsAddingMember(true);
+      await addOrganizationMember(id, { userId: addMemberUserId, role: addMemberRole });
+      setAddMemberUserId('');
+    } catch (err) {
+      console.error('Failed to add member:', err);
+    } finally {
+      setIsAddingMember(false);
     }
   };
 
@@ -193,7 +273,88 @@ const OrganizationSettingsPage: React.FC = () => {
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-semibold text-gray-900">Member Management</h2>
-                <Button size="sm">Add Member</Button>
+              </div>
+
+              <Card className="mb-6">
+                <CardHeader>
+                  <CardTitle>Add Member</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <Select value={addMemberUserId} onChange={(e) => setAddMemberUserId(e.target.value)}>
+                    <option value="">Select user</option>
+                    {usersData?.items
+                      .filter((userItem) =>
+                        !(membersData?.items || []).some((member) => member.userId === userItem.id)
+                      )
+                      .map((userItem) => (
+                        <option key={userItem.id} value={userItem.id}>
+                          {userItem.firstName} {userItem.lastName} ({userItem.email})
+                        </option>
+                      ))}
+                  </Select>
+                  <Select value={addMemberRole} onChange={(e) => setAddMemberRole(e.target.value as OrganizationMemberRole)}>
+                    <option value={OrganizationMemberRole.Member}>Member</option>
+                    <option value={OrganizationMemberRole.Admin}>Admin</option>
+                  </Select>
+                  <Button onClick={handleAddMember} disabled={!addMemberUserId} isLoading={isAddingMember}>
+                    Add Member
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mb-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Invite Members</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <label className="block text-sm font-medium text-gray-700">Emails</label>
+                    <textarea
+                      rows={4}
+                      value={inviteEmails}
+                      onChange={(e) => setInviteEmails(e.target.value)}
+                      className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+                      placeholder="Comma or newline separated emails"
+                    />
+                    <label className="block text-sm font-medium text-gray-700">Role</label>
+                    <Select
+                      value={inviteRole}
+                      onChange={(e) => setInviteRole(e.target.value as OrganizationMemberRole)}
+                    >
+                      <option value={OrganizationMemberRole.Member}>Member</option>
+                      <option value={OrganizationMemberRole.Admin}>Admin</option>
+                    </Select>
+                    <Button onClick={handleBulkInvite} isLoading={isInviting}>
+                      Send Invites
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Transfer Ownership</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Select value={newOwnerId} onChange={(e) => setNewOwnerId(e.target.value)}>
+                      <option value="">Select new owner</option>
+                      {membersData?.items
+                        .filter((member) => member.role !== OrganizationMemberRole.Owner)
+                        .map((member) => (
+                          <option key={member.userId} value={member.userId}>
+                            {member.firstName} {member.lastName} ({member.email})
+                          </option>
+                        ))}
+                    </Select>
+                    <Button
+                      variant="destructive"
+                      onClick={handleTransferOwnership}
+                      isLoading={isTransferring}
+                      disabled={!newOwnerId}
+                    >
+                      Transfer Ownership
+                    </Button>
+                  </CardContent>
+                </Card>
               </div>
 
               {membersLoading ? (
@@ -207,36 +368,175 @@ const OrganizationSettingsPage: React.FC = () => {
                   isRemoving={removeMember.isPending}
                 />
               )}
+
+              <div className="mt-8">
+                <h3 className="text-lg font-semibold text-gray-900 mb-3">Pending Invitations</h3>
+                {invitationsLoading ? (
+                  <Spinner />
+                ) : (
+                  <div className="space-y-2">
+                    {(invitationsData?.items || []).map((invite) => (
+                      <div key={invite.id} className="flex items-center justify-between rounded-lg border px-4 py-3">
+                        <div>
+                          <div className="font-medium text-gray-900">{invite.email}</div>
+                          <div className="text-xs text-gray-500">Role: {invite.role}</div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button size="sm" variant="secondary" onClick={() => handleResendInvite(invite.id)}>
+                            Resend
+                          </Button>
+                          <Button size="sm" variant="ghost" onClick={() => handleCancelInvite(invite.id)}>
+                            Cancel
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                    {(invitationsData?.items || []).length === 0 && (
+                      <div className="text-sm text-gray-500">No pending invitations.</div>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
           {activeTab === 'permissions' && (
             <div>
               <h2 className="text-xl font-semibold text-gray-900 mb-4">Permissions & Roles</h2>
-              <p className="text-gray-600">
-                Configure role-based access control and permissions.
-              </p>
-              {/* TODO: Implement permissions management UI */}
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Organization Statistics</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    {statsLoading && <Spinner />}
+                    {statsData && (
+                      <div className="grid grid-cols-2 gap-3 text-sm">
+                        <div>Members: {statsData.memberCount}</div>
+                        <div>Teams: {statsData.teamCount}</div>
+                        <div>Tasks: {statsData.taskCount}</div>
+                        <div>Active Tasks: {statsData.activeTaskCount}</div>
+                        <div>Completed Tasks: {statsData.completedTaskCount}</div>
+                        <div>Meetings: {statsData.meetingCount}</div>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Quick Actions</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2 text-sm text-gray-600">
+                    <div>Use the Members tab to invite or transfer ownership.</div>
+                    <div>Use the General tab to update organization details.</div>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           )}
 
           {activeTab === 'integrations' && (
             <div>
               <h2 className="text-xl font-semibold text-gray-900 mb-4">Integrations</h2>
-              <p className="text-gray-600">
-                Connect third-party services and configure integrations.
+              <p className="text-gray-600 mb-6">
+                Connect third-party services to streamline workflows and keep your teams in sync.
               </p>
-              {/* TODO: Implement integrations UI */}
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Slack</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3 text-sm text-gray-600">
+                    <div>Send task updates and mentions to Slack channels.</div>
+                    <Button variant="secondary" disabled>
+                      Connect
+                    </Button>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Google Calendar</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3 text-sm text-gray-600">
+                    <div>Sync meetings and events with Google Calendar.</div>
+                    <Button variant="secondary" disabled>
+                      Connect
+                    </Button>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Zoom</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3 text-sm text-gray-600">
+                    <div>Auto-generate meeting links and reminders.</div>
+                    <Button variant="secondary" disabled>
+                      Connect
+                    </Button>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Webhook</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3 text-sm text-gray-600">
+                    <div>Push organization events to your custom endpoints.</div>
+                    <Button variant="secondary" disabled>
+                      Configure
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           )}
 
           {activeTab === 'billing' && (
             <div>
               <h2 className="text-xl font-semibold text-gray-900 mb-4">Billing & Subscription</h2>
-              <p className="text-gray-600">
-                Manage subscription, billing, and payment methods.
-              </p>
-              {/* TODO: Implement billing UI */}
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Current Plan</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3 text-sm text-gray-600">
+                    <div className="flex items-center justify-between">
+                      <span>Plan</span>
+                      <span className="font-semibold text-gray-900">Business</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span>Seats</span>
+                      <span className="font-semibold text-gray-900">25</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span>Renewal</span>
+                      <span className="font-semibold text-gray-900">Monthly</span>
+                    </div>
+                    <Button variant="secondary" disabled>
+                      Manage Plan
+                    </Button>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Payment Method</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3 text-sm text-gray-600">
+                    <div>No payment method on file.</div>
+                    <Button variant="secondary" disabled>
+                      Add Payment Method
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="mt-6">
+                <CardHeader>
+                  <CardTitle>Invoices</CardTitle>
+                </CardHeader>
+                <CardContent className="text-sm text-gray-600">
+                  <div>No invoices available yet.</div>
+                </CardContent>
+              </Card>
             </div>
           )}
         </div>

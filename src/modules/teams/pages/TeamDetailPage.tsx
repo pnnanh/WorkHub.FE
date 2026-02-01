@@ -4,21 +4,51 @@
 
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { useTeam, useTeamMembers } from '../hooks';
+import { useTeam, useTeamMembers, useTeamStatistics } from '../hooks';
 import { TeamMemberList } from '../components';
 import Alert from '../../../shared/components/ui/Alert';
 import Spinner from '../../../shared/components/ui/Spinner';
 import Card, { CardContent, CardHeader, CardTitle } from '../../../shared/components/ui/Card';
 import Badge from '../../../shared/components/ui/Badge';
+import Button from '../../../shared/components/ui/Button';
+import Select from '../../../shared/components/ui/Select';
+import { useUsers } from '../../users/hooks';
+import { useAddTeamMember, useRemoveTeamMember, useTransferLead } from '../hooks/useTeamMutations';
 
 const TeamDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
 
   const { data: team, isPending: teamLoading, error: teamError } = useTeam(id);
   const { data: membersData, isPending: membersLoading } = useTeamMembers(id);
+  const { data: statsData, isPending: statsLoading } = useTeamStatistics(id);
+  const { data: usersData } = useUsers({ pageSize: 50 });
+  const { mutateAsync: addMember, isPending: isAddingMember } = useAddTeamMember(id);
+  const { mutateAsync: removeMember, isPending: isRemovingMember } = useRemoveTeamMember(id);
+  const { mutateAsync: transferLead, isPending: isTransferring } = useTransferLead(id);
+
+  const [selectedUserId, setSelectedUserId] = React.useState('');
+  const [newLeadId, setNewLeadId] = React.useState('');
 
   if (teamLoading) return <div className="p-6"><Spinner /></div>;
   if (teamError || !team) return <Alert variant="error" description={teamError?.message || 'Failed to load team'} />;
+
+  const memberUserIds = new Set((membersData?.items || []).map((member) => member.userId));
+
+  const handleAddMember = async () => {
+    if (!selectedUserId) return;
+    await addMember({ userId: selectedUserId });
+    setSelectedUserId('');
+  };
+
+  const handleRemoveMember = async (userId: string) => {
+    await removeMember(userId);
+  };
+
+  const handleTransferLead = async () => {
+    if (!newLeadId) return;
+    await transferLead({ newLeadId });
+    setNewLeadId('');
+  };
 
   return (
     <div className="p-6 space-y-6">
@@ -53,13 +83,81 @@ const TeamDetailPage: React.FC = () => {
 
       <Card>
         <CardHeader>
+          <CardTitle>Team Statistics</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {statsLoading && <Spinner />}
+          {statsData && (
+            <div className="grid grid-cols-2 gap-4 text-sm">
+              <div>Members: {statsData.memberCount ?? team.memberCount ?? 0}</div>
+              <div>Active Tasks: {statsData.activeTasksCount ?? 0}</div>
+              <div>Completed Tasks: {statsData.completedTasksCount ?? 0}</div>
+              <div>Overdue Tasks: {statsData.overdueTasksCount ?? 0}</div>
+              <div>Meetings: {statsData.meetingsCount ?? 0}</div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Manage Team</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center">
+            <Select
+              value={selectedUserId}
+              onChange={(e) => setSelectedUserId(e.target.value)}
+            >
+              <option value="">Select user to add</option>
+              {usersData?.items
+                .filter((user) => !memberUserIds.has(user.id))
+                .map((user) => (
+                  <option key={user.id} value={user.id}>
+                    {user.firstName} {user.lastName} ({user.email})
+                  </option>
+                ))}
+            </Select>
+            <Button onClick={handleAddMember} disabled={!selectedUserId} isLoading={isAddingMember}>
+              Add Member
+            </Button>
+          </div>
+          <div className="flex flex-col gap-3 md:flex-row md:items-center">
+            <Select value={newLeadId} onChange={(e) => setNewLeadId(e.target.value)}>
+              <option value="">Select new team lead</option>
+              {(membersData?.items || [])
+                .filter((member) => member.role !== 'Lead')
+                .map((member) => (
+                  <option key={member.userId} value={member.userId}>
+                    {member.firstName} {member.lastName} ({member.email})
+                  </option>
+                ))}
+            </Select>
+            <Button
+              variant="secondary"
+              onClick={handleTransferLead}
+              disabled={!newLeadId}
+              isLoading={isTransferring}
+            >
+              Transfer Lead
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
           <CardTitle>Team Members</CardTitle>
         </CardHeader>
         <CardContent>
           {membersLoading ? (
             <Spinner />
           ) : (
-            <TeamMemberList members={membersData?.items || []} />
+            <TeamMemberList
+              members={membersData?.items || []}
+              onRemove={handleRemoveMember}
+              isRemoving={isRemovingMember}
+            />
           )}
         </CardContent>
       </Card>

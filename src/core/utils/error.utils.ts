@@ -4,6 +4,7 @@
 
 import type { ApiError } from '../types/api.types';
 import { AxiosError } from 'axios';
+import { trackError } from './telemetry';
 
 /**
  * Check if error is an Axios error
@@ -134,7 +135,7 @@ export const logError = (error: unknown, context?: string): void => {
   if (import.meta.env.DEV) {
     console.error(`${contextStr} Error:`, error);
   } else {
-    // TODO: Send to error tracking service (e.g., Sentry)
+    trackError(error, context || 'error.utils');
     console.error(`${contextStr} ${errorMessage}`);
   }
 };

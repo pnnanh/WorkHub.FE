@@ -4,12 +4,24 @@ import { Button } from '@/shared/components/ui/Button';
 import { NotificationItem } from '../components/NotificationItem';
 import { useNotifications } from '../hooks/useNotifications';
 import { useNotificationMutations } from '../hooks/useNotificationMutations';
+import { sendNotification } from '../api/notification.api';
 import { useNotificationHub } from '../hooks/useNotificationHub';
 import type { Notification } from '../types/notification.types';
 import clsx from 'clsx';
+import Modal from '@/shared/components/ui/Modal';
+import Input from '@/shared/components/ui/Input';
+import Select from '@/shared/components/ui/Select';
+import { NotificationType, NotificationPriority } from '../types/notification.types';
+import { useApiMutation } from '@/core/hooks/useApi';
 
 export const NotificationCenter = () => {
   const [filterRead, setFilterRead] = useState<boolean | undefined>(undefined);
+  const [isSendOpen, setIsSendOpen] = useState(false);
+  const [sendTitle, setSendTitle] = useState('');
+  const [sendMessage, setSendMessage] = useState('');
+  const [sendType, setSendType] = useState<NotificationType>(NotificationType.System);
+  const [sendPriority, setSendPriority] = useState<NotificationPriority>(NotificationPriority.Normal);
+  const [sendUserIds, setSendUserIds] = useState('');
   const navigate = useNavigate();
 
 
@@ -21,6 +33,28 @@ export const NotificationCenter = () => {
 
   const { markAllAsReadMutation, clearAllMutation, markAsReadMutation, deleteNotificationMutation } =
     useNotificationMutations();
+
+  const sendMutation = useApiMutation<void, Error, void>({
+    mutationFn: async () => {
+      const userIds = sendUserIds
+        .split(/[\n,;]+/)
+        .map((id) => id.trim())
+        .filter(Boolean);
+      const response = await sendNotification({
+        title: sendTitle,
+        message: sendMessage,
+        type: sendType,
+        priority: sendPriority,
+        userIds: userIds.length > 0 ? userIds : undefined,
+      });
+      if (!response.isSuccess) {
+        throw new Error(response.error?.message || 'Failed to send notification');
+      }
+    },
+    meta: {
+      invalidateQueries: [['notifications']],
+    },
+  });
 
   // Connect to SignalR for real-time notifications
   useNotificationHub();
@@ -34,6 +68,17 @@ export const NotificationCenter = () => {
       clearAllMutation.mutate();
     }
   };
+
+  const handleSend = async () => {
+    if (!sendTitle.trim() || !sendMessage.trim()) return;
+    await sendMutation.mutateAsync();
+    setIsSendOpen(false);
+    setSendTitle('');
+    setSendMessage('');
+    setSendUserIds('');
+  };
+
+  const isSendDisabled = !sendTitle.trim() || !sendMessage.trim();
 
   const handleNotificationClick = (notification: Notification) => {
     // Mark as read first if not already
@@ -59,6 +104,7 @@ export const NotificationCenter = () => {
   }
 
   return (
+    <>
     <div className="relative min-h-screen bg-slate-50/50">
       {/* Background decoration */}
       <div className="absolute inset-0 bg-[grid-slate-200/[0.04]] bg-[size:32px_32px] pointer-events-none" />
@@ -82,6 +128,9 @@ export const NotificationCenter = () => {
           <div className="flex items-center gap-3">
             <Button variant="ghost" onClick={handleMarkAllAsRead} disabled={unreadCount === 0}>
               Mark all as read
+            </Button>
+            <Button variant="outline" onClick={() => setIsSendOpen(true)}>
+              Send Notification
             </Button>
             <Button variant="ghost" onClick={handleClearAll} className="text-red-500 hover:text-red-600 hover:bg-red-50">
               Clear history
@@ -172,6 +221,65 @@ export const NotificationCenter = () => {
         </div>
       </div>
     </div>
+
+    <Modal
+      open={isSendOpen}
+      onClose={() => setIsSendOpen(false)}
+      title="Send Notification"
+      footer={
+        <div className="flex justify-end gap-2">
+          <Button variant="secondary" onClick={() => setIsSendOpen(false)}>
+            Cancel
+          </Button>
+          <Button onClick={handleSend} isLoading={sendMutation.isPending} disabled={isSendDisabled}>
+            Send
+          </Button>
+        </div>
+      }
+    >
+      <div className="space-y-3">
+        <div>
+          <label className="mb-1 block text-sm font-medium text-slate-700">Title</label>
+          <Input value={sendTitle} onChange={(e) => setSendTitle(e.target.value)} />
+        </div>
+        <div>
+          <label className="mb-1 block text-sm font-medium text-slate-700">Message</label>
+          <Input value={sendMessage} onChange={(e) => setSendMessage(e.target.value)} />
+        </div>
+        <div>
+          <label className="mb-1 block text-sm font-medium text-slate-700">Type</label>
+          <Select value={sendType} onChange={(e) => setSendType(Number(e.target.value) as NotificationType)}>
+            <option value={NotificationType.System}>System</option>
+            <option value={NotificationType.TaskAssigned}>Task Assigned</option>
+            <option value={NotificationType.TaskUpdated}>Task Updated</option>
+            <option value={NotificationType.TaskCompleted}>Task Completed</option>
+            <option value={NotificationType.MeetingInvite}>Meeting Invite</option>
+            <option value={NotificationType.MeetingReminder}>Meeting Reminder</option>
+            <option value={NotificationType.ChatMention}>Chat Mention</option>
+            <option value={NotificationType.TeamInvite}>Team Invite</option>
+            <option value={NotificationType.FileShared}>File Shared</option>
+          </Select>
+        </div>
+        <div>
+          <label className="mb-1 block text-sm font-medium text-slate-700">Priority</label>
+          <Select value={sendPriority} onChange={(e) => setSendPriority(Number(e.target.value) as NotificationPriority)}>
+            <option value={NotificationPriority.Low}>Low</option>
+            <option value={NotificationPriority.Normal}>Normal</option>
+            <option value={NotificationPriority.High}>High</option>
+            <option value={NotificationPriority.Urgent}>Urgent</option>
+          </Select>
+        </div>
+        <div>
+          <label className="mb-1 block text-sm font-medium text-slate-700">User IDs (optional)</label>
+          <Input
+            value={sendUserIds}
+            onChange={(e) => setSendUserIds(e.target.value)}
+            placeholder="Comma or newline separated user IDs"
+          />
+        </div>
+      </div>
+    </Modal>
+    </>
   );
 };
 

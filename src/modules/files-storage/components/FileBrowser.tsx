@@ -5,6 +5,13 @@ import { FilePreview } from '../components/FilePreview';
 import { Button } from '@/shared/components/ui/Button';
 import { useFiles } from '../hooks/useFiles';
 import { FileType, FileMetadata, GetFilesParams } from '../types/file.types';
+import Modal from '@/shared/components/ui/Modal';
+import Input from '@/shared/components/ui/Input';
+import Select from '@/shared/components/ui/Select';
+import { FileVisibility } from '../types/file.types';
+import { useFileShare } from '../hooks/useFileShare';
+import { updateFileMetadata } from '../api/files.api';
+import { useQueryClient } from '@tanstack/react-query';
 
 interface FileBrowserProps {
   entityType?: string;
@@ -23,6 +30,16 @@ export const FileBrowser = ({
   const [showUploadPanel, setShowUploadPanel] = useState(false);
   const [selectedFile, setSelectedFile] = useState<FileMetadata | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeFile, setActiveFile] = useState<FileMetadata | null>(null);
+  const [isShareOpen, setIsShareOpen] = useState(false);
+  const [isMetaOpen, setIsMetaOpen] = useState(false);
+  const [shareUserIds, setShareUserIds] = useState('');
+  const [sharePermissions, setSharePermissions] = useState('Read');
+  const [metaDescription, setMetaDescription] = useState('');
+  const [metaVisibility, setMetaVisibility] = useState<FileVisibility>(FileVisibility.Private);
+
+  const { mutateAsync: shareFile, isPending: isSharing } = useFileShare();
+  const queryClient = useQueryClient();
 
   const params: GetFilesParams = {
     entityType,
@@ -42,6 +59,42 @@ export const FileBrowser = ({
   const handleUploadComplete = () => {
     setShowUploadPanel(false);
     // Files will auto-refresh via React Query invalidation
+  };
+
+  const openShareModal = (file: FileMetadata) => {
+    setActiveFile(file);
+    setShareUserIds('');
+    setSharePermissions('Read');
+    setIsShareOpen(true);
+  };
+
+  const openMetaModal = (file: FileMetadata) => {
+    setActiveFile(file);
+    setMetaDescription(file.description || '');
+    setMetaVisibility(file.visibility);
+    setIsMetaOpen(true);
+  };
+
+  const handleShare = async () => {
+    if (!activeFile) return;
+    const userIds = shareUserIds
+      .split(/[\n,;]+/)
+      .map((id) => id.trim())
+      .filter(Boolean);
+    if (userIds.length === 0) return;
+
+    await shareFile({ fileId: activeFile.id, userIds, permissions: sharePermissions });
+    setIsShareOpen(false);
+  };
+
+  const handleSaveMetadata = async () => {
+    if (!activeFile) return;
+    await updateFileMetadata(activeFile.id, {
+      description: metaDescription,
+      visibility: metaVisibility,
+    });
+    await queryClient.invalidateQueries({ queryKey: ['files'] });
+    setIsMetaOpen(false);
   };
 
   if (isLoading) {
@@ -108,7 +161,13 @@ export const FileBrowser = ({
       )}
 
       {/* Files List */}
-      <FileList files={files} onFileClick={handleFileClick} viewMode={viewMode} />
+      <FileList
+        files={files}
+        onFileClick={handleFileClick}
+        viewMode={viewMode}
+        onShare={(file) => openShareModal(file)}
+        onEditMetadata={(file) => openMetaModal(file)}
+      />
 
       {/* File Preview Modal */}
       {selectedFile && (
@@ -118,6 +177,78 @@ export const FileBrowser = ({
           onClose={() => setSelectedFile(null)}
         />
       )}
+
+      <Modal
+        open={isShareOpen}
+        onClose={() => setIsShareOpen(false)}
+        title="Share File"
+        footer={
+          <div className="flex justify-end gap-2">
+            <Button variant="secondary" onClick={() => setIsShareOpen(false)}>
+              Cancel
+            </Button>
+            <Button onClick={handleShare} isLoading={isSharing}>
+              Share
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-3">
+          <div>
+            <label className="mb-1 block text-sm font-medium text-slate-700">User IDs</label>
+            <Input
+              placeholder="Comma or newline separated user IDs"
+              value={shareUserIds}
+              onChange={(e) => setShareUserIds(e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium text-slate-700">Permissions</label>
+            <Select value={sharePermissions} onChange={(e) => setSharePermissions(e.target.value)}>
+              <option value="Read">Read</option>
+              <option value="Edit">Edit</option>
+            </Select>
+          </div>
+        </div>
+      </Modal>
+
+      <Modal
+        open={isMetaOpen}
+        onClose={() => setIsMetaOpen(false)}
+        title="Edit File Metadata"
+        footer={
+          <div className="flex justify-end gap-2">
+            <Button variant="secondary" onClick={() => setIsMetaOpen(false)}>
+              Cancel
+            </Button>
+            <Button onClick={handleSaveMetadata}>
+              Save
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-3">
+          <div>
+            <label className="mb-1 block text-sm font-medium text-slate-700">Description</label>
+            <Input
+              value={metaDescription}
+              onChange={(e) => setMetaDescription(e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium text-slate-700">Visibility</label>
+            <Select
+              value={metaVisibility}
+              onChange={(e) => setMetaVisibility(Number(e.target.value) as FileVisibility)}
+            >
+              <option value={FileVisibility.Private}>Private</option>
+              <option value={FileVisibility.Team}>Team</option>
+              <option value={FileVisibility.Organization}>Organization</option>
+              <option value={FileVisibility.Public}>Public</option>
+            </Select>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

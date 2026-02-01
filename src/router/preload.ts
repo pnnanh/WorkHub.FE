@@ -34,6 +34,7 @@ export function preloadComponent(
  * Preload routes by name
  */
 export const preloadRoute = {
+  dashboard: () => preloadComponent(() => import('../modules/dashboard/pages').then((m) => ({ default: m.DashboardPage })), 'dashboard'),
   profile: () => preloadComponent(() => import('../modules/users/pages').then((m) => ({ default: m.ProfilePage })), 'profile'),
   users: () => preloadComponent(() => import('../modules/users/pages').then((m) => ({ default: m.UsersListPage })), 'users'),
   userDetail: () => preloadComponent(() => import('../modules/users/pages').then((m) => ({ default: m.UserDetailPage })), 'userDetail'),
@@ -68,6 +69,7 @@ export const preloadRoute = {
 export function preloadCommonRoutes(): void {
   if ('requestIdleCallback' in window) {
     requestIdleCallback(() => {
+      preloadRoute.dashboard();
       preloadRoute.profile();
       preloadRoute.tasks();
       preloadRoute.calendar();
@@ -75,6 +77,7 @@ export function preloadCommonRoutes(): void {
     });
   } else {
     setTimeout(() => {
+      preloadRoute.dashboard();
       preloadRoute.profile();
       preloadRoute.tasks();
       preloadRoute.calendar();

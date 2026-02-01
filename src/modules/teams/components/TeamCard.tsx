@@ -11,9 +11,11 @@ import type { Team } from '../types';
 
 interface TeamCardProps {
   team: Team;
+  onUnarchive?: (teamId: string) => void;
+  isUnarchiving?: boolean;
 }
 
-const TeamCard: React.FC<TeamCardProps> = ({ team }) => {
+const TeamCard: React.FC<TeamCardProps> = ({ team, onUnarchive, isUnarchiving }) => {
   const navigate = useNavigate();
 
   return (
@@ -32,13 +34,25 @@ const TeamCard: React.FC<TeamCardProps> = ({ team }) => {
         )}
         <div className="flex items-center justify-between text-xs text-slate-500">
           <span>{team.memberCount || 0} members</span>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => navigate(`/teams/${team.id}`)}
-          >
-            View Team
-          </Button>
+          <div className="flex items-center gap-2">
+            {team.status === 'Archived' && onUnarchive && (
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => onUnarchive(team.id)}
+                isLoading={isUnarchiving}
+              >
+                Unarchive
+              </Button>
+            )}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => navigate(`/teams/${team.id}`)}
+            >
+              View Team
+            </Button>
+          </div>
         </div>
       </CardContent>
     </Card>

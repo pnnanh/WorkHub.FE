@@ -3,13 +3,46 @@
  * Manage language, timezone, theme, and other user preferences
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useAuth } from '../../../core/hooks/useAuth';
+import { useUpdatePreferences, useUserPreferences } from '../../users/hooks';
 
 const PreferencesSettings: React.FC = () => {
+  const { user } = useAuth();
+  const { data: preferences, isLoading, error } = useUserPreferences(user?.id);
+  const updatePreferences = useUpdatePreferences();
+
   const [language, setLanguage] = useState('en');
   const [timezone, setTimezone] = useState('UTC');
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState<'light' | 'dark' | 'auto'>('light');
   const [dateFormat, setDateFormat] = useState('MM/DD/YYYY');
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [highContrast, setHighContrast] = useState(false);
+  const [screenReaderOptimizations, setScreenReaderOptimizations] = useState(false);
+
+  useEffect(() => {
+    if (preferences) {
+      setLanguage(preferences.language || 'en');
+      setTimezone(preferences.timezone || 'UTC');
+      setTheme(preferences.theme || 'light');
+      setDateFormat(preferences.dateFormat || 'MM/DD/YYYY');
+      setReduceMotion(Boolean(preferences.reduceMotion));
+      setHighContrast(Boolean(preferences.highContrast));
+      setScreenReaderOptimizations(Boolean(preferences.screenReaderOptimizations));
+    }
+  }, [preferences]);
+
+  const handleSave = async () => {
+    await updatePreferences.mutateAsync({
+      language,
+      timezone,
+      theme,
+      dateFormat,
+      reduceMotion,
+      highContrast,
+      screenReaderOptimizations,
+    });
+  };
 
   return (
     <div className="space-y-6">
@@ -17,6 +50,8 @@ const PreferencesSettings: React.FC = () => {
         <h2 className="text-xl font-semibold text-gray-900 mb-4">
           Display Preferences
         </h2>
+        {error && <div className="text-sm text-red-600 mb-3">{error.message}</div>}
+        {isLoading && <div className="text-sm text-gray-500 mb-3">Loading preferences...</div>}
         <div className="space-y-4 max-w-md">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -77,7 +112,7 @@ const PreferencesSettings: React.FC = () => {
                     type="radio"
                     value={t}
                     checked={theme === t}
-                    onChange={(e) => setTheme(e.target.value)}
+                    onChange={(e) => setTheme(e.target.value as 'light' | 'dark' | 'auto')}
                     className="mr-3 text-blue-600 focus:ring-blue-500"
                   />
                   <span className="text-gray-700 capitalize">{t}</span>
@@ -99,6 +134,8 @@ const PreferencesSettings: React.FC = () => {
             <input
               type="checkbox"
               className="mr-3 text-blue-600 focus:ring-blue-500 rounded"
+              checked={reduceMotion}
+              onChange={(e) => setReduceMotion(e.target.checked)}
             />
             <span className="text-gray-700">Reduce motion effects</span>
           </label>
@@ -106,6 +143,8 @@ const PreferencesSettings: React.FC = () => {
             <input
               type="checkbox"
               className="mr-3 text-blue-600 focus:ring-blue-500 rounded"
+              checked={highContrast}
+              onChange={(e) => setHighContrast(e.target.checked)}
             />
             <span className="text-gray-700">High contrast mode</span>
           </label>
@@ -113,6 +152,8 @@ const PreferencesSettings: React.FC = () => {
             <input
               type="checkbox"
               className="mr-3 text-blue-600 focus:ring-blue-500 rounded"
+              checked={screenReaderOptimizations}
+              onChange={(e) => setScreenReaderOptimizations(e.target.checked)}
             />
             <span className="text-gray-700">Screen reader optimizations</span>
           </label>
@@ -120,8 +161,12 @@ const PreferencesSettings: React.FC = () => {
       </div>
 
       <div className="flex justify-end pt-4">
-        <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-          Save Preferences
+        <button
+          onClick={handleSave}
+          className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          disabled={updatePreferences.isPending}
+        >
+          {updatePreferences.isPending ? 'Saving...' : 'Save Preferences'}
         </button>
       </div>
     </div>

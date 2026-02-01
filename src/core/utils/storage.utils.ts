@@ -10,8 +10,39 @@ type StorageType = 'local' | 'session';
 /**
  * Get storage instance
  */
+const createMemoryStorage = (): Storage => {
+  const store = new Map<string, string>();
+
+  return {
+    get length() {
+      return store.size;
+    },
+    clear: () => store.clear(),
+    getItem: (key: string) => (store.has(key) ? store.get(key)! : null),
+    key: (index: number) => Array.from(store.keys())[index] ?? null,
+    removeItem: (key: string) => {
+      store.delete(key);
+    },
+    setItem: (key: string, value: string) => {
+      store.set(key, value);
+    },
+  };
+};
+
+const memoryLocalStorage = createMemoryStorage();
+const memorySessionStorage = createMemoryStorage();
+
 const getStorage = (type: StorageType): Storage => {
-  return type === 'local' ? localStorage : sessionStorage;
+  if (typeof window === 'undefined') {
+    return type === 'local' ? memoryLocalStorage : memorySessionStorage;
+  }
+
+  const candidate = type === 'local' ? window.localStorage : window.sessionStorage;
+  if (!candidate || typeof candidate.getItem !== 'function') {
+    return type === 'local' ? memoryLocalStorage : memorySessionStorage;
+  }
+
+  return candidate;
 };
 
 /**

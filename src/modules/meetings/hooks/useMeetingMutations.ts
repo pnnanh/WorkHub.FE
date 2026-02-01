@@ -39,6 +39,14 @@ export const useMeetingMutations = () => {
     },
   });
 
+  const removeAttendee = useApiMutation({
+    mutationFn: ({ meetingId, userId }: { meetingId: string; userId: string }) =>
+      meetingsApi.removeAttendee(meetingId, userId),
+    onSuccess: (_data, variables: { meetingId: string; userId: string }) => {
+      queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
+    },
+  });
+
   const addAgendaItem = useApiMutation({
     mutationFn: ({ meetingId, data }: { meetingId: string; data: AddAgendaItemRequest }) =>
       meetingsApi.addAgendaItem(meetingId, data),
@@ -93,6 +101,7 @@ export const useMeetingMutations = () => {
     createMeeting,
     rescheduleMeeting,
     addAttendee,
+    removeAttendee,
     addAgendaItem,
     startMeeting,
     endMeeting,

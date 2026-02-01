@@ -5,6 +5,7 @@ import type {
   Notification,
   GetNotificationsParams,
   MarkNotificationsReadRequest,
+  SendNotificationRequest,
 } from '../types/notification.types';
 
 // Get user notifications
@@ -66,6 +67,17 @@ export const clearAllNotifications = async (): Promise<ApiResponse<void>> => {
   return request<void>({
     url: API_ENDPOINTS.notifications.clear,
     method: 'DELETE',
+  });
+};
+
+// Send notification
+export const sendNotification = async (
+  data: SendNotificationRequest
+): Promise<ApiResponse<void>> => {
+  return request<void>({
+    url: API_ENDPOINTS.notifications.send,
+    method: 'POST',
+    data,
   });
 };
 

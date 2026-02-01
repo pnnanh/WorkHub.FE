@@ -39,6 +39,19 @@ export interface UpdateProfileRequest {
   bio?: string;
 }
 
+export interface UserPreferences {
+  language?: string;
+  timezone?: string;
+  theme?: 'light' | 'dark' | 'auto';
+  dateFormat?: string;
+  reduceMotion?: boolean;
+  highContrast?: boolean;
+  screenReaderOptimizations?: boolean;
+  profileVisibility?: boolean;
+  showOnlineStatus?: boolean;
+  activityStatus?: boolean;
+}
+
 export interface DeactivateUserRequest {
   reason?: string;
 }

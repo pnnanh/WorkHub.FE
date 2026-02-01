@@ -3,9 +3,15 @@
  * Manage notification preferences for email, push, and in-app notifications
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useAuth } from '../../../core/hooks/useAuth';
+import { useNotificationSettings, useUpdateNotificationSettings } from '../../notifications/hooks/useNotificationSettings';
 
 const NotificationSettings: React.FC = () => {
+  const { user } = useAuth();
+  const { data: settings, isLoading, error } = useNotificationSettings(user?.id);
+  const updateSettings = useUpdateNotificationSettings();
+
   const [emailNotifications, setEmailNotifications] = useState({
     tasks: true,
     meetings: true,
@@ -21,6 +27,15 @@ const NotificationSettings: React.FC = () => {
     mentions: true,
   });
 
+  useEffect(() => {
+    if (settings?.emailNotifications) {
+      setEmailNotifications((prev) => ({ ...prev, ...settings.emailNotifications }));
+    }
+    if (settings?.pushNotifications) {
+      setPushNotifications((prev) => ({ ...prev, ...settings.pushNotifications }));
+    }
+  }, [settings]);
+
   const handleEmailChange = (key: keyof typeof emailNotifications) => {
     setEmailNotifications((prev) => ({ ...prev, [key]: !prev[key] }));
   };
@@ -29,12 +44,21 @@ const NotificationSettings: React.FC = () => {
     setPushNotifications((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
+  const handleSave = async () => {
+    await updateSettings.mutateAsync({
+      emailNotifications,
+      pushNotifications,
+    });
+  };
+
   return (
     <div className="space-y-8">
       <div>
         <h2 className="text-xl font-semibold text-gray-900 mb-4">
           Email Notifications
         </h2>
+        {error && <div className="text-sm text-red-600 mb-3">{error.message}</div>}
+        {isLoading && <div className="text-sm text-gray-500 mb-3">Loading settings...</div>}
         <div className="space-y-3">
           <label className="flex items-center justify-between">
             <div>
@@ -163,8 +187,12 @@ const NotificationSettings: React.FC = () => {
       </div>
 
       <div className="flex justify-end pt-4">
-        <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-          Save Notification Settings
+        <button
+          onClick={handleSave}
+          className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          disabled={updateSettings.isPending}
+        >
+          {updateSettings.isPending ? 'Saving...' : 'Save Notification Settings'}
         </button>
       </div>
     </div>

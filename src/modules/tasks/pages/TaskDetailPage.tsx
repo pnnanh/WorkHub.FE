@@ -3,9 +3,9 @@
  */
 
 import React from 'react';
-import { useParams } from 'react-router-dom';
-import { useTask } from '../hooks';
-import { TaskComments, Checklist } from '../components';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useTask, useTaskHistory, useTaskAttachments } from '../hooks';
+import { TaskComments, Checklist, TaskHistory, TaskAttachments } from '../components';
 import {
   useAddComment,
   useUpdateComment,
@@ -14,6 +14,8 @@ import {
   useAddChecklistItem,
   useToggleChecklistItem,
   useAddReminder,
+  useAddTaskAttachment,
+  useDuplicateTask,
 } from '../hooks/useTaskMutations';
 import Alert from '../../../shared/components/ui/Alert';
 import Spinner from '../../../shared/components/ui/Spinner';
@@ -23,6 +25,8 @@ import Input from '../../../shared/components/ui/Input';
 import Badge from '../../../shared/components/ui/Badge';
 import Select from '../../../shared/components/ui/Select';
 import { TaskStatus, TaskPriority } from '../types';
+import { uploadFile, downloadFile, deleteFile } from '../../files-storage/api/files.api';
+import { FileVisibility } from '../../files-storage/types/file.types';
 
 const statusColor: Record<TaskStatus, 'success' | 'info' | 'warning' | 'default' | 'danger'> = {
   ToDo: 'default',
@@ -40,9 +44,17 @@ const priorityColor: Record<TaskPriority, 'success' | 'info' | 'warning' | 'dang
 };
 
 const TaskDetailPage: React.FC = () => {
+  const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
 
   const { data: task, isPending, error, refetch } = useTask(id);
+  const { data: history, isPending: isHistoryLoading, error: historyError } = useTaskHistory(id);
+  const {
+    data: attachments,
+    isPending: isAttachmentsLoading,
+    error: attachmentsError,
+    refetch: refetchAttachments,
+  } = useTaskAttachments(id);
   const { mutateAsync: addComment, isPending: isAddingComment } = useAddComment(id);
   const { mutateAsync: updateComment } = useUpdateComment(id);
   const { mutateAsync: deleteComment } = useDeleteComment(id);
@@ -50,9 +62,12 @@ const TaskDetailPage: React.FC = () => {
   const { mutateAsync: addChecklistItem, isPending: isAddingChecklist } = useAddChecklistItem(id);
   const { mutateAsync: toggleChecklistItem } = useToggleChecklistItem(id);
   const { mutateAsync: addReminder, isPending: isAddingReminder } = useAddReminder(id);
+  const { mutateAsync: addAttachment, isPending: isUploadingAttachment } = useAddTaskAttachment(id);
+  const { mutateAsync: duplicate, isPending: isDuplicating } = useDuplicateTask();
 
   const [isSettingReminder, setIsSettingReminder] = React.useState(false);
   const [reminderDate, setReminderDate] = React.useState('');
+  const [isDeletingAttachment, setIsDeletingAttachment] = React.useState(false);
 
   const handleAddComment = async (content: string) => {
     await addComment({ content });
@@ -70,7 +85,7 @@ const TaskDetailPage: React.FC = () => {
   };
 
   const handleStatusChange = async (status: TaskStatus) => {
-    await changeStatus({ status });
+    await changeStatus({ newStatus: status });
     refetch();
   };
 
@@ -90,6 +105,57 @@ const TaskDetailPage: React.FC = () => {
     setIsSettingReminder(false);
     setReminderDate('');
     // Ideally show success toast
+  };
+
+  const handleDuplicate = async () => {
+    if (!id) return;
+    const newTask = await duplicate(id);
+    navigate(`/tasks/${newTask.id}`);
+  };
+
+  const handleUploadAttachment = async (file: File) => {
+    if (!task?.id) return;
+    const uploadResponse = await uploadFile({
+      file,
+      entityType: 'Task',
+      entityId: task.id,
+      visibility: FileVisibility.Organization,
+    });
+
+    if (!uploadResponse.isSuccess || !uploadResponse.value) {
+      throw new Error(uploadResponse.error?.message || 'File upload failed');
+    }
+
+    await addAttachment({ fileId: uploadResponse.value.fileId });
+    await refetchAttachments();
+  };
+
+  const handleDownloadAttachment = async (attachmentId: string, fileName: string) => {
+    const attachment = attachments?.find((item) => item.id === attachmentId);
+    if (!attachment) return;
+
+    const blob = await downloadFile(attachment.fileId);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleDeleteAttachment = async (attachmentId: string) => {
+    const attachment = attachments?.find((item) => item.id === attachmentId);
+    if (!attachment) return;
+
+    setIsDeletingAttachment(true);
+    try {
+      await deleteFile(attachment.fileId);
+      await refetchAttachments();
+    } finally {
+      setIsDeletingAttachment(false);
+    }
   };
 
   if (isPending) return <div className="p-6"><Spinner /></div>;
@@ -119,6 +185,13 @@ const TaskDetailPage: React.FC = () => {
                 <option value={TaskStatus.Done}>Done</option>
                 <option value={TaskStatus.Cancelled}>Cancelled</option>
               </Select>
+              <Button
+                variant="outline"
+                onClick={handleDuplicate}
+                isLoading={isDuplicating}
+              >
+                Duplicate
+              </Button>
             </div>
           </div>
         </CardHeader>
@@ -207,6 +280,40 @@ const TaskDetailPage: React.FC = () => {
             onDeleteComment={handleDeleteComment}
             isAdding={isAddingComment}
           />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Attachments</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {attachmentsError && <Alert variant="error" description={attachmentsError.message} />}
+          {isAttachmentsLoading && (
+            <div className="flex items-center justify-center py-6">
+              <Spinner />
+            </div>
+          )}
+          {!isAttachmentsLoading && (
+            <TaskAttachments
+              attachments={attachments || []}
+              onUpload={handleUploadAttachment}
+              onDownload={handleDownloadAttachment}
+              onDelete={handleDeleteAttachment}
+              isUploading={isUploadingAttachment}
+              isDeleting={isDeletingAttachment}
+            />
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>History</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {historyError && <Alert variant="error" description={historyError.message} />}
+          <TaskHistory history={history || []} isLoading={isHistoryLoading} />
         </CardContent>
       </Card>
     </div>
