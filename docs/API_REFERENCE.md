@@ -2,9 +2,69 @@
 
 This document provides a comprehensive reference for all API endpoints in the WorkHub Backend.
 
+**Version:** 3.2.0  
+**Last Updated:** February 2026
+
 ---
 
-## Overview
+## ?? Implementation Status
+
+### Module Summary
+
+| Module | Schema | Aggregate Roots | Endpoints | Status |
+|--------|--------|-----------------|-----------|--------|
+| **Auth** | `auth` | RefreshToken | 8 | ? Complete |
+| **Users** | `users` | User | 10 | ? Complete |
+| **Organization** | `organization` | Organization | 15 | ? Complete |
+| **Teams** | `teams` | Team | 12 | ? Complete |
+| **Tasks** | `tasks` | Task | 26 | ? Complete |
+| **Calendar** | `calendar` | CalendarEvent | 13 | ? Complete |
+| **Meetings** | `meetings` | Meeting | 20 | ? Complete |
+| **Chat** | `chat` | ChatRoom, Message | 16 | ? Complete |
+| **Notifications** | `notifications` | Notification | 10 | ? Complete |
+| **FileStorage** | `files` | FileMetadata | 11 | ? Complete |
+| **AuditLog** | `audit` | AuditLogEntry | 5 | ? Complete |
+| **TOTAL** | | | **146** | **? 100% Complete** |
+
+---
+
+
+
+## ?? Roles & Permissions
+
+### System Roles
+
+| Role | Scope | Description |
+|------|-------|-------------|
+| **Guest** | Public | Auth endpoints only |
+| **Authenticated User** | Personal | Access to joined organizations |
+| **Organization Owner** | Organization | Full control over organization |
+| **Organization Admin** | Organization | Manage members, teams, settings |
+| **Organization Member** | Organization | Read-only access, create tasks/meetings |
+| **Team Lead** | Team | Full control over team |
+| **Team Member** | Team | Team tasks, chat, meetings |
+| **System Admin** | System | Audit logs, user management |
+
+### Permission Matrix
+
+| Operation | Guest | User | Org Member | Org Admin | Org Owner | Team Lead |
+|-----------|:-----:|:----:|:----------:|:---------:|:---------:|:---------:|
+| Register/Login | ? | ? | ? | ? | ? | ? |
+| View Profile | ? | ? | ? | ? | ? | ? |
+| Create Organization | ? | ? | ? | ? | ? | ? |
+| Add Org Member | ? | ? | ? | ? | ? | ? |
+| Archive Organization | ? | ? | ? | ? | ? | ? |
+| Create Team | ? | ? | ? | ? | ? | ? |
+| Add Team Member | ? | ? | ? | ? | ? | ? |
+| Create Task | ? | ? | ? | ? | ? | ? |
+| Assign Task | ? | ? | ? | ? | ? | ? |
+| View Tasks | ? | ? | ? | ? | ? | ? |
+| Create Meeting | ? | ? | ? | ? | ? | ? |
+| Cancel Meeting | ? | ? | ? | ? | ? | ? (own) |
+
+---
+
+## ?? Overview
 
 | Base URL | `https://localhost:7117/api/v1` |
 |----------|--------------------------------|
@@ -37,7 +97,7 @@ This document provides a comprehensive reference for all API endpoints in the Wo
 
 ---
 
-## Authentication Module
+## ?? Authentication Module
 
 Base path: `/api/v1/auth`
 
@@ -106,7 +166,38 @@ Content-Type: application/json
 
 ---
 
-## Users Module
+## ?? System & Observability
+
+### Health Checks
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| GET | `/health` | Aggregated health status | No |
+| GET | `/health/live` | Liveness probe | No |
+| GET | `/health/ready` | Readiness probe | No |
+
+**Example:**
+```http
+GET /health
+```
+
+### Metrics
+
+Base path: `/api/v1/metrics`
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| GET | `/` | Metrics summary | Yes |
+
+**Example:**
+```http
+GET /api/v1/metrics
+Authorization: Bearer {accessToken}
+```
+
+---
+
+## ?? Users Module
 
 Base path: `/api/v1/users`
 
@@ -163,7 +254,7 @@ Content-Type: application/json
 
 ---
 
-## Organization Module
+## ?? Organization Module
 
 Base path: `/api/v1/organizations`
 
@@ -222,7 +313,7 @@ Content-Type: application/json
 
 ---
 
-## Teams Module
+## ?? Teams Module
 
 Base path: `/api/v1/teams`
 
@@ -353,11 +444,11 @@ Content-Type: application/json
 }
 ```
 
-**Status Workflow:** `Todo` → `InProgress` → `InReview` → `Done` (or `Cancelled`)
+**Status Workflow:** `Todo` ? `InProgress` ? `InReview` ? `Done`
 
 ---
 
-## Calendar Module
+## ?? Calendar Module
 
 Base path: `/api/v1/calendar`
 
@@ -404,7 +495,7 @@ Authorization: Bearer {accessToken}
 
 ---
 
-## Meetings Module
+## ?? Meetings Module
 
 Base path: `/api/v1/meetings`
 
@@ -453,7 +544,7 @@ Content-Type: application/json
 
 ---
 
-## Chat Module
+## ?? Chat Module
 
 Base path: `/api/v1/chat`
 
@@ -492,7 +583,7 @@ Content-Type: application/json
 
 ---
 
-## Notifications Module
+## ?? Notifications Module
 
 Base path: `/api/v1/notifications`
 
@@ -519,7 +610,7 @@ Authorization: Bearer {accessToken}
 
 ---
 
-## FileStorage Module
+## ?? FileStorage Module
 
 Base path: `/api/v1/files`
 
@@ -552,7 +643,7 @@ accessControl: Private
 
 ---
 
-## AuditLog Module
+## ?? AuditLog Module
 
 Base path: `/api/v1/audit`
 
@@ -574,7 +665,7 @@ Authorization: Bearer {accessToken}
 
 ---
 
-## SignalR Hubs
+## ?? SignalR Hubs
 
 ### Chat Hub
 - **URL:** `/hubs/chat`
@@ -605,7 +696,7 @@ await connection.start();
 
 ---
 
-## Error Codes
+## ?? Error Codes
 
 | Code | Description |
 |------|-------------|
@@ -621,4 +712,4 @@ await connection.start();
 
 ---
 
-*Last Updated: 2025*
+*Last Updated: February 2026 | Version 3.2.0*

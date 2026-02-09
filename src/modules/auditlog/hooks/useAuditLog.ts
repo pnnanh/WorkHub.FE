@@ -32,7 +32,6 @@ export const useSearchAuditLogs = (params: SearchAuditLogsParams) => {
   return useApiQuery({
     queryKey: ['auditlog', 'search', params],
     queryFn: () => searchAuditLogs(params),
-    enabled: !!params.query,
   });
 };
 
