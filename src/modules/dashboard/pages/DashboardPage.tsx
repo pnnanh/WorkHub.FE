@@ -3,16 +3,18 @@ import Card, { CardContent, CardHeader, CardTitle } from '@/shared/components/ui
 import Badge from '@/shared/components/ui/Badge';
 import Button from '@/shared/components/ui/Button';
 import { useTaskStatistics, useOverdueTasks } from '@/modules/tasks/hooks';
-import { useUpcomingMeetings } from '@/modules/meetings/hooks/useUpcomingMeetings';
-import { useNotifications, useUnreadCount } from '@/modules/notifications/hooks/useNotifications';
+import { useUpcomingMeetings } from '@/modules/meetings/hooks';
+import { useNotifications, useUnreadCount } from '@/modules/notifications/hooks';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/core/hooks/useAuth';
 
 const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
-  const { data: taskStats, isPending: isStatsLoading } = useTaskStatistics();
-  const { data: overdueTasks, isPending: isOverdueLoading } = useOverdueTasks();
-  const { data: upcomingMeetings, isLoading: isUpcomingLoading } = useUpcomingMeetings(5);
-  const { data: notificationsResponse, isLoading: isNotificationsLoading } = useNotifications({ pageSize: 5 });
+  const { user } = useAuth();
+  const { data: taskStats, isPending: isStatsLoading, error: statsError } = useTaskStatistics();
+  const { data: overdueTasks, isPending: isOverdueLoading, error: overdueError } = useOverdueTasks();
+  const { data: upcomingMeetings, isLoading: isUpcomingLoading, error: meetingsError } = useUpcomingMeetings(5);
+  const { data: notificationsResponse, isLoading: isNotificationsLoading, error: notificationsError } = useNotifications({ pageSize: 5 });
   const { data: unreadCountResponse } = useUnreadCount();
 
   const unreadCount = unreadCountResponse?.value ?? 0;
@@ -22,7 +24,9 @@ const DashboardPage: React.FC = () => {
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">Dashboard</h1>
+          <h1 className="text-3xl font-bold text-slate-900">
+            Welcome back{user?.firstName ? `, ${user.firstName}` : ''}!
+          </h1>
           <p className="text-slate-500">Overview of your work and recent activity</p>
         </div>
         <Button variant="outline" onClick={() => navigate('/tasks')}>
@@ -38,6 +42,8 @@ const DashboardPage: React.FC = () => {
           <CardContent>
             {isStatsLoading ? (
               <div className="text-sm text-slate-500">Loading...</div>
+            ) : statsError ? (
+              <div className="text-sm text-rose-500">Unable to load task statistics</div>
             ) : (
               <div className="space-y-2 text-sm">
                 <div className="flex items-center justify-between">
@@ -64,6 +70,8 @@ const DashboardPage: React.FC = () => {
           <CardContent>
             {isUpcomingLoading ? (
               <div className="text-sm text-slate-500">Loading...</div>
+            ) : meetingsError ? (
+              <div className="text-sm text-rose-500">Unable to load meetings</div>
             ) : upcomingMeetings && upcomingMeetings.length > 0 ? (
               <div className="space-y-2 text-sm">
                 {upcomingMeetings.slice(0, 3).map((meeting) => (
@@ -107,6 +115,8 @@ const DashboardPage: React.FC = () => {
           <CardContent>
             {isNotificationsLoading ? (
               <div className="text-sm text-slate-500">Loading...</div>
+            ) : notificationsError ? (
+              <div className="text-sm text-rose-500">Unable to load notifications</div>
             ) : notifications.length > 0 ? (
               <div className="space-y-3">
                 {notifications.map((notification) => (
@@ -134,6 +144,8 @@ const DashboardPage: React.FC = () => {
           <CardContent>
             {isOverdueLoading ? (
               <div className="text-sm text-slate-500">Loading...</div>
+            ) : overdueError ? (
+              <div className="text-sm text-rose-500">Unable to load overdue tasks</div>
             ) : overdueTasks && overdueTasks.length > 0 ? (
               <div className="space-y-2 text-sm">
                 {overdueTasks.slice(0, 5).map((task) => (

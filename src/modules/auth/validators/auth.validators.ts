@@ -8,7 +8,7 @@ import { emailField, passwordField, phoneField, stringField } from '../../../cor
 export const loginSchema = z.object({
   email: emailField(),
   password: passwordField(),
-  rememberMe: z.boolean().default(false),
+  rememberMe: z.boolean(),
 });
 
 export const registerSchema = z
@@ -18,7 +18,7 @@ export const registerSchema = z
     email: emailField(),
     password: passwordField(),
     confirmPassword: passwordField(),
-    phoneNumber: phoneField().optional(),
+    phoneNumber: phoneField(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'Passwords do not match',

@@ -39,13 +39,16 @@ export interface AuthTokens {
 }
 
 /**
- * Login response
+ * Login response - matches backend flat structure
  */
 export interface LoginResponse {
-  user: User;
   accessToken: string;
   refreshToken: string;
-  expiresIn: number;
+  expiresAt: string; // ISO date string from backend
+  userId: string;
+  email: string;
+  firstName: string;
+  lastName: string;
 }
 
 /**
@@ -54,7 +57,6 @@ export interface LoginResponse {
 export interface LoginRequest {
   email: string;
   password: string;
-  rememberMe?: boolean;
 }
 
 /**
