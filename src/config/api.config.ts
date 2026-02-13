@@ -5,7 +5,9 @@
 
 export const API_CONFIG = {
   // Base URLs
-  BASE_URL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5188',
+  // In dev mode with proxy: empty string for relative URLs
+  // In production: full backend URL
+  BASE_URL: import.meta.env.VITE_API_BASE_URL || (import.meta.env.MODE === 'development' ? '' : 'https://localhost:7117'),
   API_VERSION: 'v1',
 
   // Endpoints
@@ -232,6 +234,12 @@ export const API_ENDPOINTS = {
     getUserActivity: (userId: string) => `/api/v1/audit/users/${userId}/activity`,
     search: '/api/v1/audit/search',
     export: '/api/v1/audit/export',
+  },
+  system: {
+    health: '/health',
+    live: '/health/live',
+    ready: '/health/ready',
+    metrics: '/api/v1/metrics',
   },
 } as const;
 

@@ -36,15 +36,40 @@ export class AuthService {
     });
 
     if (response.isSuccess && response.value) {
+      // Save tokens
       this.saveTokens({
         accessToken: response.value.accessToken,
         refreshToken: response.value.refreshToken,
-        expiresIn: response.value.expiresIn,
+        expiresIn: this.calculateExpiresIn(response.value.expiresAt),
       });
-      this.saveUser(response.value.user);
+      
+      // Construct User object from flat response
+      const user: User = {
+        id: response.value.userId,
+        email: response.value.email,
+        firstName: response.value.firstName,
+        lastName: response.value.lastName,
+        fullName: `${response.value.firstName} ${response.value.lastName}`,
+        roles: [], // Will be populated from token claims
+        isActive: true,
+        isEmailVerified: true,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      
+      this.saveUser(user);
     }
 
     return response;
+  }
+
+  /**
+   * Calculate expiresIn (seconds) from expiresAt (ISO date)
+   */
+  private static calculateExpiresIn(expiresAt: string): number {
+    const expiryDate = new Date(expiresAt);
+    const now = new Date();
+    return Math.floor((expiryDate.getTime() - now.getTime()) / 1000);
   }
 
   /**

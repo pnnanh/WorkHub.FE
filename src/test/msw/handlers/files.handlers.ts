@@ -36,42 +36,42 @@ const mockFiles: FileMetadata[] = [
 
 export const fileHandlers = [
   // Upload file
-  http.post('http://localhost:5188/api/v1/files/upload', async () => {
+  http.post('https://localhost:7117/api/v1/files/upload', async () => {
     const uploadResponse: ApiResponse<FileUploadResponse> = {
-        isSuccess: true,
-        value: {
-            fileId: 'new-file-id',
-            fileName: 'uploaded-file.pdf',
-            fileUrl: '/api/v1/files/new-file-id/download',
-            fileSize: 2048000,
-        },
-        isFailure: false,
-        error: null
+      isSuccess: true,
+      value: {
+        fileId: 'new-file-id',
+        fileName: 'uploaded-file.pdf',
+        fileUrl: '/api/v1/files/new-file-id/download',
+        fileSize: 2048000,
+      },
+      isFailure: false,
+      error: null
     };
     return HttpResponse.json(uploadResponse);
   }),
 
   // Get files list
-  http.get('http://localhost:5188/api/v1/files', () => {
+  http.get('https://localhost:7117/api/v1/files', () => {
     const response: ApiResponse<PaginatedResponse<FileMetadata>> = {
-        isSuccess: true,
-        value: {
-            items: mockFiles,
-            totalCount: mockFiles.length,
-            pageNumber: 1,
-            pageSize: 50,
-            totalPages: 1,
-            hasNextPage: false,
-            hasPreviousPage: false
-        },
-        isFailure: false,
-        error: null
+      isSuccess: true,
+      value: {
+        items: mockFiles,
+        totalCount: mockFiles.length,
+        pageNumber: 1,
+        pageSize: 50,
+        totalPages: 1,
+        hasNextPage: false,
+        hasPreviousPage: false
+      },
+      isFailure: false,
+      error: null
     };
     return HttpResponse.json(response);
   }),
 
   // Get file metadata
-  http.get('http://localhost:5188/api/v1/files/:fileId', ({ params }) => {
+  http.get('https://localhost:7117/api/v1/files/:fileId', ({ params }) => {
     const file = mockFiles.find((f) => f.id === params.fileId);
     if (!file) {
       return HttpResponse.json(
@@ -80,21 +80,21 @@ export const fileHandlers = [
       );
     }
     const response: ApiResponse<FileMetadata> = {
-        isSuccess: true,
-        value: file,
-        isFailure: false,
-        error: null
+      isSuccess: true,
+      value: file,
+      isFailure: false,
+      error: null
     };
     return HttpResponse.json(response);
   }),
 
   // Delete file
-  http.delete('http://localhost:5188/api/v1/files/:fileId', () => {
+  http.delete('https://localhost:7117/api/v1/files/:fileId', () => {
     const response: ApiResponse<void> = {
-        isSuccess: true,
-        value: null,
-        isFailure: false,
-        error: null
+      isSuccess: true,
+      value: null,
+      isFailure: false,
+      error: null
     };
     return HttpResponse.json(response);
   }),

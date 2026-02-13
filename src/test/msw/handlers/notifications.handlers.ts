@@ -31,7 +31,7 @@ const mockNotifications: Notification[] = [
 
 export const notificationHandlers = [
   // Get notifications list
-  http.get('http://localhost:5188/api/v1/notifications', () => {
+  http.get('https://localhost:7117/api/v1/notifications', () => {
     const response: ApiResponse<PaginatedResponse<Notification>> = {
       isSuccess: true,
       value: {
@@ -50,7 +50,7 @@ export const notificationHandlers = [
   }),
 
   // Mark notification as read
-  http.put('http://localhost:5188/api/v1/notifications/:id/read', () => {
+  http.put('https://localhost:7117/api/v1/notifications/:id/read', () => {
     const response: ApiResponse<void> = {
       isSuccess: true,
       value: null,
@@ -61,7 +61,7 @@ export const notificationHandlers = [
   }),
 
   // Mark all as read
-  http.put('http://localhost:5188/api/v1/notifications/mark-all-read', () => {
+  http.put('https://localhost:7117/api/v1/notifications/mark-all-read', () => {
     const response: ApiResponse<void> = {
       isSuccess: true,
       value: null,
@@ -72,7 +72,7 @@ export const notificationHandlers = [
   }),
 
   // Delete notification
-  http.delete('http://localhost:5188/api/v1/notifications/:id', () => {
+  http.delete('https://localhost:7117/api/v1/notifications/:id', () => {
     const response: ApiResponse<void> = {
       isSuccess: true,
       value: null,
@@ -83,7 +83,7 @@ export const notificationHandlers = [
   }),
 
   // Clear all notifications
-  http.delete('http://localhost:5188/api/v1/notifications', () => {
+  http.delete('https://localhost:7117/api/v1/notifications', () => {
     const response: ApiResponse<void> = {
       isSuccess: true,
       value: null,
@@ -94,7 +94,7 @@ export const notificationHandlers = [
   }),
 
   // Get unread count
-  http.get('http://localhost:5188/api/v1/notifications/unread/count', () => {
+  http.get('https://localhost:7117/api/v1/notifications/unread/count', () => {
     const unreadCount = mockNotifications.filter((n) => !n.isRead).length;
     const response: ApiResponse<{ count: number }> = {
       isSuccess: true,

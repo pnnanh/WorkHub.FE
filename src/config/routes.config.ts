@@ -11,52 +11,55 @@ export const ROUTES = {
   FORGOT_PASSWORD: '/forgot-password',
   RESET_PASSWORD: '/reset-password',
   VERIFY_EMAIL: '/verify-email',
-  
+
   // Dashboard
   DASHBOARD: '/dashboard',
-  
+
   // User routes
   PROFILE: '/profile',
   USERS: '/users',
   USER_DETAIL: '/users/:id',
-  
+
   // Organization routes
   ORGANIZATIONS: '/organizations',
   ORGANIZATION_DETAIL: '/organizations/:id',
   ORGANIZATION_SETTINGS: '/organizations/:id/settings',
-  
+
   // Team routes
   TEAMS: '/teams',
   TEAM_DETAIL: '/teams/:id',
-  
+
   // Task routes
   TASKS: '/tasks',
   TASK_DETAIL: '/tasks/:id',
   MY_TASKS: '/tasks/my-tasks',
-  
+
   // Calendar routes
   CALENDAR: '/calendar',
-  
+
   // Meeting routes
   MEETINGS: '/meetings',
   MEETING_DETAIL: '/meetings/:id',
-  
+
   // Chat routes
   CHAT: '/chat',
   CHAT_ROOM: '/chat/:roomId',
-  
+
   // Notifications
   NOTIFICATIONS: '/notifications',
-  
+
   // Files
   FILES: '/files',
-  
+
   // Audit Log
   AUDIT_LOG: '/audit-log',
-  
+
   // Settings
   SETTINGS: '/settings',
-  
+
+  // System
+  SYSTEM_HEALTH: '/system/health',
+
   // Error pages
   NOT_FOUND: '/404',
   UNAUTHORIZED: '/401',

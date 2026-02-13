@@ -57,6 +57,7 @@ const FilesPage = lazy(() => import('../modules/files-storage/pages/FilesPage').
 const AuditLogPage = lazy(() => import('../modules/auditlog/pages/AuditLogPage').then((m) => ({ default: m.AuditLogPage })));
 const SettingsPage = lazy(() => import('../modules/settings/pages/SettingsPage'));
 const DashboardPage = lazy(() => import('../modules/dashboard/pages').then((m) => ({ default: m.DashboardPage })));
+const SystemHealthPage = lazy(() => import('../modules/admin/pages/SystemHealthPage'));
 
 const PageLoader: React.FC = () => (
   <div className="flex items-center justify-center h-screen">
@@ -105,6 +106,9 @@ const AppRouter: React.FC = () => (
 
               {/* Audit Log */}
               <Route path={ROUTES.AUDIT_LOG} element={<LazyComponent Component={AuditLogPage} />} />
+
+              {/* System Health */}
+              <Route path={ROUTES.SYSTEM_HEALTH} element={<LazyComponent Component={SystemHealthPage} />} />
             </Route>
 
             {/* Organization Detail (accessible to members) */}

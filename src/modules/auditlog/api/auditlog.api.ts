@@ -13,9 +13,12 @@ export const getAuditLogs = async (
   params?: GetAuditLogsParams
 ): Promise<ApiResponse<PaginatedResponse<AuditLog>>> => {
   return request<PaginatedResponse<AuditLog>>({
-    url: API_ENDPOINTS.auditLog.log,
+    url: API_ENDPOINTS.auditLog.search,
     method: 'GET',
-    params: params as Record<string, unknown>,
+    params: {
+      ...params,
+      query: params?.search || '',
+    } as Record<string, unknown>,
   });
 };
 

@@ -15,13 +15,9 @@ import type {
   User,
 } from '../../../core/types/auth.types';
 import type { ApiResponse } from '../../../core/types/api.types';
-import { registerSchema, forgotPasswordSchema, resetPasswordSchema, verifyEmailSchema, changePasswordSchema } from '../validators';
+import { registerSchema, loginSchema, forgotPasswordSchema, resetPasswordSchema, verifyEmailSchema, changePasswordSchema } from '../validators';
 
-export type LoginFormValues = {
-  email: string;
-  password: string;
-  rememberMe: boolean;
-};
+export type LoginFormValues = z.infer<typeof loginSchema>;
 export type RegisterFormValues = z.infer<typeof registerSchema>;
 export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;

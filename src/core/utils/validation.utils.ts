@@ -36,11 +36,13 @@ export const optionalString = (max = 255) => z.string().max(max).optional();
 
 /**
  * Phone schema (simple international pattern)
+ * Accepts empty string (treated as "not provided") or a valid phone number.
  */
 export const phoneField = () =>
   z
     .string()
-    .regex(/^[+]?\d[\d\s-]{6,20}$/i, 'Invalid phone number')
+    .regex(/^$|^[+]?\d[\d\s-]{6,20}$/i, 'Invalid phone number')
+    .transform((val) => (val === '' ? undefined : val))
     .optional();
 
 /**

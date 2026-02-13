@@ -47,6 +47,7 @@
     "files": "Files",
     "notifications": "Notifications",
     "auditLog": "Audit Log",
+    "systemHealth": "System Health",
     "settings": "Settings"
   },
   "validation": {

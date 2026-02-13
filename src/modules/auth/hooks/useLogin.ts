@@ -15,8 +15,30 @@ export const useLogin = () => {
 
   return useApiMutation<LoginResponse, Error, LoginFormValues>({
     mutationFn: async (values) => {
-      const response = await login(values);
+      console.log('%c→ Login Request Starting', 'color: #8b5cf6; font-weight: bold', values);
+      
+      // Extract only the fields expected by the backend API
+      const { email, password } = values;
+      const loginPayload = { email, password };
+      
+      console.log('%c→ Calling login API', 'color: #8b5cf6; font-weight: bold', loginPayload);
+      
+      const response = await login(loginPayload);
+      
+      console.log('%c← Login API Response (Full)', 'color: #8b5cf6; font-weight: bold', {
+        response,
+        isSuccess: response?.isSuccess,
+        hasValue: !!response?.value,
+        value: response?.value,
+        error: response?.error,
+      });
+      
       if (!response.isSuccess || !response.value) {
+        console.error('%c✖ Login Check Failed', 'color: #ef4444; font-weight: bold', {
+          isSuccess: response?.isSuccess,
+          hasValue: !!response?.value,
+          errorMessage: response?.error?.message,
+        });
         throw new Error(response.error?.message || 'Login failed');
       }
       return response.value;

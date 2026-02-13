@@ -19,6 +19,7 @@ const navItems = [
   { labelKey: 'navigation.notifications', to: ROUTES.NOTIFICATIONS },
   { labelKey: 'navigation.files', to: ROUTES.FILES },
   { labelKey: 'navigation.auditLog', to: ROUTES.AUDIT_LOG },
+  { labelKey: 'navigation.systemHealth', to: ROUTES.SYSTEM_HEALTH },
   { labelKey: 'navigation.settings', to: ROUTES.SETTINGS },
 ];
 
@@ -36,8 +37,7 @@ const Sidebar: React.FC = () => {
             key={item.to}
             to={item.to}
             className={({ isActive }) =>
-              `block rounded px-3 py-2 text-sm font-medium ${
-                isActive ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-100'
+              `block rounded px-3 py-2 text-sm font-medium ${isActive ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-100'
               }`
             }
           >

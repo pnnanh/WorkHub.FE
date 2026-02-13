@@ -14,7 +14,14 @@ export const useRegister = () => {
 
   return useApiMutation<User, Error, RegisterFormValues>({
     mutationFn: async (values) => {
-      const response = await register(values);
+      // Strip confirmPassword (backend may not need it) and normalise empty phone
+      const { confirmPassword, phoneNumber, ...rest } = values;
+      const payload = {
+        ...rest,
+        confirmPassword,
+        ...(phoneNumber ? { phoneNumber } : {}),
+      };
+      const response = await register(payload);
       if (!response.isSuccess || !response.value) {
         throw new Error(response.error?.message || 'Registration failed');
       }

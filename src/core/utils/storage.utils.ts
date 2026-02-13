@@ -50,6 +50,12 @@ const getStorage = (type: StorageType): Storage => {
  */
 export const setItem = <T>(key: string, value: T, type: StorageType = 'local'): void => {
   try {
+    // Don't save undefined or null values
+    if (value === undefined || value === null) {
+      console.warn(`Attempted to save null/undefined to storage key: ${key}`);
+      return;
+    }
+    
     const storage = getStorage(type);
     const serializedValue = JSON.stringify(value);
     storage.setItem(key, serializedValue);
@@ -65,9 +71,23 @@ export const getItem = <T>(key: string, type: StorageType = 'local'): T | null =
   try {
     const storage = getStorage(type);
     const item = storage.getItem(key);
-    return item ? JSON.parse(item) : null;
+    
+    // Handle empty, null, or "undefined" string
+    if (!item || item === 'null' || item === 'undefined') {
+      return null;
+    }
+    
+    return JSON.parse(item);
   } catch (error) {
     console.error(`Error getting ${type} storage item:`, error);
+    // Clean up corrupted data
+    try {
+      const storage = getStorage(type);
+      storage.removeItem(key);
+      console.warn(`Removed corrupted ${type} storage key: ${key}`);
+    } catch {
+      // Ignore cleanup errors
+    }
     return null;
   }
 };
