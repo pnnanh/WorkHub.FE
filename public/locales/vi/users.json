@@ -2,5 +2,31 @@
   "title": "Người dùng",
   "addUser": "Thêm người dùng",
   "profile": "Hồ sơ",
-  "noUsers": "Không có người dùng"
+  "noUsers": "Không có người dùng",
+  "detail": {
+    "confirmActivate": "Bạn có chắc chắn muốn kích hoạt người dùng này không?",
+    "deactivateReasonPrompt": "Vui lòng nhập lý do vô hiệu hóa:",
+    "loading": "Đang tải chi tiết người dùng...",
+    "errorLoading": "Lỗi khi tải người dùng",
+    "failedToLoad": "Không thể tải chi tiết người dùng.",
+    "userNotFound": "Không tìm thấy người dùng.",
+    "backToUsers": "Quay lại danh sách người dùng",
+    "deactivateUser": "Vô hiệu hóa người dùng",
+    "activateUser": "Kích hoạt người dùng",
+    "contactInformation": "Thông tin liên hệ",
+    "email": "Email",
+    "phone": "Điện thoại",
+    "accountDetails": "Chi tiết tài khoản",
+    "status": "Trạng thái",
+    "memberSince": "Tham gia từ",
+    "teams": "Nhóm",
+    "teamsPlaceholder": "Thông tin thành viên nhóm sẽ được hiển thị tại đây.",
+    "recentActivity": "Hoạt động gần đây",
+    "recentActivityPlaceholder": "Thông tin hoạt động gần đây sẽ được hiển thị tại đây."
+  },
+  "profilePage": {
+    "profileUpdated": "Cập nhật hồ sơ thành công",
+    "noSession": "Không tìm thấy phiên người dùng.",
+    "failedToLoadProfile": "Không thể tải hồ sơ"
+  }
 }

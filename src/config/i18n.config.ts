@@ -29,7 +29,7 @@ i18n
       loadPath: '/locales/{{lng}}/{{ns}}.json',
     },
 
-    ns: ['common', 'auth', 'users', 'organizations', 'teams', 'tasks', 'calendar', 'meetings', 'chat', 'files', 'settings'],
+    ns: ['common', 'auth', 'users', 'organizations', 'teams', 'tasks', 'calendar', 'meetings', 'chat', 'files', 'settings', 'admin'],
     defaultNS: 'common',
 
     detection: {

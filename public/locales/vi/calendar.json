@@ -1,6 +1,114 @@
-{
+﻿{
   "title": "Lịch",
   "events": "Sự kiện",
   "addEvent": "Thêm sự kiện",
-  "noEvents": "Không có sự kiện"
+  "noEvents": "Không có sự kiện",
+  "createEvent": "Tạo sự kiện",
+  "markLeave": "Đánh dấu nghỉ phép",
+  "deleteEvent": "Xóa sự kiện",
+  "backToCalendar": "Quay lại lịch",
+  "noEventsThisMonth": "Không có sự kiện nào trong tháng này",
+  "loading": "Đang tải...",
+  "checking": "Đang kiểm tra...",
+  "allDay": "Cả ngày",
+  "organizer": "Người tổ chức",
+  "time": "Thời gian",
+  "location": "Địa điểm",
+  "guestList": "Danh sách khách",
+  "invited": "Đã mời",
+  "added": "Đã thêm",
+  "yourResponse": "Phản hồi của bạn",
+  "youResponded": "Bạn đã phản hồi",
+  
+  "form": {
+    "title": "Tiêu đề",
+    "description": "Mô tả",
+    "startTime": "Thời gian bắt đầu",
+    "endTime": "Thời gian kết thúc",
+    "eventType": "Loại sự kiện",
+    "location": "Địa điểm",
+    "isAllDay": "Sự kiện cả ngày",
+    "submit": "Tạo sự kiện",
+    "cancel": "Hủy",
+    "leaveType": "Loại nghỉ phép",
+    "startDate": "Ngày bắt đầu",
+    "endDate": "Ngày kết thúc",
+    "duration": "Thời lượng (phút)",
+    "optionalNotes": "Ghi chú (tùy chọn)"
+  },
+  
+  "eventTypes": {
+    "meeting": "Cuộc họp",
+    "personal": "Cá nhân",
+    "leave": "Nghỉ phép",
+    "taskDeadline": "Hạn chót"
+  },
+  
+  "leaveTypes": {
+    "annual": "Nghỉ phép năm",
+    "sick": "Nghỉ ốm",
+    "unpaid": "Nghỉ không lương",
+    "other": "Khác"
+  },
+  
+  "responseStatus": {
+    "pending": "Đang chờ",
+    "accepted": "Đã chấp nhận",
+    "declined": "Đã từ chối",
+    "tentative": "Chưa chắc"
+  },
+  
+  "actions": {
+    "accept": "Chấp nhận",
+    "maybe": "Có thể",
+    "decline": "Từ chối",
+    "addAttendee": "Thêm người tham dự",
+    "remove": "Xóa",
+    "markLeave": "Đánh dấu nghỉ phép"
+  },
+  
+  "conflict": {
+    "title": "Kiểm tra xung đột",
+    "start": "Bắt đầu",
+    "end": "Kết thúc",
+    "detected": "Phát hiện xung đột",
+    "noConflicts": "Không có xung đột"
+  },
+  
+  "availability": {
+    "title": "Lịch trống",
+    "selectUser": "Chọn người dùng",
+    "date": "Ngày",
+    "noAvailability": "Không tìm thấy lịch trống"
+  },
+  
+  "suggested": {
+    "title": "Thời gian gợi ý",
+    "startDate": "Ngày bắt đầu",
+    "endDate": "Ngày kết thúc",
+    "noSuggestions": "Không có thời gian gợi ý",
+    "findTimes": "Tìm thời gian"
+  },
+  
+  "attendees": {
+    "title": "Quản lý người tham dự",
+    "selectUser": "Chọn người dùng",
+    "noAttendees": "Chưa có người tham dự."
+  },
+  
+  "confirmations": {
+    "deleteEvent": "Bạn có chắc chắn muốn xóa sự kiện này?"
+  },
+  
+  "errors": {
+    "loadEvents": "Không thể tải sự kiện lịch",
+    "loadDetails": "Không thể tải chi tiết sự kiện",
+    "eventNotFound": "Không tìm thấy sự kiện",
+    "createEvent": "Không thể tạo sự kiện",
+    "deleteEvent": "Không thể xóa sự kiện",
+    "respondEvent": "Không thể phản hồi sự kiện",
+    "addAttendee": "Không thể thêm người tham dự",
+    "removeAttendee": "Không thể xóa người tham dự",
+    "markLeave": "Không thể đánh dấu nghỉ phép"
+  }
 }

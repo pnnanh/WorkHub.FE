@@ -2,5 +2,35 @@
   "title": "Teams",
   "addTeam": "Add Team",
   "members": "Members",
-  "noTeams": "No teams"
+  "noTeams": "No teams",
+  "pages": {
+    "list": {
+      "title": "Teams",
+      "create": "Create Team",
+      "selectOrganization": "Select organization",
+      "searchPlaceholder": "Search teams...",
+      "allStatus": "All Status",
+      "statusActive": "Active",
+      "statusArchived": "Archived",
+      "refresh": "Refresh",
+      "empty": "No teams found"
+    },
+    "detail": {
+      "loadFailed": "Failed to load team",
+      "lead": "Lead",
+      "members": "Members",
+      "created": "Created",
+      "statistics": "Team Statistics",
+      "activeTasks": "Active Tasks",
+      "completedTasks": "Completed Tasks",
+      "overdueTasks": "Overdue Tasks",
+      "meetings": "Meetings",
+      "manage": "Manage Team",
+      "selectUserToAdd": "Select user to add",
+      "addMember": "Add Member",
+      "selectNewLead": "Select new team lead",
+      "transferLead": "Transfer Lead",
+      "membersSectionTitle": "Team Members"
+    }
+  }
 }

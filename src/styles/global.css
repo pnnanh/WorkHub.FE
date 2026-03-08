@@ -1,19 +1,12 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import './themes/themes.css';
+@import "tailwindcss";
 
 :root {
-  --bg: #f8fafc;
-  --text: #0f172a;
-  --muted: #475569;
-  --accent: #2563eb;
-  --border: #e2e8f0;
-
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color: var(--text);
-  background-color: var(--bg);
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
   color-scheme: light;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -25,44 +18,36 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--background);
+  color: var(--foreground);
 }
 
 a {
-  color: var(--accent);
+  color: var(--primary);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
 }
 
 html.high-contrast {
-  --bg: #000000;
-  --text: #ffffff;
-  --muted: #e2e8f0;
-  --accent: #ffcc00;
-  --border: #ffffff;
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --primary: oklch(1 0.5 60);
   color-scheme: light;
 }
 
-html.dark {
-  --bg: #0b1120;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --accent: #60a5fa;
-  --border: #1e293b;
+html.dark body {
+  background: var(--background);
+  color: var(--foreground);
   color-scheme: dark;
 }
 
-html.dark body {
-  background: var(--bg);
-  color: var(--text);
-}
-
 html.high-contrast body {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--background);
+  color: var(--foreground);
 }
 
 html.high-contrast a {
-  color: var(--accent);
+  color: var(--primary);
   text-decoration: underline;
 }
 

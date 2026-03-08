@@ -65,9 +65,9 @@ export const NotificationItem = ({
 
   const getPriorityClasses = (priority: NotificationPriority) => {
     switch (priority) {
-      case 3: return 'border-red-500 bg-red-50/30'; // Urgent
-      case 2: return 'border-amber-500 bg-amber-50/30'; // High
-      case 1: return 'border-indigo-500 bg-indigo-50/30'; // Normal
+      case 3: return 'border-red-500 bg-red-50'; // Urgent
+      case 2: return 'border-amber-500 bg-amber-50'; // High
+      case 1: return 'border-indigo-500 bg-indigo-50'; // Normal
       case 0: return 'border-slate-200 bg-white'; // Low
       default: return 'border-slate-200 bg-white';
     }
@@ -94,7 +94,7 @@ export const NotificationItem = ({
       onClick={() => onClick?.(notification)}
     >
       <div className="flex items-start gap-4">
-        <div className="flex-shrink-0 mt-1">
+        <div className="shrink-0 mt-1">
           {getIcon(notification.type)}
         </div>
 
@@ -112,7 +112,7 @@ export const NotificationItem = ({
               </p>
             </div>
             {!notification.isRead && (
-              <span className="w-2.5 h-2.5 bg-indigo-600 rounded-full flex-shrink-0 mt-1 shadow-sm shadow-indigo-200 animate-pulse" />
+              <span className="w-2.5 h-2.5 bg-indigo-600 rounded-full shrink-0 mt-1 shadow-sm shadow-indigo-200 animate-pulse" />
             )}
           </div>
 

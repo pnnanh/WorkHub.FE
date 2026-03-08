@@ -1,6 +1,75 @@
-{
+﻿{
   "title": "Trò chuyện",
   "newChat": "Trò chuyện mới",
   "messages": "Tin nhắn",
-  "noMessages": "Không có tin nhắn"
+  "noMessages": "Không có tin nhắn",
+  "chat": "Trò chuyện",
+  "members": "thành viên",
+  "member": "thành viên",
+  "typing": "đang gõ",
+  "isTyping": "đang gõ...",
+  "areTyping": "đang gõ...",
+  "loading": "Đang tải trò chuyện...",
+  "selectConversation": "Chọn cuộc trò chuyện",
+  "selectConversationHint": "Chọn một cuộc trò chuyện từ danh sách để bắt đầu nhắn tin",
+  "roomInfo": "Thông tin phòng",
+  "roomMembers": "Thành viên phòng",
+  "unknownUser": "Người dùng không xác định",
+  "total": "tổng số",
+  "edited": "đã chỉnh sửa",
+  "channels": "Kênh",
+  "noConversations": "Chưa có cuộc trò chuyện nào",
+  "noChannels": "Không có kênh nào",
+  "unnamedRoom": "Phòng chưa đặt tên",
+  "unnamedChannel": "Kênh chưa đặt tên",
+  "directMessage": "Tin nhắn trực tiếp",
+  "justNow": "Vừa xong",
+  "minutesAgo": "{{count}} phút trước",
+  
+  "input": {
+    "placeholder": "Nhập tin nhắn... (Shift+Enter để xuống dòng)",
+    "send": "Gửi"
+  },
+  
+  "actions": {
+    "addMember": "Thêm thành viên",
+    "removeMember": "Xóa thành viên",
+    "leave": "Rời khỏi",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "cancel": "Hủy",
+    "makeOwner": "Đặt làm chủ"
+  },
+  
+  "addMemberModal": {
+    "title": "Thêm thành viên vào trò chuyện",
+    "selectUser": "Chọn người dùng",
+    "selectPlaceholder": "Chọn một người dùng...",
+    "noAvailableUsers": "Không có người dùng khả dụng để thêm.",
+    "submit": "Thêm thành viên"
+  },
+  
+  "editMessage": {
+    "title": "Chỉnh sửa tin nhắn",
+    "label": "Tin nhắn",
+    "save": "Lưu",
+    "deleted": "Tin nhắn này đã bị xóa."
+  },
+  
+  "confirmations": {
+    "removeMember": "Bạn có chắc chắn muốn xóa thành viên này?",
+    "leaveRoom": "Bạn có chắc chắn muốn rời khỏi cuộc trò chuyện này?"
+  },
+  
+  "room": {
+    "direct": "Tin nhắn trực tiếp",
+    "group": "Nhóm trò chuyện",
+    "channel": "Kênh"
+  },
+  
+  "roles": {
+    "creator": "Người tạo",
+    "admin": "Quản trị viên",
+    "member": "Thành viên"
+  }
 }

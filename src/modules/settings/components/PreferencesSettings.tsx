@@ -6,18 +6,25 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../../core/hooks/useAuth';
 import { useUpdatePreferences, useUserPreferences } from '../../users/hooks';
+import { useAccessibilityPreferences } from '@/core/accessibility/AccessibilityProvider';
 
 const PreferencesSettings: React.FC = () => {
   const { user } = useAuth();
   const { data: preferences, isLoading, error } = useUserPreferences(user?.id);
   const updatePreferences = useUpdatePreferences();
+  const { 
+    highContrast, 
+    reducedMotion, 
+    toggleHighContrast, 
+    toggleReducedMotion,
+    setHighContrastEnabled,
+    setReducedMotionEnabled
+  } = useAccessibilityPreferences();
 
   const [language, setLanguage] = useState('en');
   const [timezone, setTimezone] = useState('UTC');
   const [theme, setTheme] = useState<'light' | 'dark' | 'auto'>('light');
   const [dateFormat, setDateFormat] = useState('MM/DD/YYYY');
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const [highContrast, setHighContrast] = useState(false);
   const [screenReaderOptimizations, setScreenReaderOptimizations] = useState(false);
 
   useEffect(() => {
@@ -26,11 +33,17 @@ const PreferencesSettings: React.FC = () => {
       setTimezone(preferences.timezone || 'UTC');
       setTheme(preferences.theme || 'light');
       setDateFormat(preferences.dateFormat || 'MM/DD/YYYY');
-      setReduceMotion(Boolean(preferences.reduceMotion));
-      setHighContrast(Boolean(preferences.highContrast));
       setScreenReaderOptimizations(Boolean(preferences.screenReaderOptimizations));
+      
+      // Sync accessibility preferences from server
+      if (preferences.highContrast !== undefined) {
+        setHighContrastEnabled(Boolean(preferences.highContrast));
+      }
+      if (preferences.reduceMotion !== undefined) {
+        setReducedMotionEnabled(Boolean(preferences.reduceMotion));
+      }
     }
-  }, [preferences]);
+  }, [preferences, setHighContrastEnabled, setReducedMotionEnabled]);
 
   const handleSave = async () => {
     await updatePreferences.mutateAsync({
@@ -38,8 +51,8 @@ const PreferencesSettings: React.FC = () => {
       timezone,
       theme,
       dateFormat,
-      reduceMotion,
-      highContrast,
+      reduceMotion: reducedMotion,
+      highContrast: highContrast,
       screenReaderOptimizations,
     });
   };
@@ -124,37 +137,118 @@ const PreferencesSettings: React.FC = () => {
       <hr className="border-gray-200" />
 
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">
+        <h2 className="text-xl font-semibold text-gray-900 mb-2">
           Accessibility
         </h2>
-        <div className="space-y-3">
-          <label className="flex items-center">
-            <input
-              type="checkbox"
-              className="mr-3 text-blue-600 focus:ring-blue-500 rounded"
-              checked={reduceMotion}
-              onChange={(e) => setReduceMotion(e.target.checked)}
-            />
-            <span className="text-gray-700">Reduce motion effects</span>
-          </label>
-          <label className="flex items-center">
-            <input
-              type="checkbox"
-              className="mr-3 text-blue-600 focus:ring-blue-500 rounded"
-              checked={highContrast}
-              onChange={(e) => setHighContrast(e.target.checked)}
-            />
-            <span className="text-gray-700">High contrast mode</span>
-          </label>
-          <label className="flex items-center">
-            <input
-              type="checkbox"
-              className="mr-3 text-blue-600 focus:ring-blue-500 rounded"
-              checked={screenReaderOptimizations}
-              onChange={(e) => setScreenReaderOptimizations(e.target.checked)}
-            />
-            <span className="text-gray-700">Screen reader optimizations</span>
-          </label>
+        <p className="text-sm text-gray-500 mb-6">
+          Customize your experience to make the app more accessible and comfortable to use
+        </p>
+        
+        <div className="space-y-6 max-w-2xl">
+          {/* High Contrast */}
+          <div className="flex items-start justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors">
+            <div className="flex items-start gap-3 flex-1">
+              <div className="text-2xl mt-1">
+                {highContrast ? '🌓' : '☀️'}
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-base font-semibold text-gray-900">
+                    High Contrast Mode
+                  </h3>
+                  <span className="text-xs px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full font-medium">
+                    Alt+Shift+H
+                  </span>
+                </div>
+                <p className="text-sm text-gray-600 mt-1">
+                  Increase color contrast for better visibility and reduced eye strain. 
+                  Helpful for users with visual impairments or in bright environments.
+                </p>
+              </div>
+            </div>
+            <div className="ml-4">
+              <label className="relative inline-flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="sr-only peer"
+                  checked={highContrast}
+                  onChange={toggleHighContrast}
+                />
+                <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              </label>
+            </div>
+          </div>
+
+          {/* Reduced Motion */}
+          <div className="flex items-start justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors">
+            <div className="flex items-start gap-3 flex-1">
+              <div className="text-2xl mt-1">
+                {reducedMotion ? '⏸️' : '▶️'}
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-base font-semibold text-gray-900">
+                    Reduce Motion
+                  </h3>
+                  <span className="text-xs px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full font-medium">
+                    Alt+Shift+R
+                  </span>
+                </div>
+                <p className="text-sm text-gray-600 mt-1">
+                  Minimize animations and transitions throughout the app. 
+                  Reduces visual distractions and helps prevent motion sickness or vestibular disorders.
+                </p>
+              </div>
+            </div>
+            <div className="ml-4">
+              <label className="relative inline-flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="sr-only peer"
+                  checked={reducedMotion}
+                  onChange={toggleReducedMotion}
+                />
+                <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              </label>
+            </div>
+          </div>
+
+          {/* Screen Reader Optimizations */}
+          <div className="flex items-start justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors">
+            <div className="flex items-start gap-3 flex-1">
+              <div className="text-2xl mt-1">
+                🔊
+              </div>
+              <div className="flex-1">
+                <h3 className="text-base font-semibold text-gray-900">
+                  Screen Reader Optimizations
+                </h3>
+                <p className="text-sm text-gray-600 mt-1">
+                  Enhanced support for screen readers with additional ARIA labels and announcements. 
+                  Improves navigation and context for visually impaired users.
+                </p>
+              </div>
+            </div>
+            <div className="ml-4">
+              <label className="relative inline-flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="sr-only peer"
+                  checked={screenReaderOptimizations}
+                  onChange={(e) => setScreenReaderOptimizations(e.target.checked)}
+                />
+                <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              </label>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-2 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+            <span className="text-blue-600">ℹ️</span>
+            <p className="text-sm text-blue-800">
+              <strong>Quick Access:</strong> Use keyboard shortcuts to toggle accessibility features anywhere in the app. 
+              Changes are applied immediately and synced across all your devices.
+            </p>
+          </div>
         </div>
       </div>
 

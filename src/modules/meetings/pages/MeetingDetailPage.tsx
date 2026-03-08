@@ -1,4 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Badge } from '@/shared/components/ui/Badge';
 import { Button } from '@/shared/components/ui/Button';
 import { Modal } from '@/shared/components/ui/Modal';
@@ -23,6 +24,7 @@ import { useUsers } from '../../users/hooks';
 import React from 'react';
 
 export const MeetingDetailPage = () => {
+  const { t } = useTranslation('meetings');
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -55,7 +57,7 @@ export const MeetingDetailPage = () => {
   };
 
   const handleEndMeeting = async () => {
-    if (!confirm('Are you sure you want to end this meeting?')) return;
+    if (!confirm(t('detail.confirmEnd'))) return;
     try {
       await endMeeting.mutateAsync(id!);
     } catch (err) {
@@ -64,7 +66,7 @@ export const MeetingDetailPage = () => {
   };
 
   const handleCancelMeeting = async () => {
-    if (!confirm('Are you sure you want to cancel this meeting?')) return;
+    if (!confirm(t('detail.confirmCancel'))) return;
     try {
       await cancelMeeting.mutateAsync(id!);
     } catch (err) {
@@ -139,8 +141,8 @@ export const MeetingDetailPage = () => {
   };
 
   if (isLoading) return <Loading />;
-  if (error) return <ErrorMessage message="Failed to load meeting details" />;
-  if (!data?.value) return <ErrorMessage message="Meeting not found" />;
+  if (error) return <ErrorMessage message={t('detail.failedToLoad')} />;
+  if (!data?.value) return <ErrorMessage message={t('detail.notFound')} />;
 
   const meeting = data.value;
   const isOrganizer = user?.id === meeting.organizerId;
@@ -155,10 +157,10 @@ export const MeetingDetailPage = () => {
   };
 
   const statusLabels: Record<MeetingStatus, string> = {
-    [MeetingStatus.Scheduled]: 'Scheduled',
-    [MeetingStatus.InProgress]: 'In Progress',
-    [MeetingStatus.Completed]: 'Completed',
-    [MeetingStatus.Cancelled]: 'Cancelled',
+    [MeetingStatus.Scheduled]: t('status.scheduled'),
+    [MeetingStatus.InProgress]: t('status.inProgress'),
+    [MeetingStatus.Completed]: t('status.completed'),
+    [MeetingStatus.Cancelled]: t('status.cancelled'),
   };
 
   const responseStatusColors: Record<AttendeeResponseStatus, string> = {
@@ -169,10 +171,10 @@ export const MeetingDetailPage = () => {
   };
 
   const responseStatusLabels: Record<AttendeeResponseStatus, string> = {
-    [AttendeeResponseStatus.Pending]: 'Pending',
-    [AttendeeResponseStatus.Accepted]: 'Accepted',
-    [AttendeeResponseStatus.Declined]: 'Declined',
-    [AttendeeResponseStatus.Tentative]: 'Tentative',
+    [AttendeeResponseStatus.Pending]: t('detail.response.pending'),
+    [AttendeeResponseStatus.Accepted]: t('detail.response.accepted'),
+    [AttendeeResponseStatus.Declined]: t('detail.response.declined'),
+    [AttendeeResponseStatus.Tentative]: t('detail.response.tentative'),
   };
 
   const formatDateTime = (dateStr: string) => {
@@ -187,34 +189,34 @@ export const MeetingDetailPage = () => {
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <Button variant="secondary" onClick={() => navigate('/meetings')}>
-          ← Back to Meetings
+          ← {t('detail.backToMeetings')}
         </Button>
         <div className="flex gap-2">
           {/* Organizer Controls */}
           {isOrganizer && meeting.status === MeetingStatus.Scheduled && (
             <>
               <Button onClick={handleStartMeeting} isLoading={startMeeting.isPending}>
-                Start Meeting
+                {t('detail.startMeeting')}
               </Button>
               <Button
                 variant="secondary"
                 onClick={() => setShowRescheduleModal(true)}
                 isLoading={rescheduleMeeting.isPending}
               >
-                Reschedule
+                {t('detail.reschedule')}
               </Button>
               <Button
                 variant="destructive"
                 onClick={handleCancelMeeting}
                 isLoading={cancelMeeting.isPending}
               >
-                Cancel Meeting
+                {t('detail.cancelMeeting')}
               </Button>
             </>
           )}
           {isOrganizer && meeting.status === MeetingStatus.InProgress && (
             <Button onClick={handleEndMeeting} isLoading={endMeeting.isPending}>
-              End Meeting
+              {t('detail.endMeeting')}
             </Button>
           )}
 
@@ -228,7 +230,7 @@ export const MeetingDetailPage = () => {
                   onClick={() => handleRespond(AttendeeResponseStatus.Accepted)}
                   isLoading={respondToMeeting.isPending}
                 >
-                  Accept
+                  {t('detail.accept')}
                 </Button>
               )}
               {attendeeRecord.responseStatus !== AttendeeResponseStatus.Declined && (
@@ -238,7 +240,7 @@ export const MeetingDetailPage = () => {
                   onClick={() => handleRespond(AttendeeResponseStatus.Declined)}
                   isLoading={respondToMeeting.isPending}
                 >
-                  Decline
+                  {t('detail.decline')}
                 </Button>
               )}
               {attendeeRecord.responseStatus !== AttendeeResponseStatus.Tentative && (
@@ -248,7 +250,7 @@ export const MeetingDetailPage = () => {
                   onClick={() => handleRespond(AttendeeResponseStatus.Tentative)}
                   isLoading={respondToMeeting.isPending}
                 >
-                  Tentative
+                  {t('detail.tentative')}
                 </Button>
               )}
             </div>
@@ -270,32 +272,32 @@ export const MeetingDetailPage = () => {
 
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div>
-            <span className="font-semibold">Start:</span> {formatDateTime(meeting.startTime)}
+            <span className="font-semibold">{t('detail.start')}:</span> {formatDateTime(meeting.startTime)}
           </div>
           <div>
-            <span className="font-semibold">End:</span> {formatDateTime(meeting.endTime)}
+            <span className="font-semibold">{t('detail.end')}:</span> {formatDateTime(meeting.endTime)}
           </div>
           {meeting.location && (
             <div>
-              <span className="font-semibold">Location:</span> {meeting.location}
+              <span className="font-semibold">{t('detail.location')}:</span> {meeting.location}
             </div>
           )}
           {meeting.meetingUrl && (
             <div>
-              <span className="font-semibold">Meeting URL:</span>{' '}
+              <span className="font-semibold">{t('detail.meetingUrl')}:</span>{' '}
               <a
                 href={meeting.meetingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 hover:underline"
               >
-                Join Online
+                {t('detail.joinOnline')}
               </a>
             </div>
           )}
           {meeting.organizerName && (
             <div>
-              <span className="font-semibold">Organizer:</span> {meeting.organizerName}
+              <span className="font-semibold">{t('detail.organizer')}:</span> {meeting.organizerName}
             </div>
           )}
         </div>
@@ -303,7 +305,7 @@ export const MeetingDetailPage = () => {
 
       {meeting.attendees && meeting.attendees.length > 0 && (
         <div className="bg-white p-6 rounded-lg shadow">
-          <h2 className="text-lg font-semibold mb-4">Attendees ({meeting.attendees.length})</h2>
+          <h2 className="text-lg font-semibold mb-4">{t('detail.attendeesCount', { count: meeting.attendees.length })}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {meeting.attendees.map((attendee: MeetingAttendee) => (
               <div
@@ -314,7 +316,7 @@ export const MeetingDetailPage = () => {
                   <div className="font-medium">
                     {attendee.userName || attendee.userId}
                     {attendee.isRequired && (
-                      <span className="ml-2 text-xs text-red-600">*Required</span>
+                      <span className="ml-2 text-xs text-red-600">{t('detail.required')}</span>
                     )}
                   </div>
                 </div>
@@ -328,7 +330,7 @@ export const MeetingDetailPage = () => {
                     onClick={() => handleRemoveAttendee(attendee.userId)}
                     isLoading={removeAttendee.isPending}
                   >
-                    Remove
+                    {t('detail.remove')}
                   </Button>
                 )}
               </div>
@@ -339,10 +341,10 @@ export const MeetingDetailPage = () => {
 
       {isOrganizer && meeting.status === MeetingStatus.Scheduled && (
         <div className="bg-white p-6 rounded-lg shadow space-y-4">
-          <h2 className="text-lg font-semibold">Manage Attendees</h2>
+          <h2 className="text-lg font-semibold">{t('detail.manageAttendees')}</h2>
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <Select value={selectedUserId} onChange={(e) => setSelectedUserId(e.target.value)}>
-              <option value="">Select a user</option>
+              <option value="">{t('detail.selectUser')}</option>
               {usersData?.items
                 .filter((userItem) => !attendeeUserIds.has(userItem.id))
                 .map((userItem) => (
@@ -357,14 +359,14 @@ export const MeetingDetailPage = () => {
                 checked={isRequired}
                 onChange={(e) => setIsRequired(e.target.checked)}
               />
-              Required
+              {t('detail.requiredLabel')}
             </label>
             <Button
               onClick={handleAddAttendee}
               disabled={!selectedUserId}
               isLoading={addAttendee.isPending}
             >
-              Add Attendee
+              {t('detail.addAttendee')}
             </Button>
           </div>
         </div>
@@ -372,11 +374,11 @@ export const MeetingDetailPage = () => {
 
       {(meeting.agendaItems?.length > 0 || (isOrganizer && meeting.status === MeetingStatus.Scheduled)) && (
         <div className="bg-white p-6 rounded-lg shadow">
-          <h2 className="text-lg font-semibold mb-4">Agenda</h2>
+          <h2 className="text-lg font-semibold mb-4">{t('agenda.title')}</h2>
           {meeting.agendaItems && meeting.agendaItems.length > 0 ? (
             <AgendaList items={meeting.agendaItems} />
           ) : (
-            <p className="text-gray-500 mb-4">No agenda items yet.</p>
+            <p className="text-gray-500 mb-4">{t('detail.noAgendaItems')}</p>
           )}
 
           {isOrganizer && meeting.status === MeetingStatus.Scheduled && (
@@ -401,7 +403,7 @@ export const MeetingDetailPage = () => {
 
       {meeting.actionItems && meeting.actionItems.length > 0 && (
         <div className="bg-white p-6 rounded-lg shadow">
-          <h2 className="text-lg font-semibold mb-4">Action Items</h2>
+          <h2 className="text-lg font-semibold mb-4">{t('detail.actionItems')}</h2>
           <ActionItemsList items={meeting.actionItems} />
         </div>
       )}
@@ -409,21 +411,21 @@ export const MeetingDetailPage = () => {
       <Modal
         open={showRescheduleModal}
         onClose={() => setShowRescheduleModal(false)}
-        title="Reschedule Meeting"
+        title={t('detail.rescheduleTitle')}
         footer={
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => setShowRescheduleModal(false)}>
-              Cancel
+              {t('actions.cancel')}
             </Button>
             <Button onClick={handleReschedule} isLoading={rescheduleMeeting.isPending}>
-              Save
+              {t('detail.save')}
             </Button>
           </div>
         }
       >
         <div className="space-y-4">
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">Start time</label>
+            <label className="mb-1 block text-sm font-medium text-slate-700">{t('detail.startTime')}</label>
             <Input
               type="datetime-local"
               value={rescheduleStart}
@@ -431,7 +433,7 @@ export const MeetingDetailPage = () => {
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">End time</label>
+            <label className="mb-1 block text-sm font-medium text-slate-700">{t('detail.endTime')}</label>
             <Input
               type="datetime-local"
               value={rescheduleEnd}

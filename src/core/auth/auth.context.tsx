@@ -30,8 +30,22 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const response = await AuthService.login(credentials);
 
     if (response.isSuccess && response.value) {
+      // Convert LoginResponse to User object
+      const user = {
+        id: response.value.userId,
+        email: response.value.email,
+        firstName: response.value.firstName,
+        lastName: response.value.lastName,
+        fullName: `${response.value.firstName} ${response.value.lastName}`,
+        roles: [],
+        isActive: true,
+        isEmailVerified: true,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      
       setState({
-        user: response.value.user,
+        user,
         isAuthenticated: true,
         isLoading: false,
         error: null,

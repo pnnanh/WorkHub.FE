@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { MessageBubble } from './MessageBubble';
 import { MessageInput } from './MessageInput';
 import { Button } from '@/shared/components/ui/Button';
@@ -29,6 +30,7 @@ export const ChatWindow = ({
   onAddMember,
   onLeaveRoom,
 }: ChatWindowProps) => {
+  const { t } = useTranslation('chat');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -44,18 +46,18 @@ export const ChatWindow = ({
       {/* Header */}
       <div className="border-b p-4 bg-white flex justify-between items-center">
         <div>
-          <h2 className="text-lg font-semibold">{room.name || 'Chat'}</h2>
-          <p className="text-sm text-gray-500">{room.members.length} members</p>
+          <h2 className="text-lg font-semibold">{room.name || t('chat')}</h2>
+          <p className="text-sm text-gray-500">{room.members.length} {t('members')}</p>
         </div>
         <div className="flex gap-2">
           {onAddMember && (
             <Button variant="outline" size="sm" onClick={onAddMember}>
-              Add Member
+              {t('actions.addMember')}
             </Button>
           )}
           {onLeaveRoom && (
             <Button variant="ghost" size="sm" onClick={onLeaveRoom} className="text-red-600 hover:bg-red-50">
-              Leave
+              {t('actions.leave')}
             </Button>
           )}
         </div>
@@ -75,7 +77,7 @@ export const ChatWindow = ({
 
         {typingUsers.length > 0 && (
           <div className="text-sm text-gray-500 italic">
-            {typingUsers.join(', ')} {typingUsers.length === 1 ? 'is' : 'are'} typing...
+            {typingUsers.join(', ')} {typingUsers.length === 1 ? t('isTyping') : t('areTyping')}
           </div>
         )}
 

@@ -1,4 +1,5 @@
 import { Button } from '@/shared/components/ui/Button';
+import { useTranslation } from 'react-i18next';
 import { Badge } from '@/shared/components/ui/Badge';
 import type { AuditLog, AuditAction, EntityType } from '../types/auditlog.types';
 
@@ -9,43 +10,45 @@ interface AuditLogDetailProps {
 }
 
 export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) => {
+    const { t } = useTranslation('auditlog');
+
   if (!isOpen) return null;
 
   const getActionLabel = (action: AuditAction): string => {
     const labels: Record<number, string> = {
-      0: 'Created',
-      1: 'Updated',
-      2: 'Deleted',
-      3: 'Viewed',
-      4: 'Archived',
-      5: 'Restored',
-      6: 'Status Changed',
-      7: 'Permission Changed',
-      8: 'Member Added',
-      9: 'Member Removed',
-      10: 'File Uploaded',
-      11: 'File Deleted',
-      12: 'Login',
-      13: 'Logout',
-      14: 'Password Changed',
-      99: 'Other',
+      0: t('actions.created'),
+      1: t('actions.updated'),
+      2: t('actions.deleted'),
+      3: t('actions.viewed'),
+      4: t('actions.archived'),
+      5: t('actions.restored'),
+      6: t('actions.statusChanged'),
+      7: t('actions.permissionChanged'),
+      8: t('actions.memberAdded'),
+      9: t('actions.memberRemoved'),
+      10: t('actions.fileUploaded'),
+      11: t('actions.fileDeleted'),
+      12: t('actions.login'),
+      13: t('actions.logout'),
+      14: t('actions.passwordChanged'),
+      99: t('actions.other'),
     };
-    return labels[action] || 'Unknown';
+    return labels[action] || t('actions.unknown');
   };
 
   const getEntityTypeLabel = (entityType: EntityType): string => {
     const labels: Record<number, string> = {
-      0: 'User',
-      1: 'Organization',
-      2: 'Team',
-      3: 'Task',
-      4: 'Meeting',
-      5: 'Chat Room',
-      6: 'File',
-      7: 'Calendar Event',
-      8: 'Notification',
+      0: t('entityTypes.user'),
+      1: t('entityTypes.organization'),
+      2: t('entityTypes.team'),
+      3: t('entityTypes.task'),
+      4: t('entityTypes.meeting'),
+      5: t('entityTypes.chatRoom'),
+      6: t('entityTypes.file'),
+      7: t('entityTypes.calendarEvent'),
+      8: t('entityTypes.notification'),
     };
-    return labels[entityType] || 'Unknown';
+    return labels[entityType] || t('entityTypes.unknown');
   };
 
   const getActionColor = (action: AuditAction): 'green' | 'blue' | 'red' | 'yellow' | 'gray' => {
@@ -80,7 +83,7 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
       >
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
-          <h2 className="text-xl font-semibold text-gray-900">Audit Log Details</h2>
+          <h2 className="text-xl font-semibold text-gray-900">{t('detail.title')}</h2>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600 text-2xl"
@@ -94,13 +97,13 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
           {/* Action & Entity Type */}
           <div className="flex items-center gap-4">
             <div>
-              <p className="text-sm text-gray-500 mb-1">Action</p>
+              <p className="text-sm text-gray-500 mb-1">{t('detail.action')}</p>
               <Badge color={getActionColor(log.action)} className="text-sm">
                 {getActionLabel(log.action)}
               </Badge>
             </div>
             <div>
-              <p className="text-sm text-gray-500 mb-1">Entity Type</p>
+              <p className="text-sm text-gray-500 mb-1">{t('detail.entityType')}</p>
               <Badge color="gray" className="text-sm">
                 {getEntityTypeLabel(log.entityType)}
               </Badge>
@@ -109,31 +112,31 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
 
           {/* Timestamp */}
           <div>
-            <p className="text-sm text-gray-500 mb-1">Timestamp</p>
+            <p className="text-sm text-gray-500 mb-1">{t('detail.timestamp')}</p>
             <p className="text-base text-gray-900">{formatDateTime(log.timestamp)}</p>
           </div>
 
           {/* User */}
           <div>
-            <p className="text-sm text-gray-500 mb-1">User</p>
+            <p className="text-sm text-gray-500 mb-1">{t('detail.user')}</p>
             <p className="text-base text-gray-900">
-              {log.userName || 'Unknown User'} <span className="text-gray-500 text-sm">({log.userId})</span>
+              {log.userName || t('unknownUser')} <span className="text-gray-500 text-sm">({log.userId})</span>
             </p>
           </div>
 
           {/* Entity */}
           <div>
-            <p className="text-sm text-gray-500 mb-1">Entity</p>
+            <p className="text-sm text-gray-500 mb-1">{t('detail.entity')}</p>
             <p className="text-base text-gray-900">
               {log.entityName || log.entityId}
             </p>
-            <p className="text-sm text-gray-500 mt-1">ID: {log.entityId}</p>
+            <p className="text-sm text-gray-500 mt-1">{t('detail.id', { id: log.entityId })}</p>
           </div>
 
           {/* Details */}
           {log.details && (
             <div>
-              <p className="text-sm text-gray-500 mb-1">Details</p>
+              <p className="text-sm text-gray-500 mb-1">{t('detail.details')}</p>
               <p className="text-base text-gray-900 whitespace-pre-wrap">{log.details}</p>
             </div>
           )}
@@ -143,7 +146,7 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
             <div className="grid grid-cols-2 gap-4">
               {log.oldValue && (
                 <div>
-                  <p className="text-sm text-gray-500 mb-1">Old Value</p>
+                  <p className="text-sm text-gray-500 mb-1">{t('detail.oldValue')}</p>
                   <div className="p-3 bg-red-50 border border-red-200 rounded text-sm text-gray-900 whitespace-pre-wrap">
                     {log.oldValue}
                   </div>
@@ -151,7 +154,7 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
               )}
               {log.newValue && (
                 <div>
-                  <p className="text-sm text-gray-500 mb-1">New Value</p>
+                  <p className="text-sm text-gray-500 mb-1">{t('detail.newValue')}</p>
                   <div className="p-3 bg-green-50 border border-green-200 rounded text-sm text-gray-900 whitespace-pre-wrap">
                     {log.newValue}
                   </div>
@@ -164,13 +167,13 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
           <div className="grid grid-cols-2 gap-4">
             {log.ipAddress && (
               <div>
-                <p className="text-sm text-gray-500 mb-1">IP Address</p>
+                <p className="text-sm text-gray-500 mb-1">{t('detail.ipAddress')}</p>
                 <p className="text-sm text-gray-900">{log.ipAddress}</p>
               </div>
             )}
             {log.userAgent && (
               <div>
-                <p className="text-sm text-gray-500 mb-1">User Agent</p>
+                <p className="text-sm text-gray-500 mb-1">{t('detail.userAgent')}</p>
                 <p className="text-sm text-gray-900 truncate" title={log.userAgent}>
                   {log.userAgent}
                 </p>
@@ -181,7 +184,7 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
           {/* Metadata */}
           {log.metadata && Object.keys(log.metadata).length > 0 && (
             <div>
-              <p className="text-sm text-gray-500 mb-2">Additional Metadata</p>
+              <p className="text-sm text-gray-500 mb-2">{t('detail.metadata')}</p>
               <div className="p-3 bg-gray-50 border border-gray-200 rounded">
                 <pre className="text-xs text-gray-900 overflow-auto">
                   {JSON.stringify(log.metadata, null, 2)}
@@ -193,7 +196,7 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
 
         {/* Footer */}
         <div className="flex justify-end p-6 border-t">
-          <Button onClick={onClose}>Close</Button>
+          <Button onClick={onClose}>{t('detail.close')}</Button>
         </div>
       </div>
     </div>

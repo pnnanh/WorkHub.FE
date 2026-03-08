@@ -6,6 +6,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import AuthLayout from './AuthLayout';
 import { resetPasswordSchema } from '../validators';
 import type { ResetPasswordFormValues } from '../types';
@@ -23,6 +24,7 @@ interface ResetPasswordFormProps {
 }
 
 const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ defaultEmail = '', defaultToken = '', onSuccess }) => {
+  const { t } = useTranslation('auth');
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const { control, handleSubmit, reset } = useForm<ResetPasswordFormValues>({
@@ -41,7 +43,7 @@ const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ defaultEmail = ''
   const onSubmit = handleSubmit((values) => {
     mutate(values, {
       onSuccess: () => {
-        setSuccessMessage('Password updated successfully. You can now sign in.');
+        setSuccessMessage(t('resetPassword.successMessage'));
         reset({ ...values, newPassword: '', confirmPassword: '' });
         onSuccess?.();
       },
@@ -50,13 +52,13 @@ const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ defaultEmail = ''
 
   return (
     <AuthLayout
-      title="Reset password"
-      description="Enter your new password"
+      title={t('resetPassword.layoutTitle')}
+      description={t('resetPassword.layoutDescription')}
       footer={
         <div className="text-sm text-slate-600">
-          <span>Back to </span>
+          <span>{t('resetPassword.backToText')}</span>
           <Link to={ROUTES.LOGIN} className="font-semibold text-slate-900 hover:underline">
-            sign in
+            {t('resetPassword.signIn')}
           </Link>
         </div>
       }
@@ -68,33 +70,33 @@ const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ defaultEmail = ''
         <FormInput<ResetPasswordFormValues>
           name="email"
           control={control}
-          label="Email"
-          inputProps={{ type: 'email', autoComplete: 'email', placeholder: 'you@company.com' }}
+          label={t('resetPassword.email')}
+          inputProps={{ type: 'email', autoComplete: 'email'}}
         />
 
         <FormInput<ResetPasswordFormValues>
           name="token"
           control={control}
-          label="Reset token"
-          inputProps={{ placeholder: 'Paste the token from your email' }}
+          label={t('resetPassword.resetToken')}
+          inputProps={{ placeholder: t('resetPassword.resetTokenPlaceholder') }}
         />
 
         <FormInput<ResetPasswordFormValues>
           name="newPassword"
           control={control}
-          label="New password"
-          inputProps={{ type: 'password', autoComplete: 'new-password', placeholder: '••••••••' }}
+          label={t('resetPassword.newPassword')}
+          inputProps={{ type: 'password', autoComplete: 'new-password'}}
         />
 
         <FormInput<ResetPasswordFormValues>
           name="confirmPassword"
           control={control}
-          label="Confirm password"
-          inputProps={{ type: 'password', autoComplete: 'new-password', placeholder: '••••••••' }}
+          label={t('resetPassword.confirmPasswordLabel')}
+          inputProps={{ type: 'password', autoComplete: 'new-password'}}
         />
 
         <Button type="submit" className="w-full" isLoading={isPending}>
-          Update password
+          {t('resetPassword.submitUpdate')}
         </Button>
       </form>
     </AuthLayout>

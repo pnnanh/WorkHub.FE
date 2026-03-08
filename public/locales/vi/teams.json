@@ -2,5 +2,35 @@
   "title": "Nhóm",
   "addTeam": "Thêm nhóm",
   "members": "Thành viên",
-  "noTeams": "Không có nhóm"
+  "noTeams": "Không có nhóm",
+  "pages": {
+    "list": {
+      "title": "Nhóm",
+      "create": "Tạo nhóm",
+      "selectOrganization": "Chọn tổ chức",
+      "searchPlaceholder": "Tìm kiếm nhóm...",
+      "allStatus": "Tất cả trạng thái",
+      "statusActive": "Hoạt động",
+      "statusArchived": "Đã lưu trữ",
+      "refresh": "Làm mới",
+      "empty": "Không tìm thấy nhóm"
+    },
+    "detail": {
+      "loadFailed": "Không thể tải nhóm",
+      "lead": "Trưởng nhóm",
+      "members": "Thành viên",
+      "created": "Ngày tạo",
+      "statistics": "Thống kê nhóm",
+      "activeTasks": "Công việc đang hoạt động",
+      "completedTasks": "Công việc đã hoàn thành",
+      "overdueTasks": "Công việc quá hạn",
+      "meetings": "Cuộc họp",
+      "manage": "Quản lý nhóm",
+      "selectUserToAdd": "Chọn người dùng để thêm",
+      "addMember": "Thêm thành viên",
+      "selectNewLead": "Chọn trưởng nhóm mới",
+      "transferLead": "Chuyển trưởng nhóm",
+      "membersSectionTitle": "Thành viên nhóm"
+    }
+  }
 }

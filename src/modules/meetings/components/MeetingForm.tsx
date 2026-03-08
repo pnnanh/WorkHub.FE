@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/Button';
 import FormInput from '@/shared/components/forms/FormInput';
 import FormTextarea from '@/shared/components/forms/FormTextarea';
@@ -13,6 +14,7 @@ interface MeetingFormProps {
 }
 
 export const MeetingForm = ({ onSubmit, onCancel, isLoading, defaultValues }: MeetingFormProps) => {
+  const { t } = useTranslation('meetings');
   const { control, handleSubmit } = useForm<CreateMeetingFormData>({
     resolver: zodResolver(createMeetingSchema),
     defaultValues,
@@ -23,28 +25,28 @@ export const MeetingForm = ({ onSubmit, onCancel, isLoading, defaultValues }: Me
       <FormInput<CreateMeetingFormData>
         name="title"
         control={control}
-        label="Title"
+        label={t('form.title')}
         inputProps={{ required: true }}
       />
 
       <FormTextarea<CreateMeetingFormData>
         name="description"
         control={control}
-        label="Description"
+        label={t('form.description')}
       />
 
       <div className="grid grid-cols-2 gap-4">
         <FormInput<CreateMeetingFormData>
           name="startTime"
           control={control}
-          label="Start Time"
+          label={t('form.startTime')}
           inputProps={{ type: 'datetime-local', required: true }}
         />
 
         <FormInput<CreateMeetingFormData>
           name="endTime"
           control={control}
-          label="End Time"
+          label={t('form.endTime')}
           inputProps={{ type: 'datetime-local', required: true }}
         />
       </div>
@@ -52,23 +54,23 @@ export const MeetingForm = ({ onSubmit, onCancel, isLoading, defaultValues }: Me
       <FormInput<CreateMeetingFormData>
         name="location"
         control={control}
-        label="Location"
+        label={t('form.location')}
         inputProps={{ placeholder: 'Conference Room A' }}
       />
 
       <FormInput<CreateMeetingFormData>
         name="meetingUrl"
         control={control}
-        label="Meeting URL"
+        label={t('form.meetingUrl')}
         inputProps={{ type: 'url', placeholder: 'https://zoom.us/j/...' }}
       />
 
       <div className="flex justify-end gap-2 pt-4">
         <Button type="button" variant="secondary" onClick={onCancel}>
-          Cancel
+          {t('actions.cancel')}
         </Button>
         <Button type="submit" isLoading={isLoading}>
-          Create Meeting
+          {t('form.submit')}
         </Button>
       </div>
     </form>

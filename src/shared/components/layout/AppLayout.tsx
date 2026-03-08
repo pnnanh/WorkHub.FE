@@ -15,7 +15,7 @@ const AppLayout: React.FC = () => {
   const { t } = useTranslation('common');
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-background text-foreground">
       <SkipToContent label={t('accessibility.skipToContent')} />
       <Header />
       <div className="flex">

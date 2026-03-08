@@ -12,7 +12,7 @@ const RegisterPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
 
   if (isAuthenticated) {
-    return <Navigate to={ROUTES.DASHBOARD} replace />;
+    return <Navigate to={ROUTES.LOGIN} replace />;
   }
 
   return <RegisterForm />;

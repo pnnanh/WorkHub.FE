@@ -1,0 +1,88 @@
+﻿{
+  "title": "Security & Audit",
+  "subtitle": "Comprehensive trace of all activities across your organization.",
+  "exportReport": "Export Report",
+  "activityFeed": "Activity Feed",
+  "searchPlaceholder": "Search logs...",
+  "foundRecords": "Found {{count}} records",
+  "showingLatest": "Showing latest system activities",
+  "previous": "Previous",
+  "next": "Next",
+  "page": "Page {{number}}",
+  "loading": "Loading audit logs...",
+  "noLogs": "No audit logs found",
+  "unknownUser": "Unknown User",
+  
+  "actions": {
+    "created": "Created",
+    "updated": "Updated",
+    "deleted": "Deleted",
+    "viewed": "Viewed",
+    "archived": "Archived",
+    "restored": "Restored",
+    "statusChanged": "Status Changed",
+    "permissionChanged": "Permission Changed",
+    "memberAdded": "Member Added",
+    "memberRemoved": "Member Removed",
+    "fileUploaded": "File Uploaded",
+    "fileDeleted": "File Deleted",
+    "login": "Login",
+    "logout": "Logout",
+    "passwordChanged": "Password Changed",
+    "other": "Other",
+    "unknown": "Unknown"
+  },
+  
+  "entityTypes": {
+    "user": "User",
+    "organization": "Organization",
+    "team": "Team",
+    "task": "Task",
+    "meeting": "Meeting",
+    "chatRoom": "Chat Room",
+    "file": "File",
+    "calendarEvent": "Calendar Event",
+    "notification": "Notification",
+    "unknown": "Unknown"
+  },
+  
+  "filters": {
+    "title": "Filters",
+    "action": "Action",
+    "allActions": "All Actions",
+    "entityType": "Entity Type",
+    "allTypes": "All Types",
+    "userId": "User ID",
+    "userIdPlaceholder": "Enter user ID...",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "apply": "Apply Filters",
+    "clear": "Clear Filters"
+  },
+  
+  "detail": {
+    "title": "Audit Log Details",
+    "action": "Action",
+    "entityType": "Entity Type",
+    "timestamp": "Timestamp",
+    "user": "User",
+    "entity": "Entity",
+    "id": "ID: {{id}}",
+    "details": "Details",
+    "oldValue": "Old Value",
+    "newValue": "New Value",
+    "ipAddress": "IP Address",
+    "userAgent": "User Agent",
+    "metadata": "Additional Metadata",
+    "close": "Close"
+  },
+  
+  "table": {
+    "timestamp": "Timestamp",
+    "user": "User",
+    "action": "Action",
+    "entityType": "Entity Type",
+    "entity": "Entity",
+    "details": "Details"
+  }
+}

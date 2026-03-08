@@ -2,5 +2,105 @@
   "title": "Organizations",
   "addOrganization": "Add Organization",
   "settings": "Settings",
-  "noOrganizations": "No organizations"
+  "noOrganizations": "No organizations",
+  "pages": {
+    "list": {
+      "title": "Organizations",
+      "create": "Create Organization",
+      "searchPlaceholder": "Search organizations...",
+      "refresh": "Refresh",
+      "empty": "No organizations found"
+    },
+    "detail": {
+      "loadFailed": "Failed to load organization",
+      "members": "Members",
+      "created": "Created",
+      "membersSectionTitle": "Members"
+    },
+    "settingsPage": {
+      "loading": "Loading settings...",
+      "notFoundTitle": "Organization Not Found",
+      "backToOrganizations": "Back to Organizations",
+      "backToOrganization": "Back to {{name}}",
+      "title": "Organization Settings",
+      "description": "Manage {{name}}'s configuration and preferences",
+      "tabs": {
+        "general": "General",
+        "members": "Members",
+        "permissions": "Permissions",
+        "integrations": "Integrations",
+        "billing": "Billing"
+      },
+      "general": {
+        "title": "General Settings",
+        "organizationName": "Organization Name",
+        "description": "Description",
+        "industry": "Industry",
+        "saving": "Saving...",
+        "saveChanges": "Save Changes"
+      },
+      "members": {
+        "title": "Member Management",
+        "addMember": "Add Member",
+        "selectUser": "Select user",
+        "roleMember": "Member",
+        "roleAdmin": "Admin",
+        "inviteMembers": "Invite Members",
+        "emails": "Emails",
+        "emailsPlaceholder": "Comma or newline separated emails",
+        "role": "Role",
+        "sendInvites": "Send Invites",
+        "transferOwnership": "Transfer Ownership",
+        "selectNewOwner": "Select new owner",
+        "pendingInvitations": "Pending Invitations",
+        "inviteRole": "Role: {{role}}",
+        "resend": "Resend",
+        "cancel": "Cancel",
+        "noPendingInvitations": "No pending invitations.",
+        "confirmRemove": "Are you sure you want to remove this member?"
+      },
+      "permissions": {
+        "title": "Permissions & Roles",
+        "organizationStatistics": "Organization Statistics",
+        "teams": "Teams",
+        "tasks": "Tasks",
+        "activeTasks": "Active Tasks",
+        "completedTasks": "Completed Tasks",
+        "meetings": "Meetings",
+        "members": "Members",
+        "quickActions": "Quick Actions",
+        "quickActionInvite": "Use the Members tab to invite or transfer ownership.",
+        "quickActionGeneral": "Use the General tab to update organization details."
+      },
+      "integrations": {
+        "title": "Integrations",
+        "description": "Connect third-party services to streamline workflows and keep your teams in sync.",
+        "slackTitle": "Slack",
+        "googleCalendarTitle": "Google Calendar",
+        "zoomTitle": "Zoom",
+        "webhookTitle": "Webhook",
+        "slackDescription": "Send task updates and mentions to Slack channels.",
+        "googleCalendarDescription": "Sync meetings and events with Google Calendar.",
+        "zoomDescription": "Auto-generate meeting links and reminders.",
+        "webhookDescription": "Push organization events to your custom endpoints.",
+        "connect": "Connect",
+        "configure": "Configure"
+      },
+      "billing": {
+        "title": "Billing & Subscription",
+        "currentPlan": "Current Plan",
+        "paymentMethod": "Payment Method",
+        "invoices": "Invoices",
+        "plan": "Plan",
+        "seats": "Seats",
+        "renewal": "Renewal",
+        "business": "Business",
+        "monthly": "Monthly",
+        "managePlan": "Manage Plan",
+        "addPaymentMethod": "Add Payment Method",
+        "noPaymentMethod": "No payment method on file.",
+        "noInvoices": "No invoices available yet."
+      }
+    }
+  }
 }

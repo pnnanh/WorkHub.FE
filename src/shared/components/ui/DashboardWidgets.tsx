@@ -4,6 +4,7 @@
 
 import { memo, useState } from 'react';
 import { X, Settings, GripVertical } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export interface Widget {
   id: string;
@@ -27,6 +28,7 @@ export const DashboardWidget = memo<DashboardWidgetProps>(({
   onConfigure,
   isDraggable = false,
 }) => {
+  const { t } = useTranslation('common');
   const [isHovered, setIsHovered] = useState(false);
 
   const sizeClasses = {
@@ -48,7 +50,7 @@ export const DashboardWidget = memo<DashboardWidgetProps>(({
           {isDraggable && (
             <button
               className="text-gray-400 hover:text-gray-600 cursor-grab active:cursor-grabbing"
-              aria-label="Drag to reorder"
+              aria-label={t('a11y.dragToReorder')}
             >
               <GripVertical className="w-4 h-4" />
             </button>
@@ -62,7 +64,7 @@ export const DashboardWidget = memo<DashboardWidgetProps>(({
               <button
                 onClick={onConfigure}
                 className="p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors"
-                aria-label="Configure widget"
+                aria-label={t('a11y.configureWidget')}
               >
                 <Settings className="w-4 h-4" />
               </button>
@@ -71,7 +73,7 @@ export const DashboardWidget = memo<DashboardWidgetProps>(({
               <button
                 onClick={onRemove}
                 className="p-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
-                aria-label="Remove widget"
+                aria-label={t('a11y.removeWidget')}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -102,6 +104,7 @@ export const DashboardGrid = memo<DashboardGridProps>(({
   onConfigureWidget,
   editable = false,
 }) => {
+  const { t } = useTranslation('common');
 
   return (
     <div className="grid grid-cols-3 gap-4 auto-rows-min">
@@ -117,10 +120,10 @@ export const DashboardGrid = memo<DashboardGridProps>(({
 
       {widgets.length === 0 && (
         <div className="col-span-3 text-center py-12 text-gray-500">
-          <p>No widgets added yet</p>
+          <p>{t('dashboard.noWidgets')}</p>
           {editable && (
             <button className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">
-              Add Widget
+              {t('dashboard.addWidget')}
             </button>
           )}
         </div>
@@ -133,18 +136,20 @@ DashboardGrid.displayName = 'DashboardGrid';
 
 // Example widget components
 export const TaskSummaryWidget = memo(() => {
+  const { t } = useTranslation('common');
+
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between p-2 bg-blue-50 rounded">
-        <span className="text-sm text-gray-600">To Do</span>
+        <span className="text-sm text-gray-600">{t('dashboard.todo')}</span>
         <span className="font-semibold text-blue-600">12</span>
       </div>
       <div className="flex items-center justify-between p-2 bg-yellow-50 rounded">
-        <span className="text-sm text-gray-600">In Progress</span>
+        <span className="text-sm text-gray-600">{t('dashboard.inProgress')}</span>
         <span className="font-semibold text-yellow-600">8</span>
       </div>
       <div className="flex items-center justify-between p-2 bg-green-50 rounded">
-        <span className="text-sm text-gray-600">Completed</span>
+        <span className="text-sm text-gray-600">{t('dashboard.completed')}</span>
         <span className="font-semibold text-green-600">24</span>
       </div>
     </div>

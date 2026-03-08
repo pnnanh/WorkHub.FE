@@ -6,6 +6,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import AuthLayout from './AuthLayout';
 import { forgotPasswordSchema } from '../validators';
 import type { ForgotPasswordFormValues } from '../types';
@@ -17,6 +18,7 @@ import { ROUTES } from '../../../shared/constants/routes';
 import { getApiErrorMessage } from '../../../core/hooks/useApi';
 
 const ForgotPasswordForm: React.FC = () => {
+  const { t } = useTranslation('auth');
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const { control, handleSubmit, reset } = useForm<ForgotPasswordFormValues>({
@@ -32,7 +34,7 @@ const ForgotPasswordForm: React.FC = () => {
   const onSubmit = handleSubmit((values) => {
     mutate(values, {
       onSuccess: () => {
-        setSuccessMessage('If an account exists for this email, a reset link has been sent.');
+        setSuccessMessage(t('forgotPassword.successMessage'));
         reset(values);
       },
     });
@@ -40,13 +42,13 @@ const ForgotPasswordForm: React.FC = () => {
 
   return (
     <AuthLayout
-      title="Forgot password"
-      description="Enter your email and we'll send you a reset link"
+      title={t('forgotPassword.layoutTitle')}
+      description={t('forgotPassword.layoutDescription')}
       footer={
         <div className="text-sm text-slate-600">
-          Remembered your password?{' '}
+          {t('forgotPassword.rememberedPassword')}{' '}
           <Link to={ROUTES.LOGIN} className="font-semibold text-slate-900 hover:underline">
-            Back to sign in
+            {t('forgotPassword.backToSignIn')}
           </Link>
         </div>
       }
@@ -58,12 +60,12 @@ const ForgotPasswordForm: React.FC = () => {
         <FormInput<ForgotPasswordFormValues>
           name="email"
           control={control}
-          label="Email"
-          inputProps={{ type: 'email', autoComplete: 'email', placeholder: 'you@company.com' }}
+          label={t('forgotPassword.email')}
+          inputProps={{ type: 'email', autoComplete: 'email'}}
         />
 
         <Button type="submit" className="w-full" isLoading={isPending}>
-          Send reset link
+          {t('forgotPassword.submitSend')}
         </Button>
       </form>
     </AuthLayout>

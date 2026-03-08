@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Badge } from '@/shared/components/ui/Badge';
 import type { Message } from '../types/chat.types';
 import { Reaction } from '../types/chat.types';
@@ -15,6 +16,7 @@ export const MessageBubble = ({
   onEdit,
   onDelete,
 }: MessageBubbleProps) => {
+  const { t } = useTranslation('chat');
   const formatTime = (dateStr: string) => {
     const date = new Date(dateStr);
     return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
@@ -50,7 +52,7 @@ export const MessageBubble = ({
             </span>
             {message.isEdited && (
               <span className={`text-xs ${isOwnMessage ? 'text-blue-100' : 'text-gray-500'}`}>
-                (edited)
+                ({t('edited')})
               </span>
             )}
           </div>
@@ -77,13 +79,13 @@ export const MessageBubble = ({
               onClick={() => onEdit?.(message.id)}
               className="text-xs text-gray-500 hover:text-gray-700"
             >
-              Edit
+              {t('actions.edit')}
             </button>
             <button
               onClick={() => onDelete?.(message.id)}
               className="text-xs text-gray-500 hover:text-red-600"
             >
-              Delete
+              {t('actions.delete')}
             </button>
           </div>
         )}

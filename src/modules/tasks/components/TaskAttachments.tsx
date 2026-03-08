@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Button from '../../../shared/components/ui/Button';
 import type { TaskAttachment } from '../types';
 
@@ -26,6 +27,8 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
     isDeleting,
     disabled,
 }) => {
+    const { t } = useTranslation('tasks');
+    
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files.length > 0) {
             onUpload(e.target.files[0]);
@@ -35,9 +38,9 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
     };
 
     const formatSize = (bytes: number) => {
-        if (bytes === 0) return '0 Bytes';
+        if (bytes === 0) return `0 ${t('attachments.bytes')}`;
         const k = 1024;
-        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const sizes = [t('attachments.bytes'), t('attachments.kb'), t('attachments.mb'), t('attachments.gb')];
         const i = Math.floor(Math.log(bytes) / Math.log(k));
         return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
     };
@@ -45,7 +48,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
     return (
         <div className="space-y-4">
             <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-slate-900">Attachments</h3>
+                <h3 className="text-lg font-semibold text-slate-900">{t('attachments.title')}</h3>
                 {!disabled && (
                     <div className="relative">
                         <input
@@ -60,7 +63,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
                             isLoading={isUploading}
                             className="pointer-events-none"
                         >
-                            Upload File
+                            {t('attachments.uploadFile')}
                         </Button>
                     </div>
                 )}
@@ -68,7 +71,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
 
             {attachments.length === 0 ? (
                 <div className="text-center py-8 bg-slate-50 rounded-lg border-2 border-dashed border-slate-200">
-                    <p className="text-sm text-slate-500">No attachments yet.</p>
+                    <p className="text-sm text-slate-500">{t('attachments.noAttachments')}</p>
                 </div>
             ) : (
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -77,7 +80,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
                             key={file.id}
                             className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 transition-colors"
                         >
-                            <div className="h-10 w-10 flex-shrink-0 bg-indigo-100 rounded flex items-center justify-center">
+                            <div className="h-10 w-10 shrink-0 bg-indigo-100 rounded flex items-center justify-center">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     className="h-6 w-6 text-indigo-600"
@@ -103,7 +106,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
                                 <button
                                     onClick={() => onDownload(file.id, file.fileName)}
                                     className="p-1 text-slate-400 hover:text-indigo-600 rounded transition-colors"
-                                    title="Download"
+                                    title={t('attachments.download')}
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                                         <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
@@ -113,7 +116,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
                                     <button
                                         onClick={() => onDelete(file.id)}
                                         className="p-1 text-slate-400 hover:text-red-600 rounded transition-colors"
-                                        title="Delete"
+                                        title={t('attachments.delete')}
                                         disabled={isDeleting}
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">

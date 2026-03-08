@@ -6,6 +6,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import AuthLayout from './AuthLayout';
 import { registerSchema } from '../validators';
 import type { RegisterFormValues } from '../types';
@@ -17,6 +18,8 @@ import { ROUTES } from '../../../shared/constants/routes';
 import { getApiErrorMessage } from '../../../core/hooks/useApi';
 
 const RegisterForm: React.FC = () => {
+  const { t } = useTranslation('auth');
+  
   const { control, handleSubmit } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
@@ -38,14 +41,14 @@ const RegisterForm: React.FC = () => {
 
   return (
     <AuthLayout
-      title="Create your account"
-      description="Join WorkHub to collaborate with your team"
+      title={t('register.layoutTitle')}
+      description={t('register.layoutDescription')}
       footer={
         <div className="flex w-full justify-between text-sm text-slate-600">
           <span>
-            Already have an account?{' '}
+            {t('register.hasAccount')}{' '}
             <Link to={ROUTES.LOGIN} className="font-semibold text-slate-900 hover:underline">
-              Sign in
+              {t('register.signIn')}
             </Link>
           </span>
         </div>
@@ -54,55 +57,55 @@ const RegisterForm: React.FC = () => {
       {errorMessage && <Alert variant="error" description={errorMessage} />}
       <Alert
         variant="info"
-        title="Password policy"
-        description="Use at least 8 characters with upper, lower, and a number."
+        title={t('register.passwordPolicyTitle')}
+        description={t('register.passwordPolicyDescription')}
       />
 
-      <form onSubmit={onSubmit} className="space-y-3">
+      <form onSubmit={onSubmit} className="flex mx-auto w-full max-w-md shadow-md border border-(--input) rounded-lg flex-col gap-4 p-6">
         <FormInput<RegisterFormValues>
           name="firstName"
           control={control}
-          label="First name"
-          inputProps={{ autoComplete: 'given-name', placeholder: 'Jane' }}
+          label={t('register.firstName')}
+          inputProps={{ autoComplete: 'given-name'}}
         />
 
         <FormInput<RegisterFormValues>
           name="lastName"
           control={control}
-          label="Last name"
-          inputProps={{ autoComplete: 'family-name', placeholder: 'Doe' }}
+          label={t('register.lastName')}
+          inputProps={{ autoComplete: 'family-name'}}
         />
 
         <FormInput<RegisterFormValues>
           name="email"
           control={control}
-          label="Email"
-          inputProps={{ type: 'email', autoComplete: 'email', placeholder: 'you@company.com' }}
+          label={t('register.email')}
+          inputProps={{ type: 'email', autoComplete: 'email'}}
         />
 
         <FormInput<RegisterFormValues>
           name="phoneNumber"
           control={control}
-          label="Phone (optional)"
-          inputProps={{ type: 'tel', autoComplete: 'tel', placeholder: '+1 555 000 0000' }}
+          label={t('register.phone')}
+          inputProps={{ type: 'tel', autoComplete: 'tel'}}
         />
 
         <FormInput<RegisterFormValues>
           name="password"
           control={control}
-          label="Password"
-          inputProps={{ type: 'password', autoComplete: 'new-password', placeholder: '••••••••' }}
+          label={t('register.password')}
+          inputProps={{ type: 'password', autoComplete: 'new-password'}}
         />
 
         <FormInput<RegisterFormValues>
           name="confirmPassword"
           control={control}
-          label="Confirm password"
-          inputProps={{ type: 'password', autoComplete: 'new-password', placeholder: '••••••••' }}
+          label={t('register.confirmPassword')}
+          inputProps={{ type: 'password', autoComplete: 'new-password'}}
         />
 
         <Button type="submit" className="w-full" isLoading={isPending}>
-          Create account
+          {t('register.submitCreate')}
         </Button>
       </form>
     </AuthLayout>

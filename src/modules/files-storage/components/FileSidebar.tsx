@@ -1,4 +1,5 @@
 import { FileType } from '../types/file.types';
+import { useTranslation } from 'react-i18next';
 
 interface FileSidebarProps {
     selectedType?: FileType;
@@ -6,17 +7,19 @@ interface FileSidebarProps {
 }
 
 export const FileSidebar = ({ selectedType, onSelectType }: FileSidebarProps) => {
+        const { t } = useTranslation('files');
+
     const categories = [
-        { label: 'All Files', type: undefined, icon: '📁' },
-        { label: 'Documents', type: FileType.Document, icon: '📄' },
-        { label: 'Images', type: FileType.Image, icon: '🖼️' },
-        { label: 'Videos', type: FileType.Video, icon: '🎥' },
-        { label: 'Audio', type: FileType.Audio, icon: '🎵' },
-        { label: 'Archives', type: FileType.Archive, icon: '🗜️' },
+        { label: t('fileTypes.all'), type: undefined, icon: '📁' },
+        { label: t('fileTypes.documents'), type: FileType.Document, icon: '📄' },
+        { label: t('fileTypes.images'), type: FileType.Image, icon: '🖼️' },
+        { label: t('fileTypes.videos'), type: FileType.Video, icon: '🎥' },
+        { label: t('fileTypes.audio'), type: FileType.Audio, icon: '🎵' },
+        { label: t('fileTypes.archives'), type: FileType.Archive, icon: '🗜️' },
     ];
 
     return (
-        <div className="w-64 flex-shrink-0 space-y-6">
+        <div className="w-64 shrink-0 space-y-6">
             <nav className="space-y-1">
                 {categories.map((cat) => (
                     <button

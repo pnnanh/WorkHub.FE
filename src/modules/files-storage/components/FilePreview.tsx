@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/Button';
 import { FileIcon } from './FileIcon';
 import { getFileUrl } from '../api/files.api';
@@ -11,6 +12,7 @@ interface FilePreviewProps {
 }
 
 export const FilePreview = ({ file, isOpen, onClose }: FilePreviewProps) => {
+    const { t } = useTranslation('files');
   const previewUrl = useMemo(() => getFileUrl(file.id), [file.id]);
 
   if (!isOpen) return null;
@@ -74,7 +76,7 @@ export const FilePreview = ({ file, isOpen, onClose }: FilePreviewProps) => {
           {isPdf && (
             <iframe
               src={previewUrl}
-              className="w-full h-full min-h-[600px] border-0"
+              className="w-full h-full min-h-150 border-0"
               title={file.originalFileName}
             />
           )}
@@ -86,7 +88,7 @@ export const FilePreview = ({ file, isOpen, onClose }: FilePreviewProps) => {
                 className="max-w-full max-h-full"
                 src={previewUrl}
               >
-                Your browser does not support video playback.
+                {t('errors.loadFiles')}
               </video>
             </div>
           )}
@@ -95,7 +97,7 @@ export const FilePreview = ({ file, isOpen, onClose }: FilePreviewProps) => {
             <div className="flex flex-col items-center justify-center h-full gap-4">
               <span className="text-6xl">🎵</span>
               <audio controls className="w-full max-w-md" src={previewUrl}>
-                Your browser does not support audio playback.
+                {t('errors.loadFiles')}
               </audio>
             </div>
           )}
@@ -103,8 +105,8 @@ export const FilePreview = ({ file, isOpen, onClose }: FilePreviewProps) => {
           {!isImage && !isPdf && !isVideo && !isAudio && (
             <div className="flex flex-col items-center justify-center h-full text-gray-500">
               <FileIcon fileType={file.fileType} mimeType={file.mimeType} size="lg" />
-              <p className="mt-4 text-lg">Preview not available for this file type</p>
-              <p className="mt-2 text-sm">Click download to view the file</p>
+              <p className="mt-4 text-lg">{t('errors.loadFiles')}</p>
+              <p className="mt-2 text-sm">{t('actions.download')}</p>
             </div>
           )}
         </div>
@@ -124,7 +126,7 @@ export const FilePreview = ({ file, isOpen, onClose }: FilePreviewProps) => {
 
           <div className="flex gap-2">
             <Button variant="outline" onClick={onClose}>
-              Close
+              {t('actions.close')}
             </Button>
             <Button
               onClick={() => {
@@ -136,7 +138,7 @@ export const FilePreview = ({ file, isOpen, onClose }: FilePreviewProps) => {
                 document.body.removeChild(a);
               }}
             >
-              Download
+              {t('actions.download')}
             </Button>
           </div>
         </div>

@@ -1,0 +1,130 @@
+{
+  "systemHealth": {
+    "title": "Trạng thái hệ thống",
+    "subtitle": "Giám sát thời gian thực sức khỏe hệ thống và chỉ số hiệu năng",
+    "lastUpdated": "Cập nhật lần cuối: {{time}}",
+    "refreshNow": "Làm mới ngay",
+    "overallHealth": "Sức khỏe tổng thể",
+    "livenessProbe": "Kiểm tra liveness",
+    "livenessDescription": "Cho biết tiến trình ứng dụng có đang chạy và phản hồi hay không.",
+    "readinessProbe": "Kiểm tra readiness",
+    "readinessDescription": "Cho biết ứng dụng đã sẵn sàng nhận lưu lượng hay chưa.",
+    "systemMetrics": "Chỉ số hệ thống",
+    "memoryUsage": "Sử dụng bộ nhớ",
+    "cpuUsage": "Sử dụng CPU",
+    "activeRequests": "Yêu cầu đang xử lý",
+    "uptime": "Thời gian hoạt động",
+    "rawMetrics": "Dữ liệu chỉ số thô",
+    "na": "N/A",
+    "unknown": "Không xác định",
+    "statuses": {
+      "healthy": "Khỏe mạnh",
+      "alive": "Đang chạy",
+      "ready": "Sẵn sàng",
+      "degraded": "Suy giảm",
+      "unhealthy": "Không khỏe"
+    },
+    "details": {
+      "label": "{{key}}:"
+    }
+  },
+  "uiDemo": {
+    "title": "Demo UI Components",
+    "subtitle": "Trang demo cách dùng bộ component dùng chung (theme token + animation).",
+    "breadcrumbCardTitle": "Breadcrumb + Nút + Tooltip",
+    "breadcrumbCardDescription": "Demo nhóm điều hướng và thao tác.",
+    "breadcrumbTitle": "UI Demo",
+    "breadcrumbDashboard": "Bảng điều khiển",
+    "breadcrumbSystem": "Hệ thống",
+    "breadcrumbCurrent": "Demo UI Components",
+    "buttons": {
+      "primary": "Chính",
+      "secondary": "Phụ",
+      "outline": "Viền",
+      "ghost": "Trong suốt",
+      "destructive": "Nguy hiểm",
+      "tooltipButton": "Hover Tooltip",
+      "tooltipContent": "Đây là tooltip demo"
+    },
+    "formsCardTitle": "Form Components",
+    "formsCardDescription": "Input, textarea, checkbox, radio, switch, number.",
+    "taskName": "Tên công việc",
+    "description": "Mô tả",
+    "priority": "Mức ưu tiên",
+    "enableNotification": "Bật thông báo",
+    "mainOption": "Tùy chọn chính",
+    "featureFlag": "Cờ tính năng",
+    "tagFilters": "Bộ lọc thẻ",
+    "tags": {
+      "design": "Thiết kế",
+      "frontend": "Frontend",
+      "backend": "Backend"
+    },
+    "selectCardTitle": "Select + Upload + Dropdown",
+    "selectCardDescription": "Select đơn, select nhiều, tải tệp.",
+    "statusPlaceholder": "Chọn trạng thái",
+    "assigneesPlaceholder": "Chọn người phụ trách",
+    "dropdownPublish": "Xuất bản",
+    "dropdownDraft": "Lưu nháp",
+    "attachment": "Tệp đính kèm",
+    "attachmentHelper": "Tải ảnh hoặc tệp minh họa",
+    "selectedFile": "Tệp đã chọn: {{name}}",
+    "tabsTreeTitle": "Tabs + Accordion + Tree",
+    "tabsTreeDescription": "Nhóm component điều hướng và hiển thị cấu trúc.",
+    "tabs": {
+      "overview": "Tổng quan",
+      "overviewContent": "Tổng quan bộ UI component.",
+      "forms": "Biểu mẫu",
+      "formsContent": "Nhóm input, select, upload và validation.",
+      "feedback": "Phản hồi",
+      "feedbackContent": "Alert, tooltip, loader, spinner."
+    },
+    "accordion": {
+      "whatTitle": "WorkHub UI là gì?",
+      "whatContent": "Bộ UI component tái sử dụng cho WorkHub FE.",
+      "whyTitle": "Vì sao dùng theme token?",
+      "whyContent": "Đồng bộ màu ở light/dark mode và dễ mở rộng."
+    },
+    "selectedTree": "Đã chọn: {{path}}",
+    "feedbackTitle": "Phản hồi + Hiển thị dữ liệu",
+    "feedbackDescription": "Alert, Loader/Spinner, Table, Pagination.",
+    "alerts": {
+      "infoTitle": "Thông tin",
+      "infoDescription": "Đây là thông báo thông tin.",
+      "successTitle": "Thành công",
+      "successDescription": "Lưu dữ liệu thành công.",
+      "warningTitle": "Cảnh báo",
+      "warningDescription": "Bạn cần kiểm tra lại dữ liệu.",
+      "errorTitle": "Lỗi",
+      "errorDescription": "Đã xảy ra lỗi hệ thống."
+    },
+    "loadingIndicators": "Demo chỉ báo tải",
+    "table": {
+      "name": "Tên",
+      "role": "Vai trò",
+      "status": "Trạng thái"
+    },
+    "tableRows": {
+      "u1": "Nguyen Van A",
+      "u2": "Tran Thi B",
+      "u3": "Le Van C",
+      "u4": "Pham Thi D",
+      "admin": "Quản trị viên",
+      "editor": "Biên tập viên",
+      "member": "Thành viên",
+      "active": "Hoạt động",
+      "inactive": "Không hoạt động"
+    },
+    "tree": {
+      "org": "Tổ chức WorkHub",
+      "frontendTeam": "Nhóm Frontend",
+      "uiComponents": "UI Components",
+      "backendTeam": "Nhóm Backend"
+    },
+    "statusOptions": {
+      "todo": "Cần làm",
+      "inProgress": "Đang thực hiện",
+      "done": "Hoàn thành"
+    }
+  }
+}

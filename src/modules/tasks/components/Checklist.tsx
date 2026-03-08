@@ -3,6 +3,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Button from '../../../shared/components/ui/Button';
 import Input from '../../../shared/components/ui/Input';
 import ChecklistItem from './ChecklistItem';
@@ -18,6 +19,7 @@ interface ChecklistProps {
 }
 
 const Checklist: React.FC<ChecklistProps> = ({ items, onAdd, onToggle, onDelete, isAdding, disabled }) => {
+    const { t } = useTranslation('tasks');
     const [newItem, setNewItem] = useState('');
 
     const handleSubmit = (e?: React.FormEvent) => {
@@ -37,10 +39,10 @@ const Checklist: React.FC<ChecklistProps> = ({ items, onAdd, onToggle, onDelete,
     return (
         <div className="space-y-4">
             <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-slate-900">Checklist</h3>
+                <h3 className="text-lg font-semibold text-slate-900">{t('checklist.title')}</h3>
                 {items.length > 0 && (
                     <span className="text-sm text-slate-500">
-                        {completedCount}/{items.length} ({progress}%)
+                        {t('checklist.progress', { completed: completedCount, total: items.length, percent: progress })}
                     </span>
                 )}
             </div>
@@ -71,7 +73,7 @@ const Checklist: React.FC<ChecklistProps> = ({ items, onAdd, onToggle, onDelete,
                     <Input
                         value={newItem}
                         onChange={(e) => setNewItem(e.target.value)}
-                        placeholder="Add an item..."
+                        placeholder={t('checklist.addPlaceholder')}
                         className="flex-1"
                     />
                     <Button
@@ -80,7 +82,7 @@ const Checklist: React.FC<ChecklistProps> = ({ items, onAdd, onToggle, onDelete,
                         disabled={!newItem.trim() || isAdding}
                         size="sm"
                     >
-                        Add
+                        {t('checklist.addButton')}
                     </Button>
                 </form>
             )}

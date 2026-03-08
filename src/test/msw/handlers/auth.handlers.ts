@@ -29,10 +29,13 @@ const mockUser: User = {
 };
 
 const buildLoginResponse = (): LoginResponse => ({
-  user: mockUser,
   accessToken: 'mock-access-token',
   refreshToken: 'mock-refresh-token',
-  expiresIn: 3600,
+  expiresAt: new Date(Date.now() + 3600000).toISOString(),
+  userId: mockUser.id,
+  email: mockUser.email,
+  firstName: mockUser.firstName,
+  lastName: mockUser.lastName,
 });
 
 export const authHandlers = [

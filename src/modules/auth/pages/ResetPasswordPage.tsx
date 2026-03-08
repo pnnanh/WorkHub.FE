@@ -13,7 +13,7 @@ const ResetPasswordPage: React.FC = () => {
   const [searchParams] = useSearchParams();
 
   if (isAuthenticated) {
-    return <Navigate to={ROUTES.DASHBOARD} replace />;
+    return <Navigate to={ROUTES.LOGIN} replace />;
   }
 
   const email = searchParams.get('email') || '';

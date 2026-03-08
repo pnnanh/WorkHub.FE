@@ -1,4 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/Button';
 import Card, { CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
 import Select from '@/shared/components/ui/Select';
@@ -13,6 +14,7 @@ import { useUsers } from '../../users/hooks';
 import React from 'react';
 
 export const EventDetailPage = () => {
+  const { t } = useTranslation('calendar');
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -22,7 +24,7 @@ export const EventDetailPage = () => {
   const [selectedUserId, setSelectedUserId] = React.useState('');
 
   const handleDelete = async () => {
-    if (!confirm('Are you sure you want to delete this event?')) return;
+    if (!confirm(t('confirmations.deleteEvent'))) return;
 
     try {
       await deleteEvent.mutateAsync(id!);
@@ -64,8 +66,8 @@ export const EventDetailPage = () => {
   };
 
   if (isLoading) return <Loading />;
-  if (error) return <ErrorMessage message="Failed to load event details" />;
-  if (!data?.value) return <ErrorMessage message="Event not found" />;
+  if (error) return <ErrorMessage message={t('errors.loadDetails')} />;
+  if (!data?.value) return <ErrorMessage message={t('errors.eventNotFound')} />;
 
   const attendees = data.value.attendees || [];
   const attendeeUserIds = new Set(attendees.map((attendee) => attendee.userId));
@@ -74,10 +76,10 @@ export const EventDetailPage = () => {
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <Button variant="secondary" onClick={() => navigate('/calendar')}>
-          ← Back to Calendar
+          ← {t('backToCalendar')}
         </Button>
         <Button variant="destructive" onClick={handleDelete} isLoading={deleteEvent.isPending}>
-          Delete Event
+          {t('deleteEvent')}
         </Button>
       </div>
 
@@ -90,7 +92,7 @@ export const EventDetailPage = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Manage Attendees</CardTitle>
+          <CardTitle>{t('attendees.title')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
@@ -99,7 +101,7 @@ export const EventDetailPage = () => {
               onChange={(e) => setSelectedUserId(e.target.value)}
               className="md:flex-1"
             >
-              <option value="">Select a user</option>
+              <option value="">{t('attendees.selectUser')}</option>
               {usersData?.items
                 .filter((userItem) => !attendeeUserIds.has(userItem.id))
                 .map((userItem) => (
@@ -113,12 +115,12 @@ export const EventDetailPage = () => {
               disabled={!selectedUserId}
               isLoading={addAttendee.isPending}
             >
-              Add Attendee
+              {t('actions.addAttendee')}
             </Button>
           </div>
 
           {attendees.length === 0 && (
-            <div className="text-sm text-slate-500">No attendees yet.</div>
+            <div className="text-sm text-slate-500">{t('attendees.noAttendees')}</div>
           )}
 
           {attendees.length > 0 && (
@@ -130,7 +132,7 @@ export const EventDetailPage = () => {
                       {attendee.userName || attendee.userId}
                     </div>
                     <div className="text-xs text-slate-500">
-                      Added {new Date(attendee.addedAt).toLocaleDateString()}
+                      {t('added')} {new Date(attendee.addedAt).toLocaleDateString()}
                     </div>
                   </div>
                   <Button
@@ -139,7 +141,7 @@ export const EventDetailPage = () => {
                     onClick={() => handleRemoveAttendee(attendee.userId)}
                     isLoading={removeAttendee.isPending}
                   >
-                    Remove
+                    {t('actions.remove')}
                   </Button>
                 </li>
               ))}

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/Button';
 import { Input } from '@/shared/components/ui/Input';
 import { Textarea } from '@/shared/components/ui/Textarea';
@@ -20,6 +21,7 @@ export const AgendaItemForm = ({
     initialData,
     nextOrder
 }: AgendaItemFormProps) => {
+    const { t } = useTranslation('meetings');
     const [title, setTitle] = useState(initialData?.title || '');
     const [description, setDescription] = useState(initialData?.description || '');
     const [duration, setDuration] = useState(initialData ? initialData.durationMinutes.toString() : '15');
@@ -47,16 +49,16 @@ export const AgendaItemForm = ({
     return (
         <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 shadow-sm">
             <h4 className="text-sm font-semibold text-slate-900 mb-4 uppercase tracking-wider">
-                {initialData ? 'Edit Agenda Item' : 'New Agenda Item'}
+                {initialData ? t('agenda.editAgendaItem') : t('agenda.newAgendaItem')}
             </h4>
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
-                    <Label htmlFor="agenda-title" className="text-slate-700">Title</Label>
+                    <Label htmlFor="agenda-title" className="text-slate-700">{t('agenda.itemTitle')}</Label>
                     <Input
                         id="agenda-title"
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
-                        placeholder="What will be discussed?"
+                        placeholder={t('agenda.itemTitlePlaceholder')}
                         required
                         className="bg-white"
                     />
@@ -64,7 +66,7 @@ export const AgendaItemForm = ({
 
                 <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                        <Label htmlFor="agenda-duration" className="text-slate-700">Duration (min)</Label>
+                        <Label htmlFor="agenda-duration" className="text-slate-700">{t('agenda.itemDuration')}</Label>
                         <Input
                             id="agenda-duration"
                             type="number"
@@ -77,12 +79,12 @@ export const AgendaItemForm = ({
                 </div>
 
                 <div className="space-y-1.5">
-                    <Label htmlFor="agenda-desc" className="text-slate-700">Description (Optional)</Label>
+                    <Label htmlFor="agenda-desc" className="text-slate-700">{t('agenda.itemDescription')}</Label>
                     <Textarea
                         id="agenda-desc"
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
-                        placeholder="Provide more context..."
+                        placeholder={t('agenda.itemDescriptionPlaceholder')}
                         rows={3}
                         className="bg-white"
                     />
@@ -95,14 +97,14 @@ export const AgendaItemForm = ({
                         onClick={onCancel}
                         disabled={isLoading}
                     >
-                        Cancel
+                        {t('actions.cancel')}
                     </Button>
                     <Button
                         type="submit"
                         isLoading={isLoading}
                         disabled={!title.trim()}
                     >
-                        {initialData ? 'Save Changes' : 'Add to Agenda'}
+                        {initialData ? t('agenda.saveChanges') : t('agenda.addToAgenda')}
                     </Button>
                 </div>
             </form>

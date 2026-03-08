@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ChatRoom, RoomMemberRole } from '../types/chat.types';
 import { Button } from '@/shared/components/ui/Button';
 
@@ -19,21 +20,22 @@ export const RoomMembersManager: React.FC<RoomMembersManagerProps> = ({
     onTransferCreator,
     isLoading,
 }) => {
+    const { t } = useTranslation('chat');
     const currentUserMember = room.members.find((m) => m.userId === currentUserId);
     const isCreator = currentUserMember?.role === RoomMemberRole.Creator;
     const isAdmin = isCreator || currentUserMember?.role === RoomMemberRole.Admin;
 
     const roles = [
-        { value: RoomMemberRole.Member, label: 'Member' },
-        { value: RoomMemberRole.Admin, label: 'Admin' },
+        { value: RoomMemberRole.Member, label: t('roles.member') },
+        { value: RoomMemberRole.Admin, label: t('roles.admin') },
     ];
 
     return (
         <div className="space-y-6">
             <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-slate-900">Room Members</h3>
+                <h3 className="text-lg font-semibold text-slate-900">{t('roomMembers')}</h3>
                 <span className="text-sm text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
-                    {room.members.length} total
+                    {room.members.length} {t('total')}
                 </span>
             </div>
 
@@ -89,7 +91,7 @@ export const RoomMembersManager: React.FC<RoomMembersManagerProps> = ({
                                     size="sm"
                                     onClick={() => onTransferCreator(member.userId)}
                                     disabled={isLoading}
-                                    title="Make owner"
+                                    title={t('actions.makeOwner')}
                                     className="text-amber-500 hover:text-amber-600 hover:bg-amber-50"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

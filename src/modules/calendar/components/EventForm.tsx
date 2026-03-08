@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/Button';
 import FormInput from '@/shared/components/forms/FormInput';
 import FormTextarea from '@/shared/components/forms/FormTextarea';
@@ -16,6 +17,7 @@ interface EventFormProps {
 }
 
 export const EventForm = ({ onSubmit, onCancel, isLoading, defaultValues }: EventFormProps) => {
+  const { t } = useTranslation('calendar');
   const { control, handleSubmit } = useForm<CreateEventFormData>({
     resolver: zodResolver(createEventSchema),
     defaultValues: {
@@ -30,28 +32,28 @@ export const EventForm = ({ onSubmit, onCancel, isLoading, defaultValues }: Even
       <FormInput<CreateEventFormData>
         name="title"
         control={control}
-        label="Title"
+        label={t('form.title')}
         inputProps={{ required: true }}
       />
 
       <FormTextarea<CreateEventFormData>
         name="description"
         control={control}
-        label="Description"
+        label={t('form.description')}
       />
 
       <div className="grid grid-cols-2 gap-4">
         <FormInput<CreateEventFormData>
           name="startTime"
           control={control}
-          label="Start Time"
+          label={t('form.startTime')}
           inputProps={{ type: 'datetime-local', required: true }}
         />
 
         <FormInput<CreateEventFormData>
           name="endTime"
           control={control}
-          label="End Time"
+          label={t('form.endTime')}
           inputProps={{ type: 'datetime-local', required: true }}
         />
       </div>
@@ -59,15 +61,15 @@ export const EventForm = ({ onSubmit, onCancel, isLoading, defaultValues }: Even
       <FormSelect<CreateEventFormData>
         name="eventType"
         control={control}
-        label="Event Type"
+        label={t('form.eventType')}
         selectProps={{
           required: true,
           children: (
             <>
-              <option value={EventType.Meeting}>Meeting</option>
-              <option value={EventType.Personal}>Personal</option>
-              <option value={EventType.Leave}>Leave</option>
-              <option value={EventType.TaskDeadline}>Task Deadline</option>
+              <option value={EventType.Meeting}>{t('eventTypes.meeting')}</option>
+              <option value={EventType.Personal}>{t('eventTypes.personal')}</option>
+              <option value={EventType.Leave}>{t('eventTypes.leave')}</option>
+              <option value={EventType.TaskDeadline}>{t('eventTypes.taskDeadline')}</option>
             </>
           ),
         }}
@@ -76,22 +78,22 @@ export const EventForm = ({ onSubmit, onCancel, isLoading, defaultValues }: Even
       <FormInput<CreateEventFormData>
         name="location"
         control={control}
-        label="Location"
+        label={t('form.location')}
       />
 
       <div className="flex items-center">
         <FormCheckbox
-          label="All Day Event"
+          label={t('form.isAllDay')}
           {...control.register('isAllDay')}
         />
       </div>
 
       <div className="flex justify-end gap-2 pt-4">
         <Button type="button" variant="secondary" onClick={onCancel}>
-          Cancel
+          {t('form.cancel')}
         </Button>
         <Button type="submit" isLoading={isLoading}>
-          Create Event
+          {t('form.submit')}
         </Button>
       </div>
     </form>

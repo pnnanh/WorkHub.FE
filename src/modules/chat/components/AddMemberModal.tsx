@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/Button';
 import { Modal } from '@/shared/components/ui/Modal';
 import { Select } from '@/shared/components/ui/Select';
@@ -19,6 +20,7 @@ export const AddMemberModal = ({
     isLoading,
     currentMemberIds,
 }: AddMemberModalProps) => {
+    const { t } = useTranslation('chat');
     const [selectedUserId, setSelectedUserId] = useState('');
     const { data: usersResponse, isLoading: usersLoading } = useUsers({ pageSize: 100 });
 
@@ -38,19 +40,19 @@ export const AddMemberModal = ({
         <Modal
             open={isOpen}
             onClose={onClose}
-            title="Add Member to Chat"
+            title={t('addMemberModal.title')}
         >
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Select User
+                        {t('addMemberModal.selectUser')}
                     </label>
                     <Select
                         value={selectedUserId}
                         onChange={(e) => setSelectedUserId(e.target.value)}
                         disabled={usersLoading}
                     >
-                        <option value="">Select a user...</option>
+                        <option value="">{t('addMemberModal.selectPlaceholder')}</option>
                         {availableUsers.map((user) => (
                             <option key={user.id} value={user.id}>
                                 {user.firstName} {user.lastName} ({user.email})
@@ -59,21 +61,21 @@ export const AddMemberModal = ({
                     </Select>
                     {availableUsers.length === 0 && !usersLoading && (
                         <p className="text-sm text-gray-500 mt-1">
-                            No available users to add.
+                            {t('addMemberModal.noAvailableUsers')}
                         </p>
                     )}
                 </div>
 
                 <div className="flex justify-end gap-2">
                     <Button variant="outline" type="button" onClick={onClose}>
-                        Cancel
+                        {t('actions.cancel')}
                     </Button>
                     <Button
                         type="submit"
                         isLoading={isLoading}
                         disabled={!selectedUserId}
                     >
-                        Add Member
+                        {t('addMemberModal.submit')}
                     </Button>
                 </div>
             </form>

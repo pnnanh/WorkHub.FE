@@ -59,6 +59,7 @@ export const ROUTES = {
 
   // System
   SYSTEM_HEALTH: '/system/health',
+  UI_COMPONENTS_DEMO: '/system/ui-components-demo',
 
   // Error pages
   NOT_FOUND: '/404',

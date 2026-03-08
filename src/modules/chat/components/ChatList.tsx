@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Badge } from '@/shared/components/ui/Badge';
 import type { ChatRoom } from '../types/chat.types';
 import { ChatRoomType } from '../types/chat.types';
@@ -9,12 +10,13 @@ interface ChatListProps {
 }
 
 export const ChatList = ({ rooms, selectedRoomId, onSelectRoom }: ChatListProps) => {
+  const { t } = useTranslation('chat');
   const getRoomDisplayName = (room: ChatRoom) => {
     if (room.type === ChatRoomType.Direct) {
       const otherMember = room.members.find((m) => m.userId !== room.creatorId);
-      return otherMember?.userName || 'Direct Message';
+      return otherMember?.userName || t('directMessage');
     }
-    return room.name || 'Unnamed Room';
+    return room.name || t('unnamedRoom');
   };
 
   const formatTime = (dateStr?: string) => {
@@ -23,8 +25,8 @@ export const ChatList = ({ rooms, selectedRoomId, onSelectRoom }: ChatListProps)
     const now = new Date();
     const diff = now.getTime() - date.getTime();
     
-    if (diff < 60000) return 'Just now';
-    if (diff < 3600000) return `${Math.floor(diff / 60000)}m ago`;
+    if (diff < 60000) return t('justNow');
+    if (diff < 3600000) return t('minutesAgo', { count: Math.floor(diff / 60000) });
     if (diff < 86400000) return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   };
@@ -32,7 +34,7 @@ export const ChatList = ({ rooms, selectedRoomId, onSelectRoom }: ChatListProps)
   return (
     <div className="w-80 border-r bg-gray-50 overflow-y-auto">
       <div className="p-4 border-b bg-white">
-        <h2 className="text-lg font-semibold">Messages</h2>
+        <h2 className="text-lg font-semibold">{t('messages')}</h2>
       </div>
 
       <div className="divide-y">
@@ -66,10 +68,10 @@ export const ChatList = ({ rooms, selectedRoomId, onSelectRoom }: ChatListProps)
 
             <div className="flex items-center gap-2 mt-1 text-xs text-gray-500">
               {room.type === ChatRoomType.Group && (
-                <span>👥 {room.members.length} members</span>
+                <span>👥 {room.members.length} {t('members')}</span>
               )}
               {room.type === ChatRoomType.Channel && (
-                <span>📢 Channel</span>
+                <span>📢 {t('room.channel')}</span>
               )}
             </div>
           </button>
@@ -78,7 +80,7 @@ export const ChatList = ({ rooms, selectedRoomId, onSelectRoom }: ChatListProps)
 
       {rooms.length === 0 && (
         <div className="p-8 text-center text-gray-500">
-          No conversations yet
+          {t('noConversations')}
         </div>
       )}
     </div>

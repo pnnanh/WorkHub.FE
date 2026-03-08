@@ -1,0 +1,130 @@
+{
+  "systemHealth": {
+    "title": "System Status",
+    "subtitle": "Real-time monitoring of system health and performance metrics",
+    "lastUpdated": "Last updated: {{time}}",
+    "refreshNow": "Refresh Now",
+    "overallHealth": "Overall Health",
+    "livenessProbe": "Liveness Probe",
+    "livenessDescription": "Indicates if the application process is running and responsive.",
+    "readinessProbe": "Readiness Probe",
+    "readinessDescription": "Indicates if the application is ready to accept traffic.",
+    "systemMetrics": "System Metrics",
+    "memoryUsage": "Memory Usage",
+    "cpuUsage": "CPU Usage",
+    "activeRequests": "Active Requests",
+    "uptime": "Uptime",
+    "rawMetrics": "Raw Metrics Data",
+    "na": "N/A",
+    "unknown": "Unknown",
+    "statuses": {
+      "healthy": "Healthy",
+      "alive": "Alive",
+      "ready": "Ready",
+      "degraded": "Degraded",
+      "unhealthy": "Unhealthy"
+    },
+    "details": {
+      "label": "{{key}}:"
+    }
+  },
+  "uiDemo": {
+    "title": "UI Components Demo",
+    "subtitle": "Demo usage for shared components (theme token + animation).",
+    "breadcrumbCardTitle": "Breadcrumb + Buttons + Tooltip",
+    "breadcrumbCardDescription": "Demo navigation and action components.",
+    "breadcrumbTitle": "UI Demo",
+    "breadcrumbDashboard": "Dashboard",
+    "breadcrumbSystem": "System",
+    "breadcrumbCurrent": "UI Components Demo",
+    "buttons": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "outline": "Outline",
+      "ghost": "Ghost",
+      "destructive": "Destructive",
+      "tooltipButton": "Hover Tooltip",
+      "tooltipContent": "This is a tooltip demo"
+    },
+    "formsCardTitle": "Form Components",
+    "formsCardDescription": "Input, textarea, checkbox, radio, switch, number.",
+    "taskName": "Task name",
+    "description": "Description",
+    "priority": "Priority",
+    "enableNotification": "Enable notification",
+    "mainOption": "Main option",
+    "featureFlag": "Feature flag",
+    "tagFilters": "Tag filters",
+    "tags": {
+      "design": "Design",
+      "frontend": "Frontend",
+      "backend": "Backend"
+    },
+    "selectCardTitle": "Select + Upload + Dropdown",
+    "selectCardDescription": "Single select, multi select, upload file.",
+    "statusPlaceholder": "Select status",
+    "assigneesPlaceholder": "Select assignees",
+    "dropdownPublish": "Publish",
+    "dropdownDraft": "Save as draft",
+    "attachment": "Attachment",
+    "attachmentHelper": "Upload image or supporting file",
+    "selectedFile": "Selected file: {{name}}",
+    "tabsTreeTitle": "Tabs + Accordion + Tree",
+    "tabsTreeDescription": "Navigation and structure display components.",
+    "tabs": {
+      "overview": "Overview",
+      "overviewContent": "General UI components overview.",
+      "forms": "Forms",
+      "formsContent": "Input, select, upload, and validation group.",
+      "feedback": "Feedback",
+      "feedbackContent": "Alert, tooltip, loader, spinner."
+    },
+    "accordion": {
+      "whatTitle": "What is WorkHub UI?",
+      "whatContent": "Reusable UI components for WorkHub FE.",
+      "whyTitle": "Why use theme tokens?",
+      "whyContent": "Keep colors synced across light/dark mode and scale easily."
+    },
+    "selectedTree": "Selected: {{path}}",
+    "feedbackTitle": "Feedback + Data Display",
+    "feedbackDescription": "Alert, Loader/Spinner, Table, Pagination.",
+    "alerts": {
+      "infoTitle": "Info",
+      "infoDescription": "This is an info notification.",
+      "successTitle": "Success",
+      "successDescription": "Data saved successfully.",
+      "warningTitle": "Warning",
+      "warningDescription": "Please review the data again.",
+      "errorTitle": "Error",
+      "errorDescription": "A system error has occurred."
+    },
+    "loadingIndicators": "Loading indicators demo",
+    "table": {
+      "name": "Name",
+      "role": "Role",
+      "status": "Status"
+    },
+    "tableRows": {
+      "u1": "Nguyen Van A",
+      "u2": "Tran Thi B",
+      "u3": "Le Van C",
+      "u4": "Pham Thi D",
+      "admin": "Admin",
+      "editor": "Editor",
+      "member": "Member",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "tree": {
+      "org": "WorkHub Org",
+      "frontendTeam": "Frontend Team",
+      "uiComponents": "UI Components",
+      "backendTeam": "Backend Team"
+    },
+    "statusOptions": {
+      "todo": "Todo",
+      "inProgress": "In Progress",
+      "done": "Done"
+    }
+  }
+}

@@ -5,6 +5,7 @@
 import React from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import FormTextarea from '../../../shared/components/forms/FormTextarea';
@@ -27,6 +28,8 @@ const TaskForm: React.FC<TaskFormProps> = ({
   isSubmitting,
   defaultValues,
 }) => {
+  const { t } = useTranslation('tasks');
+  
   const { control, handleSubmit } = useForm<CreateTaskFormValues>({
     resolver: zodResolver(createTaskSchema),
     defaultValues: defaultValues || {
@@ -45,28 +48,28 @@ const TaskForm: React.FC<TaskFormProps> = ({
       <FormInput<CreateTaskFormValues>
         name="title"
         control={control}
-        label="Task Title"
-        inputProps={{ placeholder: 'Complete the feature' }}
+        label={t('form.title')}
+        inputProps={{ placeholder: t('form.titlePlaceholder') }}
       />
 
       <FormTextarea<CreateTaskFormValues>
         name="description"
         control={control}
-        label="Description"
-        textareaProps={{ rows: 4, placeholder: 'Detailed description of the task' }}
+        label={t('form.description')}
+        textareaProps={{ rows: 4, placeholder: t('form.descriptionPlaceholder') }}
       />
 
       <FormSelect<CreateTaskFormValues>
         name="priority"
         control={control}
-        label="Priority"
+        label={t('form.priority')}
         selectProps={{
           children: (
             <>
-              <option value={TaskPriority.Low}>Low</option>
-              <option value={TaskPriority.Medium}>Medium</option>
-              <option value={TaskPriority.High}>High</option>
-              <option value={TaskPriority.Urgent}>Urgent</option>
+              <option value={TaskPriority.Low}>{t('priority.low')}</option>
+              <option value={TaskPriority.Medium}>{t('priority.medium')}</option>
+              <option value={TaskPriority.High}>{t('priority.high')}</option>
+              <option value={TaskPriority.Urgent}>{t('priority.urgent')}</option>
             </>
           ),
         }}
@@ -75,19 +78,19 @@ const TaskForm: React.FC<TaskFormProps> = ({
       <FormInput<CreateTaskFormValues>
         name="assigneeId"
         control={control}
-        label="Assignee ID (Optional)"
-        inputProps={{ placeholder: 'User ID to assign' }}
+        label={t('form.assigneeId')}
+        inputProps={{ placeholder: t('form.assigneeIdPlaceholder') }}
       />
 
       <FormInput<CreateTaskFormValues>
         name="dueDate"
         control={control}
-        label="Due Date (Optional)"
+        label={t('form.dueDate')}
         inputProps={{ type: 'datetime-local', placeholder: '' }}
       />
 
       <Button type="submit" isLoading={isSubmitting} className="w-full">
-        Create Task
+        {t('form.submit')}
       </Button>
     </form>
   );

@@ -35,6 +35,133 @@
     "yes": "Có",
     "no": "Không"
   },
+  "language": {
+    "change": "Thay đổi ngôn ngữ",
+    "current": "Hiện tại: {{language}}"
+  },
+  "footer": {
+    "logoAlt": "Logo {{appName}}",
+    "description": "{{appName}} - Trải nghiệm chuyên sâu trong thiết kế và phát triển web, mang lại sản phẩm chất lượng.",
+    "contactUs": "Liên hệ",
+    "rightsReserved": "Đã đăng ký bản quyền",
+    "scrollToTop": "Cuộn lên đầu trang",
+    "backToTop": "Về đầu trang",
+    "backgroundDecoration": "hình nền trang trí",
+    "social": {
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "a11y": {
+    "closeModal": "Đóng hộp thoại",
+    "closeAlert": "Đóng cảnh báo",
+    "toggleTheme": "Chuyển giao diện",
+    "goBack": "Quay lại",
+    "breadcrumb": "Điều hướng đường dẫn",
+    "decreaseValue": "Giảm giá trị",
+    "increaseValue": "Tăng giá trị",
+    "openSearch": "Mở tìm kiếm",
+    "globalSearch": "Tìm kiếm toàn cục",
+    "searchInput": "Ô nhập tìm kiếm",
+    "closeSearch": "Đóng tìm kiếm",
+    "toggleDropdown": "Mở hoặc đóng danh sách",
+    "dragToReorder": "Kéo để sắp xếp lại",
+    "kanbanBoard": "Bảng kanban",
+    "configureWidget": "Cấu hình widget",
+    "removeWidget": "Xóa widget",
+    "addTaskToColumn": "Thêm nhiệm vụ vào {{column}}"
+  },
+  "searchUi": {
+    "placeholder": "Tìm kiếm...",
+    "noResultsFor": "Không tìm thấy kết quả cho \"{{query}}\"",
+    "startTyping": "Bắt đầu gõ để tìm trong nhiệm vụ, người dùng, tệp và nhiều hơn nữa...",
+    "navigateHint": "để điều hướng",
+    "selectHint": "để chọn",
+    "closeHint": "để đóng"
+  },
+  "dashboard": {
+    "welcomeBack": "Chào mừng trở lại{{name}}!",
+    "overview": "Tổng quan công việc và hoạt động gần đây của bạn",
+    "viewTasks": "Xem nhiệm vụ",
+    "tasks": "Nhiệm vụ",
+    "total": "Tổng",
+    "upcomingMeetings": "Cuộc họp sắp tới",
+    "notifications": "Thông báo",
+    "unread": "Chưa đọc",
+    "openInbox": "Mở hộp thư",
+    "recentNotifications": "Thông báo gần đây",
+    "overdueTasks": "Nhiệm vụ quá hạn",
+    "overdue": "Quá hạn",
+    "new": "Mới",
+    "unableToLoadTaskStats": "Không thể tải thống kê nhiệm vụ",
+    "unableToLoadMeetings": "Không thể tải cuộc họp",
+    "unableToLoadNotifications": "Không thể tải thông báo",
+    "unableToLoadOverdueTasks": "Không thể tải nhiệm vụ quá hạn",
+    "noUpcomingMeetings": "Không có cuộc họp sắp tới",
+    "noNotifications": "Không có thông báo",
+    "noOverdueTasks": "Không có nhiệm vụ quá hạn",
+    "noWidgets": "Chưa có widget nào",
+    "addWidget": "Thêm widget",
+    "todo": "Cần làm",
+    "inProgress": "Đang thực hiện",
+    "completed": "Hoàn thành"
+  },
+  "kanban": {
+    "emptyColumn": "Không có nhiệm vụ trong cột này"
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "viewAll": "Xem tất cả",
+    "empty": "Chưa có thông báo",
+    "unreadCount": "{{count}} thông báo chưa đọc",
+    "confirmClearAll": "Bạn có chắc chắn muốn xóa toàn bộ thông báo không?",
+    "center": {
+      "loading": "Đang tải cập nhật của bạn...",
+      "title": "Trung tâm hoạt động",
+      "subtitle": "Luôn cập nhật nhiệm vụ, cuộc họp và các đề cập trong nhóm của bạn.",
+      "markAllAsRead": "Đánh dấu đã đọc tất cả",
+      "sendNotification": "Gửi thông báo",
+      "clearHistory": "Xóa lịch sử",
+      "inbox": "Hộp thư",
+      "allUpdates": "Tất cả cập nhật",
+      "unread": "Chưa đọc",
+      "archived": "Đã lưu trữ",
+      "emptyTitle": "Không còn gì mới!",
+      "emptyMessage": "Bạn đã xem hết thông báo. Chúng tôi sẽ báo cho bạn khi có cập nhật mới.",
+      "viewArchivedInbox": "Xem hộp thư đã lưu trữ",
+      "endOfHistory": "Kết thúc lịch sử - chỉ hiển thị 50 thông báo gần nhất."
+    },
+    "sendForm": {
+      "title": "Gửi thông báo",
+      "cancel": "Hủy",
+      "send": "Gửi",
+      "fieldTitle": "Tiêu đề",
+      "fieldMessage": "Nội dung",
+      "fieldType": "Loại",
+      "fieldPriority": "Độ ưu tiên",
+      "fieldUserIds": "ID người dùng (tùy chọn)",
+      "userIdsPlaceholder": "Nhập ID người dùng, phân tách bằng dấu phẩy hoặc xuống dòng"
+    },
+    "types": {
+      "system": "Hệ thống",
+      "taskAssigned": "Được giao nhiệm vụ",
+      "taskUpdated": "Nhiệm vụ được cập nhật",
+      "taskCompleted": "Nhiệm vụ hoàn thành",
+      "meetingInvite": "Lời mời họp",
+      "meetingReminder": "Nhắc nhở cuộc họp",
+      "chatMention": "Đề cập trong chat",
+      "teamInvite": "Lời mời vào nhóm",
+      "fileShared": "Tệp được chia sẻ"
+    },
+    "priorities": {
+      "low": "Thấp",
+      "normal": "Bình thường",
+      "high": "Cao",
+      "urgent": "Khẩn cấp"
+    }
+  },
   "navigation": {
     "dashboard": "Bảng điều khiển",
     "users": "Người dùng",
@@ -47,7 +174,17 @@
     "files": "Tệp",
     "notifications": "Thông báo",
     "auditLog": "Nhật ký kiểm toán",
-    "settings": "Cài đặt"
+    "settings": "Cài đặt",
+    "projects": "Dự án"
+  },
+  "sidebar": {
+    "home": "Trang chủ",
+    "profile": "Hồ sơ",
+    "settings": "Cài đặt",
+    "help": "Trợ giúp",
+    "logout": "Đăng xuất",
+    "collapse": "Thu gọn",
+    "expand": "Mở rộng"
   },
   "validation": {
     "required": "Trường này là bắt buộc",
@@ -79,14 +216,22 @@
   "pagination": {
     "showing": "Hiển thị {{from}} đến {{to}} trong tổng số {{total}} kết quả",
     "page": "Trang {{page}} / {{totalPages}}",
-    "perPage": "{{count}} mỗi trang"
+    "perPage": "{{count}} mỗi trang",
+    "previousPage": "Trang trước",
+    "nextPage": "Trang tiếp theo",
+    "goToPage": "Đến trang {{page}}"
   },
   "accessibility": {
     "preferences": "Cài đặt trợ năng",
+    "preferencesTitle": "Cài đặt trợ năng",
     "navigation": "Điều hướng chính",
     "skipToContent": "Bỏ qua tới nội dung chính",
     "highContrast": "Chế độ tương phản cao",
+    "highContrastDescription": "Tăng độ tương phản màu để dễ nhìn hơn",
     "reduceMotion": "Giảm chuyển động",
+    "reduceMotionDescription": "Giảm hiệu ứng chuyển động và animation",
+    "toggleHighContrast": "Bật hoặc tắt tương phản cao",
+    "toggleReducedMotion": "Bật hoặc tắt giảm chuyển động",
     "announceContrastOn": "Đã bật chế độ tương phản cao",
     "announceContrastOff": "Đã tắt chế độ tương phản cao",
     "announceMotionOn": "Đã bật giảm chuyển động",

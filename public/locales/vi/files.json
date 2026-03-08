@@ -1,6 +1,104 @@
-{
-  "title": "Tệp tin",
+﻿{
+  "title": "Tệp",
   "upload": "Tải lên",
   "recent": "Gần đây",
-  "noFiles": "Không có tệp tin"
+  "noFiles": "Không có tệp",
+  "cloudDrive": "Ổ đĩa đám mây",
+  "accessManage": "Truy cập và quản lý tài sản kỹ thuật số của tổ chức bạn ở một nơi an toàn.",
+  "storageOverview": "Tổng quan lưu trữ",
+  "loadingStats": "Đang tải thống kê...",
+  "browseFiles": "Duyệt tệp",
+  "dragDrop": "Kéo & thả tệp vào đây",
+  "dropFiles": "Thả tệp vào đây",
+  "or": "hoặc",
+  "uploading": "Đang tải lên...",
+  "uploadProgress": "Tiến trình tải lên",
+  "uploadComplete": "Tải lên hoàn tất!",
+  "selectFiles": "Chọn tệp",
+  "selectedFiles": "Tệp đã chọn",
+  "noFilesSelected": "Chưa chọn tệp nào",
+  "removeFile": "Xóa tệp",
+  "viewOnly": "Chỉ xem",
+  "allowEditing": "Cho phép chỉnh sửa",
+  "fullAccess": "Toàn quyền truy cập",
+  "shareFileDesc": "Chia sẻ tệp này sẽ cấp quyền truy cập cho người dùng được chỉ định.",
+  
+  "stats": {
+    "totalFiles": "Tổng số tệp",
+    "totalSize": "Tổng dung lượng (MB)",
+    "recentUploads": "Tải lên gần đây",
+    "images": "Hình ảnh",
+    "documents": "Tài liệu",
+    "videos": "Video"
+  },
+  
+  "actions": {
+    "upload": "Tải lên",
+    "download": "Tải xuống",
+    "share": "Chia sẻ",
+    "delete": "Xóa",
+    "rename": "Đổi tên",
+    "edit": "Chỉnh sửa",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "close": "Đóng",
+    "preview": "Xem trước"
+  },
+  
+  "fileTypes": {
+    "all": "Tất cả tệp",
+    "images": "Hình ảnh",
+    "documents": "Tài liệu",
+    "videos": "Video",
+    "audio": "Âm thanh",
+    "archives": "Nén",
+    "other": "Khác"
+  },
+  
+  "visibility": {
+    "private": "Riêng tư",
+    "public": "Công khai",
+    "shared": "Đã chia sẻ"
+  },
+  
+  "share": {
+    "title": "Chia sẻ tệp",
+    "invitePeople": "Mời người",
+    "emailPlaceholder": "Nhập địa chỉ email",
+    "linkSettings": "Cài đặt liên kết",
+    "shareButton": "Chia sẻ"
+  },
+  
+  "metadata": {
+    "title": "Chi tiết tệp",
+    "description": "Mô tả",
+    "descriptionPlaceholder": "Nhập mô tả tệp",
+    "visibility": "Quyền truy cập",
+    "save": "Lưu thay đổi"
+  },
+  
+  "viewMode": {
+    "grid": "Dạng lưới",
+    "list": "Dạng danh sách"
+  },
+  
+  "search": {
+    "placeholder": "Tìm kiếm tệp...",
+    "noResults": "Không tìm thấy tệp",
+    "searching": "Đang tìm kiếm..."
+  },
+  
+  "confirmations": {
+    "delete": "Bạn có chắc chắn muốn xóa tệp này?",
+    "deleteMultiple": "Bạn có chắc chắn muốn xóa {{count}} tệp?"
+  },
+  
+  "errors": {
+    "upload": "Không thể tải lên tệp",
+    "download": "Không thể tải xuống tệp",
+    "delete": "Không thể xóa tệp",
+    "share": "Không thể chia sẻ tệp",
+    "loadFiles": "Không thể tải danh sách tệp",
+    "invalidFile": "Loại hoặc kích thước tệp không hợp lệ"
+  }
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/Button';
 import { Modal } from '@/shared/components/ui/Modal';
 import Card, { CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
@@ -18,6 +19,7 @@ import { LeaveType } from '../types/calendar.types';
 import { useUsers } from '../../users/hooks';
 
 export const CalendarPage = () => {
+  const { t } = useTranslation('calendar');
   const navigate = useNavigate();
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showLeaveModal, setShowLeaveModal] = useState(false);
@@ -133,7 +135,7 @@ export const CalendarPage = () => {
   };
 
   if (isLoading) return <Loading />;
-  if (error) return <ErrorMessage message="Failed to load calendar events" />;
+  if (error) return <ErrorMessage message={t('errors.loadEvents')} />;
 
   const events = data?.value || [];
 
@@ -141,12 +143,12 @@ export const CalendarPage = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <h1 className="text-3xl font-bold">Calendar</h1>
+          <h1 className="text-3xl font-bold">{t('title')}</h1>
           <div className="flex items-center gap-2">
             <Button variant="secondary" onClick={() => handleMonthChange('prev')}>
               ←
             </Button>
-            <span className="text-lg font-semibold min-w-[200px] text-center">
+            <span className="text-lg font-semibold min-w-50 text-center">
               {getCurrentMonthYear()}
             </span>
             <Button variant="secondary" onClick={() => handleMonthChange('next')}>
@@ -156,15 +158,15 @@ export const CalendarPage = () => {
         </div>
         <div className="flex items-center gap-2">
           <Button variant="secondary" onClick={() => setShowLeaveModal(true)}>
-            Mark Leave
+            {t('markLeave')}
           </Button>
-          <Button onClick={() => setShowCreateModal(true)}>Create Event</Button>
+          <Button onClick={() => setShowCreateModal(true)}>{t('createEvent')}</Button>
         </div>
       </div>
 
       {events.length === 0 ? (
         <div className="text-center py-12 text-gray-500">
-          No events scheduled for this month
+          {t('noEventsThisMonth')}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -181,11 +183,11 @@ export const CalendarPage = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card>
           <CardHeader>
-            <CardTitle>Conflict Check</CardTitle>
+            <CardTitle>{t('conflict.title')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">Start</label>
+              <label className="mb-1 block text-sm font-medium text-slate-700">{t('conflict.start')}</label>
               <Input
                 type="datetime-local"
                 value={conflictStart}
@@ -193,20 +195,20 @@ export const CalendarPage = () => {
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">End</label>
+              <label className="mb-1 block text-sm font-medium text-slate-700">{t('conflict.end')}</label>
               <Input
                 type="datetime-local"
                 value={conflictEnd}
                 onChange={(e) => setConflictEnd(e.target.value)}
               />
             </div>
-            {conflictsQuery.isLoading && <div className="text-sm text-slate-500">Checking...</div>}
+            {conflictsQuery.isLoading && <div className="text-sm text-slate-500">{t('checking')}</div>}
             {conflictsQuery.error && (
               <div className="text-sm text-rose-600">{conflictsQuery.error.message}</div>
             )}
             {conflictsQuery.data !== undefined && !conflictsQuery.isLoading && (
               <div className={`text-sm font-semibold ${conflictsQuery.data ? 'text-rose-600' : 'text-emerald-600'}`}>
-                {conflictsQuery.data ? 'Conflict detected' : 'No conflicts'}
+                {conflictsQuery.data ? t('conflict.detected') : t('conflict.noConflicts')}
               </div>
             )}
           </CardContent>
@@ -214,14 +216,14 @@ export const CalendarPage = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle>User Availability</CardTitle>
+            <CardTitle>{t('availability.title')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <Select
               value={availabilityUserId}
               onChange={(e) => setAvailabilityUserId(e.target.value)}
             >
-              <option value="">Select user</option>
+              <option value="">{t('availability.selectUser')}</option>
               {usersData?.items.map((user) => (
                 <option key={user.id} value={user.id}>
                   {user.firstName} {user.lastName}
@@ -229,14 +231,14 @@ export const CalendarPage = () => {
               ))}
             </Select>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">Date</label>
+              <label className="mb-1 block text-sm font-medium text-slate-700">{t('availability.date')}</label>
               <Input
                 type="date"
                 value={availabilityDate}
                 onChange={(e) => setAvailabilityDate(e.target.value)}
               />
             </div>
-            {availabilityQuery.isLoading && <div className="text-sm text-slate-500">Loading...</div>}
+            {availabilityQuery.isLoading && <div className="text-sm text-slate-500">{t('loading')}</div>}
             {availabilityQuery.error && (
               <div className="text-sm text-rose-600">{availabilityQuery.error.message}</div>
             )}
@@ -251,14 +253,14 @@ export const CalendarPage = () => {
               </ul>
             )}
             {availabilityQuery.data && availabilityQuery.data.length === 0 && (
-              <div className="text-sm text-slate-500">No availability found</div>
+              <div className="text-sm text-slate-500">{t('availability.noAvailability')}</div>
             )}
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Suggested Times</CardTitle>
+            <CardTitle>{t('suggested.title')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <Select
@@ -276,7 +278,7 @@ export const CalendarPage = () => {
               ))}
             </Select>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">Start date</label>
+              <label className="mb-1 block text-sm font-medium text-slate-700">{t('suggested.startDate')}</label>
               <Input
                 type="date"
                 value={suggestedStartDate}
@@ -284,7 +286,7 @@ export const CalendarPage = () => {
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">End date</label>
+              <label className="mb-1 block text-sm font-medium text-slate-700">{t('suggested.endDate')}</label>
               <Input
                 type="date"
                 value={suggestedEndDate}
@@ -292,7 +294,7 @@ export const CalendarPage = () => {
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">Duration (minutes)</label>
+              <label className="mb-1 block text-sm font-medium text-slate-700">{t('form.duration')}</label>
               <Input
                 type="number"
                 min={15}
@@ -300,7 +302,7 @@ export const CalendarPage = () => {
                 onChange={(e) => setSuggestedDuration(Number(e.target.value))}
               />
             </div>
-            {suggestedQuery.isLoading && <div className="text-sm text-slate-500">Loading...</div>}
+            {suggestedQuery.isLoading && <div className="text-sm text-slate-500">{t('loading')}</div>}
             {suggestedQuery.error && (
               <div className="text-sm text-rose-600">{suggestedQuery.error.message}</div>
             )}
@@ -315,7 +317,7 @@ export const CalendarPage = () => {
               </ul>
             )}
             {suggestedQuery.data && suggestedQuery.data.length === 0 && (
-              <div className="text-sm text-slate-500">No suggestions available</div>
+              <div className="text-sm text-slate-500">{t('suggested.noSuggestions')}</div>
             )}
           </CardContent>
         </Card>
@@ -324,7 +326,7 @@ export const CalendarPage = () => {
       <Modal
         open={showCreateModal}
         onClose={() => setShowCreateModal(false)}
-        title="Create New Event"
+        title={t('createEvent')}
       >
         <EventForm
           onSubmit={handleCreateEvent}
@@ -336,21 +338,21 @@ export const CalendarPage = () => {
       <Modal
         open={showLeaveModal}
         onClose={() => setShowLeaveModal(false)}
-        title="Mark Leave"
+        title={t('markLeave')}
         footer={
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => setShowLeaveModal(false)}>
-              Cancel
+              {t('form.cancel')}
             </Button>
             <Button onClick={handleMarkLeave} isLoading={markLeave.isPending}>
-              Submit
+              {t('form.submit')}
             </Button>
           </div>
         }
       >
         <div className="space-y-4">
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">Start date</label>
+            <label className="mb-1 block text-sm font-medium text-slate-700">{t('form.startDate')}</label>
             <Input
               type="date"
               value={leaveStartDate}
@@ -358,7 +360,7 @@ export const CalendarPage = () => {
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">End date</label>
+            <label className="mb-1 block text-sm font-medium text-slate-700">{t('form.endDate')}</label>
             <Input
               type="date"
               value={leaveEndDate}
@@ -366,19 +368,19 @@ export const CalendarPage = () => {
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">Leave type</label>
+            <label className="mb-1 block text-sm font-medium text-slate-700">{t('form.leaveType')}</label>
             <Select value={leaveType} onChange={(e) => setLeaveType(Number(e.target.value) as LeaveType)}>
-              <option value={LeaveType.Annual}>Annual</option>
-              <option value={LeaveType.Sick}>Sick</option>
-              <option value={LeaveType.Unpaid}>Unpaid</option>
+              <option value={LeaveType.Annual}>{t('leaveTypes.annual')}</option>
+              <option value={LeaveType.Sick}>{t('leaveTypes.sick')}</option>
+              <option value={LeaveType.Unpaid}>{t('leaveTypes.unpaid')}</option>
             </Select>
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">Description</label>
+            <label className="mb-1 block text-sm font-medium text-slate-700">{t('form.description')}</label>
             <Input
               value={leaveDescription}
               onChange={(e) => setLeaveDescription(e.target.value)}
-              placeholder="Optional notes"
+              placeholder={t('form.optionalNotes')}
             />
           </div>
         </div>
