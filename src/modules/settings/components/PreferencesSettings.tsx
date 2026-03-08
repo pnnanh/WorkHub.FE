@@ -4,11 +4,13 @@
  */
 
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../core/hooks/useAuth';
 import { useUpdatePreferences, useUserPreferences } from '../../users/hooks';
 import { useAccessibilityPreferences } from '@/core/accessibility/AccessibilityProvider';
 
 const PreferencesSettings: React.FC = () => {
+  const { t } = useTranslation('settings');
   const { user } = useAuth();
   const { data: preferences, isLoading, error } = useUserPreferences(user?.id);
   const updatePreferences = useUpdatePreferences();
@@ -61,45 +63,45 @@ const PreferencesSettings: React.FC = () => {
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-semibold text-gray-900 mb-4">
-          Display Preferences
+          {t('preferencesSettings.displayPreferences')}
         </h2>
         {error && <div className="text-sm text-red-600 mb-3">{error.message}</div>}
-        {isLoading && <div className="text-sm text-gray-500 mb-3">Loading preferences...</div>}
+        {isLoading && <div className="text-sm text-gray-500 mb-3">{t('preferencesSettings.loadingPreferences')}</div>}
         <div className="space-y-4 max-w-md">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Language
+              {t('preferencesSettings.language')}
             </label>
             <select
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
-              <option value="en">English (US)</option>
-              <option value="vi">Tiếng Việt</option>
+              <option value="en">{t('preferencesSettings.languageEn')}</option>
+              <option value="vi">{t('preferencesSettings.languageVi')}</option>
             </select>
           </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Timezone
+              {t('preferencesSettings.timezone')}
             </label>
             <select
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
-              <option value="UTC">UTC (Coordinated Universal Time)</option>
-              <option value="America/New_York">Eastern Time (ET)</option>
-              <option value="America/Chicago">Central Time (CT)</option>
-              <option value="America/Denver">Mountain Time (MT)</option>
-              <option value="America/Los_Angeles">Pacific Time (PT)</option>
+              <option value="UTC">{t('preferencesSettings.timezoneUTC')}</option>
+              <option value="America/New_York">{t('preferencesSettings.timezoneET')}</option>
+              <option value="America/Chicago">{t('preferencesSettings.timezoneCT')}</option>
+              <option value="America/Denver">{t('preferencesSettings.timezoneMT')}</option>
+              <option value="America/Los_Angeles">{t('preferencesSettings.timezonePT')}</option>
             </select>
           </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Date Format
+              {t('preferencesSettings.dateFormat')}
             </label>
             <select
               value={dateFormat}
@@ -114,7 +116,7 @@ const PreferencesSettings: React.FC = () => {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Theme
+              {t('preferencesSettings.theme')}
             </label>
             <div className="space-y-2">
               {['light', 'dark', 'auto'].map((t) => (
@@ -138,10 +140,10 @@ const PreferencesSettings: React.FC = () => {
 
       <div>
         <h2 className="text-xl font-semibold text-gray-900 mb-2">
-          Accessibility
+          {t('preferencesSettings.accessibility')}
         </h2>
         <p className="text-sm text-gray-500 mb-6">
-          Customize your experience to make the app more accessible and comfortable to use
+          {t('preferencesSettings.accessibilityDesc')}
         </p>
         
         <div className="space-y-6 max-w-2xl">
@@ -154,15 +156,14 @@ const PreferencesSettings: React.FC = () => {
               <div className="flex-1">
                 <div className="flex items-center gap-2">
                   <h3 className="text-base font-semibold text-gray-900">
-                    High Contrast Mode
+                    {t('preferencesSettings.highContrast')}
                   </h3>
                   <span className="text-xs px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full font-medium">
                     Alt+Shift+H
                   </span>
                 </div>
                 <p className="text-sm text-gray-600 mt-1">
-                  Increase color contrast for better visibility and reduced eye strain. 
-                  Helpful for users with visual impairments or in bright environments.
+                  {t('preferencesSettings.highContrastDesc')}
                 </p>
               </div>
             </div>
@@ -188,15 +189,14 @@ const PreferencesSettings: React.FC = () => {
               <div className="flex-1">
                 <div className="flex items-center gap-2">
                   <h3 className="text-base font-semibold text-gray-900">
-                    Reduce Motion
+                    {t('preferencesSettings.reduceMotion')}
                   </h3>
                   <span className="text-xs px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full font-medium">
                     Alt+Shift+R
                   </span>
                 </div>
                 <p className="text-sm text-gray-600 mt-1">
-                  Minimize animations and transitions throughout the app. 
-                  Reduces visual distractions and helps prevent motion sickness or vestibular disorders.
+                  {t('preferencesSettings.reduceMotionDesc')}
                 </p>
               </div>
             </div>
@@ -221,11 +221,10 @@ const PreferencesSettings: React.FC = () => {
               </div>
               <div className="flex-1">
                 <h3 className="text-base font-semibold text-gray-900">
-                  Screen Reader Optimizations
+                  {t('preferencesSettings.screenReader')}
                 </h3>
                 <p className="text-sm text-gray-600 mt-1">
-                  Enhanced support for screen readers with additional ARIA labels and announcements. 
-                  Improves navigation and context for visually impaired users.
+                  {t('preferencesSettings.screenReaderDesc')}
                 </p>
               </div>
             </div>
@@ -245,8 +244,7 @@ const PreferencesSettings: React.FC = () => {
           <div className="flex items-center gap-2 p-3 bg-blue-50 border border-blue-200 rounded-lg">
             <span className="text-blue-600">ℹ️</span>
             <p className="text-sm text-blue-800">
-              <strong>Quick Access:</strong> Use keyboard shortcuts to toggle accessibility features anywhere in the app. 
-              Changes are applied immediately and synced across all your devices.
+              <strong>{t('preferencesSettings.quickAccessInfo').split(':')[0]}:</strong> {t('preferencesSettings.quickAccessInfo').split(':')[1]}
             </p>
           </div>
         </div>
@@ -258,7 +256,7 @@ const PreferencesSettings: React.FC = () => {
           className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
           disabled={updatePreferences.isPending}
         >
-          {updatePreferences.isPending ? 'Saving...' : 'Save Preferences'}
+          {updatePreferences.isPending ? t('preferencesSettings.saving') : t('preferencesSettings.savePreferences')}
         </button>
       </div>
     </div>
