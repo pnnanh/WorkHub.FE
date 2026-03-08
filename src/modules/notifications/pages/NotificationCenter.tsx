@@ -13,8 +13,10 @@ import Input from '@/shared/components/ui/Input';
 import Select from '@/shared/components/ui/Select';
 import { NotificationType, NotificationPriority } from '../types/notification.types';
 import { useApiMutation } from '@/core/hooks/useApi';
+import { useTranslation } from 'react-i18next';
 
 export const NotificationCenter = () => {
+  const { t } = useTranslation('common');
   const [filterRead, setFilterRead] = useState<boolean | undefined>(undefined);
   const [isSendOpen, setIsSendOpen] = useState(false);
   const [sendTitle, setSendTitle] = useState('');
@@ -48,7 +50,7 @@ export const NotificationCenter = () => {
         userIds: userIds.length > 0 ? userIds : undefined,
       });
       if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to send notification');
+        throw new Error(response.error?.message || t('errors.unknown'));
       }
     },
     meta: {
@@ -64,7 +66,7 @@ export const NotificationCenter = () => {
   };
 
   const handleClearAll = () => {
-    if (confirm('Are you sure you want to clear all notifications?')) {
+    if (confirm(t('notifications.confirmClearAll'))) {
       clearAllMutation.mutate();
     }
   };
@@ -98,7 +100,7 @@ export const NotificationCenter = () => {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] space-y-4">
         <div className="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-        <p className="text-slate-500 font-medium">Retrieving your updates...</p>
+        <p className="text-slate-500 font-medium">{t('notifications.center.loading')}</p>
       </div>
     );
   }
@@ -107,7 +109,7 @@ export const NotificationCenter = () => {
     <>
     <div className="relative min-h-screen bg-slate-50/50">
       {/* Background decoration */}
-      <div className="absolute inset-0 bg-[grid-slate-200/[0.04]] bg-[size:32px_32px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[grid-slate-200/[0.04]] bg-size-[32px_32px] pointer-events-none" />
 
       <div className="relative max-w-5xl mx-auto p-4 sm:p-6 lg:p-8">
         <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -118,22 +120,22 @@ export const NotificationCenter = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
               </div>
-              <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">Activity Center</h1>
+              <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">{t('notifications.center.title')}</h1>
             </div>
             <p className="text-lg text-slate-500 font-medium">
-              Stay updated with your latest tasks, meetings, and team mentions.
+              {t('notifications.center.subtitle')}
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <Button variant="ghost" onClick={handleMarkAllAsRead} disabled={unreadCount === 0}>
-              Mark all as read
+              {t('notifications.center.markAllAsRead')}
             </Button>
             <Button variant="outline" onClick={() => setIsSendOpen(true)}>
-              Send Notification
+              {t('notifications.center.sendNotification')}
             </Button>
             <Button variant="ghost" onClick={handleClearAll} className="text-red-500 hover:text-red-600 hover:bg-red-50">
-              Clear history
+              {t('notifications.center.clearHistory')}
             </Button>
           </div>
         </div>
@@ -142,12 +144,12 @@ export const NotificationCenter = () => {
           {/* Sidebar Filters */}
           <div className="lg:col-span-1 space-y-6">
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-              <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Inbox</h3>
+              <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">{t('notifications.center.inbox')}</h3>
               <nav className="space-y-1">
                 {[
-                  { label: 'All Updates', value: undefined, icon: '🌟' },
-                  { label: 'Unread', value: false, icon: '🔵', count: unreadCount },
-                  { label: 'Archived', value: true, icon: '📥' },
+                  { label: t('notifications.center.allUpdates'), value: undefined, icon: '🌟' },
+                  { label: t('notifications.center.unread'), value: false, icon: '🔵', count: unreadCount },
+                  { label: t('notifications.center.archived'), value: true, icon: '📥' },
                 ].map((item) => (
                   <button
                     key={item.label}
@@ -197,16 +199,16 @@ export const NotificationCenter = () => {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">Crystal clear!</h3>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">{t('notifications.center.emptyTitle')}</h3>
                   <p className="text-slate-500 max-w-sm">
-                    You're all caught up with your notifications. We'll let you know when something new pops up.
+                    {t('notifications.center.emptyMessage')}
                   </p>
                   <Button
                     variant="outline"
                     className="mt-8"
                     onClick={() => setFilterRead(undefined)}
                   >
-                    View Archived Inbox
+                    {t('notifications.center.viewArchivedInbox')}
                   </Button>
                 </div>
               )}
@@ -214,7 +216,7 @@ export const NotificationCenter = () => {
 
             {notifications.length > 0 && (
               <p className="mt-8 text-center text-sm text-slate-400 font-medium italic">
-                End of history — only the last 50 notifications are shown.
+                {t('notifications.center.endOfHistory')}
               </p>
             )}
           </div>
@@ -225,56 +227,56 @@ export const NotificationCenter = () => {
     <Modal
       open={isSendOpen}
       onClose={() => setIsSendOpen(false)}
-      title="Send Notification"
+      title={t('notifications.sendForm.title')}
       footer={
         <div className="flex justify-end gap-2">
           <Button variant="secondary" onClick={() => setIsSendOpen(false)}>
-            Cancel
+            {t('notifications.sendForm.cancel')}
           </Button>
           <Button onClick={handleSend} isLoading={sendMutation.isPending} disabled={isSendDisabled}>
-            Send
+            {t('notifications.sendForm.send')}
           </Button>
         </div>
       }
     >
       <div className="space-y-3">
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">Title</label>
+          <label className="mb-1 block text-sm font-medium text-slate-700">{t('notifications.sendForm.fieldTitle')}</label>
           <Input value={sendTitle} onChange={(e) => setSendTitle(e.target.value)} />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">Message</label>
+          <label className="mb-1 block text-sm font-medium text-slate-700">{t('notifications.sendForm.fieldMessage')}</label>
           <Input value={sendMessage} onChange={(e) => setSendMessage(e.target.value)} />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">Type</label>
+          <label className="mb-1 block text-sm font-medium text-slate-700">{t('notifications.sendForm.fieldType')}</label>
           <Select value={sendType} onChange={(e) => setSendType(Number(e.target.value) as NotificationType)}>
-            <option value={NotificationType.System}>System</option>
-            <option value={NotificationType.TaskAssigned}>Task Assigned</option>
-            <option value={NotificationType.TaskUpdated}>Task Updated</option>
-            <option value={NotificationType.TaskCompleted}>Task Completed</option>
-            <option value={NotificationType.MeetingInvite}>Meeting Invite</option>
-            <option value={NotificationType.MeetingReminder}>Meeting Reminder</option>
-            <option value={NotificationType.ChatMention}>Chat Mention</option>
-            <option value={NotificationType.TeamInvite}>Team Invite</option>
-            <option value={NotificationType.FileShared}>File Shared</option>
+            <option value={NotificationType.System}>{t('notifications.types.system')}</option>
+            <option value={NotificationType.TaskAssigned}>{t('notifications.types.taskAssigned')}</option>
+            <option value={NotificationType.TaskUpdated}>{t('notifications.types.taskUpdated')}</option>
+            <option value={NotificationType.TaskCompleted}>{t('notifications.types.taskCompleted')}</option>
+            <option value={NotificationType.MeetingInvite}>{t('notifications.types.meetingInvite')}</option>
+            <option value={NotificationType.MeetingReminder}>{t('notifications.types.meetingReminder')}</option>
+            <option value={NotificationType.ChatMention}>{t('notifications.types.chatMention')}</option>
+            <option value={NotificationType.TeamInvite}>{t('notifications.types.teamInvite')}</option>
+            <option value={NotificationType.FileShared}>{t('notifications.types.fileShared')}</option>
           </Select>
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">Priority</label>
+          <label className="mb-1 block text-sm font-medium text-slate-700">{t('notifications.sendForm.fieldPriority')}</label>
           <Select value={sendPriority} onChange={(e) => setSendPriority(Number(e.target.value) as NotificationPriority)}>
-            <option value={NotificationPriority.Low}>Low</option>
-            <option value={NotificationPriority.Normal}>Normal</option>
-            <option value={NotificationPriority.High}>High</option>
-            <option value={NotificationPriority.Urgent}>Urgent</option>
+            <option value={NotificationPriority.Low}>{t('notifications.priorities.low')}</option>
+            <option value={NotificationPriority.Normal}>{t('notifications.priorities.normal')}</option>
+            <option value={NotificationPriority.High}>{t('notifications.priorities.high')}</option>
+            <option value={NotificationPriority.Urgent}>{t('notifications.priorities.urgent')}</option>
           </Select>
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">User IDs (optional)</label>
+          <label className="mb-1 block text-sm font-medium text-slate-700">{t('notifications.sendForm.fieldUserIds')}</label>
           <Input
             value={sendUserIds}
             onChange={(e) => setSendUserIds(e.target.value)}
-            placeholder="Comma or newline separated user IDs"
+            placeholder={t('notifications.sendForm.userIdsPlaceholder')}
           />
         </div>
       </div>

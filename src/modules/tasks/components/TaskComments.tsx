@@ -3,6 +3,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Button from '../../../shared/components/ui/Button';
 import Textarea from '../../../shared/components/ui/Textarea';
 import type { TaskComment } from '../types';
@@ -22,6 +23,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
   onUpdateComment,
   isAdding,
 }) => {
+  const { t } = useTranslation('tasks');
   const [newComment, setNewComment] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editContent, setEditContent] = useState('');
@@ -53,7 +55,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
 
   return (
     <div className="space-y-4">
-      <h3 className="text-lg font-semibold text-slate-900">Comments</h3>
+      <h3 className="text-lg font-semibold text-slate-900">{t('comments.title')}</h3>
 
       <div className="space-y-3">
         {comments
@@ -66,7 +68,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
                     <span className="font-semibold text-slate-900">
                       {comment.userFirstName && comment.userLastName
                         ? `${comment.userFirstName} ${comment.userLastName}`
-                        : comment.userEmail || 'Unknown'}
+                        : comment.userEmail || t('comments.unknown')}
                     </span>
                     <span className="text-slate-500">
                       {new Date(comment.createdAt).toLocaleString()}
@@ -82,8 +84,8 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
                         className="w-full text-sm"
                       />
                       <div className="flex gap-2">
-                        <Button size="sm" onClick={saveEdit} disabled={!editContent.trim()}>Save</Button>
-                        <Button size="sm" variant="ghost" onClick={cancelEdit}>Cancel</Button>
+                        <Button size="sm" onClick={saveEdit} disabled={!editContent.trim()}>{t('comments.save')}</Button>
+                        <Button size="sm" variant="ghost" onClick={cancelEdit}>{t('comments.cancel')}</Button>
                       </div>
                     </div>
                   ) : (
@@ -99,7 +101,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
                         size="sm"
                         onClick={() => startEdit(comment)}
                       >
-                        Edit
+                        {t('comments.edit')}
                       </Button>
                     )}
                     {onDeleteComment && (
@@ -108,7 +110,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
                         size="sm"
                         onClick={() => onDeleteComment(comment.id)}
                       >
-                        Delete
+                        {t('comments.delete')}
                       </Button>
                     )}
                   </div>
@@ -118,7 +120,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
           ))}
 
         {comments.filter((c) => !c.isDeleted).length === 0 && (
-          <p className="text-sm text-slate-500">No comments yet</p>
+          <p className="text-sm text-slate-500">{t('comments.noComments')}</p>
         )}
       </div>
 
@@ -126,11 +128,11 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
         <Textarea
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
-          placeholder="Add a comment..."
+          placeholder={t('comments.addPlaceholder')}
           rows={3}
         />
         <Button onClick={handleSubmit} isLoading={isAdding} disabled={!newComment.trim()}>
-          Add Comment
+          {t('comments.addButton')}
         </Button>
       </div>
     </div>

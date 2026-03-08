@@ -57,7 +57,7 @@ const TransferOwnershipModal: React.FC<TransferOwnershipModalProps> = ({
                     <div className="flex items-start gap-3">
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            className="h-6 w-6 text-amber-600 flex-shrink-0"
+                            className="h-6 w-6 text-amber-600 shrink-0"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"

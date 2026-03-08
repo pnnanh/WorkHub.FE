@@ -1,6 +1,75 @@
-{
+﻿{
   "title": "Chat",
   "newChat": "New Chat",
   "messages": "Messages",
-  "noMessages": "No messages"
+  "noMessages": "No messages",
+  "chat": "Chat",
+  "members": "members",
+  "member": "member",
+  "typing": "typing",
+  "isTyping": "is typing...",
+  "areTyping": "are typing...",
+  "loading": "Loading chats...",
+  "selectConversation": "Select a conversation",
+  "selectConversationHint": "Choose a chat from the list to start messaging",
+  "roomInfo": "Room Info",
+  "roomMembers": "Room Members",
+  "unknownUser": "Unknown User",
+  "total": "total",
+  "edited": "edited",
+  "channels": "Channels",
+  "noConversations": "No conversations yet",
+  "noChannels": "No channels available",
+  "unnamedRoom": "Unnamed Room",
+  "unnamedChannel": "Unnamed Channel",
+  "directMessage": "Direct Message",
+  "justNow": "Just now",
+  "minutesAgo": "{{count}}m ago",
+  
+  "input": {
+    "placeholder": "Type a message... (Shift+Enter for new line)",
+    "send": "Send"
+  },
+  
+  "actions": {
+    "addMember": "Add Member",
+    "removeMember": "Remove member",
+    "leave": "Leave",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "makeOwner": "Make owner"
+  },
+  
+  "addMemberModal": {
+    "title": "Add Member to Chat",
+    "selectUser": "Select User",
+    "selectPlaceholder": "Select a user...",
+    "noAvailableUsers": "No available users to add.",
+    "submit": "Add Member"
+  },
+  
+  "editMessage": {
+    "title": "Edit Message",
+    "label": "Message",
+    "save": "Save",
+    "deleted": "This message was deleted."
+  },
+  
+  "confirmations": {
+    "removeMember": "Are you sure you want to remove this member?",
+    "leaveRoom": "Are you sure you want to leave this chat?"
+  },
+  
+  "room": {
+    "direct": "Direct Message",
+    "group": "Group Chat",
+    "channel": "Channel"
+  },
+  
+  "roles": {
+    "creator": "Creator",
+    "admin": "Admin",
+    "member": "Member"
+  }
 }

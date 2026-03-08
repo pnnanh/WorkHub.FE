@@ -21,6 +21,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { GripVertical, Plus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface Task {
   id: string;
@@ -44,6 +45,7 @@ interface KanbanBoardProps {
 }
 
 const TaskCard = memo(({ task, onClick }: { task: Task; onClick?: () => void }) => {
+  const { t } = useTranslation('common');
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: task.id,
   });
@@ -80,7 +82,7 @@ const TaskCard = memo(({ task, onClick }: { task: Task; onClick?: () => void }) 
           {...attributes}
           {...listeners}
           className="mt-1 text-gray-400 hover:text-gray-600 cursor-grab active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
-          aria-label="Drag to reorder"
+          aria-label={t('a11y.dragToReorder')}
         >
           <GripVertical className="w-4 h-4" />
         </button>
@@ -113,6 +115,7 @@ export const KanbanBoard = memo<KanbanBoardProps>(({
   onTaskClick,
   onAddTask,
 }) => {
+  const { t } = useTranslation('common');
   const [columns, setColumns] = useState(initialColumns);
 
   const sensors = useSensors(
@@ -183,9 +186,9 @@ export const KanbanBoard = memo<KanbanBoardProps>(({
 
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-      <div className="flex gap-4 overflow-x-auto pb-4" role="region" aria-label="Kanban board">
+      <div className="flex gap-4 overflow-x-auto pb-4" role="region" aria-label={t('a11y.kanbanBoard')}>
         {columns.map((column) => (
-          <div key={column.id} className="flex-shrink-0 w-80 bg-gray-50 rounded-lg p-4">
+          <div key={column.id} className="shrink-0 w-80 bg-gray-50 rounded-lg p-4">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-gray-900">
                 {column.title}
@@ -196,14 +199,14 @@ export const KanbanBoard = memo<KanbanBoardProps>(({
               <button
                 onClick={() => onAddTask?.(column.id)}
                 className="p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-200 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
-                aria-label={`Add task to ${column.title}`}
+                aria-label={t('a11y.addTaskToColumn', { column: column.title })}
               >
                 <Plus className="w-5 h-5" />
               </button>
             </div>
 
             <SortableContext items={column.tasks.map((t) => t.id)} strategy={verticalListSortingStrategy}>
-              <div className="space-y-3 min-h-[200px]" role="list">
+              <div className="space-y-3 min-h-50" role="list">
                 {column.tasks.map((task) => (
                   <TaskCard
                     key={task.id}
@@ -216,7 +219,7 @@ export const KanbanBoard = memo<KanbanBoardProps>(({
 
             {column.tasks.length === 0 && (
               <div className="text-center py-8 text-gray-400 text-sm">
-                No tasks in this column
+                {t('kanban.emptyColumn')}
               </div>
             )}
           </div>

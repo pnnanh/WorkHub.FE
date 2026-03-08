@@ -1,23 +1,35 @@
 /**
- * Login form
+ * Login form - Clean production version
  */
 
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import AuthLayout from './AuthLayout';
-import { loginSchema } from '../validators';
-import type { LoginFormValues } from '../types';
-import { useLogin } from '../hooks';
-import Button from '../../../shared/components/ui/Button';
-import FormInput from '../../../shared/components/forms/FormInput';
-import Alert from '../../../shared/components/ui/Alert';
-import { ROUTES } from '../../../shared/constants/routes';
-import { getApiErrorMessage } from '../../../core/hooks/useApi';
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+
+import AuthLayout from './AuthLayout'
+import { loginSchema } from '../validators'
+import type { LoginFormValues } from '../types'
+import { useLogin } from '../hooks'
+
+import Button from '../../../shared/components/ui/Button'
+import Alert from '../../../shared/components/ui/Alert'
+import Checkbox from '../../../shared/components/ui/Checkbox'
+import Input from '@/shared/components/ui/Input'
+
+import { ROUTES } from '../../../shared/constants/routes'
+import { getApiErrorMessage } from '../../../core/hooks/useApi'
+import googleLogo from '../../../assets/icons/logo-google.png'
 
 const LoginForm: React.FC = () => {
-  const { control, handleSubmit, formState: { errors } } = useForm<LoginFormValues>({
+  const { t } = useTranslation('auth')
+  
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: '',
@@ -25,85 +37,103 @@ const LoginForm: React.FC = () => {
       rememberMe: false,
     },
     mode: 'onBlur',
-  });
+  })
 
-  const { mutate, isPending, error } = useLogin();
+  const { mutate, isPending, error } = useLogin()
 
-  const onSubmit = handleSubmit(
-    (values: LoginFormValues) => {
-      // Prevent duplicate submission
-      if (isPending) {
-        console.log('%c⚠️ Login already in progress - ignoring duplicate submission', 'color: #f59e0b; font-weight: bold');
-        return;
-      }
-      
-      console.log('%c🔐 Login Form Valid - Submitting', 'color: #10b981; font-weight: bold; font-size: 14px', values);
-      mutate(values);
-    },
-    (errors) => {
-      console.error('%c❌ Login Form Validation Failed', 'color: #ef4444; font-weight: bold; font-size: 14px', errors);
-    }
-  );
+  const onSubmit = (values: LoginFormValues) => {
+    if (isPending) return
+    mutate(values)
+  }
 
-  console.log('Form state:', { errors, isPending });
-
-  const errorMessage = error ? getApiErrorMessage(error) : null;
+  const errorMessage = error ? getApiErrorMessage(error) : null
 
   return (
     <AuthLayout
-      title="Welcome back"
-      description="Sign in to access your workspace"
+      title={t('login.layoutTitle')}
+      description={t('login.layoutDescription')}
       footer={
-        <div className="flex w-full justify-between text-sm text-slate-600">
-          <span>
-            New here?{' '}
-            <Link to={ROUTES.REGISTER} className="font-semibold text-slate-900 hover:underline">
-              Create account
+        <div className="w-full space-y-4">
+          <p className="text-center text-sm text-muted-foreground">
+            {t('login.noAccount')}{' '}
+            <Link to={ROUTES.REGISTER} className="font-semibold text-primary hover:underline">
+              {t('login.registerNow')}
             </Link>
-          </span>
-          <Link to={ROUTES.FORGOT_PASSWORD} className="font-semibold text-slate-900 hover:underline">
-            Forgot password?
-          </Link>
+          </p>
         </div>
       }
     >
       {errorMessage && <Alert variant="error" description={errorMessage} />}
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex mx-auto w-full max-w-md shadow-md border border-(--input) rounded-lg flex-col gap-4 p-6"
+      >        
+        <div className="w-full mb-2 lg:mb-0">
+          {/* google button */}
+          <Button className="w-full bg-white text-black text-center border rounded-md py-2.75 px-3.75 flex items-center gap-2.5 text-[1rem] ">
+            <img
+              src={googleLogo}
+              alt={t('login.altGoogleLogo')}
+              className="w-6.25"
+            />
+            {t('login.googleButton')}
+          </Button>
+        </div>        
+        <div className="flex items-center mb-3">
+          <hr className="h-0 border-b border-solid border-grey-500 grow" />
+          <p className="mx-4 text-grey-600">{t('login.or')}</p>
+          <hr className="h-0 border-b border-solid border-grey-500 grow" />
+        </div>
 
-      <form onSubmit={(e) => {
-        e.preventDefault();
-        // Prevent duplicate submission
-        if (isPending) {
-          console.log('%c⚠️ Form submit ignored - already pending', 'color: #f59e0b; font-weight: bold');
-          return;
-        }
-        console.log('%c📝 Form Submit Event', 'color: #3b82f6; font-weight: bold');
-        onSubmit(e);
-      }} className="space-y-3">
-        <FormInput<LoginFormValues>
-          name="email"
-          control={control}
-          label="Email"
-          inputProps={{ type: 'email', placeholder: 'you@company.com', autoComplete: 'email' }}
-        />
+        {/* EMAIL */}
+        <div className="w-full">
+          <Input
+            id="email"
+            type="email"
+            label={t('login.email')}
+            autoComplete="email"
+            {...register('email')}
+          />
+          {errors.email && (
+            <p className="mt-1 text-xs text-(--destructive)">{errors.email.message}</p>
+          )}
+        </div>
 
-        <FormInput<LoginFormValues>
-          name="password"
-          control={control}
-          label="Password"
-          inputProps={{ type: 'password', placeholder: '••••••••', autoComplete: 'current-password' }}
-        />
+        {/* PASSWORD */}
+        <div className="w-full">
+          <Input
+            id="password"
+            type="password"
+            label={t('login.password')}
+            autoComplete="current-password"
+            {...register('password')}
+          />
+          {errors.password && (
+            <p className="mt-1 text-xs text-(--destructive)">{errors.password.message}</p>
+          )}
+        </div>
 
-        <Button 
-          type="submit" 
-          className="w-full" 
-          isLoading={isPending}
-          disabled={isPending}
-        >
-          Sign in
+        {/* REMEMBER ME */}
+        <div className="flex items-center justify-between">
+          <label className="flex items-center cursor-pointer">
+            <Checkbox label={t('login.rememberMe')} {...register('rememberMe')} />
+          </label>
+
+          <Link
+            to={ROUTES.FORGOT_PASSWORD}
+            className="text-sm font-medium text-(--primary) hover:underline"
+          >
+            {t('login.forgotPassword')}
+          </Link>
+        </div>
+
+        {/* SUBMIT */}
+        <Button type="submit" className="w-full" isLoading={isPending} disabled={isPending}>
+          {t('login.submit')}
         </Button>
       </form>
     </AuthLayout>
-  );
-};
+  )
+}
 
-export default LoginForm;
+export default LoginForm

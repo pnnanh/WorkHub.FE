@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/Button';
 import { AttendeeResponseStatus } from '../types/calendar.types';
 import clsx from 'clsx';
@@ -14,22 +15,23 @@ export const EventRSVP: React.FC<EventRSVPProps> = ({
     onRespond,
     isLoading,
 }) => {
+    const { t } = useTranslation('calendar');
     const options = [
         {
             status: AttendeeResponseStatus.Accepted,
-            label: 'Accept',
+            label: t('actions.accept'),
             color: 'bg-green-600 hover:bg-green-700 text-white',
             activeColor: 'ring-2 ring-green-500 ring-offset-2 bg-green-700 text-white',
         },
         {
             status: AttendeeResponseStatus.Tentative,
-            label: 'Maybe',
+            label: t('actions.maybe'),
             color: 'bg-yellow-500 hover:bg-yellow-600 text-white',
             activeColor: 'ring-2 ring-yellow-400 ring-offset-2 bg-yellow-600 text-white',
         },
         {
             status: AttendeeResponseStatus.Declined,
-            label: 'Decline',
+            label: t('actions.decline'),
             color: 'bg-red-600 hover:bg-red-700 text-white',
             activeColor: 'ring-2 ring-red-500 ring-offset-2 bg-red-700 text-white',
         },
@@ -38,7 +40,7 @@ export const EventRSVP: React.FC<EventRSVPProps> = ({
     return (
         <div className="bg-slate-50 border border-slate-200 rounded-xl p-6">
             <h3 className="text-sm font-semibold text-slate-900 mb-4 uppercase tracking-wider">
-                Your Response
+                {t('yourResponse')}
             </h3>
             <div className="flex flex-wrap gap-3">
                 {options.map((option) => (
@@ -59,7 +61,7 @@ export const EventRSVP: React.FC<EventRSVPProps> = ({
             </div>
             {currentStatus !== undefined && currentStatus !== AttendeeResponseStatus.Pending && (
                 <p className="mt-3 text-xs text-slate-500">
-                    You responded: <span className="font-medium">{AttendeeResponseStatus[currentStatus]}</span>
+                    {t('youResponded')}: <span className="font-medium">{t(`responseStatus.${AttendeeResponseStatus[currentStatus].toLowerCase()}`)}</span>
                 </p>
             )}
         </div>

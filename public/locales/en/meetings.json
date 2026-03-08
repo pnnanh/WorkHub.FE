@@ -1,6 +1,130 @@
 {
   "title": "Meetings",
   "addMeeting": "Add Meeting",
+  "createMeeting": "Create Meeting",
+  "scheduleMeeting": "Schedule New Meeting",
+  "rescheduleMeeting": "Reschedule Meeting",
+  "cancelMeeting": "Cancel Meeting",
+  "confirmCancel": "Are you sure you want to cancel this meeting?",
   "upcoming": "Upcoming",
-  "noMeetings": "No meetings"
+  "noMeetings": "No meetings",
+  "searchPlaceholder": "Search meetings...",
+  "addAttendee": "Add Attendee",
+  
+  "form": {
+    "title": "Title",
+    "description": "Description",
+    "startTime": "Start Time",
+    "endTime": "End Time",
+    "location": "Location",
+    "meetingUrl": "Meeting URL",
+    "submit": "Create Meeting"
+  },
+  
+  "agenda": {
+    "title": "Agenda",
+    "add": "Add Item",
+    "addAgendaItem": "Add Agenda Item",
+    "newAgendaItem": "New Agenda Item",
+    "editAgendaItem": "Edit Agenda Item",
+    "itemTitle": "Title",
+    "itemTitlePlaceholder": "What will be discussed?",
+    "itemDescription": "Description",
+    "itemDescriptionPlaceholder": "Provide more context...",
+    "itemDuration": "Duration (minutes)",
+    "itemPresenter": "Presenter",
+    "addToAgenda": "Add to Agenda",
+    "saveChanges": "Save Changes",
+    "agendaItemTitlePlaceholder": "Agenda item title",
+    "additionalDetails": "Additional details..."
+  },
+  
+  "minutes": {
+    "title": "Minutes",
+    "addMinutes": "Add Meeting Minutes",
+    "editMinutes": "Edit Meeting Minutes",
+    "placeholder": "Enter meeting minutes, key discussion points, and decisions made...",
+    "save": "Save Minutes"
+  },
+  
+  "actionItems": {
+    "title": "Action Items",
+    "addHint": "Add items to track following steps",
+    "noActionItems": "No action items yet"
+  },
+  
+  "attendees": {
+    "title": "Attendees",
+    "noAttendees": "No attendees yet"
+  },
+  
+  "rsvp": {
+    "going": "Going",
+    "notGoing": "Not Going",
+    "maybe": "Maybe"
+  },
+  
+  "status": {
+    "scheduled": "Scheduled",
+    "inProgress": "In Progress",
+    "completed": "Completed",
+    "cancelled": "Cancelled"
+  },
+  
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel"
+  },
+  "page": {
+    "failedToLoad": "Failed to load meetings",
+    "title": "Meetings",
+    "scheduleMeeting": "Schedule Meeting",
+    "filterByStatus": "Filter by Status",
+    "allMeetings": "All Meetings",
+    "search": "Search",
+    "upcomingMeetings": "Upcoming Meetings",
+    "noMeetingsMatch": "No meetings match your search",
+    "noMeetingsFound": "No meetings found",
+    "scheduleNewMeeting": "Schedule New Meeting"
+  },
+  "detail": {
+    "confirmEnd": "Are you sure you want to end this meeting?",
+    "confirmCancel": "Are you sure you want to cancel this meeting?",
+    "failedToLoad": "Failed to load meeting details",
+    "notFound": "Meeting not found",
+    "backToMeetings": "Back to Meetings",
+    "startMeeting": "Start Meeting",
+    "reschedule": "Reschedule",
+    "cancelMeeting": "Cancel Meeting",
+    "endMeeting": "End Meeting",
+    "accept": "Accept",
+    "decline": "Decline",
+    "tentative": "Tentative",
+    "start": "Start",
+    "end": "End",
+    "location": "Location",
+    "meetingUrl": "Meeting URL",
+    "joinOnline": "Join Online",
+    "organizer": "Organizer",
+    "attendeesCount": "Attendees ({{count}})",
+    "required": "*Required",
+    "remove": "Remove",
+    "manageAttendees": "Manage Attendees",
+    "selectUser": "Select a user",
+    "requiredLabel": "Required",
+    "addAttendee": "Add Attendee",
+    "noAgendaItems": "No agenda items yet.",
+    "actionItems": "Action Items",
+    "rescheduleTitle": "Reschedule Meeting",
+    "save": "Save",
+    "startTime": "Start time",
+    "endTime": "End time",
+    "response": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "tentative": "Tentative"
+    }
+  }
 }

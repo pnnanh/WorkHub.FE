@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/Button';
 
 interface MinutesEditorProps {
@@ -8,6 +9,7 @@ interface MinutesEditorProps {
 }
 
 export const MinutesEditor = ({ initialMinutes = '', onSave, isLoading }: MinutesEditorProps) => {
+  const { t } = useTranslation('meetings');
   const [minutes, setMinutes] = useState(initialMinutes);
   const [isEditing, setIsEditing] = useState(!initialMinutes);
 
@@ -20,9 +22,9 @@ export const MinutesEditor = ({ initialMinutes = '', onSave, isLoading }: Minute
     return (
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-lg">Meeting Minutes</h3>
+          <h3 className="font-semibold text-lg">{t('minutes.title')}</h3>
           <Button variant="secondary" onClick={() => setIsEditing(true)}>
-            Edit
+            {t('actions.edit')}
           </Button>
         </div>
         <div className="bg-gray-50 p-4 rounded-lg whitespace-pre-wrap">
@@ -35,22 +37,22 @@ export const MinutesEditor = ({ initialMinutes = '', onSave, isLoading }: Minute
   return (
     <div className="space-y-3">
       <h3 className="font-semibold text-lg">
-        {initialMinutes ? 'Edit Meeting Minutes' : 'Add Meeting Minutes'}
+        {initialMinutes ? t('minutes.editMinutes') : t('minutes.addMinutes')}
       </h3>
       <textarea
         className="w-full h-64 p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-        placeholder="Enter meeting minutes, key discussion points, and decisions made..."
+        placeholder={t('minutes.placeholder')}
         value={minutes}
         onChange={(e) => setMinutes(e.target.value)}
       />
       <div className="flex justify-end gap-2">
         {initialMinutes && (
           <Button variant="secondary" onClick={() => setIsEditing(false)}>
-            Cancel
+            {t('actions.cancel')}
           </Button>
         )}
         <Button onClick={handleSave} isLoading={isLoading} disabled={!minutes.trim()}>
-          Save Minutes
+          {t('minutes.save')}
         </Button>
       </div>
     </div>

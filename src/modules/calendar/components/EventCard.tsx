@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Badge } from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
 import type { CalendarEvent } from '../types/calendar.types';
@@ -9,6 +10,7 @@ interface EventCardProps {
 }
 
 export const EventCard = ({ event, onClick }: EventCardProps) => {
+  const { t } = useTranslation('calendar');
   const eventTypeColors: Record<EventType, string> = {
     [EventType.Meeting]: 'blue',
     [EventType.Personal]: 'green',
@@ -17,10 +19,10 @@ export const EventCard = ({ event, onClick }: EventCardProps) => {
   };
 
   const eventTypeLabels: Record<EventType, string> = {
-    [EventType.Meeting]: 'Meeting',
-    [EventType.Personal]: 'Personal',
-    [EventType.Leave]: 'Leave',
-    [EventType.TaskDeadline]: 'Deadline',
+    [EventType.Meeting]: t('eventTypes.meeting'),
+    [EventType.Personal]: t('eventTypes.personal'),
+    [EventType.Leave]: t('eventTypes.leave'),
+    [EventType.TaskDeadline]: t('eventTypes.taskDeadline'),
   };
 
   const formatTime = (dateStr: string) => {
@@ -44,7 +46,7 @@ export const EventCard = ({ event, onClick }: EventCardProps) => {
       <div className="flex items-center gap-4 text-sm text-gray-500">
         <span>
           {event.isAllDay ? (
-            'All Day'
+            t('allDay')
           ) : (
             <>
               {formatTime(event.startTime)} - {formatTime(event.endTime)}
@@ -55,7 +57,7 @@ export const EventCard = ({ event, onClick }: EventCardProps) => {
       </div>
 
       {event.creatorName && (
-        <div className="mt-2 text-xs text-gray-400">Organizer: {event.creatorName}</div>
+        <div className="mt-2 text-xs text-gray-400">{t('organizer')}: {event.creatorName}</div>
       )}
     </Card>
   );

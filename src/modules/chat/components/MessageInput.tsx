@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/Button';
 
 interface MessageInputProps {
@@ -8,6 +9,7 @@ interface MessageInputProps {
 }
 
 export const MessageInput = ({ onSend, onTyping, disabled }: MessageInputProps) => {
+  const { t } = useTranslation('chat');
   const [message, setMessage] = useState('');
   const typingTimeoutRef = useRef<number | null>(null);
 
@@ -62,13 +64,13 @@ export const MessageInput = ({ onSend, onTyping, disabled }: MessageInputProps) 
           value={message}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
-          placeholder="Type a message... (Shift+Enter for new line)"
+          placeholder={t('input.placeholder')}
           className="flex-1 resize-none rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
           rows={3}
           disabled={disabled}
         />
         <Button type="submit" disabled={!message.trim() || disabled}>
-          Send
+          {t('input.send')}
         </Button>
       </div>
     </form>

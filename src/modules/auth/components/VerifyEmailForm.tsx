@@ -6,6 +6,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import AuthLayout from './AuthLayout';
 import { verifyEmailSchema } from '../validators';
 import type { VerifyEmailFormValues } from '../types';
@@ -21,6 +22,7 @@ interface VerifyEmailFormProps {
 }
 
 const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({ defaultEmail = '' }) => {
+  const { t } = useTranslation('auth');
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const { control, handleSubmit } = useForm<VerifyEmailFormValues>({
@@ -36,19 +38,19 @@ const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({ defaultEmail = '' }) 
 
   const onSubmit = handleSubmit((values) => {
     mutate(values, {
-      onSuccess: () => setSuccessMessage('Email verified successfully. You can sign in now.'),
+      onSuccess: () => setSuccessMessage(t('verifyEmail.successMessage')),
     });
   });
 
   return (
     <AuthLayout
-      title="Verify your email"
-      description="Paste the verification code we emailed you"
+      title={t('verifyEmail.layoutTitle')}
+      description={t('verifyEmail.layoutDescription')}
       footer={
         <div className="text-sm text-slate-600">
-          Already verified?{' '}
+          {t('verifyEmail.alreadyVerified')}{' '}
           <Link to={ROUTES.LOGIN} className="font-semibold text-slate-900 hover:underline">
-            Sign in
+            {t('verifyEmail.signIn')}
           </Link>
         </div>
       }
@@ -60,19 +62,19 @@ const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({ defaultEmail = '' }) 
         <FormInput<VerifyEmailFormValues>
           name="email"
           control={control}
-          label="Email"
-          inputProps={{ type: 'email', autoComplete: 'email', placeholder: 'you@company.com' }}
+          label={t('verifyEmail.email')}
+          inputProps={{ type: 'email', autoComplete: 'email', placeholder: t('verifyEmail.emailPlaceholder') }}
         />
 
         <FormInput<VerifyEmailFormValues>
           name="token"
           control={control}
-          label="Verification token"
-          inputProps={{ placeholder: 'Paste your verification token' }}
+          label={t('verifyEmail.token')}
+          inputProps={{ placeholder: t('verifyEmail.tokenPlaceholder') }}
         />
 
         <Button type="submit" className="w-full" isLoading={isPending}>
-          Verify email
+          {t('verifyEmail.submitVerify')}
         </Button>
       </form>
     </AuthLayout>

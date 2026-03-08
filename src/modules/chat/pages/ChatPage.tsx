@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ChatList } from '../components/ChatList';
 import { ChatWindow } from '../components/ChatWindow';
 import { ChannelList } from '../components/ChannelList';
@@ -13,6 +14,7 @@ import Modal from '@/shared/components/ui/Modal';
 import Button from '@/shared/components/ui/Button';
 
 export const ChatPage = () => {
+  const { t } = useTranslation('chat');
   const [selectedRoomId, setSelectedRoomId] = useState<string | undefined>();
   const [isAddMemberOpen, setIsAddMemberOpen] = useState(false);
   const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
@@ -103,7 +105,7 @@ export const ChatPage = () => {
 
   const handleRemoveMember = async (userId: string) => {
     if (!selectedRoomId) return;
-    if (!confirm('Are you sure you want to remove this member?')) return;
+    if (!confirm(t('confirmations.removeMember'))) return;
 
     try {
       await removeMemberMutation.mutateAsync({
@@ -117,7 +119,7 @@ export const ChatPage = () => {
 
   const handleLeaveRoom = async () => {
     if (!selectedRoomId) return;
-    if (!confirm('Are you sure you want to leave this chat?')) return;
+    if (!confirm(t('confirmations.leaveRoom'))) return;
 
     try {
       await leaveRoomMutation.mutateAsync(selectedRoomId);
@@ -149,7 +151,7 @@ export const ChatPage = () => {
   if (roomsLoading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-gray-500">Loading chats...</p>
+        <p className="text-gray-500">{t('loading')}</p>
       </div>
     );
   }
@@ -204,10 +206,10 @@ export const ChatPage = () => {
         <div className="flex-1 flex items-center justify-center bg-gray-50">
           <div className="text-center">
             <h2 className="text-xl font-semibold text-gray-700 mb-2">
-              Select a conversation
+              {t('selectConversation')}
             </h2>
             <p className="text-gray-500">
-              Choose a chat from the list to start messaging
+              {t('selectConversationHint')}
             </p>
           </div>
         </div>
@@ -216,20 +218,20 @@ export const ChatPage = () => {
       <Modal
         open={Boolean(editingMessageId)}
         onClose={() => setEditingMessageId(null)}
-        title="Edit Message"
+        title={t('editMessage.title')}
         footer={
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => setEditingMessageId(null)}>
-              Cancel
+              {t('actions.cancel')}
             </Button>
             <Button onClick={handleSaveEdit} isLoading={editMessageMutation.isPending}>
-              Save
+              {t('editMessage.save')}
             </Button>
           </div>
         }
       >
         <div className="space-y-3">
-          <label className="text-sm font-medium text-slate-700">Message</label>
+          <label className="text-sm font-medium text-slate-700">{t('editMessage.label')}</label>
           <textarea
             value={editContent}
             onChange={(e) => setEditContent(e.target.value)}
@@ -237,7 +239,7 @@ export const ChatPage = () => {
             className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           {editingMessage?.isDeleted && (
-            <div className="text-xs text-rose-600">This message was deleted.</div>
+            <div className="text-xs text-rose-600">{t('editMessage.deleted')}</div>
           )}
         </div>
       </Modal>

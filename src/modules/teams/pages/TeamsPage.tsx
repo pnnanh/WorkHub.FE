@@ -3,6 +3,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useTeams } from '../hooks';
 import { TeamCard, TeamForm } from '../components';
 import Alert from '../../../shared/components/ui/Alert';
@@ -16,6 +17,7 @@ import { TeamStatus, type CreateTeamFormValues } from '../types';
 import { useOrganizations } from '../../organizations/hooks';
 
 const TeamsPage: React.FC = () => {
+  const { t } = useTranslation('teams');
   const [search, setSearch] = useState('');
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [statusFilter, setStatusFilter] = useState<TeamStatus | ''>('');
@@ -54,15 +56,15 @@ const TeamsPage: React.FC = () => {
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900">Teams</h1>
+        <h1 className="text-2xl font-bold text-slate-900">{t('pages.list.title')}</h1>
         <Button onClick={() => setIsCreateModalOpen(true)} disabled={!organizationId}>
-          Create Team
+          {t('pages.list.create')}
         </Button>
       </div>
 
       <div className="flex items-center space-x-4">
         <Select value={organizationId} onChange={(e) => setOrganizationId(e.target.value)}>
-          <option value="">Select organization</option>
+          <option value="">{t('pages.list.selectOrganization')}</option>
           {organizationsData?.items?.map((org) => (
             <option key={org.id} value={org.id}>
               {org.name}
@@ -70,18 +72,18 @@ const TeamsPage: React.FC = () => {
           ))}
         </Select>
         <Input
-          placeholder="Search teams..."
+          placeholder={t('pages.list.searchPlaceholder')}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="max-w-md"
         />
         <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as TeamStatus | '')}>
-          <option value="">All Status</option>
-          <option value={TeamStatus.Active}>Active</option>
-          <option value={TeamStatus.Archived}>Archived</option>
+          <option value="">{t('pages.list.allStatus')}</option>
+          <option value={TeamStatus.Active}>{t('pages.list.statusActive')}</option>
+          <option value={TeamStatus.Archived}>{t('pages.list.statusArchived')}</option>
         </Select>
         <Button variant="outline" onClick={() => refetch()}>
-          Refresh
+          {t('pages.list.refresh')}
         </Button>
       </div>
 
@@ -98,7 +100,7 @@ const TeamsPage: React.FC = () => {
 
       {data?.items?.length === 0 && (
         <div className="text-center py-12 text-slate-500">
-          No teams found
+          {t('pages.list.empty')}
         </div>
       )}
 
@@ -106,7 +108,7 @@ const TeamsPage: React.FC = () => {
         <Modal
           open={isCreateModalOpen}
           onClose={() => setIsCreateModalOpen(false)}
-          title="Create Team"
+          title={t('pages.list.create')}
         >
           <TeamForm
             organizationId={organizationId}

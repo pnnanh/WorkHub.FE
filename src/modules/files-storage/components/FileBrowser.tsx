@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FileUpload } from '../components/FileUpload';
 import { FileList } from '../components/FileList';
 import { FilePreview } from '../components/FilePreview';
@@ -26,6 +27,7 @@ export const FileBrowser = ({
   fileType,
   showUpload = true,
 }: FileBrowserProps) => {
+    const { t } = useTranslation('files');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showUploadPanel, setShowUploadPanel] = useState(false);
   const [selectedFile, setSelectedFile] = useState<FileMetadata | null>(null);
@@ -100,7 +102,7 @@ export const FileBrowser = ({
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <p className="text-gray-500">Loading files...</p>
+        <p className="text-gray-500">{t('search.searching')}</p>
       </div>
     );
   }
@@ -112,7 +114,7 @@ export const FileBrowser = ({
         <div className="flex-1">
           <input
             type="text"
-            placeholder="Search files..."
+            placeholder={t('search.placeholder')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full max-w-md px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -129,7 +131,7 @@ export const FileBrowser = ({
                   : 'bg-white text-gray-700 hover:bg-gray-50'
                 }`}
             >
-              Grid
+              {t('viewMode.grid')}
             </button>
             <button
               onClick={() => setViewMode('list')}
@@ -138,14 +140,14 @@ export const FileBrowser = ({
                   : 'bg-white text-gray-700 hover:bg-gray-50'
                 }`}
             >
-              List
+              {t('viewMode.list')}
             </button>
           </div>
 
           {/* Upload Button */}
           {showUpload && (
             <Button onClick={() => setShowUploadPanel(!showUploadPanel)}>
-              {showUploadPanel ? 'Hide Upload' : 'Upload Files'}
+              {showUploadPanel ? t('actions.close') : t('actions.upload')}
             </Button>
           )}
         </div>
@@ -181,29 +183,29 @@ export const FileBrowser = ({
       <Modal
         open={isShareOpen}
         onClose={() => setIsShareOpen(false)}
-        title="Share File"
+        title={t('share.title')}
         footer={
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => setIsShareOpen(false)}>
-              Cancel
+              {t('actions.cancel')}
             </Button>
             <Button onClick={handleShare} isLoading={isSharing}>
-              Share
+              {t('share.shareButton')}
             </Button>
           </div>
         }
       >
         <div className="space-y-3">
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">User IDs</label>
+            <label className="mb-1 block text-sm font-medium text-slate-700">{t('share.invitePeople')}</label>
             <Input
-              placeholder="Comma or newline separated user IDs"
+              placeholder={t('share.emailPlaceholder')}
               value={shareUserIds}
               onChange={(e) => setShareUserIds(e.target.value)}
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">Permissions</label>
+            <label className="mb-1 block text-sm font-medium text-slate-700">{t('share.linkSettings')}</label>
             <Select value={sharePermissions} onChange={(e) => setSharePermissions(e.target.value)}>
               <option value="Read">Read</option>
               <option value="Edit">Edit</option>
@@ -215,36 +217,37 @@ export const FileBrowser = ({
       <Modal
         open={isMetaOpen}
         onClose={() => setIsMetaOpen(false)}
-        title="Edit File Metadata"
+        title={t('metadata.title')}
         footer={
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => setIsMetaOpen(false)}>
-              Cancel
+              {t('actions.cancel')}
             </Button>
             <Button onClick={handleSaveMetadata}>
-              Save
+              {t('actions.save')}
             </Button>
           </div>
         }
       >
         <div className="space-y-3">
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">Description</label>
+            <label className="mb-1 block text-sm font-medium text-slate-700">{t('metadata.description')}</label>
+                          placeholder={t('metadata.descriptionPlaceholder')}
             <Input
               value={metaDescription}
               onChange={(e) => setMetaDescription(e.target.value)}
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">Visibility</label>
+            <label className="mb-1 block text-sm font-medium text-slate-700">{t('metadata.visibility')}</label>
             <Select
               value={metaVisibility}
               onChange={(e) => setMetaVisibility(Number(e.target.value) as FileVisibility)}
             >
-              <option value={FileVisibility.Private}>Private</option>
-              <option value={FileVisibility.Team}>Team</option>
-              <option value={FileVisibility.Organization}>Organization</option>
-              <option value={FileVisibility.Public}>Public</option>
+              <option value={FileVisibility.Private}>{t('visibility.private')}</option>
+              <option value={FileVisibility.Team}>{t('visibility.shared')}</option>
+              <option value={FileVisibility.Organization}>{t('visibility.shared')}</option>
+              <option value={FileVisibility.Public}>{t('visibility.public')}</option>
             </Select>
           </div>
         </div>

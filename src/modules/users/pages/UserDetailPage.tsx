@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getUserProfile } from '../api/users.api';
@@ -15,6 +16,7 @@ import { useActivateUser, useDeactivateUser } from '../hooks';
 import Button from '../../../shared/components/ui/Button';
 
 const UserDetailPage: React.FC = () => {
+  const { t } = useTranslation('users');
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user: currentUser } = useAuth();
@@ -31,13 +33,13 @@ const UserDetailPage: React.FC = () => {
   });
 
   const handleActivate = async () => {
-    if (window.confirm('Are you sure you want to activate this user?')) {
+    if (window.confirm(t('detail.confirmActivate'))) {
       await activateUser.mutateAsync();
     }
   };
 
   const handleDeactivate = async () => {
-    const reason = window.prompt('Please enter a reason for deactivation:');
+    const reason = window.prompt(t('detail.deactivateReasonPrompt'));
     if (reason !== null) {
       await deactivateUser.mutateAsync({ reason });
     }
@@ -48,7 +50,7 @@ const UserDetailPage: React.FC = () => {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-          <p className="mt-4 text-gray-600">Loading user details...</p>
+          <p className="mt-4 text-gray-600">{t('detail.loading')}</p>
         </div>
       </div>
     );
@@ -58,15 +60,15 @@ const UserDetailPage: React.FC = () => {
     return (
       <div className="p-6">
         <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <h3 className="text-red-800 font-semibold mb-2">Error Loading User</h3>
+          <h3 className="text-red-800 font-semibold mb-2">{t('detail.errorLoading')}</h3>
           <p className="text-red-600">
-            {error ? 'Failed to load user details.' : 'User not found.'}
+            {error ? t('detail.failedToLoad') : t('detail.userNotFound')}
           </p>
           <button
             onClick={() => navigate(ROUTES.USERS)}
             className="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
           >
-            Back to Users
+            {t('detail.backToUsers')}
           </button>
         </div>
       </div>
@@ -94,7 +96,7 @@ const UserDetailPage: React.FC = () => {
               d="M15 19l-7-7 7-7"
             />
           </svg>
-          Back to Users
+          {t('detail.backToUsers')}
         </button>
 
         {isAdmin && user.id !== currentUser?.id && (
@@ -106,7 +108,7 @@ const UserDetailPage: React.FC = () => {
                 onClick={handleDeactivate}
                 isLoading={deactivateUser.isPending}
               >
-                Deactivate User
+                {t('detail.deactivateUser')}
               </Button>
             ) : (
               <Button
@@ -115,7 +117,7 @@ const UserDetailPage: React.FC = () => {
                 onClick={handleActivate}
                 isLoading={activateUser.isPending}
               >
-                Activate User
+                {t('detail.activateUser')}
               </Button>
             )}
           </div>
@@ -124,7 +126,7 @@ const UserDetailPage: React.FC = () => {
 
       {/* Profile Card */}
       <div className="bg-white rounded-lg shadow-md overflow-hidden mb-6">
-        <div className="h-32 bg-gradient-to-r from-blue-500 to-blue-600"></div>
+        <div className="h-32 bg-linear-to-r from-blue-500 to-blue-600"></div>
         <div className="px-6 pb-6">
           <div className="flex items-end -mt-16 mb-4">
             <div className="w-32 h-32 rounded-full border-4 border-white bg-gray-200 flex items-center justify-center text-4xl font-bold text-gray-600">
@@ -143,16 +145,16 @@ const UserDetailPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
             <div>
               <h3 className="text-sm font-semibold text-gray-500 uppercase mb-2">
-                Contact Information
+                {t('detail.contactInformation')}
               </h3>
               <div className="space-y-2">
                 <div>
-                  <span className="text-sm text-gray-500">Email:</span>
+                  <span className="text-sm text-gray-500">{t('detail.email')}:</span>
                   <p className="text-gray-900">{user.email}</p>
                 </div>
                 {user.phoneNumber && (
                   <div>
-                    <span className="text-sm text-gray-500">Phone:</span>
+                    <span className="text-sm text-gray-500">{t('detail.phone')}:</span>
                     <p className="text-gray-900">{user.phoneNumber}</p>
                   </div>
                 )}
@@ -161,11 +163,11 @@ const UserDetailPage: React.FC = () => {
 
             <div>
               <h3 className="text-sm font-semibold text-gray-500 uppercase mb-2">
-                Account Details
+                {t('detail.accountDetails')}
               </h3>
               <div className="space-y-2">
                 <div>
-                  <span className="text-sm text-gray-500">Status:</span>
+                  <span className="text-sm text-gray-500">{t('detail.status')}:</span>
                   <p className="text-gray-900">
                     <span
                       className={`inline-block px-2 py-1 rounded-full text-xs font-semibold ${user.status === 'Active'
@@ -178,7 +180,7 @@ const UserDetailPage: React.FC = () => {
                   </p>
                 </div>
                 <div>
-                  <span className="text-sm text-gray-500">Member Since:</span>
+                  <span className="text-sm text-gray-500">{t('detail.memberSince')}:</span>
                   <p className="text-gray-900">
                     {user.createdAt && new Date(user.createdAt).toLocaleDateString()}
                   </p>
@@ -193,19 +195,19 @@ const UserDetailPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Teams */}
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Teams</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('detail.teams')}</h3>
           <p className="text-gray-500 text-sm">
-            Team membership information will be displayed here.
+            {t('detail.teamsPlaceholder')}
           </p>
         </div>
 
         {/* Recent Activity */}
         <div className="bg-white rounded-lg shadow-md p-6">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">
-            Recent Activity
+            {t('detail.recentActivity')}
           </h3>
           <p className="text-gray-500 text-sm">
-            Recent activity information will be displayed here.
+            {t('detail.recentActivityPlaceholder')}
           </p>
         </div>
       </div>

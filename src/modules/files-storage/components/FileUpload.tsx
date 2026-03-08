@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/Button';
 import { useFileUpload } from '../hooks/useFileUpload';
 import type { FileUploadRequest, FileVisibility } from '../types/file.types';
@@ -22,6 +23,7 @@ export const FileUpload = ({
   maxSize = 10 * 1024 * 1024, // 10MB default
   multiple = true,
 }: FileUploadProps) => {
+  const { t } = useTranslation('files');
   const [isDragOver, setIsDragOver] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const { upload, isUploading, uploadProgress, error } = useFileUpload();
@@ -123,18 +125,18 @@ export const FileUpload = ({
         }`}
         role="button"
         tabIndex={0}
-        aria-label="File upload drop zone"
+        aria-label={t('dragDrop')}
       >
         <div className="flex flex-col items-center">
           <span className="text-6xl mb-4">📁</span>
           <p className="text-lg font-medium text-gray-700 mb-2">
-            {isDragOver ? 'Drop files here' : 'Drag & drop files here'}
+            {isDragOver ? t('dropFiles') : t('dragDrop')}
           </p>
-          <p className="text-sm text-gray-500 mb-4">or</p>
+          <p className="text-sm text-gray-500 mb-4">{t('or')}</p>
           
           <label htmlFor="file-input">
             <Button type="button" onClick={() => document.getElementById('file-input')?.click()}>
-              Browse Files
+              {t('browseFiles')}
             </Button>
           </label>
           
@@ -145,7 +147,7 @@ export const FileUpload = ({
             accept={accept}
             multiple={multiple}
             className="hidden"
-            aria-label="Choose files to upload"
+            aria-label={t('selectFiles')}
           />
           
           <p className="text-xs text-gray-400 mt-4">
@@ -158,7 +160,7 @@ export const FileUpload = ({
       {selectedFiles.length > 0 && (
         <div className="bg-white border border-gray-200 rounded-lg p-4">
           <h4 className="text-sm font-medium text-gray-700 mb-3">
-            Selected Files ({selectedFiles.length})
+            {t('selectedFiles')} ({selectedFiles.length})
           </h4>
           
           <div className="space-y-2">
@@ -194,7 +196,7 @@ export const FileUpload = ({
           {isUploading && uploadProgress > 0 ? (
             <div className="mt-4">
               <div className="flex items-center justify-between text-sm mb-2">
-                <span className="text-gray-700">Uploading...</span>
+                <span className="text-gray-700">{t('uploading')}</span>
                 <span className="text-gray-500">{uploadProgress}%</span>
               </div>
               <div className="w-full bg-gray-200 rounded-full h-2">
@@ -209,7 +211,7 @@ export const FileUpload = ({
           {/* Error Message */}
           {error ? (
             <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded text-sm text-red-700">
-              Upload failed. Please try again.
+              {t('errors.upload')}
             </div>
           ) : null}
 
@@ -219,7 +221,7 @@ export const FileUpload = ({
               onClick={handleUpload}
               disabled={isUploading || selectedFiles.length === 0}
             >
-              {isUploading ? 'Uploading...' : `Upload ${selectedFiles.length} file(s)`}
+              {isUploading ? t('uploading') : `${t('actions.upload')} ${selectedFiles.length} file(s)`}
             </Button>
           </div>
         </div>

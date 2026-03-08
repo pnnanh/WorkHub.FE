@@ -26,7 +26,7 @@ export const AgendaList = ({ items, onDelete, onEdit, isEditable }: AgendaListPr
           key={item.id}
           className="group flex gap-4 p-4 bg-white border border-slate-200 rounded-xl hover:border-indigo-200 hover:shadow-sm transition-all"
         >
-          <div className="flex-shrink-0 w-10 h-10 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center font-bold text-lg">
+          <div className="shrink-0 w-10 h-10 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center font-bold text-lg">
             {index + 1}
           </div>
           <div className="flex-1 min-w-0">

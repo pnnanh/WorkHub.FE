@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FileIcon } from './FileIcon';
 import { Button } from '@/shared/components/ui/Button';
 import { useFileMutations } from '../hooks/useFileUpload';
@@ -14,6 +15,7 @@ interface FileListProps {
 }
 
 export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEditMetadata }: FileListProps) => {
+    const { t } = useTranslation('files');
   const { deleteFile, isDeleting } = useFileMutations();
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
@@ -54,8 +56,8 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
 
   const handleDelete = (fileId: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    
-    if (window.confirm('Are you sure you want to delete this file?')) {
+
+    if (window.confirm(t('confirmations.delete'))) {
       setDeletingId(fileId);
       deleteFile(fileId);
     }
@@ -65,7 +67,7 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
     return (
       <div className="flex flex-col items-center justify-center py-12 text-gray-500">
         <span className="text-6xl mb-4">📁</span>
-        <p className="text-lg">No files uploaded yet</p>
+        <p className="text-lg">{t('noFiles')}</p>
       </div>
     );
   }
@@ -101,7 +103,7 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
                   onClick={(e) => handleDownload(file, e)}
                   className="flex-1"
                 >
-                  Download
+                  {t('actions.download')}
                 </Button>
                 <Button
                   size="sm"
@@ -110,7 +112,7 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
                   disabled={isDeleting && deletingId === file.id}
                   className="text-red-600 hover:text-red-700"
                 >
-                  Delete
+                  {t('actions.delete')}
                 </Button>
               </div>
               <div className="flex gap-2 mt-2 w-full">
@@ -121,7 +123,7 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
                     onClick={(e) => onShare(file, e)}
                     className="flex-1"
                   >
-                    Share
+                    {t('actions.share')}
                   </Button>
                 )}
                 {onEditMetadata && (
@@ -131,7 +133,7 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
                     onClick={(e) => onEditMetadata(file, e)}
                     className="flex-1"
                   >
-                    Edit
+                    {t('actions.edit')}
                   </Button>
                 )}
               </div>
@@ -169,16 +171,16 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
               variant="outline"
               onClick={(e) => handleDownload(file, e)}
             >
-              Download
+              {t('actions.download')}
             </Button>
             {onShare && (
               <Button size="sm" variant="secondary" onClick={(e) => onShare(file, e)}>
-                Share
+                {t('actions.share')}
               </Button>
             )}
             {onEditMetadata && (
               <Button size="sm" variant="secondary" onClick={(e) => onEditMetadata(file, e)}>
-                Edit
+                {t('actions.edit')}
               </Button>
             )}
             <Button
@@ -188,7 +190,7 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
               disabled={isDeleting && deletingId === file.id}
               className="text-red-600 hover:text-red-700"
             >
-              Delete
+              {t('actions.delete')}
             </Button>
           </div>
         </div>

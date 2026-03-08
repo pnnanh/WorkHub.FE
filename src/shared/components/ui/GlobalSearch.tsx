@@ -26,7 +26,7 @@ const ICON_MAP = {
 } as const;
 
 export const GlobalSearch = memo(() => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -128,7 +128,7 @@ export const GlobalSearch = memo(() => {
       <button
         onClick={() => setIsOpen(true)}
         className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors"
-        aria-label="Open search"
+        aria-label={t('a11y.openSearch')}
       >
         <Search className="w-4 h-4" />
         <span className="hidden md:inline">{t('common.search')}</span>
@@ -146,19 +146,19 @@ export const GlobalSearch = memo(() => {
         className="w-full max-w-2xl bg-white rounded-lg shadow-2xl overflow-hidden"
         role="dialog"
         aria-modal="true"
-        aria-label="Global search"
+        aria-label={t('a11y.globalSearch')}
       >
         <div className="flex items-center px-4 py-3 border-b border-gray-200">
-          <Search className="w-5 h-5 text-gray-400 flex-shrink-0" />
+          <Search className="w-5 h-5 text-gray-400 shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={`${t('common.search')}...`}
+            placeholder={t('searchUi.placeholder')}
             className="flex-1 px-3 py-1 text-lg outline-none"
-            aria-label="Search input"
+            aria-label={t('a11y.searchInput')}
             aria-autocomplete="list"
             aria-controls="search-results"
             aria-activedescendant={results[selectedIndex]?.id}
@@ -169,7 +169,7 @@ export const GlobalSearch = memo(() => {
               setQuery('');
             }}
             className="p-1 hover:bg-gray-100 rounded transition-colors"
-            aria-label="Close search"
+            aria-label={t('a11y.closeSearch')}
           >
             <X className="w-5 h-5 text-gray-400" />
           </button>
@@ -194,7 +194,7 @@ export const GlobalSearch = memo(() => {
                   role="option"
                   aria-selected={index === selectedIndex}
                 >
-                  <Icon className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                  <Icon className="w-5 h-5 text-gray-400 shrink-0" />
                   <div className="flex-1 text-left">
                     <div className="font-medium text-gray-900">{result.title}</div>
                     {result.subtitle && (
@@ -210,21 +210,21 @@ export const GlobalSearch = memo(() => {
 
         {query && results.length === 0 && (
           <div className="px-4 py-12 text-center text-gray-500">
-            No results found for "{query}"
+            {t('searchUi.noResultsFor', { query })}
           </div>
         )}
 
         {!query && (
           <div className="px-4 py-12 text-center text-gray-400">
-            <p className="text-sm">Start typing to search across tasks, users, files, and more...</p>
+            <p className="text-sm">{t('searchUi.startTyping')}</p>
             <div className="mt-4 flex items-center justify-center gap-2 text-xs">
               <kbd className="px-2 py-1 bg-gray-100 border border-gray-300 rounded">↑</kbd>
               <kbd className="px-2 py-1 bg-gray-100 border border-gray-300 rounded">↓</kbd>
-              <span>to navigate</span>
+              <span>{t('searchUi.navigateHint')}</span>
               <kbd className="px-2 py-1 bg-gray-100 border border-gray-300 rounded">Enter</kbd>
-              <span>to select</span>
+              <span>{t('searchUi.selectHint')}</span>
               <kbd className="px-2 py-1 bg-gray-100 border border-gray-300 rounded">ESC</kbd>
-              <span>to close</span>
+              <span>{t('searchUi.closeHint')}</span>
             </div>
           </div>
         )}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AuditLogTable } from '../components/AuditLogTable';
 import { AuditLogFilters } from '../components/AuditLogFilters';
 import { AuditLogDetail } from '../components/AuditLogDetail';
@@ -8,6 +9,7 @@ import { Button } from '@/shared/components/ui/Button';
 import Input from '@/shared/components/ui/Input';
 
 export const AuditLogPage = () => {
+    const { t } = useTranslation('auditlog');
   const [selectedLog, setSelectedLog] = useState<AuditLog | null>(null);
   const [filters, setFilters] = useState<GetAuditLogsParams>({
     pageSize: 50,
@@ -72,7 +74,7 @@ export const AuditLogPage = () => {
   return (
     <div className="relative min-h-screen bg-slate-50/50">
       {/* Background decoration */}
-      <div className="absolute inset-0 bg-[grid-slate-200/[0.04]] bg-[size:32px_32px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[grid-slate-200/[0.04]] bg-size-[32px_32px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
         {/* Header */}
@@ -84,10 +86,10 @@ export const AuditLogPage = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
-              <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">Security & Audit</h1>
+              <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">{t('title')}</h1>
             </div>
             <p className="text-lg text-slate-500 font-medium">
-              Comprehensive trace of all activities across your organization.
+              {t('subtitle')}
             </p>
           </div>
 
@@ -101,7 +103,7 @@ export const AuditLogPage = () => {
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
-              Export Report
+              {t('exportReport')}
             </Button>
           </div>
         </div>
@@ -118,17 +120,17 @@ export const AuditLogPage = () => {
           <main className="lg:col-span-3 space-y-4">
             <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
               <div className="px-6 py-4 border-b border-slate-50 bg-slate-50/50 flex items-center justify-between">
-                <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Activity Feed</h3>
+                <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">{t('activityFeed')}</h3>
                 <div className="flex items-center gap-3">
                   <Input
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search logs..."
+                    placeholder={t('searchPlaceholder')}
                     className="w-56"
                   />
                   {logsResponse?.value && (
                     <span className="text-xs font-bold text-slate-400">
-                      Found {logsResponse.value.totalCount} records
+                      {t('foundRecords', { count: logsResponse.value.totalCount })}
                     </span>
                   )}
                 </div>
@@ -143,7 +145,7 @@ export const AuditLogPage = () => {
 
             <div className="flex items-center justify-between pt-4">
               <div className="text-xs text-slate-400 font-medium italic">
-                Showing latest system activities
+                {t('showingLatest')}
               </div>
               <div className="flex items-center gap-2">
                 <Button
@@ -156,10 +158,10 @@ export const AuditLogPage = () => {
                     }))
                   }
                 >
-                  Previous
+                  {t('previous')}
                 </Button>
                 <span className="text-xs text-slate-500">
-                  Page {filters.pageNumber || 1}
+                  {t('page', { number: filters.pageNumber || 1 })}
                 </span>
                 <Button
                   variant="outline"
@@ -171,7 +173,7 @@ export const AuditLogPage = () => {
                     }))
                   }
                 >
-                  Next
+                  {t('next')}
                 </Button>
               </div>
             </div>

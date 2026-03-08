@@ -2,5 +2,105 @@
   "title": "Tổ chức",
   "addOrganization": "Thêm tổ chức",
   "settings": "Cài đặt",
-  "noOrganizations": "Không có tổ chức"
+  "noOrganizations": "Không có tổ chức",
+  "pages": {
+    "list": {
+      "title": "Tổ chức",
+      "create": "Tạo tổ chức",
+      "searchPlaceholder": "Tìm kiếm tổ chức...",
+      "refresh": "Làm mới",
+      "empty": "Không tìm thấy tổ chức"
+    },
+    "detail": {
+      "loadFailed": "Không thể tải tổ chức",
+      "members": "Thành viên",
+      "created": "Ngày tạo",
+      "membersSectionTitle": "Thành viên"
+    },
+    "settingsPage": {
+      "loading": "Đang tải cài đặt...",
+      "notFoundTitle": "Không tìm thấy tổ chức",
+      "backToOrganizations": "Quay lại danh sách tổ chức",
+      "backToOrganization": "Quay lại {{name}}",
+      "title": "Cài đặt tổ chức",
+      "description": "Quản lý cấu hình và tùy chọn của {{name}}",
+      "tabs": {
+        "general": "Chung",
+        "members": "Thành viên",
+        "permissions": "Phân quyền",
+        "integrations": "Tích hợp",
+        "billing": "Thanh toán"
+      },
+      "general": {
+        "title": "Cài đặt chung",
+        "organizationName": "Tên tổ chức",
+        "description": "Mô tả",
+        "industry": "Ngành nghề",
+        "saving": "Đang lưu...",
+        "saveChanges": "Lưu thay đổi"
+      },
+      "members": {
+        "title": "Quản lý thành viên",
+        "addMember": "Thêm thành viên",
+        "selectUser": "Chọn người dùng",
+        "roleMember": "Thành viên",
+        "roleAdmin": "Quản trị viên",
+        "inviteMembers": "Mời thành viên",
+        "emails": "Email",
+        "emailsPlaceholder": "Email cách nhau bởi dấu phẩy hoặc xuống dòng",
+        "role": "Vai trò",
+        "sendInvites": "Gửi lời mời",
+        "transferOwnership": "Chuyển quyền sở hữu",
+        "selectNewOwner": "Chọn chủ sở hữu mới",
+        "pendingInvitations": "Lời mời đang chờ",
+        "inviteRole": "Vai trò: {{role}}",
+        "resend": "Gửi lại",
+        "cancel": "Hủy",
+        "noPendingInvitations": "Không có lời mời đang chờ.",
+        "confirmRemove": "Bạn có chắc muốn xóa thành viên này không?"
+      },
+      "permissions": {
+        "title": "Phân quyền & vai trò",
+        "organizationStatistics": "Thống kê tổ chức",
+        "teams": "Nhóm",
+        "tasks": "Công việc",
+        "activeTasks": "Công việc đang hoạt động",
+        "completedTasks": "Công việc đã hoàn thành",
+        "meetings": "Cuộc họp",
+        "members": "Thành viên",
+        "quickActions": "Thao tác nhanh",
+        "quickActionInvite": "Dùng tab Thành viên để mời hoặc chuyển quyền sở hữu.",
+        "quickActionGeneral": "Dùng tab Chung để cập nhật thông tin tổ chức."
+      },
+      "integrations": {
+        "title": "Tích hợp",
+        "description": "Kết nối dịch vụ bên thứ ba để tối ưu quy trình và đồng bộ nhóm của bạn.",
+        "slackTitle": "Slack",
+        "googleCalendarTitle": "Google Calendar",
+        "zoomTitle": "Zoom",
+        "webhookTitle": "Webhook",
+        "slackDescription": "Gửi cập nhật công việc và nhắc tên tới kênh Slack.",
+        "googleCalendarDescription": "Đồng bộ cuộc họp và sự kiện với Google Calendar.",
+        "zoomDescription": "Tự động tạo liên kết họp và nhắc nhở.",
+        "webhookDescription": "Đẩy sự kiện tổ chức tới endpoint tùy chỉnh của bạn.",
+        "connect": "Kết nối",
+        "configure": "Cấu hình"
+      },
+      "billing": {
+        "title": "Thanh toán & gói đăng ký",
+        "currentPlan": "Gói hiện tại",
+        "paymentMethod": "Phương thức thanh toán",
+        "invoices": "Hóa đơn",
+        "plan": "Gói",
+        "seats": "Số chỗ",
+        "renewal": "Gia hạn",
+        "business": "Doanh nghiệp",
+        "monthly": "Hàng tháng",
+        "managePlan": "Quản lý gói",
+        "addPaymentMethod": "Thêm phương thức thanh toán",
+        "noPaymentMethod": "Chưa có phương thức thanh toán.",
+        "noInvoices": "Chưa có hóa đơn nào."
+      }
+    }
+  }
 }

@@ -1,4 +1,5 @@
 import { Badge } from '@/shared/components/ui/Badge';
+import { useTranslation } from 'react-i18next';
 import type { AuditLog, AuditAction, EntityType } from '../types/auditlog.types';
 
 interface AuditLogTableProps {
@@ -8,41 +9,43 @@ interface AuditLogTableProps {
 }
 
 export const AuditLogTable = ({ logs, onRowClick, isLoading }: AuditLogTableProps) => {
+    const { t } = useTranslation('auditlog');
+
   const getActionLabel = (action: AuditAction): string => {
     const labels: Record<number, string> = {
-      0: 'Created',
-      1: 'Updated',
-      2: 'Deleted',
-      3: 'Viewed',
-      4: 'Archived',
-      5: 'Restored',
-      6: 'Status Changed',
-      7: 'Permission Changed',
-      8: 'Member Added',
-      9: 'Member Removed',
-      10: 'File Uploaded',
-      11: 'File Deleted',
-      12: 'Login',
-      13: 'Logout',
-      14: 'Password Changed',
-      99: 'Other',
+      0: t('actions.created'),
+      1: t('actions.updated'),
+      2: t('actions.deleted'),
+      3: t('actions.viewed'),
+      4: t('actions.archived'),
+      5: t('actions.restored'),
+      6: t('actions.statusChanged'),
+      7: t('actions.permissionChanged'),
+      8: t('actions.memberAdded'),
+      9: t('actions.memberRemoved'),
+      10: t('actions.fileUploaded'),
+      11: t('actions.fileDeleted'),
+      12: t('actions.login'),
+      13: t('actions.logout'),
+      14: t('actions.passwordChanged'),
+      99: t('actions.other'),
     };
-    return labels[action] || 'Unknown';
+    return labels[action] || t('actions.unknown');
   };
 
   const getEntityTypeLabel = (entityType: EntityType): string => {
     const labels: Record<number, string> = {
-      0: 'User',
-      1: 'Organization',
-      2: 'Team',
-      3: 'Task',
-      4: 'Meeting',
-      5: 'Chat Room',
-      6: 'File',
-      7: 'Calendar Event',
-      8: 'Notification',
+      0: t('entityTypes.user'),
+      1: t('entityTypes.organization'),
+      2: t('entityTypes.team'),
+      3: t('entityTypes.task'),
+      4: t('entityTypes.meeting'),
+      5: t('entityTypes.chatRoom'),
+      6: t('entityTypes.file'),
+      7: t('entityTypes.calendarEvent'),
+      8: t('entityTypes.notification'),
     };
-    return labels[entityType] || 'Unknown';
+    return labels[entityType] || t('entityTypes.unknown');
   };
 
   const getActionColor = (action: AuditAction): 'green' | 'blue' | 'red' | 'yellow' | 'gray' => {
@@ -67,7 +70,7 @@ export const AuditLogTable = ({ logs, onRowClick, isLoading }: AuditLogTableProp
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <p className="text-gray-500">Loading audit logs...</p>
+        <p className="text-gray-500">{t('loading')}</p>
       </div>
     );
   }
@@ -76,7 +79,7 @@ export const AuditLogTable = ({ logs, onRowClick, isLoading }: AuditLogTableProp
     return (
       <div className="flex flex-col items-center justify-center py-12 text-gray-500">
         <span className="text-6xl mb-4">📋</span>
-        <p className="text-lg">No audit logs found</p>
+        <p className="text-lg">{t('noLogs')}</p>
       </div>
     );
   }
@@ -88,22 +91,22 @@ export const AuditLogTable = ({ logs, onRowClick, isLoading }: AuditLogTableProp
           <thead className="bg-gray-50">
             <tr role="row">
               <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Timestamp
+                {t('table.timestamp')}
               </th>
               <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                User
+                {t('table.user')}
               </th>
               <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Action
+                {t('table.action')}
               </th>
               <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Entity Type
+                {t('table.entityType')}
               </th>
               <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Entity
+                {t('table.entity')}
               </th>
               <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Details
+                {t('table.details')}
               </th>
             </tr>
           </thead>
@@ -127,7 +130,7 @@ export const AuditLogTable = ({ logs, onRowClick, isLoading }: AuditLogTableProp
                   {formatDateTime(log.timestamp)}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                  {log.userName || 'Unknown User'}
+                  {log.userName || t('unknownUser')}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   <Badge color={getActionColor(log.action)}>

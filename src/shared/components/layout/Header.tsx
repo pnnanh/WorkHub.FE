@@ -1,35 +1,74 @@
 /**
- * Header component
+ * Header component - Modern gradient design with Tailwind CSS
  */
 
-import React from 'react';
-import { useTranslation } from 'react-i18next';
-import { APP_CONFIG } from '../../../config/app.config';
-import { NotificationBell } from '../../../modules/notifications/components/NotificationBell';
-import { LanguageSwitcher } from '@/shared/components/ui/LanguageSwitcher';
-import { AccessibilityPreferences } from '@/shared/components/ui/AccessibilityPreferences';
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+import { NotificationBell } from '../../../modules/notifications/components/NotificationBell'
+import { LanguageSwitcher } from '@/shared/components/ui/LanguageSwitcher'
+import { AccessibilityPreferences } from '@/shared/components/ui/AccessibilityPreferences'
+import DayNightToggle from '@/shared/components/ui/DayNightToggle'
 
 const Header: React.FC = () => {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation('common')
 
   return (
     <header
-      className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3 shadow-sm"
-      aria-label={t('app.name', { defaultValue: APP_CONFIG.APP_NAME })}
+      className="sticky top-0 flex z-100 items-center justify-between px-6 py-3.5 
+        bg-(--background-solid)
+        border-b border-border/80
+        shadow-sm shadow-foreground/5 dark:shadow-foreground/20
+        transition-all duration-300"
+      aria-label={t('app.name')}
     >
-      <div className="text-lg font-semibold text-slate-800" aria-label={APP_CONFIG.APP_NAME}>
-        {t('app.name', { defaultValue: APP_CONFIG.APP_NAME })}
-      </div>
-      <div className="flex items-center gap-4">
-        <NotificationBell />
-        <LanguageSwitcher />
-        <AccessibilityPreferences />
-        <div className="text-sm text-slate-500" aria-label={APP_CONFIG.APP_DESCRIPTION}>
-          {t('app.tagline', { defaultValue: APP_CONFIG.APP_DESCRIPTION })}
+      {/* Brand Section */}
+      <div className="flex items-center gap-4 animate-[slideIn_0.5s_ease-out]">
+        <div
+          className="relative px-2 py-2 rounded-xl cursor-pointer
+            bg-linear-to-br from-primary to-secondary
+            shadow-lg shadow-primary/25 dark:shadow-primary/15
+            hover:shadow-xl hover:shadow-primary/35 hover:-translate-y-0.5
+            transition-all duration-300 group"
+          aria-label={t('app.name')}
+          title={t('app.name')}
+        >
+          <span
+            className="font-bold text-xl tracking-tight
+            text-primary-foreground drop-shadow-[0_1px_1px_rgb(0_0_0/0.15)]"
+          >
+            {t('app.name')}
+          </span>
+        </div>
+        <div
+          className="hidden lg:block px-2 py-2 rounded-lg
+            bg-muted text-muted-foreground text-sm font-medium
+            hover:bg-accent hover:text-accent-foreground
+            transition-all duration-300"
+          aria-label={t('app.tagline')}
+          title={t('app.tagline')}
+        >
+          {t('app.tagline')}
         </div>
       </div>
-    </header>
-  );
-};
 
-export default Header;
+      {/* Actions Section */}
+      <div className="flex items-center gap-2.5 animate-[slideInRight_0.5s_ease-out]">
+        <DayNightToggle size={40} animationSpeed={0.5} />
+
+        <div className="w-px h-8 bg-border/50"></div>
+
+        <LanguageSwitcher />
+
+        <div className="w-px h-8 bg-border/50"></div>
+
+        <AccessibilityPreferences />
+
+        <div className="w-px h-8 bg-border/50"></div>
+
+        <NotificationBell />
+      </div>
+    </header>
+  )
+}
+
+export default Header

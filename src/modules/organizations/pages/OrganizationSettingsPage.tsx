@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { getOrganization } from '../api/organizations.api';
 import ROUTES, { buildRoute } from '../../../config/routes.config';
@@ -24,6 +25,7 @@ import { useUsers } from '../../users/hooks';
 type SettingsTab = 'general' | 'members' | 'permissions' | 'integrations' | 'billing';
 
 const OrganizationSettingsPage: React.FC = () => {
+  const { t } = useTranslation('organizations');
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<SettingsTab>('general');
@@ -48,7 +50,7 @@ const OrganizationSettingsPage: React.FC = () => {
   const { data: usersData } = useUsers({ pageSize: 50 });
 
   const handleRemoveMember = async (userId: string) => {
-    if (window.confirm('Are you sure you want to remove this member?')) {
+    if (window.confirm(t('pages.settingsPage.members.confirmRemove'))) {
       await removeMember.mutateAsync(userId);
     }
   };
@@ -146,11 +148,11 @@ const OrganizationSettingsPage: React.FC = () => {
   };
 
   const tabs: { key: SettingsTab; label: string; icon: string }[] = [
-    { key: 'general', label: 'General', icon: '⚙️' },
-    { key: 'members', label: 'Members', icon: '👥' },
-    { key: 'permissions', label: 'Permissions', icon: '🔐' },
-    { key: 'integrations', label: 'Integrations', icon: '🔌' },
-    { key: 'billing', label: 'Billing', icon: '💳' },
+    { key: 'general', label: t('pages.settingsPage.tabs.general'), icon: '⚙️' },
+    { key: 'members', label: t('pages.settingsPage.tabs.members'), icon: '👥' },
+    { key: 'permissions', label: t('pages.settingsPage.tabs.permissions'), icon: '🔐' },
+    { key: 'integrations', label: t('pages.settingsPage.tabs.integrations'), icon: '🔌' },
+    { key: 'billing', label: t('pages.settingsPage.tabs.billing'), icon: '💳' },
   ];
 
   if (isLoading) {
@@ -158,7 +160,7 @@ const OrganizationSettingsPage: React.FC = () => {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-          <p className="mt-4 text-gray-600">Loading settings...</p>
+          <p className="mt-4 text-gray-600">{t('pages.settingsPage.loading')}</p>
         </div>
       </div>
     );
@@ -168,12 +170,12 @@ const OrganizationSettingsPage: React.FC = () => {
     return (
       <div className="p-6">
         <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <h3 className="text-red-800 font-semibold mb-2">Organization Not Found</h3>
+          <h3 className="text-red-800 font-semibold mb-2">{t('pages.settingsPage.notFoundTitle')}</h3>
           <button
             onClick={() => navigate(ROUTES.ORGANIZATIONS)}
             className="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
           >
-            Back to Organizations
+            {t('pages.settingsPage.backToOrganizations')}
           </button>
         </div>
       </div>
@@ -191,10 +193,10 @@ const OrganizationSettingsPage: React.FC = () => {
           <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
-          Back to {organization.name}
+          {t('pages.settingsPage.backToOrganization', { name: organization.name })}
         </button>
-        <h1 className="text-3xl font-bold text-gray-900">Organization Settings</h1>
-        <p className="text-gray-600 mt-1">Manage {organization.name}'s configuration and preferences</p>
+        <h1 className="text-3xl font-bold text-gray-900">{t('pages.settingsPage.title')}</h1>
+        <p className="text-gray-600 mt-1">{t('pages.settingsPage.description', { name: organization.name })}</p>
       </div>
 
       {/* Tabs */}
@@ -221,11 +223,11 @@ const OrganizationSettingsPage: React.FC = () => {
         <div className="p-6">
           {activeTab === 'general' && (
             <form onSubmit={handleUpdateGeneral}>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">General Settings</h2>
+              <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('pages.settingsPage.general.title')}</h2>
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Organization Name
+                    {t('pages.settingsPage.general.organizationName')}
                   </label>
                   <input
                     type="text"
@@ -236,7 +238,7 @@ const OrganizationSettingsPage: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Description
+                    {t('pages.settingsPage.general.description')}
                   </label>
                   <textarea
                     rows={4}
@@ -247,7 +249,7 @@ const OrganizationSettingsPage: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Industry
+                    {t('pages.settingsPage.general.industry')}
                   </label>
                   <input
                     type="text"
@@ -262,7 +264,7 @@ const OrganizationSettingsPage: React.FC = () => {
                     disabled={updateOrganization.isPending}
                     className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
                   >
-                    {updateOrganization.isPending ? 'Saving...' : 'Save Changes'}
+                    {updateOrganization.isPending ? t('pages.settingsPage.general.saving') : t('pages.settingsPage.general.saveChanges')}
                   </button>
                 </div>
               </div>
@@ -272,16 +274,16 @@ const OrganizationSettingsPage: React.FC = () => {
           {activeTab === 'members' && (
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-semibold text-gray-900">Member Management</h2>
+                <h2 className="text-xl font-semibold text-gray-900">{t('pages.settingsPage.members.title')}</h2>
               </div>
 
               <Card className="mb-6">
                 <CardHeader>
-                  <CardTitle>Add Member</CardTitle>
+                  <CardTitle>{t('pages.settingsPage.members.addMember')}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <Select value={addMemberUserId} onChange={(e) => setAddMemberUserId(e.target.value)}>
-                    <option value="">Select user</option>
+                    <option value="">{t('pages.settingsPage.members.selectUser')}</option>
                     {usersData?.items
                       .filter((userItem) =>
                         !(membersData?.items || []).some((member) => member.userId === userItem.id)
@@ -293,11 +295,11 @@ const OrganizationSettingsPage: React.FC = () => {
                       ))}
                   </Select>
                   <Select value={addMemberRole} onChange={(e) => setAddMemberRole(e.target.value as OrganizationMemberRole)}>
-                    <option value={OrganizationMemberRole.Member}>Member</option>
-                    <option value={OrganizationMemberRole.Admin}>Admin</option>
+                    <option value={OrganizationMemberRole.Member}>{t('pages.settingsPage.members.roleMember')}</option>
+                    <option value={OrganizationMemberRole.Admin}>{t('pages.settingsPage.members.roleAdmin')}</option>
                   </Select>
                   <Button onClick={handleAddMember} disabled={!addMemberUserId} isLoading={isAddingMember}>
-                    Add Member
+                    {t('pages.settingsPage.members.addMember')}
                   </Button>
                 </CardContent>
               </Card>
@@ -305,38 +307,38 @@ const OrganizationSettingsPage: React.FC = () => {
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mb-6">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Invite Members</CardTitle>
+                    <CardTitle>{t('pages.settingsPage.members.inviteMembers')}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    <label className="block text-sm font-medium text-gray-700">Emails</label>
+                    <label className="block text-sm font-medium text-gray-700">{t('pages.settingsPage.members.emails')}</label>
                     <textarea
                       rows={4}
                       value={inviteEmails}
                       onChange={(e) => setInviteEmails(e.target.value)}
                       className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
-                      placeholder="Comma or newline separated emails"
+                      placeholder={t('pages.settingsPage.members.emailsPlaceholder')}
                     />
-                    <label className="block text-sm font-medium text-gray-700">Role</label>
+                    <label className="block text-sm font-medium text-gray-700">{t('pages.settingsPage.members.role')}</label>
                     <Select
                       value={inviteRole}
                       onChange={(e) => setInviteRole(e.target.value as OrganizationMemberRole)}
                     >
-                      <option value={OrganizationMemberRole.Member}>Member</option>
-                      <option value={OrganizationMemberRole.Admin}>Admin</option>
+                      <option value={OrganizationMemberRole.Member}>{t('pages.settingsPage.members.roleMember')}</option>
+                      <option value={OrganizationMemberRole.Admin}>{t('pages.settingsPage.members.roleAdmin')}</option>
                     </Select>
                     <Button onClick={handleBulkInvite} isLoading={isInviting}>
-                      Send Invites
+                      {t('pages.settingsPage.members.sendInvites')}
                     </Button>
                   </CardContent>
                 </Card>
 
                 <Card>
                   <CardHeader>
-                    <CardTitle>Transfer Ownership</CardTitle>
+                    <CardTitle>{t('pages.settingsPage.members.transferOwnership')}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <Select value={newOwnerId} onChange={(e) => setNewOwnerId(e.target.value)}>
-                      <option value="">Select new owner</option>
+                      <option value="">{t('pages.settingsPage.members.selectNewOwner')}</option>
                       {membersData?.items
                         .filter((member) => member.role !== OrganizationMemberRole.Owner)
                         .map((member) => (
@@ -351,7 +353,7 @@ const OrganizationSettingsPage: React.FC = () => {
                       isLoading={isTransferring}
                       disabled={!newOwnerId}
                     >
-                      Transfer Ownership
+                      {t('pages.settingsPage.members.transferOwnership')}
                     </Button>
                   </CardContent>
                 </Card>
@@ -370,7 +372,7 @@ const OrganizationSettingsPage: React.FC = () => {
               )}
 
               <div className="mt-8">
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">Pending Invitations</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('pages.settingsPage.members.pendingInvitations')}</h3>
                 {invitationsLoading ? (
                   <Spinner />
                 ) : (
@@ -379,20 +381,20 @@ const OrganizationSettingsPage: React.FC = () => {
                       <div key={invite.id} className="flex items-center justify-between rounded-lg border px-4 py-3">
                         <div>
                           <div className="font-medium text-gray-900">{invite.email}</div>
-                          <div className="text-xs text-gray-500">Role: {invite.role}</div>
+                          <div className="text-xs text-gray-500">{t('pages.settingsPage.members.inviteRole', { role: invite.role })}</div>
                         </div>
                         <div className="flex items-center gap-2">
                           <Button size="sm" variant="secondary" onClick={() => handleResendInvite(invite.id)}>
-                            Resend
+                            {t('pages.settingsPage.members.resend')}
                           </Button>
                           <Button size="sm" variant="ghost" onClick={() => handleCancelInvite(invite.id)}>
-                            Cancel
+                            {t('pages.settingsPage.members.cancel')}
                           </Button>
                         </div>
                       </div>
                     ))}
                     {(invitationsData?.items || []).length === 0 && (
-                      <div className="text-sm text-gray-500">No pending invitations.</div>
+                      <div className="text-sm text-gray-500">{t('pages.settingsPage.members.noPendingInvitations')}</div>
                     )}
                   </div>
                 )}
@@ -402,33 +404,33 @@ const OrganizationSettingsPage: React.FC = () => {
 
           {activeTab === 'permissions' && (
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Permissions & Roles</h2>
+              <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('pages.settingsPage.permissions.title')}</h2>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Organization Statistics</CardTitle>
+                    <CardTitle>{t('pages.settingsPage.permissions.organizationStatistics')}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     {statsLoading && <Spinner />}
                     {statsData && (
                       <div className="grid grid-cols-2 gap-3 text-sm">
-                        <div>Members: {statsData.memberCount}</div>
-                        <div>Teams: {statsData.teamCount}</div>
-                        <div>Tasks: {statsData.taskCount}</div>
-                        <div>Active Tasks: {statsData.activeTaskCount}</div>
-                        <div>Completed Tasks: {statsData.completedTaskCount}</div>
-                        <div>Meetings: {statsData.meetingCount}</div>
+                        <div>{t('pages.settingsPage.permissions.members')}: {statsData.memberCount}</div>
+                        <div>{t('pages.settingsPage.permissions.teams')}: {statsData.teamCount}</div>
+                        <div>{t('pages.settingsPage.permissions.tasks')}: {statsData.taskCount}</div>
+                        <div>{t('pages.settingsPage.permissions.activeTasks')}: {statsData.activeTaskCount}</div>
+                        <div>{t('pages.settingsPage.permissions.completedTasks')}: {statsData.completedTaskCount}</div>
+                        <div>{t('pages.settingsPage.permissions.meetings')}: {statsData.meetingCount}</div>
                       </div>
                     )}
                   </CardContent>
                 </Card>
                 <Card>
                   <CardHeader>
-                    <CardTitle>Quick Actions</CardTitle>
+                    <CardTitle>{t('pages.settingsPage.permissions.quickActions')}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-2 text-sm text-gray-600">
-                    <div>Use the Members tab to invite or transfer ownership.</div>
-                    <div>Use the General tab to update organization details.</div>
+                    <div>{t('pages.settingsPage.permissions.quickActionInvite')}</div>
+                    <div>{t('pages.settingsPage.permissions.quickActionGeneral')}</div>
                   </CardContent>
                 </Card>
               </div>
@@ -437,52 +439,52 @@ const OrganizationSettingsPage: React.FC = () => {
 
           {activeTab === 'integrations' && (
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Integrations</h2>
+              <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('pages.settingsPage.integrations.title')}</h2>
               <p className="text-gray-600 mb-6">
-                Connect third-party services to streamline workflows and keep your teams in sync.
+                {t('pages.settingsPage.integrations.description')}
               </p>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Slack</CardTitle>
+                    <CardTitle>{t('pages.settingsPage.integrations.slackTitle')}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3 text-sm text-gray-600">
-                    <div>Send task updates and mentions to Slack channels.</div>
+                    <div>{t('pages.settingsPage.integrations.slackDescription')}</div>
                     <Button variant="secondary" disabled>
-                      Connect
+                      {t('pages.settingsPage.integrations.connect')}
                     </Button>
                   </CardContent>
                 </Card>
                 <Card>
                   <CardHeader>
-                    <CardTitle>Google Calendar</CardTitle>
+                    <CardTitle>{t('pages.settingsPage.integrations.googleCalendarTitle')}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3 text-sm text-gray-600">
-                    <div>Sync meetings and events with Google Calendar.</div>
+                    <div>{t('pages.settingsPage.integrations.googleCalendarDescription')}</div>
                     <Button variant="secondary" disabled>
-                      Connect
+                      {t('pages.settingsPage.integrations.connect')}
                     </Button>
                   </CardContent>
                 </Card>
                 <Card>
                   <CardHeader>
-                    <CardTitle>Zoom</CardTitle>
+                    <CardTitle>{t('pages.settingsPage.integrations.zoomTitle')}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3 text-sm text-gray-600">
-                    <div>Auto-generate meeting links and reminders.</div>
+                    <div>{t('pages.settingsPage.integrations.zoomDescription')}</div>
                     <Button variant="secondary" disabled>
-                      Connect
+                      {t('pages.settingsPage.integrations.connect')}
                     </Button>
                   </CardContent>
                 </Card>
                 <Card>
                   <CardHeader>
-                    <CardTitle>Webhook</CardTitle>
+                    <CardTitle>{t('pages.settingsPage.integrations.webhookTitle')}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3 text-sm text-gray-600">
-                    <div>Push organization events to your custom endpoints.</div>
+                    <div>{t('pages.settingsPage.integrations.webhookDescription')}</div>
                     <Button variant="secondary" disabled>
-                      Configure
+                      {t('pages.settingsPage.integrations.configure')}
                     </Button>
                   </CardContent>
                 </Card>
@@ -492,38 +494,38 @@ const OrganizationSettingsPage: React.FC = () => {
 
           {activeTab === 'billing' && (
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Billing & Subscription</h2>
+              <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('pages.settingsPage.billing.title')}</h2>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Current Plan</CardTitle>
+                    <CardTitle>{t('pages.settingsPage.billing.currentPlan')}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3 text-sm text-gray-600">
                     <div className="flex items-center justify-between">
-                      <span>Plan</span>
-                      <span className="font-semibold text-gray-900">Business</span>
+                      <span>{t('pages.settingsPage.billing.plan')}</span>
+                      <span className="font-semibold text-gray-900">{t('pages.settingsPage.billing.business')}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span>Seats</span>
+                      <span>{t('pages.settingsPage.billing.seats')}</span>
                       <span className="font-semibold text-gray-900">25</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span>Renewal</span>
-                      <span className="font-semibold text-gray-900">Monthly</span>
+                      <span>{t('pages.settingsPage.billing.renewal')}</span>
+                      <span className="font-semibold text-gray-900">{t('pages.settingsPage.billing.monthly')}</span>
                     </div>
                     <Button variant="secondary" disabled>
-                      Manage Plan
+                      {t('pages.settingsPage.billing.managePlan')}
                     </Button>
                   </CardContent>
                 </Card>
                 <Card>
                   <CardHeader>
-                    <CardTitle>Payment Method</CardTitle>
+                    <CardTitle>{t('pages.settingsPage.billing.paymentMethod')}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3 text-sm text-gray-600">
-                    <div>No payment method on file.</div>
+                    <div>{t('pages.settingsPage.billing.noPaymentMethod')}</div>
                     <Button variant="secondary" disabled>
-                      Add Payment Method
+                      {t('pages.settingsPage.billing.addPaymentMethod')}
                     </Button>
                   </CardContent>
                 </Card>
@@ -531,10 +533,10 @@ const OrganizationSettingsPage: React.FC = () => {
 
               <Card className="mt-6">
                 <CardHeader>
-                  <CardTitle>Invoices</CardTitle>
+                  <CardTitle>{t('pages.settingsPage.billing.invoices')}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-sm text-gray-600">
-                  <div>No invoices available yet.</div>
+                  <div>{t('pages.settingsPage.billing.noInvoices')}</div>
                 </CardContent>
               </Card>
             </div>

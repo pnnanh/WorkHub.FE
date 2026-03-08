@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Modal } from '@/shared/components/ui/Modal';
 import { Button } from '@/shared/components/ui/Button';
 import { Input } from '@/shared/components/ui/Input';
@@ -20,6 +21,7 @@ export const FileSharingModal: React.FC<FileSharingModalProps> = ({
     onShare,
     isLoading,
 }) => {
+    const { t } = useTranslation('files');
     const [email, setEmail] = useState('');
     const [permission, setPermission] = useState('read');
 
@@ -31,7 +33,7 @@ export const FileSharingModal: React.FC<FileSharingModalProps> = ({
     };
 
     return (
-        <Modal open={isOpen} onClose={onClose} title="Share File" size="sm">
+        <Modal open={isOpen} onClose={onClose} title={t('share.title')} size="sm">
             <div className="space-y-6">
                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
                     <div className="w-10 h-10 bg-indigo-100 rounded flex items-center justify-center text-indigo-700">
@@ -45,10 +47,10 @@ export const FileSharingModal: React.FC<FileSharingModalProps> = ({
 
                 <div className="space-y-4">
                     <div className="space-y-1.5">
-                        <Label>Invite People</Label>
+                        <Label>{t('share.invitePeople')}</Label>
                         <div className="flex gap-2">
                             <Input
-                                placeholder="Enter email address"
+                                placeholder={t('share.emailPlaceholder')}
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 className="flex-1"
@@ -58,28 +60,28 @@ export const FileSharingModal: React.FC<FileSharingModalProps> = ({
                                 disabled={!email.trim() || isLoading}
                                 isLoading={isLoading}
                             >
-                                Share
+                                {t('share.shareButton')}
                             </Button>
                         </div>
                     </div>
 
                     <div className="space-y-1.5">
-                        <Label>Link Settings</Label>
+                        <Label>{t('share.linkSettings')}</Label>
                         <select
                             value={permission}
                             onChange={(e) => setPermission(e.target.value)}
                             className="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                         >
-                            <option value="read">View only</option>
-                            <option value="write">Allow editing</option>
-                            <option value="admin">Full access</option>
+                            <option value="read">{t('viewOnly')}</option>
+                            <option value="write">{t('allowEditing')}</option>
+                            <option value="admin">{t('fullAccess')}</option>
                         </select>
                     </div>
                 </div>
 
                 <div className="pt-4 border-t border-slate-100">
                     <p className="text-xs text-slate-500 text-center">
-                        Sharing this file will grant access to the specified users.
+                        {t('shareFileDesc')}
                     </p>
                 </div>
             </div>

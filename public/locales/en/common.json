@@ -35,6 +35,133 @@
     "yes": "Yes",
     "no": "No"
   },
+  "language": {
+    "change": "Change language",
+    "current": "Current: {{language}}"
+  },
+  "footer": {
+    "logoAlt": "{{appName}} logo",
+    "description": "{{appName}} - High level experience in web design and development knowledge, producing quality work.",
+    "contactUs": "Contact Us",
+    "rightsReserved": "All Rights Reserved",
+    "scrollToTop": "Scroll to top",
+    "backToTop": "Back to top",
+    "backgroundDecoration": "background decoration",
+    "social": {
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "a11y": {
+    "closeModal": "Close modal",
+    "closeAlert": "Close alert",
+    "toggleTheme": "Toggle theme",
+    "goBack": "Go back",
+    "breadcrumb": "Breadcrumb",
+    "decreaseValue": "Decrease value",
+    "increaseValue": "Increase value",
+    "openSearch": "Open search",
+    "globalSearch": "Global search",
+    "searchInput": "Search input",
+    "closeSearch": "Close search",
+    "toggleDropdown": "Toggle dropdown",
+    "dragToReorder": "Drag to reorder",
+    "kanbanBoard": "Kanban board",
+    "configureWidget": "Configure widget",
+    "removeWidget": "Remove widget",
+    "addTaskToColumn": "Add task to {{column}}"
+  },
+  "searchUi": {
+    "placeholder": "Search...",
+    "noResultsFor": "No results found for \"{{query}}\"",
+    "startTyping": "Start typing to search across tasks, users, files, and more...",
+    "navigateHint": "to navigate",
+    "selectHint": "to select",
+    "closeHint": "to close"
+  },
+  "dashboard": {
+    "welcomeBack": "Welcome back{{name}}!",
+    "overview": "Overview of your work and recent activity",
+    "viewTasks": "View Tasks",
+    "tasks": "Tasks",
+    "total": "Total",
+    "upcomingMeetings": "Upcoming Meetings",
+    "notifications": "Notifications",
+    "unread": "Unread",
+    "openInbox": "Open Inbox",
+    "recentNotifications": "Recent Notifications",
+    "overdueTasks": "Overdue Tasks",
+    "overdue": "Overdue",
+    "new": "New",
+    "unableToLoadTaskStats": "Unable to load task statistics",
+    "unableToLoadMeetings": "Unable to load meetings",
+    "unableToLoadNotifications": "Unable to load notifications",
+    "unableToLoadOverdueTasks": "Unable to load overdue tasks",
+    "noUpcomingMeetings": "No upcoming meetings",
+    "noNotifications": "No notifications",
+    "noOverdueTasks": "No overdue tasks",
+    "noWidgets": "No widgets added yet",
+    "addWidget": "Add Widget",
+    "todo": "To Do",
+    "inProgress": "In Progress",
+    "completed": "Completed"
+  },
+  "kanban": {
+    "emptyColumn": "No tasks in this column"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "viewAll": "View all",
+    "empty": "No notifications",
+    "unreadCount": "{{count}} unread notifications",
+    "confirmClearAll": "Are you sure you want to clear all notifications?",
+    "center": {
+      "loading": "Retrieving your updates...",
+      "title": "Activity Center",
+      "subtitle": "Stay updated with your latest tasks, meetings, and team mentions.",
+      "markAllAsRead": "Mark all as read",
+      "sendNotification": "Send Notification",
+      "clearHistory": "Clear history",
+      "inbox": "Inbox",
+      "allUpdates": "All Updates",
+      "unread": "Unread",
+      "archived": "Archived",
+      "emptyTitle": "Crystal clear!",
+      "emptyMessage": "You're all caught up with your notifications. We'll let you know when something new pops up.",
+      "viewArchivedInbox": "View Archived Inbox",
+      "endOfHistory": "End of history - only the last 50 notifications are shown."
+    },
+    "sendForm": {
+      "title": "Send Notification",
+      "cancel": "Cancel",
+      "send": "Send",
+      "fieldTitle": "Title",
+      "fieldMessage": "Message",
+      "fieldType": "Type",
+      "fieldPriority": "Priority",
+      "fieldUserIds": "User IDs (optional)",
+      "userIdsPlaceholder": "Comma or newline separated user IDs"
+    },
+    "types": {
+      "system": "System",
+      "taskAssigned": "Task Assigned",
+      "taskUpdated": "Task Updated",
+      "taskCompleted": "Task Completed",
+      "meetingInvite": "Meeting Invite",
+      "meetingReminder": "Meeting Reminder",
+      "chatMention": "Chat Mention",
+      "teamInvite": "Team Invite",
+      "fileShared": "File Shared"
+    },
+    "priorities": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
+    }
+  },
   "navigation": {
     "dashboard": "Dashboard",
     "users": "Users",
@@ -48,7 +175,17 @@
     "notifications": "Notifications",
     "auditLog": "Audit Log",
     "systemHealth": "System Health",
-    "settings": "Settings"
+    "settings": "Settings",
+    "projects": "Projects"
+  },
+  "sidebar": {
+    "home": "Home",
+    "profile": "Profile",
+    "settings": "Settings",
+    "help": "Help",
+    "logout": "Logout",
+    "collapse": "Collapse",
+    "expand": "Expand"
   },
   "validation": {
     "required": "This field is required",
@@ -80,14 +217,22 @@
   "pagination": {
     "showing": "Showing {{from}} to {{to}} of {{total}} results",
     "page": "Page {{page}} of {{totalPages}}",
-    "perPage": "{{count}} per page"
+    "perPage": "{{count}} per page",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "goToPage": "Go to page {{page}}"
   },
   "accessibility": {
     "preferences": "Accessibility settings",
+    "preferencesTitle": "Accessibility Settings",
     "navigation": "Main navigation",
     "skipToContent": "Skip to main content",
     "highContrast": "High contrast",
+    "highContrastDescription": "Increase color contrast for better visibility",
     "reduceMotion": "Reduce motion",
+    "reduceMotionDescription": "Minimize animations and transitions",
+    "toggleHighContrast": "Toggle high contrast",
+    "toggleReducedMotion": "Toggle reduced motion",
     "announceContrastOn": "High contrast enabled",
     "announceContrastOff": "High contrast disabled",
     "announceMotionOn": "Reduced motion enabled",

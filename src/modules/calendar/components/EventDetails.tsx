@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Badge } from '@/shared/components/ui/Badge';
 import { EventRSVP } from './EventRSVP';
 import type { CalendarEventDetails, AttendeeResponseStatus } from '../types/calendar.types';
@@ -16,6 +17,7 @@ export const EventDetails = ({
   onRespond,
   isResponding
 }: EventDetailsProps) => {
+  const { t } = useTranslation('calendar');
   const eventTypeColors: Record<EventType, string> = {
     [EventType.Meeting]: 'blue',
     [EventType.Personal]: 'green',
@@ -24,10 +26,10 @@ export const EventDetails = ({
   };
 
   const eventTypeLabels: Record<EventType, string> = {
-    [EventType.Meeting]: 'Meeting',
-    [EventType.Personal]: 'Personal',
-    [EventType.Leave]: 'Leave',
-    [EventType.TaskDeadline]: 'Deadline',
+    [EventType.Meeting]: t('eventTypes.meeting'),
+    [EventType.Personal]: t('eventTypes.personal'),
+    [EventType.Leave]: t('eventTypes.leave'),
+    [EventType.TaskDeadline]: t('eventTypes.taskDeadline'),
   };
 
   const responseStatusColors: any = {
@@ -38,10 +40,10 @@ export const EventDetails = ({
   };
 
   const responseStatusLabels: any = {
-    0: 'Pending',
-    1: 'Accepted',
-    2: 'Declined',
-    3: 'Tentative',
+    0: t('responseStatus.pending'),
+    1: t('responseStatus.accepted'),
+    2: t('responseStatus.declined'),
+    3: t('responseStatus.tentative'),
   };
 
   const formatDateTime = (dateStr: string) => {
@@ -91,9 +93,9 @@ export const EventDetails = ({
               </svg>
             </div>
             <div>
-              <p className="text-slate-400 font-medium uppercase tracking-tighter text-[10px]">Time</p>
+              <p className="text-slate-400 font-medium uppercase tracking-tighter text-[10px]">{t('time')}</p>
               <p className="text-slate-900 font-semibold">
-                {event.isAllDay ? 'All Day' : `${formatDateTime(event.startTime)} - ${formatDateTime(event.endTime)}`}
+                {event.isAllDay ? t('allDay') : `${formatDateTime(event.startTime)} - ${formatDateTime(event.endTime)}`}
               </p>
             </div>
           </div>
@@ -105,7 +107,7 @@ export const EventDetails = ({
                 </svg>
               </div>
               <div>
-                <p className="text-slate-400 font-medium uppercase tracking-tighter text-[10px]">Location</p>
+                <p className="text-slate-400 font-medium uppercase tracking-tighter text-[10px]">{t('location')}</p>
                 <p className="text-slate-900 font-semibold">{event.location}</p>
               </div>
             </div>
@@ -127,7 +129,7 @@ export const EventDetails = ({
       {event.attendees && event.attendees.length > 0 && (
         <div className="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
           <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900">Guest List ({event.attendees.length})</h2>
+            <h2 className="text-lg font-bold text-slate-900">{t('guestList')} ({event.attendees.length})</h2>
           </div>
           <div className="divide-y divide-slate-100">
             {event.attendees.map((attendee) => (
@@ -142,7 +144,7 @@ export const EventDetails = ({
                   <div>
                     <div className="font-semibold text-slate-800">{attendee.userName || attendee.userId}</div>
                     <div className="text-[10px] text-slate-400 uppercase tracking-wider">
-                      Invited: {new Date(attendee.addedAt).toLocaleDateString()}
+                      {t('invited')}: {new Date(attendee.addedAt).toLocaleDateString()}
                     </div>
                   </div>
                 </div>

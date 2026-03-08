@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/shared/components/ui/Button';
 import { Modal } from '@/shared/components/ui/Modal';
@@ -18,6 +19,7 @@ import { MeetingStatus, type Meeting } from '../types/meeting.types';
 import type { CreateMeetingFormData } from '../validators/meeting.validators';
 
 export const MeetingsPage = () => {
+  const { t } = useTranslation('meetings');
   const navigate = useNavigate();
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [statusFilter, setStatusFilter] = useState<MeetingStatus | ''>('');
@@ -47,7 +49,7 @@ export const MeetingsPage = () => {
   };
 
   if (listQuery.isLoading) return <Loading />;
-  if (listQuery.error) return <ErrorMessage message="Failed to load meetings" />;
+  if (listQuery.error) return <ErrorMessage message={t('page.failedToLoad')} />;
 
   const isSearching = searchQuery.trim().length > 0;
   const meetings = isSearching
@@ -57,37 +59,37 @@ export const MeetingsPage = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Meetings</h1>
-        <Button onClick={() => setShowCreateModal(true)}>Schedule Meeting</Button>
+        <h1 className="text-3xl font-bold">{t('page.title')}</h1>
+        <Button onClick={() => setShowCreateModal(true)}>{t('page.scheduleMeeting')}</Button>
       </div>
 
       <div className="flex items-center gap-4">
         <div className="space-y-1">
-          <label className="text-sm font-medium">Filter by Status</label>
+          <label className="text-sm font-medium">{t('page.filterByStatus')}</label>
           <Select
             value={statusFilter}
             onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setStatusFilter(e.target.value as MeetingStatus | '')}
           >
-            <option value="">All Meetings</option>
-            <option value={MeetingStatus.Scheduled}>Scheduled</option>
-            <option value={MeetingStatus.InProgress}>In Progress</option>
-            <option value={MeetingStatus.Completed}>Completed</option>
-            <option value={MeetingStatus.Cancelled}>Cancelled</option>
+            <option value="">{t('page.allMeetings')}</option>
+            <option value={MeetingStatus.Scheduled}>{t('status.scheduled')}</option>
+            <option value={MeetingStatus.InProgress}>{t('status.inProgress')}</option>
+            <option value={MeetingStatus.Completed}>{t('status.completed')}</option>
+            <option value={MeetingStatus.Cancelled}>{t('status.cancelled')}</option>
           </Select>
         </div>
         <div className="space-y-1">
-          <label className="text-sm font-medium">Search</label>
+          <label className="text-sm font-medium">{t('page.search')}</label>
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search meetings..."
+            placeholder={t('searchPlaceholder')}
           />
         </div>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Upcoming Meetings</CardTitle>
+          <CardTitle>{t('page.upcomingMeetings')}</CardTitle>
         </CardHeader>
         <CardContent>
           {upcomingQuery.error && (
@@ -99,7 +101,7 @@ export const MeetingsPage = () => {
 
       {meetings.length === 0 ? (
         <div className="text-center py-12 text-gray-500">
-          {isSearching ? 'No meetings match your search' : 'No meetings found'}
+          {isSearching ? t('page.noMeetingsMatch') : t('page.noMeetingsFound')}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -116,7 +118,7 @@ export const MeetingsPage = () => {
       <Modal
         open={showCreateModal}
         onClose={() => setShowCreateModal(false)}
-        title="Schedule New Meeting"
+        title={t('page.scheduleNewMeeting')}
       >
         <MeetingForm
           onSubmit={handleCreateMeeting}

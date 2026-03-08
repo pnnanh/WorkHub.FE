@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../core/hooks/useAuth';
 import {
   AccountSettings,
@@ -15,23 +16,24 @@ import {
 type SettingsTab = 'account' | 'preferences' | 'notifications' | 'privacy';
 
 const SettingsPage: React.FC = () => {
+  const { t } = useTranslation('settings');
   const [activeTab, setActiveTab] = useState<SettingsTab>('account');
   const { user } = useAuth();
 
   const tabs: { key: SettingsTab; label: string; icon: string }[] = [
-    { key: 'account', label: 'Account', icon: '👤' },
-    { key: 'preferences', label: 'Preferences', icon: '⚙️' },
-    { key: 'notifications', label: 'Notifications', icon: '🔔' },
-    { key: 'privacy', label: 'Privacy & Security', icon: '🔐' },
+    { key: 'account', label: t('tabs.account'), icon: '👤' },
+    { key: 'preferences', label: t('tabs.preferences'), icon: '⚙️' },
+    { key: 'notifications', label: t('tabs.notifications'), icon: '🔔' },
+    { key: 'privacy', label: t('tabs.privacy'), icon: '🔐' },
   ];
 
   return (
     <div className="p-6 max-w-6xl mx-auto">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Settings</h1>
+        <h1 className="text-3xl font-bold text-gray-900">{t('title')}</h1>
         <p className="text-gray-600 mt-1">
-          Manage your account settings and preferences
+          {t('subtitle')}
         </p>
       </div>
 

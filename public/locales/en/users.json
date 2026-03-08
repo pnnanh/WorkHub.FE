@@ -2,5 +2,31 @@
   "title": "Users",
   "addUser": "Add User",
   "profile": "Profile",
-  "noUsers": "No users"
+  "noUsers": "No users",
+  "detail": {
+    "confirmActivate": "Are you sure you want to activate this user?",
+    "deactivateReasonPrompt": "Please enter a reason for deactivation:",
+    "loading": "Loading user details...",
+    "errorLoading": "Error Loading User",
+    "failedToLoad": "Failed to load user details.",
+    "userNotFound": "User not found.",
+    "backToUsers": "Back to Users",
+    "deactivateUser": "Deactivate User",
+    "activateUser": "Activate User",
+    "contactInformation": "Contact Information",
+    "email": "Email",
+    "phone": "Phone",
+    "accountDetails": "Account Details",
+    "status": "Status",
+    "memberSince": "Member Since",
+    "teams": "Teams",
+    "teamsPlaceholder": "Team membership information will be displayed here.",
+    "recentActivity": "Recent Activity",
+    "recentActivityPlaceholder": "Recent activity information will be displayed here."
+  },
+  "profilePage": {
+    "profileUpdated": "Profile updated",
+    "noSession": "No user session found.",
+    "failedToLoadProfile": "Failed to load profile"
+  }
 }

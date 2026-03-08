@@ -1,6 +1,131 @@
 {
   "title": "Tasks",
   "addTask": "Add Task",
+  "createTask": "Create Task",
   "myTasks": "My Tasks",
-  "noTasks": "No tasks"
+  "noTasks": "No tasks",
+  "noTasksFound": "No tasks found",
+  "refresh": "Refresh",
+  "searchPlaceholder": "Search tasks...",
+  
+  "overview": {
+    "title": "Task Overview",
+    "total": "Total",
+    "toDo": "To Do",
+    "inProgress": "In Progress",
+    "inReview": "In Review",
+    "done": "Done",
+    "cancelled": "Cancelled",
+    "overdue": "Overdue",
+    "dueToday": "Due Today",
+    "dueThisWeek": "Due This Week"
+  },
+  
+  "filters": {
+    "selectOrganization": "Select organization",
+    "allStatus": "All Status",
+    "allPriority": "All Priority",
+    "allAssignees": "All Assignees"
+  },
+  
+  "status": {
+    "toDo": "To Do",
+    "inProgress": "In Progress",
+    "inReview": "In Review",
+    "done": "Done",
+    "cancelled": "Cancelled"
+  },
+  
+  "priority": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  
+  "form": {
+    "title": "Task Title",
+    "titlePlaceholder": "Complete the feature",
+    "description": "Description",
+    "descriptionPlaceholder": "Detailed description of the task",
+    "priority": "Priority",
+    "assigneeId": "Assignee ID (Optional)",
+    "assigneeIdPlaceholder": "User ID to assign",
+    "dueDate": "Due Date (Optional)",
+    "submit": "Create Task"
+  },
+  
+  "comments": {
+    "title": "Comments",
+    "noComments": "No comments yet",
+    "addPlaceholder": "Add a comment...",
+    "addButton": "Add Comment",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "unknown": "Unknown"
+  },
+  
+  "attachments": {
+    "title": "Attachments",
+    "uploadFile": "Upload File",
+    "noAttachments": "No attachments yet.",
+    "download": "Download",
+    "delete": "Delete",
+    "bytes": "Bytes",
+    "kb": "KB",
+    "mb": "MB",
+    "gb": "GB"
+  },
+  
+  "checklist": {
+    "title": "Checklist",
+    "addPlaceholder": "Add an item...",
+    "addButton": "Add",
+    "progress": "{{completed}}/{{total}} ({{percent}}%)"
+  },
+  
+  "overdueSection": {
+    "title": "Overdue Tasks",
+    "noOverdue": "No overdue tasks"
+  },
+
+  "pages": {
+    "myTasks": {
+      "loading": "Loading your tasks...",
+      "errorTitle": "Error Loading Tasks",
+      "errorDescription": "Failed to load your tasks. Please try again later.",
+      "title": "My Tasks",
+      "assignedCount": "{{count}} {{label}} assigned to you",
+      "taskSingular": "task",
+      "taskPlural": "tasks",
+      "stats": {
+        "total": "Total Tasks",
+        "inProgress": "In Progress",
+        "completed": "Completed",
+        "toDo": "To Do"
+      },
+      "priority": "Priority",
+      "emptyTitle": "No Tasks Assigned",
+      "emptyDescription": "You don't have any tasks assigned to you at the moment."
+    },
+    "detail": {
+      "loadFailed": "Failed to load task",
+      "duplicate": "Duplicate",
+      "description": "Description",
+      "assignee": "Assignee",
+      "creator": "Creator",
+      "dueDate": "Due Date",
+      "completed": "Completed",
+      "created": "Created",
+      "unassigned": "Unassigned",
+      "unknown": "Unknown",
+      "reminder": "Reminder",
+      "setReminder": "Set Reminder",
+      "save": "Save",
+      "cancel": "Cancel",
+      "history": "History"
+    }
+  }
 }

@@ -4,6 +4,7 @@
 
 import React from 'react';
 import { useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useOrganization, useOrganizationMembers } from '../hooks';
 import { MemberList } from '../components';
 import Alert from '../../../shared/components/ui/Alert';
@@ -12,13 +13,14 @@ import Card, { CardContent, CardHeader, CardTitle } from '../../../shared/compon
 import Badge from '../../../shared/components/ui/Badge';
 
 const OrganizationPage: React.FC = () => {
+  const { t } = useTranslation('organizations');
   const { id } = useParams<{ id: string }>();
 
   const { data: org, isPending: orgLoading, error: orgError } = useOrganization(id);
   const { data: membersData, isPending: membersLoading } = useOrganizationMembers(id);
 
   if (orgLoading) return <div className="p-6"><Spinner /></div>;
-  if (orgError || !org) return <Alert variant="error" description={orgError?.message || 'Failed to load organization'} />;
+  if (orgError || !org) return <Alert variant="error" description={orgError?.message || t('pages.detail.loadFailed')} />;
 
   return (
     <div className="p-6 space-y-6">
@@ -38,10 +40,10 @@ const OrganizationPage: React.FC = () => {
           {org.description && <p className="text-slate-700 mb-4">{org.description}</p>}
           <div className="flex gap-6 text-sm text-slate-600">
             <div>
-              <span className="font-semibold">Members:</span> {org.memberCount || 0}
+              <span className="font-semibold">{t('pages.detail.members')}:</span> {org.memberCount || 0}
             </div>
             <div>
-              <span className="font-semibold">Created:</span> {new Date(org.createdAt).toLocaleDateString()}
+              <span className="font-semibold">{t('pages.detail.created')}:</span> {new Date(org.createdAt).toLocaleDateString()}
             </div>
           </div>
         </CardContent>
@@ -49,7 +51,7 @@ const OrganizationPage: React.FC = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Members</CardTitle>
+          <CardTitle>{t('pages.detail.membersSectionTitle')}</CardTitle>
         </CardHeader>
         <CardContent>
           {membersLoading ? (

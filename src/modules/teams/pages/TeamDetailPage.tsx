@@ -4,6 +4,7 @@
 
 import React from 'react';
 import { useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useTeam, useTeamMembers, useTeamStatistics } from '../hooks';
 import { TeamMemberList } from '../components';
 import Alert from '../../../shared/components/ui/Alert';
@@ -16,6 +17,7 @@ import { useUsers } from '../../users/hooks';
 import { useAddTeamMember, useRemoveTeamMember, useTransferLead } from '../hooks/useTeamMutations';
 
 const TeamDetailPage: React.FC = () => {
+  const { t } = useTranslation('teams');
   const { id } = useParams<{ id: string }>();
 
   const { data: team, isPending: teamLoading, error: teamError } = useTeam(id);
@@ -30,7 +32,7 @@ const TeamDetailPage: React.FC = () => {
   const [newLeadId, setNewLeadId] = React.useState('');
 
   if (teamLoading) return <div className="p-6"><Spinner /></div>;
-  if (teamError || !team) return <Alert variant="error" description={teamError?.message || 'Failed to load team'} />;
+  if (teamError || !team) return <Alert variant="error" description={teamError?.message || t('pages.detail.loadFailed')} />;
 
   const memberUserIds = new Set((membersData?.items || []).map((member) => member.userId));
 
@@ -59,7 +61,7 @@ const TeamDetailPage: React.FC = () => {
               <CardTitle className="text-2xl">{team.name}</CardTitle>
               {team.leadFirstName && team.leadLastName && (
                 <p className="text-sm text-slate-600 mt-1">
-                  Lead: {team.leadFirstName} {team.leadLastName}
+                  {t('pages.detail.lead')}: {team.leadFirstName} {team.leadLastName}
                 </p>
               )}
             </div>
@@ -72,10 +74,10 @@ const TeamDetailPage: React.FC = () => {
           {team.description && <p className="text-slate-700 mb-4">{team.description}</p>}
           <div className="flex gap-6 text-sm text-slate-600">
             <div>
-              <span className="font-semibold">Members:</span> {team.memberCount || 0}
+              <span className="font-semibold">{t('pages.detail.members')}:</span> {team.memberCount || 0}
             </div>
             <div>
-              <span className="font-semibold">Created:</span> {new Date(team.createdAt).toLocaleDateString()}
+              <span className="font-semibold">{t('pages.detail.created')}:</span> {new Date(team.createdAt).toLocaleDateString()}
             </div>
           </div>
         </CardContent>
@@ -83,17 +85,17 @@ const TeamDetailPage: React.FC = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Team Statistics</CardTitle>
+          <CardTitle>{t('pages.detail.statistics')}</CardTitle>
         </CardHeader>
         <CardContent>
           {statsLoading && <Spinner />}
           {statsData && (
             <div className="grid grid-cols-2 gap-4 text-sm">
-              <div>Members: {statsData.memberCount ?? team.memberCount ?? 0}</div>
-              <div>Active Tasks: {statsData.activeTasksCount ?? 0}</div>
-              <div>Completed Tasks: {statsData.completedTasksCount ?? 0}</div>
-              <div>Overdue Tasks: {statsData.overdueTasksCount ?? 0}</div>
-              <div>Meetings: {statsData.meetingsCount ?? 0}</div>
+              <div>{t('pages.detail.members')}: {statsData.memberCount ?? team.memberCount ?? 0}</div>
+              <div>{t('pages.detail.activeTasks')}: {statsData.activeTasksCount ?? 0}</div>
+              <div>{t('pages.detail.completedTasks')}: {statsData.completedTasksCount ?? 0}</div>
+              <div>{t('pages.detail.overdueTasks')}: {statsData.overdueTasksCount ?? 0}</div>
+              <div>{t('pages.detail.meetings')}: {statsData.meetingsCount ?? 0}</div>
             </div>
           )}
         </CardContent>
@@ -101,7 +103,7 @@ const TeamDetailPage: React.FC = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Manage Team</CardTitle>
+          <CardTitle>{t('pages.detail.manage')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
@@ -109,7 +111,7 @@ const TeamDetailPage: React.FC = () => {
               value={selectedUserId}
               onChange={(e) => setSelectedUserId(e.target.value)}
             >
-              <option value="">Select user to add</option>
+              <option value="">{t('pages.detail.selectUserToAdd')}</option>
               {usersData?.items
                 .filter((user) => !memberUserIds.has(user.id))
                 .map((user) => (
@@ -119,12 +121,12 @@ const TeamDetailPage: React.FC = () => {
                 ))}
             </Select>
             <Button onClick={handleAddMember} disabled={!selectedUserId} isLoading={isAddingMember}>
-              Add Member
+              {t('pages.detail.addMember')}
             </Button>
           </div>
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <Select value={newLeadId} onChange={(e) => setNewLeadId(e.target.value)}>
-              <option value="">Select new team lead</option>
+              <option value="">{t('pages.detail.selectNewLead')}</option>
               {(membersData?.items || [])
                 .filter((member) => member.role !== 'Lead')
                 .map((member) => (
@@ -139,7 +141,7 @@ const TeamDetailPage: React.FC = () => {
               disabled={!newLeadId}
               isLoading={isTransferring}
             >
-              Transfer Lead
+              {t('pages.detail.transferLead')}
             </Button>
           </div>
         </CardContent>
@@ -147,7 +149,7 @@ const TeamDetailPage: React.FC = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Team Members</CardTitle>
+          <CardTitle>{t('pages.detail.membersSectionTitle')}</CardTitle>
         </CardHeader>
         <CardContent>
           {membersLoading ? (

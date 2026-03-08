@@ -1,5 +1,5 @@
 /**
- * Simple Popover component (uncontrolled by default)
+ * Popover component with smooth animations and theme colors
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -54,11 +54,14 @@ export const Popover: React.FC<PopoverProps> = ({ trigger, content, open, onOpen
       {isOpen && (
         <div
           className={clsx(
-            'absolute z-50 mt-2 w-64 rounded-lg border border-slate-200 bg-white shadow-lg',
+            'absolute z-50 mt-2 w-64 rounded-lg border border-border bg-card shadow-lg',
+            'animate-in fade-in-0 zoom-in-95 slide-in-from-top-2 duration-200',
             align === 'right' ? 'right-0' : 'left-0'
           )}
         >
-          <div className="p-3 text-sm text-slate-800">{content}</div>
+          <div className="p-4 text-sm text-foreground">
+            {content}
+          </div>
         </div>
       )}
     </div>

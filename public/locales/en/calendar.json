@@ -1,6 +1,114 @@
-{
+﻿{
   "title": "Calendar",
   "events": "Events",
   "addEvent": "Add Event",
-  "noEvents": "No events"
+  "noEvents": "No events",
+  "createEvent": "Create Event",
+  "markLeave": "Mark Leave",
+  "deleteEvent": "Delete Event",
+  "backToCalendar": "Back to Calendar",
+  "noEventsThisMonth": "No events scheduled for this month",
+  "loading": "Loading...",
+  "checking": "Checking...",
+  "allDay": "All Day",
+  "organizer": "Organizer",
+  "time": "Time",
+  "location": "Location",
+  "guestList": "Guest List",
+  "invited": "Invited",
+  "added": "Added",
+  "yourResponse": "Your Response",
+  "youResponded": "You responded",
+  
+  "form": {
+    "title": "Title",
+    "description": "Description",
+    "startTime": "Start Time",
+    "endTime": "End Time",
+    "eventType": "Event Type",
+    "location": "Location",
+    "isAllDay": "All Day Event",
+    "submit": "Create Event",
+    "cancel": "Cancel",
+    "leaveType": "Leave Type",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "duration": "Duration (minutes)",
+    "optionalNotes": "Optional notes"
+  },
+  
+  "eventTypes": {
+    "meeting": "Meeting",
+    "personal": "Personal",
+    "leave": "Leave",
+    "taskDeadline": "Deadline"
+  },
+  
+  "leaveTypes": {
+    "annual": "Annual Leave",
+    "sick": "Sick Leave",
+    "unpaid": "Unpaid Leave",
+    "other": "Other"
+  },
+  
+  "responseStatus": {
+    "pending": "Pending",
+    "accepted": "Accepted",
+    "declined": "Declined",
+    "tentative": "Tentative"
+  },
+  
+  "actions": {
+    "accept": "Accept",
+    "maybe": "Maybe",
+    "decline": "Decline",
+    "addAttendee": "Add Attendee",
+    "remove": "Remove",
+    "markLeave": "Mark Leave"
+  },
+  
+  "conflict": {
+    "title": "Conflict Check",
+    "start": "Start",
+    "end": "End",
+    "detected": "Conflict detected",
+    "noConflicts": "No conflicts"
+  },
+  
+  "availability": {
+    "title": "User Availability",
+    "selectUser": "Select user",
+    "date": "Date",
+    "noAvailability": "No availability found"
+  },
+  
+  "suggested": {
+    "title": "Suggested Times",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "noSuggestions": "No suggested times available",
+    "findTimes": "Find Times"
+  },
+  
+  "attendees": {
+    "title": "Manage Attendees",
+    "selectUser": "Select a user",
+    "noAttendees": "No attendees yet."
+  },
+  
+  "confirmations": {
+    "deleteEvent": "Are you sure you want to delete this event?"
+  },
+  
+  "errors": {
+    "loadEvents": "Failed to load calendar events",
+    "loadDetails": "Failed to load event details",
+    "eventNotFound": "Event not found",
+    "createEvent": "Failed to create event",
+    "deleteEvent": "Failed to delete event",
+    "respondEvent": "Failed to respond to event",
+    "addAttendee": "Failed to add attendee",
+    "removeAttendee": "Failed to remove attendee",
+    "markLeave": "Failed to mark leave"
+  }
 }

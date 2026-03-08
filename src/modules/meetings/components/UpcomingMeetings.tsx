@@ -92,7 +92,7 @@ export const UpcomingMeetings: React.FC<UpcomingMeetingsProps> = ({
                             </div>
                         )}
                     </div>
-                    <div className="flex-shrink-0">
+                    <div className="shrink-0">
                         {meeting.status === MeetingStatus.InProgress && (
                             <span className="flex h-2 w-2 rounded-full bg-red-500 animate-pulse" />
                         )}

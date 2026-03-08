@@ -1,6 +1,131 @@
 {
   "title": "Nhiệm vụ",
   "addTask": "Thêm nhiệm vụ",
+  "createTask": "Tạo nhiệm vụ",
   "myTasks": "Nhiệm vụ của tôi",
-  "noTasks": "Không có nhiệm vụ"
+  "noTasks": "Không có nhiệm vụ",
+  "noTasksFound": "Không tìm thấy nhiệm vụ",
+  "refresh": "Làm mới",
+  "searchPlaceholder": "Tìm kiếm nhiệm vụ...",
+  
+  "overview": {
+    "title": "Tổng quan nhiệm vụ",
+    "total": "Tổng số",
+    "toDo": "Cần làm",
+    "inProgress": "Đang thực hiện",
+    "inReview": "Đang xem xét",
+    "done": "Hoàn thành",
+    "cancelled": "Đã hủy",
+    "overdue": "Quá hạn",
+    "dueToday": "Hết hạn hôm nay",
+    "dueThisWeek": "Hết hạn tuần này"
+  },
+  
+  "filters": {
+    "selectOrganization": "Chọn tổ chức",
+    "allStatus": "Tất cả trạng thái",
+    "allPriority": "Tất cả mức độ",
+    "allAssignees": "Tất cả người nhận"
+  },
+  
+  "status": {
+    "toDo": "Cần làm",
+    "inProgress": "Đang thực hiện",
+    "inReview": "Đang xem xét",
+    "done": "Hoàn thành",
+    "cancelled": "Đã hủy"
+  },
+  
+  "priority": {
+    "low": "Thấp",
+    "medium": "Trung bình",
+    "high": "Cao",
+    "urgent": "Khẩn cấp"
+  },
+  
+  "form": {
+    "title": "Tiêu đề nhiệm vụ",
+    "titlePlaceholder": "Hoàn thành tính năng",
+    "description": "Mô tả",
+    "descriptionPlaceholder": "Mô tả chi tiết về nhiệm vụ",
+    "priority": "Mức độ ưu tiên",
+    "assigneeId": "ID người nhận (Tùy chọn)",
+    "assigneeIdPlaceholder": "ID người dùng để gán",
+    "dueDate": "Ngày hết hạn (Tùy chọn)",
+    "submit": "Tạo nhiệm vụ"
+  },
+  
+  "comments": {
+    "title": "Bình luận",
+    "noComments": "Chưa có bình luận",
+    "addPlaceholder": "Thêm bình luận...",
+    "addButton": "Thêm bình luận",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "unknown": "Không rõ"
+  },
+  
+  "attachments": {
+    "title": "Tệp đính kèm",
+    "uploadFile": "Tải lên tệp",
+    "noAttachments": "Chưa có tệp đính kèm.",
+    "download": "Tải xuống",
+    "delete": "Xóa",
+    "bytes": "Bytes",
+    "kb": "KB",
+    "mb": "MB",
+    "gb": "GB"
+  },
+  
+  "checklist": {
+    "title": "Danh sách kiểm tra",
+    "addPlaceholder": "Thêm mục...",
+    "addButton": "Thêm",
+    "progress": "{{completed}}/{{total}} ({{percent}}%)"
+  },
+  
+  "overdueSection": {
+    "title": "Nhiệm vụ quá hạn",
+    "noOverdue": "Không có nhiệm vụ quá hạn"
+  },
+
+  "pages": {
+    "myTasks": {
+      "loading": "Đang tải nhiệm vụ của bạn...",
+      "errorTitle": "Lỗi tải nhiệm vụ",
+      "errorDescription": "Không thể tải nhiệm vụ của bạn. Vui lòng thử lại sau.",
+      "title": "Nhiệm vụ của tôi",
+      "assignedCount": "{{count}} {{label}} được giao cho bạn",
+      "taskSingular": "nhiệm vụ",
+      "taskPlural": "nhiệm vụ",
+      "stats": {
+        "total": "Tổng nhiệm vụ",
+        "inProgress": "Đang thực hiện",
+        "completed": "Hoàn thành",
+        "toDo": "Cần làm"
+      },
+      "priority": "Mức ưu tiên",
+      "emptyTitle": "Chưa có nhiệm vụ được giao",
+      "emptyDescription": "Hiện tại bạn chưa có nhiệm vụ nào được giao."
+    },
+    "detail": {
+      "loadFailed": "Không thể tải nhiệm vụ",
+      "duplicate": "Nhân bản",
+      "description": "Mô tả",
+      "assignee": "Người được giao",
+      "creator": "Người tạo",
+      "dueDate": "Hạn chót",
+      "completed": "Hoàn thành",
+      "created": "Ngày tạo",
+      "unassigned": "Chưa phân công",
+      "unknown": "Không rõ",
+      "reminder": "Nhắc nhở",
+      "setReminder": "Đặt nhắc nhở",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "history": "Lịch sử"
+    }
+  }
 }

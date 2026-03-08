@@ -1,6 +1,122 @@
-{
+﻿{
   "title": "Cuộc họp",
   "addMeeting": "Thêm cuộc họp",
+  "createMeeting": "Tạo cuộc họp",
+  "scheduleMeeting": "Lên lịch cuộc họp mới",
+  "rescheduleMeeting": "Lại lên lịch cuộc họp",
+  "cancelMeeting": "Hủy cuộc họp",
+  "confirmCancel": "Bạn có chắc chắn muốn hủy cuộc họp này?",
   "upcoming": "Sắp tới",
-  "noMeetings": "Không có cuộc họp"
+  "noMeetings": "Không có cuộc họp",
+  "searchPlaceholder": "Tìm kiếm cuộc họp...",
+  "addAttendee": "Thêm người tham dự",
+  "form": {
+    "title": "Tiêu đề",
+    "description": "Mô tả",
+    "startTime": "Thời gian bắt đầu",
+    "endTime": "Thời gian kết thúc",
+    "location": "Địa điểm",
+    "meetingUrl": "Liên kết cuộc họp",
+    "submit": "Tạo cuộc họp"
+  },
+  "agenda": {
+    "title": "Chương trình",
+    "add": "Thêm mục",
+    "addAgendaItem": "Thêm mục chương trình",
+    "newAgendaItem": "Mục chương trình mới",
+    "editAgendaItem": "Sửa mục chương trình",
+    "itemTitle": "Tiêu đề",
+    "itemTitlePlaceholder": "Nội dung sẽ thảo luận?",
+    "itemDescription": "Mô tả",
+    "itemDescriptionPlaceholder": "Cung cấp thêm thông tin...",
+    "itemDuration": "Thời lượng (phút)",
+    "itemPresenter": "Người trình bày",
+    "addToAgenda": "Thêm vào chương trình",
+    "saveChanges": "Lưu thay đổi",
+    "agendaItemTitlePlaceholder": "Tiêu đề mục chương trình",
+    "additionalDetails": "Chi tiết bổ sung..."
+  },
+  "minutes": {
+    "title": "Biên bản",
+    "addMinutes": "Thêm biên bản cuộc họp",
+    "editMinutes": "Sửa biên bản cuộc họp",
+    "placeholder": "Nhập biên bản cuộc họp, các điểm thảo luận chính và quyết định được đưa ra...",
+    "save": "Lưu biên bản"
+  },
+  "actionItems": {
+    "title": "Mục hành động",
+    "addHint": "Thêm các mục để theo dõi các bước tiếp theo",
+    "noActionItems": "Chưa có mục hành động"
+  },
+  "attendees": {
+    "title": "Người tham dự",
+    "noAttendees": "Chưa có người tham dự"
+  },
+  "rsvp": {
+    "going": "Tham gia",
+    "notGoing": "Không tham gia",
+    "maybe": "Có thể"
+  },
+  "status": {
+    "scheduled": "Đã lên lịch",
+    "inProgress": "Đang diễn ra",
+    "completed": "Hoàn thành",
+    "cancelled": "Đã hủy"
+  },
+  "actions": {
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "cancel": "Hủy"
+  },
+  "page": {
+    "failedToLoad": "Không thể tải danh sách cuộc họp",
+    "title": "Cuộc họp",
+    "scheduleMeeting": "Lên lịch họp",
+    "filterByStatus": "Lọc theo trạng thái",
+    "allMeetings": "Tất cả cuộc họp",
+    "search": "Tìm kiếm",
+    "upcomingMeetings": "Cuộc họp sắp tới",
+    "noMeetingsMatch": "Không có cuộc họp phù hợp tìm kiếm",
+    "noMeetingsFound": "Không tìm thấy cuộc họp",
+    "scheduleNewMeeting": "Lên lịch cuộc họp mới"
+  },
+  "detail": {
+    "confirmEnd": "Bạn có chắc chắn muốn kết thúc cuộc họp này không?",
+    "confirmCancel": "Bạn có chắc chắn muốn hủy cuộc họp này không?",
+    "failedToLoad": "Không thể tải chi tiết cuộc họp",
+    "notFound": "Không tìm thấy cuộc họp",
+    "backToMeetings": "Quay lại danh sách cuộc họp",
+    "startMeeting": "Bắt đầu cuộc họp",
+    "reschedule": "Lên lịch lại",
+    "cancelMeeting": "Hủy cuộc họp",
+    "endMeeting": "Kết thúc cuộc họp",
+    "accept": "Chấp nhận",
+    "decline": "Từ chối",
+    "tentative": "Tạm thời",
+    "start": "Bắt đầu",
+    "end": "Kết thúc",
+    "location": "Địa điểm",
+    "meetingUrl": "Liên kết cuộc họp",
+    "joinOnline": "Tham gia trực tuyến",
+    "organizer": "Người tổ chức",
+    "attendeesCount": "Người tham dự ({{count}})",
+    "required": "*Bắt buộc",
+    "remove": "Xóa",
+    "manageAttendees": "Quản lý người tham dự",
+    "selectUser": "Chọn người dùng",
+    "requiredLabel": "Bắt buộc",
+    "addAttendee": "Thêm người tham dự",
+    "noAgendaItems": "Chưa có mục chương trình.",
+    "actionItems": "Mục hành động",
+    "rescheduleTitle": "Lên lịch lại cuộc họp",
+    "save": "Lưu",
+    "startTime": "Thời gian bắt đầu",
+    "endTime": "Thời gian kết thúc",
+    "response": {
+      "pending": "Chờ phản hồi",
+      "accepted": "Đã chấp nhận",
+      "declined": "Đã từ chối",
+      "tentative": "Tạm thời"
+    }
+  }
 }

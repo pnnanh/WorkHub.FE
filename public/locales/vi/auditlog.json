@@ -1,0 +1,88 @@
+﻿{
+  "title": "Bảo mật & Kiểm toán",
+  "subtitle": "Theo dõi toàn diện mọi hoạt động trong tổ chức của bạn.",
+  "exportReport": "Xuất báo cáo",
+  "activityFeed": "Luồng hoạt động",
+  "searchPlaceholder": "Tìm kiếm nhật ký...",
+  "foundRecords": "Tìm thấy {{count}} bản ghi",
+  "showingLatest": "Hiển thị các hoạt động hệ thống gần đây",
+  "previous": "Trước",
+  "next": "Tiếp",
+  "page": "Trang {{number}}",
+  "loading": "Đang tải nhật ký kiểm toán...",
+  "noLogs": "Không tìm thấy nhật ký kiểm toán",
+  "unknownUser": "Người dùng không xác định",
+  
+  "actions": {
+    "created": "Đã tạo",
+    "updated": "Đã cập nhật",
+    "deleted": "Đã xóa",
+    "viewed": "Đã xem",
+    "archived": "Đã lưu trữ",
+    "restored": "Đã khôi phục",
+    "statusChanged": "Đã thay đổi trạng thái",
+    "permissionChanged": "Đã thay đổi quyền",
+    "memberAdded": "Đã thêm thành viên",
+    "memberRemoved": "Đã xóa thành viên",
+    "fileUploaded": "Đã tải lên tệp",
+    "fileDeleted": "Đã xóa tệp",
+    "login": "Đã đăng nhập",
+    "logout": "Đã đăng xuất",
+    "passwordChanged": "Đã thay đổi mật khẩu",
+    "other": "Khác",
+    "unknown": "Không xác định"
+  },
+  
+  "entityTypes": {
+    "user": "Người dùng",
+    "organization": "Tổ chức",
+    "team": "Nhóm",
+    "task": "Nhiệm vụ",
+    "meeting": "Cuộc họp",
+    "chatRoom": "Phòng chat",
+    "file": "Tệp",
+    "calendarEvent": "Sự kiện lịch",
+    "notification": "Thông báo",
+    "unknown": "Không xác định"
+  },
+  
+  "filters": {
+    "title": "Bộ lọc",
+    "action": "Hành động",
+    "allActions": "Tất cả hành động",
+    "entityType": "Loại thực thể",
+    "allTypes": "Tất cả loại",
+    "userId": "ID người dùng",
+    "userIdPlaceholder": "Nhập ID người dùng...",
+    "startDate": "Ngày bắt đầu",
+    "endDate": "Ngày kết thúc",
+    "apply": "Áp dụng bộ lọc",
+    "clear": "Xóa bộ lọc"
+  },
+  
+  "detail": {
+    "title": "Chi tiết nhật ký kiểm toán",
+    "action": "Hành động",
+    "entityType": "Loại thực thể",
+    "timestamp": "Thời gian",
+    "user": "Người dùng",
+    "entity": "Thực thể",
+    "id": "ID: {{id}}",
+    "details": "Chi tiết",
+    "oldValue": "Giá trị cũ",
+    "newValue": "Giá trị mới",
+    "ipAddress": "Địa chỉ IP",
+    "userAgent": "User Agent",
+    "metadata": "Thông tin bổ sung",
+    "close": "Đóng"
+  },
+  
+  "table": {
+    "timestamp": "Thời gian",
+    "user": "Người dùng",
+    "action": "Hành động",
+    "entityType": "Loại thực thể",
+    "entity": "Thực thể",
+    "details": "Chi tiết"
+  }
+}

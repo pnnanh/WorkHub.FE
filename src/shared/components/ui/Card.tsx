@@ -1,5 +1,5 @@
 /**
- * Card component with slots
+ * Card component with slots and smooth animations
  */
 
 import React from 'react';
@@ -9,7 +9,10 @@ export type CardProps = React.HTMLAttributes<HTMLDivElement>;
 
 export const Card: React.FC<CardProps> = ({ className, children, ...props }) => (
   <div
-    className={clsx('rounded-xl border border-slate-200 bg-white shadow-sm', className)}
+    className={clsx(
+      'rounded-xl border border-border bg-card shadow-sm hover:shadow-md transition-all duration-300 hover:border-primary',
+      className
+    )}
     {...props}
   >
     {children}
@@ -17,19 +20,19 @@ export const Card: React.FC<CardProps> = ({ className, children, ...props }) => 
 );
 
 export const CardHeader: React.FC<CardProps> = ({ className, children, ...props }) => (
-  <div className={clsx('border-b border-slate-200 px-6 py-4', className)} {...props}>
+  <div className={clsx('border-b border-border px-6 py-4', className)} {...props}>
     {children}
   </div>
 );
 
 export const CardTitle: React.FC<CardProps> = ({ className, children, ...props }) => (
-  <h3 className={clsx('text-base font-semibold text-slate-900', className)} {...props}>
+  <h3 className={clsx('text-base font-semibold text-foreground', className)} {...props}>
     {children}
   </h3>
 );
 
 export const CardDescription: React.FC<CardProps> = ({ className, children, ...props }) => (
-  <p className={clsx('text-sm text-slate-600', className)} {...props}>
+  <p className={clsx('text-sm text-muted-foreground', className)} {...props}>
     {children}
   </p>
 );
@@ -41,7 +44,7 @@ export const CardContent: React.FC<CardProps> = ({ className, children, ...props
 );
 
 export const CardFooter: React.FC<CardProps> = ({ className, children, ...props }) => (
-  <div className={clsx('border-t border-slate-200 px-6 py-4', className)} {...props}>
+  <div className={clsx('border-t border-border px-6 py-4', className)} {...props}>
     {children}
   </div>
 );
