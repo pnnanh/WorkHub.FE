@@ -4,10 +4,12 @@
  */
 
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../core/hooks/useAuth';
 import { useNotificationSettings, useUpdateNotificationSettings } from '../../notifications/hooks/useNotificationSettings';
 
 const NotificationSettings: React.FC = () => {
+  const { t } = useTranslation('settings');
   const { user } = useAuth();
   const { data: settings, isLoading, error } = useNotificationSettings(user?.id);
   const updateSettings = useUpdateNotificationSettings();
@@ -55,16 +57,16 @@ const NotificationSettings: React.FC = () => {
     <div className="space-y-8">
       <div>
         <h2 className="text-xl font-semibold text-gray-900 mb-4">
-          Email Notifications
+          {t('notificationSettings.emailNotifications')}
         </h2>
         {error && <div className="text-sm text-red-600 mb-3">{error.message}</div>}
-        {isLoading && <div className="text-sm text-gray-500 mb-3">Loading settings...</div>}
+        {isLoading && <div className="text-sm text-gray-500 mb-3">{t('notificationSettings.loadingSettings')}</div>}
         <div className="space-y-3">
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">Task Updates</span>
+              <span className="text-gray-700 font-medium">{t('notificationSettings.taskUpdates')}</span>
               <p className="text-sm text-gray-500">
-                Notifications about tasks assigned to you or updates
+                {t('notificationSettings.taskUpdatesDesc')}
               </p>
             </div>
             <input
@@ -77,9 +79,9 @@ const NotificationSettings: React.FC = () => {
 
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">Meeting Reminders</span>
+              <span className="text-gray-700 font-medium">{t('notificationSettings.meetingReminders')}</span>
               <p className="text-sm text-gray-500">
-                Reminders before scheduled meetings
+                {t('notificationSettings.meetingRemindersDesc')}
               </p>
             </div>
             <input
@@ -92,9 +94,9 @@ const NotificationSettings: React.FC = () => {
 
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">Chat Messages</span>
+              <span className="text-gray-700 font-medium">{t('notificationSettings.chatMessages')}</span>
               <p className="text-sm text-gray-500">
-                Notifications for new chat messages
+                {t('notificationSettings.chatMessagesDesc')}
               </p>
             </div>
             <input
@@ -107,9 +109,9 @@ const NotificationSettings: React.FC = () => {
 
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">Mentions</span>
+              <span className="text-gray-700 font-medium">{t('notificationSettings.mentions')}</span>
               <p className="text-sm text-gray-500">
-                When someone mentions you in a comment or message
+                {t('notificationSettings.mentionsDesc')}
               </p>
             </div>
             <input
@@ -122,9 +124,9 @@ const NotificationSettings: React.FC = () => {
 
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">Daily Digest</span>
+              <span className="text-gray-700 font-medium">{t('notificationSettings.dailyDigest')}</span>
               <p className="text-sm text-gray-500">
-                Summary of your daily activities and updates
+                {t('notificationSettings.dailyDigestDesc')}
               </p>
             </div>
             <input
@@ -141,11 +143,11 @@ const NotificationSettings: React.FC = () => {
 
       <div>
         <h2 className="text-xl font-semibold text-gray-900 mb-4">
-          Push Notifications
+          {t('notificationSettings.pushNotifications')}
         </h2>
         <div className="space-y-3">
           <label className="flex items-center justify-between">
-            <span className="text-gray-700 font-medium">Task Updates</span>
+            <span className="text-gray-700 font-medium">{t('notificationSettings.taskUpdates')}</span>
             <input
               type="checkbox"
               checked={pushNotifications.tasks}
@@ -155,7 +157,7 @@ const NotificationSettings: React.FC = () => {
           </label>
 
           <label className="flex items-center justify-between">
-            <span className="text-gray-700 font-medium">Meeting Reminders</span>
+            <span className="text-gray-700 font-medium">{t('notificationSettings.meetingReminders')}</span>
             <input
               type="checkbox"
               checked={pushNotifications.meetings}
@@ -165,7 +167,7 @@ const NotificationSettings: React.FC = () => {
           </label>
 
           <label className="flex items-center justify-between">
-            <span className="text-gray-700 font-medium">Chat Messages</span>
+            <span className="text-gray-700 font-medium">{t('notificationSettings.chatMessages')}</span>
             <input
               type="checkbox"
               checked={pushNotifications.chat}
@@ -175,7 +177,7 @@ const NotificationSettings: React.FC = () => {
           </label>
 
           <label className="flex items-center justify-between">
-            <span className="text-gray-700 font-medium">Mentions</span>
+            <span className="text-gray-700 font-medium">{t('notificationSettings.mentions')}</span>
             <input
               type="checkbox"
               checked={pushNotifications.mentions}
@@ -192,7 +194,7 @@ const NotificationSettings: React.FC = () => {
           className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
           disabled={updateSettings.isPending}
         >
-          {updateSettings.isPending ? 'Saving...' : 'Save Notification Settings'}
+          {updateSettings.isPending ? t('notificationSettings.saving') : t('notificationSettings.saveSettings')}
         </button>
       </div>
     </div>

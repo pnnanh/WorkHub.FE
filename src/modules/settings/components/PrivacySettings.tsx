@@ -4,10 +4,12 @@
  */
 
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../core/hooks/useAuth';
 import { useUpdatePreferences, useUserPreferences } from '../../users/hooks';
 
 const PrivacySettings: React.FC = () => {
+  const { t } = useTranslation('settings');
   const [twoFactorEnabled, setTwoFactorEnabled] = useState(false);
   const { user } = useAuth();
   const { data: preferences, isLoading, error } = useUserPreferences(user?.id);
@@ -36,13 +38,13 @@ const PrivacySettings: React.FC = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">Security</h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('privacySettings.security')}</h2>
         <div className="space-y-4">
           <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
             <div>
-              <h3 className="font-medium text-gray-900">Two-Factor Authentication</h3>
+              <h3 className="font-medium text-gray-900">{t('privacySettings.twoFactor')}</h3>
               <p className="text-sm text-gray-600 mt-1">
-                Add an extra layer of security to your account
+                {t('privacySettings.twoFactorDesc')}
               </p>
             </div>
             <button
@@ -53,19 +55,19 @@ const PrivacySettings: React.FC = () => {
                   : 'bg-blue-600 text-white hover:bg-blue-700'
               }`}
             >
-              {twoFactorEnabled ? 'Enabled' : 'Enable'}
+              {twoFactorEnabled ? t('privacySettings.enabled') : t('privacySettings.enable')}
             </button>
           </div>
 
           <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
             <div>
-              <h3 className="font-medium text-gray-900">Active Sessions</h3>
+              <h3 className="font-medium text-gray-900">{t('privacySettings.activeSessions')}</h3>
               <p className="text-sm text-gray-600 mt-1">
-                Manage devices where you're currently logged in
+                {t('privacySettings.activeSessionsDesc')}
               </p>
             </div>
             <button className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">
-              View Sessions
+              {t('privacySettings.viewSessions')}
             </button>
           </div>
         </div>
@@ -74,15 +76,15 @@ const PrivacySettings: React.FC = () => {
       <hr className="border-gray-200" />
 
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">Privacy</h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('privacySettings.privacy')}</h2>
         {error && <div className="text-sm text-red-600 mb-3">{error.message}</div>}
-        {isLoading && <div className="text-sm text-gray-500 mb-3">Loading privacy settings...</div>}
+        {isLoading && <div className="text-sm text-gray-500 mb-3">{t('privacySettings.loadingPrivacy')}</div>}
         <div className="space-y-3">
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">Profile Visibility</span>
+              <span className="text-gray-700 font-medium">{t('privacySettings.profileVisibility')}</span>
               <p className="text-sm text-gray-500">
-                Make your profile visible to other organization members
+                {t('privacySettings.profileVisibilityDesc')}
               </p>
             </div>
             <input
@@ -95,9 +97,9 @@ const PrivacySettings: React.FC = () => {
 
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">Show Online Status</span>
+              <span className="text-gray-700 font-medium">{t('privacySettings.showOnlineStatus')}</span>
               <p className="text-sm text-gray-500">
-                Let others see when you're online
+                {t('privacySettings.showOnlineStatusDesc')}
               </p>
             </div>
             <input
@@ -110,9 +112,9 @@ const PrivacySettings: React.FC = () => {
 
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">Activity Status</span>
+              <span className="text-gray-700 font-medium">{t('privacySettings.activityStatus')}</span>
               <p className="text-sm text-gray-500">
-                Share your activity status with team members
+                {t('privacySettings.activityStatusDesc')}
               </p>
             </div>
             <input
@@ -128,23 +130,23 @@ const PrivacySettings: React.FC = () => {
       <hr className="border-gray-200" />
 
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">Data & Privacy</h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('privacySettings.dataPrivacy')}</h2>
         <div className="space-y-4">
           <div>
             <button className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">
-              Download My Data
+              {t('privacySettings.downloadData')}
             </button>
             <p className="text-sm text-gray-500 mt-2">
-              Request a copy of your personal data
+              {t('privacySettings.downloadDataDesc')}
             </p>
           </div>
 
           <div>
             <button className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">
-              View Privacy Policy
+              {t('privacySettings.viewPolicy')}
             </button>
             <p className="text-sm text-gray-500 mt-2">
-              Read our privacy policy and data handling practices
+              {t('privacySettings.viewPolicyDesc')}
             </p>
           </div>
         </div>
@@ -156,7 +158,7 @@ const PrivacySettings: React.FC = () => {
           className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
           disabled={updatePreferences.isPending}
         >
-          {updatePreferences.isPending ? 'Saving...' : 'Save Privacy Settings'}
+          {updatePreferences.isPending ? t('privacySettings.saving') : t('privacySettings.savePrivacy')}
         </button>
       </div>
     </div>

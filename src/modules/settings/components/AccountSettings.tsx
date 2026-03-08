@@ -4,6 +4,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { User } from '../../../core/types/auth.types';
 import { useAuth } from '../../../core/hooks/useAuth';
 import { useUpdateProfile, useUserProfile } from '../../users/hooks';
@@ -16,6 +17,7 @@ interface AccountSettingsProps {
 }
 
 const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
+  const { t } = useTranslation('settings');
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -80,7 +82,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
   });
 
   if (!user) {
-    return <div className="text-gray-600">Loading user information...</div>;
+    return <div className="text-gray-600">{t('accountSettings.loading')}</div>;
   }
 
   const handleProfileSave = async () => {
@@ -98,23 +100,23 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
       phoneNumber: profileForm.phoneNumber || undefined,
     });
     setIsEditingProfile(false);
-    setMessage('Profile updated successfully.');
+    setMessage(t('accountSettings.profileUpdated'));
   };
 
   const handlePasswordSave = async () => {
     setMessage(null);
     if (passwordForm.newPassword !== passwordForm.confirmPassword) {
-      setMessage('New password and confirmation do not match.');
+      setMessage(t('accountSettings.passwordMismatch'));
       return;
     }
     await changePasswordMutation.mutateAsync(passwordForm);
     setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
     setIsChangingPassword(false);
-    setMessage('Password updated successfully.');
+    setMessage(t('accountSettings.passwordUpdated'));
   };
 
   const handleDeactivateAccount = async () => {
-    if (!window.confirm('Are you sure you want to deactivate your account?')) return;
+    if (!window.confirm(t('accountSettings.deactivateConfirm'))) return;
     await deactivateMutation.mutateAsync();
     await logout();
   };
@@ -123,13 +125,13 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
     <div className="space-y-8">
       {/* Profile Information */}
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">Profile Information</h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('accountSettings.profileInfo')}</h2>
         {message && <div className="text-sm text-blue-600 mb-3">{message}</div>}
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                First Name
+                {t('accountSettings.firstName')}
               </label>
               <input
                 type="text"
@@ -141,7 +143,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Last Name
+                {t('accountSettings.lastName')}
               </label>
               <input
                 type="text"
@@ -154,7 +156,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Phone Number
+              {t('accountSettings.phoneNumber')}
             </label>
             <input
               type="tel"
@@ -166,7 +168,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Bio
+              {t('accountSettings.bio')}
             </label>
             <textarea
               rows={3}
@@ -177,7 +179,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">{t('accountSettings.email')}</label>
             <input
               type="email"
               defaultValue={user.email}
@@ -185,7 +187,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
               className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-500"
             />
             <p className="text-sm text-gray-500 mt-1">
-              Email cannot be changed. Contact support if you need to update your email address.
+              {t('accountSettings.emailNote')}
             </p>
           </div>
           <div className="flex gap-3">
@@ -194,7 +196,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
                 onClick={() => setIsEditingProfile(true)}
                 className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
               >
-                Edit Profile
+                {t('accountSettings.editProfile')}
               </button>
             ) : (
               <>
@@ -203,13 +205,13 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
                   disabled={updateProfile.isPending}
                   className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
                 >
-                  {updateProfile.isPending ? 'Saving...' : 'Save Changes'}
+                  {updateProfile.isPending ? t('accountSettings.saving') : t('accountSettings.saveChanges')}
                 </button>
                 <button
                   onClick={() => setIsEditingProfile(false)}
                   className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
                 >
-                  Cancel
+                  {t('accountSettings.cancel')}
                 </button>
               </>
             )}
@@ -221,19 +223,19 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
 
       {/* Change Password */}
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">Change Password</h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('accountSettings.changePassword')}</h2>
         {!isChangingPassword ? (
           <button
             onClick={() => setIsChangingPassword(true)}
             className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
           >
-            Change Password
+            {t('accountSettings.changePassword')}
           </button>
         ) : (
           <div className="space-y-4 max-w-md">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Current Password
+                {t('accountSettings.currentPassword')}
               </label>
               <input
                 type="password"
@@ -244,7 +246,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                New Password
+                {t('accountSettings.newPassword')}
               </label>
               <input
                 type="password"
@@ -255,7 +257,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Confirm New Password
+                {t('accountSettings.confirmPassword')}
               </label>
               <input
                 type="password"
@@ -270,13 +272,13 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
                 className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
                 disabled={changePasswordMutation.isPending}
               >
-                {changePasswordMutation.isPending ? 'Updating...' : 'Update Password'}
+                {changePasswordMutation.isPending ? t('accountSettings.updating') : t('accountSettings.updatePassword')}
               </button>
               <button
                 onClick={() => setIsChangingPassword(false)}
                 className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
               >
-                Cancel
+                {t('accountSettings.cancel')}
               </button>
             </div>
           </div>
@@ -287,18 +289,18 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
 
       {/* Danger Zone */}
       <div>
-        <h2 className="text-xl font-semibold text-red-600 mb-4">Danger Zone</h2>
+        <h2 className="text-xl font-semibold text-red-600 mb-4">{t('accountSettings.dangerZone')}</h2>
         <div className="border border-red-200 rounded-lg p-4 bg-red-50">
-          <h3 className="font-semibold text-gray-900 mb-2">Delete Account</h3>
+          <h3 className="font-semibold text-gray-900 mb-2">{t('accountSettings.deleteAccount')}</h3>
           <p className="text-sm text-gray-600 mb-4">
-            Once you delete your account, there is no going back. Please be certain.
+            {t('accountSettings.deleteWarning')}
           </p>
           <button
             onClick={handleDeactivateAccount}
             className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
             disabled={deactivateMutation.isPending}
           >
-            {deactivateMutation.isPending ? 'Processing...' : 'Delete Account'}
+            {deactivateMutation.isPending ? t('accountSettings.processing') : t('accountSettings.deleteAccount')}
           </button>
         </div>
       </div>
