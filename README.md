@@ -1,4 +1,4 @@
-# WorkHub Frontend
+﻿# WorkHub Frontend
 
 Modern web application for WorkHub company management system.
 
@@ -46,38 +46,95 @@ VITE_APP_NAME=WorkHub
 VITE_TELEMETRY_URL=
 ``
 
+## 📚 Documentation
+
+Complete documentation is available in the `/docs` folder.
+
+**🚀 Start here:** [Documentation Index](docs/INDEX.md)
+
+### Quick Links
+
+- **[Getting Started Guide](docs/GETTING_STARTED.md)** - Complete onboarding guide (Quick Start, Setup, Tech Stack)
+- **[Project Structure](docs/PROJECT_STRUCTURE.md)** ⭐ - **Essential!** Complete source code structure reference
+- **[Architecture Guide](docs/ARCHITECTURE.md)** - System design, patterns, and module architecture
+- **[Development Guide](docs/DEVELOPMENT_GUIDE.md)** - Workflow, code style, API integration, testing
+- **[Component Library](docs/COMPONENT_LIBRARY.md)** - Reusable UI components and design system
+- **[Deployment Guide](docs/DEPLOYMENT.md)** - Build process and production deployment
+- **[Contributing Guide](docs/CONTRIBUTING.md)** - Git workflow, PRs, and code review
+
+### Documentation Structure
+
+```
+docs/
+├── INDEX.md                  # 📖 Main documentation navigation hub
+├── PROJECT_STRUCTURE.md      # ⭐ Complete source code structure (ESSENTIAL!)
+├── GETTING_STARTED.md        # 🚀 Onboarding guide
+├── ARCHITECTURE.md           # 🏗️  System architecture
+├── DEVELOPMENT_GUIDE.md      # 💻 Day-to-day development
+├── COMPONENT_LIBRARY.md      # 🎨 UI components
+├── DEPLOYMENT.md             # 🚀 Build & deployment
+├── CONTRIBUTING.md           # 🤝 Contributing guidelines
+├── REFERENCE.md              # 📖 Troubleshooting, FAQ, Glossary
+├── CODEGEN_RULES.md          # 🤖 Code generation rules
+├── modules/                  # 📦 Module-specific docs (11 files)
+└── backend-reference/        # 📚 Backend API reference (19 files)
+```
+
 ## Project Structure
 
-``
-src/
-??? assets/          # Static assets
-??? config/          # Configuration files
-??? core/            # Core infrastructure
-?   ??? api/         # API client setup
-?   ??? auth/        # Authentication
-?   ??? hooks/       # Custom hooks
-?   ??? utils/       # Utilities
-?   ??? types/       # Global types
-??? modules/         # Feature modules (11 modules)
-?   ??? auth/
-?   ??? users/
-?   ??? organizations/
-?   ??? teams/
-?   ??? tasks/
-?   ??? calendar/
-?   ??? meetings/
-?   ??? chat/
-?   ??? notifications/
-?   ??? files/
-?   ??? auditlog/
-??? shared/          # Shared components
-?   ??? components/
-?   ??? constants/
-??? router/          # Routing configuration
-??? store/           # State management
-??? styles/          # Global styles
-``
+**📂 Full documentation:** [PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md)
 
+**Quick overview:**
+
+```
+src/
+├── assets/          # Static assets (fonts, icons, images)
+├── config/          # Configuration files (API, app, i18n, routes)
+├── core/            # Core infrastructure
+│   ├── api/         # API client setup (axios, graphql, signalr)
+│   ├── auth/        # Authentication system
+│   ├── hooks/       # Core React hooks
+│   ├── utils/       # Utility functions
+│   └── types/       # Global types
+├── modules/         # Feature modules (14 modules)
+│   ├── admin/       # Admin panel
+│   ├── auditlog/    # Audit log viewer
+│   ├── auth/        # Authentication UI
+│   ├── calendar/    # Calendar & events
+│   ├── chat/        # Real-time chat
+│   ├── dashboard/   # Dashboard
+│   ├── files-storage/  # File management
+│   ├── meetings/    # Meeting management
+│   ├── notifications/  # Notification center
+│   ├── organizations/ # Organization management
+│   ├── settings/    # User settings
+│   ├── tasks/       # Task management
+│   ├── teams/       # Team collaboration
+│   └── users/       # User management
+├── shared/          # Shared components & constants
+│   ├── components/  # Reusable UI components
+│   └── constants/   # Shared constants
+├── router/          # Routing configuration
+├── store/           # Global state management (Zustand)
+└── styles/          # Global styles & themes
+```
+
+**Each module follows this structure:**
+```
+[module]/
+├── api/             # API integration
+├── components/      # UI components
+├── hooks/           # React Query hooks
+├── pages/           # Route pages
+├── types/           # TypeScript types
+└── validators/      # Zod schemas
+```
+
+**💡 See [PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) for complete details:**
+- Purpose of every file and folder
+- Naming conventions and best practices
+- Step-by-step guide for adding new features
+- When to create new modules vs. extend existing ones
 ## Available Scripts
 
 - `npm run dev` - Start development server
@@ -115,8 +172,15 @@ src/
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for development guidelines.
+See [Contributing Guide](docs/CONTRIBUTING.md) for development guidelines and workflow.
+
+**Quick Links:**
+- [Project Structure](docs/PROJECT_STRUCTURE.md) - Source code organization
+- [Development Guide](docs/DEVELOPMENT_GUIDE.md) - Development workflow and patterns
+- [Code Style Guide](docs/CODEGEN_RULES.md) - Code generation rules
+- [Architecture Overview](docs/ARCHITECTURE.md) - System architecture
 
 ## License
 
 Private - All rights reserved
+
