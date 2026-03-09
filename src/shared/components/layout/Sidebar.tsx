@@ -7,18 +7,19 @@ import { useTranslation } from 'react-i18next'
 import { NavLink, useNavigate } from 'react-router-dom'
 
 // React Icons
-import { GoHome, GoProjectSymlink, GoSidebarCollapse } from 'react-icons/go'
+import { GoHome, GoSidebarCollapse, GoOrganization } from 'react-icons/go'
 import { IoIosArrowDown } from 'react-icons/io'
 import { CiCalendar, CiLogout } from 'react-icons/ci'
-import { FiBarChart, FiPieChart } from 'react-icons/fi'
+import { FiBarChart, FiPieChart, FiUsers } from 'react-icons/fi'
 import { IoNotificationsOutline, IoSettingsOutline } from 'react-icons/io5'
-import { BsThreeDots } from 'react-icons/bs'
-import { RiAccountCircleLine } from 'react-icons/ri'
+import { BsThreeDots, BsChatDots, BsFolder2Open, BsShieldCheck } from 'react-icons/bs'
+import { RiAccountCircleLine, RiTeamLine } from 'react-icons/ri'
 import DropdownButton from '@/shared/components/ui/DropdownButton'
 
 import ROUTES from '../../../config/routes.config'
 import { Tooltip } from '../../../shared/components/ui/Tooltip'
 import useAuth from '@/core/hooks/useAuth'
+import { UserRole } from '@/core/types/auth.types'
 
 interface NavItem {
   id: string
@@ -31,19 +32,17 @@ interface NavItem {
 const navItems: NavItem[] = [
   { id: 'home', labelKey: 'navigation.dashboard', icon: <GoHome />, to: ROUTES.DASHBOARD },
   { id: 'calendar', labelKey: 'navigation.calendar', icon: <CiCalendar />, to: ROUTES.CALENDAR },
-  {
-    id: 'projects',
-    labelKey: 'navigation.projects',
-    icon: <GoProjectSymlink />,
-    children: [
-      { id: 'google', labelKey: 'projects.google', icon: null },
-      { id: 'facebook', labelKey: 'projects.facebook', icon: null },
-      { id: 'twitter', labelKey: 'projects.twitter', icon: null },
-      { id: 'linkedin', labelKey: 'projects.linkedin', icon: null },
-    ],
-  },
-  { id: 'progress', labelKey: 'navigation.tasks', icon: <FiBarChart />, to: ROUTES.TASKS },
-  { id: 'goals', labelKey: 'navigation.meetings', icon: <FiPieChart />, to: ROUTES.MEETINGS },
+  { id: 'organizations', labelKey: 'navigation.organizations', icon: <GoOrganization />, to: ROUTES.ORGANIZATIONS },
+  { id: 'teams', labelKey: 'navigation.teams', icon: <RiTeamLine />, to: ROUTES.TEAMS },
+  { id: 'tasks', labelKey: 'navigation.tasks', icon: <FiBarChart />, to: ROUTES.TASKS },
+  { id: 'meetings', labelKey: 'navigation.meetings', icon: <FiPieChart />, to: ROUTES.MEETINGS },
+  { id: 'chat', labelKey: 'navigation.chat', icon: <BsChatDots />, to: ROUTES.CHAT },
+  { id: 'files', labelKey: 'navigation.files', icon: <BsFolder2Open />, to: ROUTES.FILES },
+]
+
+const adminItems: NavItem[] = [
+  { id: 'users', labelKey: 'navigation.users', icon: <FiUsers />, to: ROUTES.USERS },
+  { id: 'auditLog', labelKey: 'navigation.auditLog', icon: <BsShieldCheck />, to: ROUTES.AUDIT_LOG },
 ]
 
 const settingItems: NavItem[] = [
@@ -232,6 +231,27 @@ const Sidebar: React.FC = () => {
         <div className={`mt-6 transition-all duration-300 ${isCollapsed ? 'px-5' : 'px-2.5'}`}>
           <div className="flex flex-col gap-1.5">{navItems.map((item) => renderNavItem(item))}</div>
         </div>
+
+        {/* Admin Section - Only visible for Admin users */}
+        {user?.roles?.includes(UserRole.Admin) && (
+          <>
+            {/* Divider */}
+            <div className={`transition-all duration-300 ${isCollapsed ? 'px-5' : 'px-2.5'}`}>
+              <div className="h-px my-2 border-b"></div>
+            </div>
+
+            <div className={`transition-all duration-300 ${isCollapsed ? 'px-5' : 'px-2.5'}`}>
+              {isCollapsed && (
+                <div className="text-xs font-semibold text-muted-foreground mb-2 px-3.5">
+                  ADMIN
+                </div>
+              )}
+              <div className="flex flex-col gap-1.5">
+                {adminItems.map((item) => renderNavItem(item))}
+              </div>
+            </div>
+          </>
+        )}
 
         {/* Divider */}
         <div className={`transition-all duration-300 ${isCollapsed ? 'px-5' : 'px-2.5'}`}>
