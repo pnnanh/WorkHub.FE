@@ -40,10 +40,10 @@ export const EventCard = ({ event, onClick }: EventCardProps) => {
       </div>
 
       {event.description && (
-        <p className="text-sm text-gray-600 mb-2 line-clamp-2">{event.description}</p>
+        <p className="text-sm text-muted-foreground mb-2 line-clamp-2">{event.description}</p>
       )}
 
-      <div className="flex items-center gap-4 text-sm text-gray-500">
+      <div className="flex items-center gap-4 text-sm text-muted-foreground">
         <span>
           {event.isAllDay ? (
             t('allDay')
@@ -57,8 +57,9 @@ export const EventCard = ({ event, onClick }: EventCardProps) => {
       </div>
 
       {event.creatorName && (
-        <div className="mt-2 text-xs text-gray-400">{t('organizer')}: {event.creatorName}</div>
+        <div className="mt-2 text-xs text-muted-foreground">{t('organizer')}: {event.creatorName}</div>
       )}
     </Card>
   );
 };
+

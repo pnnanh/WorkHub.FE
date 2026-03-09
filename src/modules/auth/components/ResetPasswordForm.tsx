@@ -55,9 +55,9 @@ const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ defaultEmail = ''
       title={t('resetPassword.layoutTitle')}
       description={t('resetPassword.layoutDescription')}
       footer={
-        <div className="text-sm text-slate-600">
+        <div className="text-sm text-muted-foreground">
           <span>{t('resetPassword.backToText')}</span>
-          <Link to={ROUTES.LOGIN} className="font-semibold text-slate-900 hover:underline">
+          <Link to={ROUTES.LOGIN} className="font-semibold text-foreground hover:underline">
             {t('resetPassword.signIn')}
           </Link>
         </div>
@@ -104,3 +104,4 @@ const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ defaultEmail = ''
 };
 
 export default ResetPasswordForm;
+

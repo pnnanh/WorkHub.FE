@@ -26,11 +26,16 @@ export const AgendaItemForm = ({
     const [description, setDescription] = useState(initialData?.description || '');
     const [duration, setDuration] = useState(initialData ? initialData.durationMinutes.toString() : '15');
 
+    const syncFromInitialData = (data: AgendaItem) => {
+        setTitle(data.title);
+        setDescription(data.description || '');
+        setDuration(data.durationMinutes.toString());
+    };
+
     useEffect(() => {
         if (initialData) {
-            setTitle(initialData.title);
-            setDescription(initialData.description || '');
-            setDuration(initialData.durationMinutes.toString());
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            syncFromInitialData(initialData);
         }
     }, [initialData]);
 
@@ -47,46 +52,46 @@ export const AgendaItemForm = ({
     };
 
     return (
-        <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 shadow-sm">
-            <h4 className="text-sm font-semibold text-slate-900 mb-4 uppercase tracking-wider">
+        <div className="bg-muted p-6 rounded-xl border border-border shadow-sm">
+            <h4 className="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">
                 {initialData ? t('agenda.editAgendaItem') : t('agenda.newAgendaItem')}
             </h4>
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
-                    <Label htmlFor="agenda-title" className="text-slate-700">{t('agenda.itemTitle')}</Label>
+                    <Label htmlFor="agenda-title" className="text-foreground">{t('agenda.itemTitle')}</Label>
                     <Input
                         id="agenda-title"
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
                         placeholder={t('agenda.itemTitlePlaceholder')}
                         required
-                        className="bg-white"
+                        className="bg-card"
                     />
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                        <Label htmlFor="agenda-duration" className="text-slate-700">{t('agenda.itemDuration')}</Label>
+                        <Label htmlFor="agenda-duration" className="text-foreground">{t('agenda.itemDuration')}</Label>
                         <Input
                             id="agenda-duration"
                             type="number"
                             min="1"
                             value={duration}
                             onChange={(e) => setDuration(e.target.value)}
-                            className="bg-white"
+                            className="bg-card"
                         />
                     </div>
                 </div>
 
                 <div className="space-y-1.5">
-                    <Label htmlFor="agenda-desc" className="text-slate-700">{t('agenda.itemDescription')}</Label>
+                    <Label htmlFor="agenda-desc" className="text-foreground">{t('agenda.itemDescription')}</Label>
                     <Textarea
                         id="agenda-desc"
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
                         placeholder={t('agenda.itemDescriptionPlaceholder')}
                         rows={3}
-                        className="bg-white"
+                        className="bg-card"
                     />
                 </div>
 
@@ -113,3 +118,5 @@ export const AgendaItemForm = ({
 };
 
 export default AgendaItemForm;
+
+

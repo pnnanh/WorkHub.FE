@@ -26,30 +26,30 @@ const UserProfile: React.FC<UserProfileProps> = ({ profile }) => {
       <CardHeader className="flex items-center space-x-3">
         <UserAvatar firstName={profile.firstName} lastName={profile.lastName} avatar={profile.avatar} size="lg" />
         <div>
-          <CardTitle className="text-xl font-semibold text-slate-900">
+          <CardTitle className="text-xl font-semibold text-foreground">
             {profile.firstName} {profile.lastName}
           </CardTitle>
-          <div className="flex items-center space-x-2 text-sm text-slate-600">
+          <div className="flex items-center space-x-2 text-sm text-muted-foreground">
             <span>{profile.email}</span>
             <Badge variant={statusColor[profile.status]}>{profile.status}</Badge>
           </div>
         </div>
       </CardHeader>
-      <CardContent className="space-y-2 text-sm text-slate-700">
+      <CardContent className="space-y-2 text-sm text-foreground">
         <Separator />
         {profile.phoneNumber && (
           <div>
-            <span className="font-semibold text-slate-800">Phone: </span>
+            <span className="font-semibold text-foreground">Phone: </span>
             <span>{profile.phoneNumber}</span>
           </div>
         )}
         {profile.bio && (
           <div>
-            <span className="font-semibold text-slate-800">Bio: </span>
+            <span className="font-semibold text-foreground">Bio: </span>
             <span>{profile.bio}</span>
           </div>
         )}
-        <div className="text-xs text-slate-500">
+        <div className="text-xs text-muted-foreground">
           <div>Created: {new Date(profile.createdAt).toLocaleString()}</div>
           {profile.updatedAt && <div>Updated: {new Date(profile.updatedAt).toLocaleString()}</div>}
         </div>
@@ -59,3 +59,4 @@ const UserProfile: React.FC<UserProfileProps> = ({ profile }) => {
 };
 
 export default UserProfile;
+

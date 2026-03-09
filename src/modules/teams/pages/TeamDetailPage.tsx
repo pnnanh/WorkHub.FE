@@ -60,7 +60,7 @@ const TeamDetailPage: React.FC = () => {
             <div>
               <CardTitle className="text-2xl">{team.name}</CardTitle>
               {team.leadFirstName && team.leadLastName && (
-                <p className="text-sm text-slate-600 mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   {t('pages.detail.lead')}: {team.leadFirstName} {team.leadLastName}
                 </p>
               )}
@@ -71,8 +71,8 @@ const TeamDetailPage: React.FC = () => {
           </div>
         </CardHeader>
         <CardContent>
-          {team.description && <p className="text-slate-700 mb-4">{team.description}</p>}
-          <div className="flex gap-6 text-sm text-slate-600">
+          {team.description && <p className="text-foreground mb-4">{team.description}</p>}
+          <div className="flex gap-6 text-sm text-muted-foreground">
             <div>
               <span className="font-semibold">{t('pages.detail.members')}:</span> {team.memberCount || 0}
             </div>
@@ -168,3 +168,4 @@ const TeamDetailPage: React.FC = () => {
 };
 
 export default TeamDetailPage;
+

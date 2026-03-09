@@ -6,9 +6,11 @@ import React from 'react';
 import clsx from 'clsx';
 
 type BadgeVariant = 'default' | 'success' | 'warning' | 'danger' | 'info' | 'destructive' | 'primary' | 'secondary';
+type BadgeColor = 'gray' | 'blue' | 'green' | 'yellow' | 'red' | 'indigo' | 'purple';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
+  color?: BadgeColor;
 }
 
 const badgeClasses: Record<BadgeVariant, string> = {
@@ -22,18 +24,32 @@ const badgeClasses: Record<BadgeVariant, string> = {
   info: 'bg-primary/15 text-primary',
 };
 
-export const Badge: React.FC<BadgeProps> = ({ className, variant = 'default', children, ...props }) => (
-  <span
-    className={clsx(
-      'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold',
-      'transition-all duration-300 hover:scale-105',
-      badgeClasses[variant],
-      className
-    )}
-    {...props}
-  >
-    {children}
-  </span>
-);
+const badgeColorToVariant: Record<BadgeColor, BadgeVariant> = {
+  gray: 'default',
+  blue: 'info',
+  indigo: 'info',
+  green: 'success',
+  yellow: 'warning',
+  red: 'danger',
+  purple: 'secondary',
+};
+
+export const Badge: React.FC<BadgeProps> = ({ className, variant = 'default', color, children, ...props }) => {
+  const resolvedVariant = color ? badgeColorToVariant[color] : variant;
+
+  return (
+    <span
+      className={clsx(
+        'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold',
+        'transition-all duration-300 hover:scale-105',
+        badgeClasses[resolvedVariant],
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </span>
+  );
+};
 
 export default Badge;

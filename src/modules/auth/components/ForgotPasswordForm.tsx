@@ -45,9 +45,9 @@ const ForgotPasswordForm: React.FC = () => {
       title={t('forgotPassword.layoutTitle')}
       description={t('forgotPassword.layoutDescription')}
       footer={
-        <div className="text-sm text-slate-600">
+        <div className="text-sm text-muted-foreground">
           {t('forgotPassword.rememberedPassword')}{' '}
-          <Link to={ROUTES.LOGIN} className="font-semibold text-slate-900 hover:underline">
+          <Link to={ROUTES.LOGIN} className="font-semibold text-foreground hover:underline">
             {t('forgotPassword.backToSignIn')}
           </Link>
         </div>
@@ -73,3 +73,4 @@ const ForgotPasswordForm: React.FC = () => {
 };
 
 export default ForgotPasswordForm;
+

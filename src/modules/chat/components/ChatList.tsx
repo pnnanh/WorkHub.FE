@@ -32,8 +32,8 @@ export const ChatList = ({ rooms, selectedRoomId, onSelectRoom }: ChatListProps)
   };
 
   return (
-    <div className="w-80 border-r bg-gray-50 overflow-y-auto">
-      <div className="p-4 border-b bg-white">
+    <div className="w-80 border-r bg-muted overflow-y-auto">
+      <div className="p-4 border-b bg-card">
         <h2 className="text-lg font-semibold">{t('messages')}</h2>
       </div>
 
@@ -42,12 +42,12 @@ export const ChatList = ({ rooms, selectedRoomId, onSelectRoom }: ChatListProps)
           <button
             key={room.id}
             onClick={() => onSelectRoom(room.id)}
-            className={`w-full text-left p-4 hover:bg-gray-100 transition-colors ${
-              selectedRoomId === room.id ? 'bg-blue-50 border-l-4 border-blue-600' : ''
+            className={`w-full text-left p-4 hover:bg-accent transition-colors ${
+              selectedRoomId === room.id ? 'bg-primary/10 border-l-4 border-primary' : ''
             }`}
           >
             <div className="flex items-start justify-between mb-1">
-              <span className="font-medium text-gray-900">
+              <span className="font-medium text-foreground">
                 {getRoomDisplayName(room)}
               </span>
               {room.unreadCount && room.unreadCount > 0 && (
@@ -57,16 +57,16 @@ export const ChatList = ({ rooms, selectedRoomId, onSelectRoom }: ChatListProps)
 
             {room.lastMessage && (
               <div className="flex items-center justify-between">
-                <p className="text-sm text-gray-600 truncate mr-2">
+                  <p className="text-sm text-muted-foreground truncate mr-2">
                   {room.lastMessage.content}
                 </p>
-                <span className="text-xs text-gray-400 whitespace-nowrap">
+                <span className="text-xs text-muted-foreground whitespace-nowrap">
                   {formatTime(room.lastMessage.sentAt)}
                 </span>
               </div>
             )}
 
-            <div className="flex items-center gap-2 mt-1 text-xs text-gray-500">
+            <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
               {room.type === ChatRoomType.Group && (
                 <span>👥 {room.members.length} {t('members')}</span>
               )}
@@ -79,10 +79,11 @@ export const ChatList = ({ rooms, selectedRoomId, onSelectRoom }: ChatListProps)
       </div>
 
       {rooms.length === 0 && (
-        <div className="p-8 text-center text-gray-500">
+        <div className="p-8 text-center text-muted-foreground">
           {t('noConversations')}
         </div>
       )}
     </div>
   );
 };
+

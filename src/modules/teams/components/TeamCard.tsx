@@ -30,9 +30,9 @@ const TeamCard: React.FC<TeamCardProps> = ({ team, onUnarchive, isUnarchiving })
       </CardHeader>
       <CardContent>
         {team.description && (
-          <p className="mb-3 text-sm text-slate-700 line-clamp-2">{team.description}</p>
+          <p className="mb-3 text-sm text-foreground line-clamp-2">{team.description}</p>
         )}
-        <div className="flex items-center justify-between text-xs text-slate-500">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span>{team.memberCount || 0} members</span>
           <div className="flex items-center gap-2">
             {team.status === 'Archived' && onUnarchive && (
@@ -60,3 +60,4 @@ const TeamCard: React.FC<TeamCardProps> = ({ team, onUnarchive, isUnarchiving })
 };
 
 export default TeamCard;
+

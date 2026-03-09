@@ -65,7 +65,7 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
 
   if (files.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-12 text-gray-500">
+      <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
         <span className="text-6xl mb-4">📁</span>
         <p className="text-lg">{t('noFiles')}</p>
       </div>
@@ -79,20 +79,20 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
           <div
             key={file.id}
             onClick={() => onFileClick?.(file)}
-            className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition-shadow cursor-pointer"
+            className="bg-card border border-border rounded-lg p-4 hover:shadow-lg transition-shadow cursor-pointer"
           >
             <div className="flex flex-col items-center">
               <FileIcon fileType={file.fileType} mimeType={file.mimeType} size="lg" />
               
-              <p className="mt-3 text-sm font-medium text-gray-900 truncate w-full text-center">
+              <p className="mt-3 text-sm font-medium text-foreground truncate w-full text-center">
                 {file.originalFileName}
               </p>
               
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 {formatFileSize(file.fileSize)}
               </p>
               
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 {formatDate(file.uploadedAt)}
               </p>
 
@@ -146,20 +146,20 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
 
   // List view
   return (
-    <div className="bg-white border border-gray-200 rounded-lg divide-y">
+    <div className="bg-card border border-border rounded-lg divide-y divide-border">
       {files.map((file) => (
         <div
           key={file.id}
           onClick={() => onFileClick?.(file)}
-          className="flex items-center gap-4 p-4 hover:bg-gray-50 cursor-pointer"
+          className="flex items-center gap-4 p-4 hover:bg-muted cursor-pointer"
         >
           <FileIcon fileType={file.fileType} mimeType={file.mimeType} size="md" />
           
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-gray-900 truncate">
+            <p className="text-sm font-medium text-foreground truncate">
               {file.originalFileName}
             </p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               {formatFileSize(file.fileSize)} • {formatDate(file.uploadedAt)}
               {file.uploadedByName && ` • ${file.uploadedByName}`}
             </p>
@@ -198,3 +198,5 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
     </div>
   );
 };
+
+

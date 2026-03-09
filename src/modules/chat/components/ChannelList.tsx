@@ -14,9 +14,9 @@ export const ChannelList = ({ channels, selectedChannelId, onSelectChannel }: Ch
   const publicChannels = channels.filter((c) => c.type === ChatRoomType.Channel);
 
   return (
-    <div className="w-64 border-r bg-gray-50 overflow-y-auto">
-      <div className="p-4 border-b bg-white">
-        <h3 className="text-sm font-semibold text-gray-700">{t('channels')}</h3>
+    <div className="w-64 border-r bg-muted overflow-y-auto">
+      <div className="p-4 border-b bg-card">
+        <h3 className="text-sm font-semibold text-foreground">{t('channels')}</h3>
       </div>
 
       <div className="p-2">
@@ -24,8 +24,8 @@ export const ChannelList = ({ channels, selectedChannelId, onSelectChannel }: Ch
           <button
             key={channel.id}
             onClick={() => onSelectChannel(channel.id)}
-            className={`w-full text-left px-3 py-2 rounded-lg mb-1 hover:bg-gray-100 transition-colors ${
-              selectedChannelId === channel.id ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-700'
+            className={`w-full text-left px-3 py-2 rounded-lg mb-1 hover:bg-accent transition-colors ${
+              selectedChannelId === channel.id ? 'bg-primary/10 text-primary font-medium' : 'text-foreground'
             }`}
           >
             <div className="flex items-center justify-between">
@@ -42,7 +42,7 @@ export const ChannelList = ({ channels, selectedChannelId, onSelectChannel }: Ch
         ))}
 
         {publicChannels.length === 0 && (
-          <p className="text-sm text-gray-500 text-center py-4">
+          <p className="text-sm text-muted-foreground text-center py-4">
             {t('noChannels')}
           </p>
         )}
@@ -50,3 +50,4 @@ export const ChannelList = ({ channels, selectedChannelId, onSelectChannel }: Ch
     </div>
   );
 };
+

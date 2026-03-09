@@ -44,9 +44,9 @@ const TaskCard: React.FC<TaskCardProps> = ({ task }) => {
       </CardHeader>
       <CardContent>
         {task.description && (
-          <p className="mb-3 text-sm text-slate-700 line-clamp-2">{task.description}</p>
+          <p className="mb-3 text-sm text-foreground line-clamp-2">{task.description}</p>
         )}
-        <div className="flex items-center justify-between text-xs text-slate-500">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
           <div className="space-y-1">
             {task.assigneeName && <div>Assignee: {task.assigneeName}</div>}
             {task.dueDate && (
@@ -67,3 +67,5 @@ const TaskCard: React.FC<TaskCardProps> = ({ task }) => {
 };
 
 export default TaskCard;
+
+

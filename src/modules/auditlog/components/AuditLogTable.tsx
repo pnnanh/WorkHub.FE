@@ -70,14 +70,14 @@ export const AuditLogTable = ({ logs, onRowClick, isLoading }: AuditLogTableProp
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <p className="text-gray-500">{t('loading')}</p>
+        <p className="text-muted-foreground">{t('loading')}</p>
       </div>
     );
   }
 
   if (logs.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-12 text-gray-500">
+      <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
         <span className="text-6xl mb-4">📋</span>
         <p className="text-lg">{t('noLogs')}</p>
       </div>
@@ -85,32 +85,32 @@ export const AuditLogTable = ({ logs, onRowClick, isLoading }: AuditLogTableProp
   }
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+    <div className="bg-card border border-border rounded-lg overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200" role="table" aria-label="Audit log entries">
-          <thead className="bg-gray-50">
+        <table className="min-w-full divide-y divide-border" role="table" aria-label="Audit log entries">
+          <thead className="bg-muted">
             <tr role="row">
-              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 {t('table.timestamp')}
               </th>
-              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 {t('table.user')}
               </th>
-              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 {t('table.action')}
               </th>
-              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 {t('table.entityType')}
               </th>
-              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 {t('table.entity')}
               </th>
-              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 {t('table.details')}
               </th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody className="bg-card divide-y divide-border">
             {logs.map((log) => (
               <tr
                 key={log.id}
@@ -121,15 +121,15 @@ export const AuditLogTable = ({ logs, onRowClick, isLoading }: AuditLogTableProp
                     onRowClick?.(log);
                   }
                 }}
-                className="hover:bg-gray-50 cursor-pointer transition-colors"
+                className="hover:bg-muted cursor-pointer transition-colors"
                 tabIndex={0}
                 role="row"
                 aria-label={`Audit log entry: ${getActionLabel(log.action)} on ${getEntityTypeLabel(log.entityType)}`}
               >
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
                   {formatDateTime(log.timestamp)}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
                   {log.userName || t('unknownUser')}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
@@ -137,13 +137,13 @@ export const AuditLogTable = ({ logs, onRowClick, isLoading }: AuditLogTableProp
                     {getActionLabel(log.action)}
                   </Badge>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
                   {getEntityTypeLabel(log.entityType)}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
                   {log.entityName || log.entityId}
                 </td>
-                <td className="px-6 py-4 text-sm text-gray-500 max-w-xs truncate">
+                <td className="px-6 py-4 text-sm text-muted-foreground max-w-xs truncate">
                   {log.details || '-'}
                 </td>
               </tr>
@@ -154,3 +154,4 @@ export const AuditLogTable = ({ logs, onRowClick, isLoading }: AuditLogTableProp
     </div>
   );
 };
+

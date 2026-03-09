@@ -120,18 +120,18 @@ export const EventDetailPage = () => {
           </div>
 
           {attendees.length === 0 && (
-            <div className="text-sm text-slate-500">{t('attendees.noAttendees')}</div>
+            <div className="text-sm text-muted-foreground">{t('attendees.noAttendees')}</div>
           )}
 
           {attendees.length > 0 && (
-            <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200">
+            <ul className="divide-y divide-border rounded-lg border border-border">
               {attendees.map((attendee) => (
                 <li key={attendee.id} className="flex items-center justify-between p-3">
                   <div>
-                    <div className="font-medium text-slate-900">
+                    <div className="font-medium text-foreground">
                       {attendee.userName || attendee.userId}
                     </div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-muted-foreground">
                       {t('added')} {new Date(attendee.addedAt).toLocaleDateString()}
                     </div>
                   </div>
@@ -152,3 +152,5 @@ export const EventDetailPage = () => {
     </div>
   );
 };
+
+

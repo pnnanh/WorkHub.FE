@@ -69,7 +69,7 @@ const TaskList: React.FC<TaskListProps> = ({ tasks, onViewTask }) => {
           ))}
           {tasks.length === 0 && (
             <TableRow>
-              <TableCell colSpan={6} className="text-center text-sm text-slate-500">
+              <TableCell colSpan={6} className="text-center text-sm text-muted-foreground">
                 No tasks found
               </TableCell>
             </TableRow>
@@ -81,3 +81,5 @@ const TaskList: React.FC<TaskListProps> = ({ tasks, onViewTask }) => {
 };
 
 export default TaskList;
+
+

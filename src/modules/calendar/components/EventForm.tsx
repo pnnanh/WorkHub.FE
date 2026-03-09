@@ -99,3 +99,4 @@ export const EventForm = ({ onSubmit, onCancel, isLoading, defaultValues }: Even
     </form>
   );
 };
+

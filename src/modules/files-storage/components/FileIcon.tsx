@@ -47,3 +47,4 @@ export const FileIcon = ({ fileType, mimeType, size = 'md' }: FileIconProps) => 
     </div>
   );
 };
+

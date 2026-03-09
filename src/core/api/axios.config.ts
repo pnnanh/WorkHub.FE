@@ -333,7 +333,7 @@ export const request = async <T>(config: {
   responseType?: 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream';
 }): Promise<ApiResponse<T>> => {
   try {
-    const response = await axiosInstance.request<any>({
+    const response = await axiosInstance.request<unknown>({
       url: config.url,
       method: config.method || 'GET',
       data: config.data,
@@ -370,8 +370,13 @@ export { checkApiConnection };
 
 // Make it available globally in dev mode for easy debugging
 if (import.meta.env.DEV) {
-  (window as any).checkApiConnection = checkApiConnection;
-  (window as any).apiConfig = API_CONFIG;
+  const devWindow = window as typeof window & {
+    checkApiConnection?: typeof checkApiConnection;
+    apiConfig?: typeof API_CONFIG;
+  };
+
+  devWindow.checkApiConnection = checkApiConnection;
+  devWindow.apiConfig = API_CONFIG;
   console.log('%c🔧 Dev Tools Available', 'color: #8b5cf6; font-weight: bold', {
     'checkApiConnection()': 'Check API connection status',
     'apiConfig': 'View current API configuration',

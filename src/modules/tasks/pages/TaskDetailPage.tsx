@@ -230,46 +230,46 @@ const TaskDetailPage: React.FC = () => {
         <CardContent className="space-y-4">
           {task.description && (
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 mb-1">{t('pages.detail.description')}</h3>
-              <p className="text-slate-700">{task.description}</p>
+              <h3 className="text-sm font-semibold text-foreground mb-1">{t('pages.detail.description')}</h3>
+              <p className="text-foreground">{task.description}</p>
             </div>
           )}
 
           <div className="grid grid-cols-2 gap-4 text-sm">
             <div>
-              <span className="font-semibold text-slate-900">{t('pages.detail.assignee')}:</span>{' '}
-              <span className="text-slate-700">{task.assigneeName || t('pages.detail.unassigned')}</span>
+              <span className="font-semibold text-foreground">{t('pages.detail.assignee')}:</span>{' '}
+              <span className="text-foreground">{task.assigneeName || t('pages.detail.unassigned')}</span>
             </div>
             <div>
-              <span className="font-semibold text-slate-900">{t('pages.detail.creator')}:</span>{' '}
-              <span className="text-slate-700">{task.creatorName || t('pages.detail.unknown')}</span>
+              <span className="font-semibold text-foreground">{t('pages.detail.creator')}:</span>{' '}
+              <span className="text-foreground">{task.creatorName || t('pages.detail.unknown')}</span>
             </div>
             {task.dueDate && (
               <div>
-                <span className="font-semibold text-slate-900">{t('pages.detail.dueDate')}:</span>{' '}
-                <span className="text-slate-700">
+                <span className="font-semibold text-foreground">{t('pages.detail.dueDate')}:</span>{' '}
+                <span className="text-foreground">
                   {new Date(task.dueDate).toLocaleString()}
                 </span>
               </div>
             )}
             {task.completedAt && (
               <div>
-                <span className="font-semibold text-slate-900">{t('pages.detail.completed')}:</span>{' '}
-                <span className="text-slate-700">
+                <span className="font-semibold text-foreground">{t('pages.detail.completed')}:</span>{' '}
+                <span className="text-foreground">
                   {new Date(task.completedAt).toLocaleString()}
                 </span>
               </div>
             )}
             <div>
-              <span className="font-semibold text-slate-900">{t('pages.detail.created')}:</span>{' '}
-              <span className="text-slate-700">
+              <span className="font-semibold text-foreground">{t('pages.detail.created')}:</span>{' '}
+              <span className="text-foreground">
                 {new Date(task.createdAt).toLocaleString()}
               </span>
             </div>
 
-            <div className="col-span-2 pt-2 border-t border-slate-100">
+            <div className="col-span-2 pt-2 border-t border-border">
               <div className="flex items-center gap-4">
-                <span className="font-semibold text-slate-900">{t('pages.detail.reminder')}:</span>
+                <span className="font-semibold text-foreground">{t('pages.detail.reminder')}:</span>
                 {!isSettingReminder ? (
                   <Button variant="outline" size="sm" onClick={() => setIsSettingReminder(true)}>
                     {t('pages.detail.setReminder')}
@@ -353,3 +353,5 @@ const TaskDetailPage: React.FC = () => {
 };
 
 export default TaskDetailPage;
+
+

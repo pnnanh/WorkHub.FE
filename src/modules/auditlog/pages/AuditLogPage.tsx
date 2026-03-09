@@ -72,7 +72,7 @@ export const AuditLogPage = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-slate-50/50">
+    <div className="relative min-h-screen bg-background">
       {/* Background decoration */}
       <div className="absolute inset-0 bg-[grid-slate-200/[0.04]] bg-size-[32px_32px] pointer-events-none" />
 
@@ -81,14 +81,14 @@ export const AuditLogPage = () => {
         <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 bg-slate-900 rounded-xl shadow-lg">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="p-2 bg-card rounded-xl shadow-lg border border-border">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
-              <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">{t('title')}</h1>
+              <h1 className="text-4xl font-extrabold text-foreground tracking-tight">{t('title')}</h1>
             </div>
-            <p className="text-lg text-slate-500 font-medium">
+            <p className="text-lg text-muted-foreground font-medium">
               {t('subtitle')}
             </p>
           </div>
@@ -98,7 +98,7 @@ export const AuditLogPage = () => {
               variant="outline"
               onClick={handleExport}
               isLoading={isExporting}
-              className="bg-white"
+              className="bg-card"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -118,9 +118,9 @@ export const AuditLogPage = () => {
 
           {/* Table Section */}
           <main className="lg:col-span-3 space-y-4">
-            <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
-              <div className="px-6 py-4 border-b border-slate-50 bg-slate-50/50 flex items-center justify-between">
-                <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">{t('activityFeed')}</h3>
+            <div className="bg-card rounded-3xl shadow-xl shadow-border/50 border border-border overflow-hidden">
+              <div className="px-6 py-4 border-b border-border bg-muted/50 flex items-center justify-between">
+                <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">{t('activityFeed')}</h3>
                 <div className="flex items-center gap-3">
                   <Input
                     value={searchQuery}
@@ -129,7 +129,7 @@ export const AuditLogPage = () => {
                     className="w-56"
                   />
                   {logsResponse?.value && (
-                    <span className="text-xs font-bold text-slate-400">
+                    <span className="text-xs font-bold text-muted-foreground">
                       {t('foundRecords', { count: logsResponse.value.totalCount })}
                     </span>
                   )}
@@ -144,7 +144,7 @@ export const AuditLogPage = () => {
             </div>
 
             <div className="flex items-center justify-between pt-4">
-              <div className="text-xs text-slate-400 font-medium italic">
+              <div className="text-xs text-muted-foreground font-medium italic">
                 {t('showingLatest')}
               </div>
               <div className="flex items-center gap-2">
@@ -160,7 +160,7 @@ export const AuditLogPage = () => {
                 >
                   {t('previous')}
                 </Button>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-muted-foreground">
                   {t('page', { number: filters.pageNumber || 1 })}
                 </span>
                 <Button
@@ -194,4 +194,5 @@ export const AuditLogPage = () => {
 };
 
 export default AuditLogPage;
+
 

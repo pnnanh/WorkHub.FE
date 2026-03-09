@@ -63,7 +63,7 @@ const TeamMemberList: React.FC<TeamMemberListProps> = ({ members, onRemove, isRe
           ))}
           {members.length === 0 && (
             <TableRow>
-              <TableCell colSpan={onRemove ? 5 : 4} className="text-center text-sm text-slate-500">
+              <TableCell colSpan={onRemove ? 5 : 4} className="text-center text-sm text-muted-foreground">
                 No members found
               </TableCell>
             </TableRow>
@@ -75,3 +75,4 @@ const TeamMemberList: React.FC<TeamMemberListProps> = ({ members, onRemove, isRe
 };
 
 export default TeamMemberList;
+

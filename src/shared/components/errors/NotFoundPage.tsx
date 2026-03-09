@@ -20,12 +20,12 @@ const NotFoundPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="max-w-md w-full text-center">
         {/* Error Icon */}
-        <div className="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-blue-100 mb-6">
+        <div className="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-primary/10 mb-6">
           <svg
-            className="h-12 w-12 text-blue-600"
+            className="h-12 w-12 text-primary"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -41,51 +41,51 @@ const NotFoundPage: React.FC = () => {
         </div>
 
         {/* Error Code */}
-        <h1 className="text-6xl font-bold text-gray-900 mb-4">404</h1>
+        <h1 className="text-6xl font-bold text-foreground mb-4">404</h1>
 
         {/* Error Title */}
-        <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+        <h2 className="text-2xl font-semibold text-foreground mb-4">
           Page Not Found
         </h2>
 
         {/* Error Description */}
-        <p className="text-gray-600 mb-2">
+        <p className="text-muted-foreground mb-2">
           The page you're looking for doesn't exist or has been moved.
         </p>
         {location.pathname && (
-          <p className="text-sm text-gray-500 mb-8 font-mono break-all">
+          <p className="text-sm text-muted-foreground mb-8 font-mono break-all">
             {location.pathname}
           </p>
         )}
 
         {/* Quick Links */}
         <div className="mb-8">
-          <p className="text-sm text-gray-500 mb-3">Here are some helpful links:</p>
+          <p className="text-sm text-muted-foreground mb-3">Here are some helpful links:</p>
           <div className="flex flex-wrap justify-center gap-3 text-sm">
             <button
               onClick={() => navigate(ROUTES.DASHBOARD)}
-              className="text-blue-600 hover:text-blue-700 hover:underline"
+              className="text-primary hover:text-primary/80 hover:underline"
             >
               Dashboard
             </button>
-            <span className="text-gray-400">•</span>
+            <span className="text-muted">•</span>
             <button
               onClick={() => navigate(ROUTES.TASKS)}
-              className="text-blue-600 hover:text-blue-700 hover:underline"
+              className="text-primary hover:text-primary/80 hover:underline"
             >
               Tasks
             </button>
-            <span className="text-gray-400">•</span>
+            <span className="text-muted">•</span>
             <button
               onClick={() => navigate(ROUTES.CALENDAR)}
-              className="text-blue-600 hover:text-blue-700 hover:underline"
+              className="text-primary hover:text-primary/80 hover:underline"
             >
               Calendar
             </button>
-            <span className="text-gray-400">•</span>
+            <span className="text-muted">•</span>
             <button
               onClick={() => navigate(ROUTES.TEAMS)}
-              className="text-blue-600 hover:text-blue-700 hover:underline"
+              className="text-primary hover:text-primary/80 hover:underline"
             >
               Teams
             </button>
@@ -96,14 +96,13 @@ const NotFoundPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <button
             onClick={handleGoToDashboard}
-            className="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
+            className="px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors"
           >
             Go to Dashboard
           </button>
           <button
             onClick={handleGoBack}
-            className="px-6 py-3 bg-white text-gray-700 font-medium rounded-lg border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors"
-          >
+            className="px-6 py-3 bg-card text-card-foreground font-medium rounded-lg border border-border hover:bg-accent focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors">
             Go Back
           </button>
         </div>

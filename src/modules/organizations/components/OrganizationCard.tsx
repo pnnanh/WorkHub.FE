@@ -31,7 +31,7 @@ const OrganizationCard: React.FC<OrganizationCardProps> = ({ organization }) => 
             <div>
               <CardTitle className="text-lg">{organization.name}</CardTitle>
               {organization.industry && (
-                <p className="text-sm text-slate-600">{organization.industry}</p>
+                <p className="text-sm text-muted-foreground">{organization.industry}</p>
               )}
             </div>
           </div>
@@ -42,9 +42,9 @@ const OrganizationCard: React.FC<OrganizationCardProps> = ({ organization }) => 
       </CardHeader>
       <CardContent>
         {organization.description && (
-          <p className="mb-3 text-sm text-slate-700 line-clamp-2">{organization.description}</p>
+          <p className="mb-3 text-sm text-foreground line-clamp-2">{organization.description}</p>
         )}
-        <div className="flex items-center justify-between text-xs text-slate-500">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span>{organization.memberCount || 0} members</span>
           <Button
             variant="outline"
@@ -60,3 +60,4 @@ const OrganizationCard: React.FC<OrganizationCardProps> = ({ organization }) => 
 };
 
 export default OrganizationCard;
+

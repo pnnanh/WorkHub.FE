@@ -39,16 +39,16 @@ const Checklist: React.FC<ChecklistProps> = ({ items, onAdd, onToggle, onDelete,
     return (
         <div className="space-y-4">
             <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-slate-900">{t('checklist.title')}</h3>
+                <h3 className="text-lg font-semibold text-foreground">{t('checklist.title')}</h3>
                 {items.length > 0 && (
-                    <span className="text-sm text-slate-500">
+                    <span className="text-sm text-muted-foreground">
                         {t('checklist.progress', { completed: completedCount, total: items.length, percent: progress })}
                     </span>
                 )}
             </div>
 
             {items.length > 0 && (
-                <div className="bg-slate-200 rounded-full h-2 w-full overflow-hidden">
+                <div className="bg-border rounded-full h-2 w-full overflow-hidden">
                     <div
                         className="bg-emerald-500 h-full transition-all duration-300 ease-out"
                         style={{ width: `${progress}%` }}
@@ -91,4 +91,6 @@ const Checklist: React.FC<ChecklistProps> = ({ items, onAdd, onToggle, onDelete,
 };
 
 export default Checklist;
+
+
 

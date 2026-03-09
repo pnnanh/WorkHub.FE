@@ -165,7 +165,7 @@ export const CalendarPage = () => {
       </div>
 
       {events.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-muted-foreground">
           {t('noEventsThisMonth')}
         </div>
       ) : (
@@ -187,7 +187,7 @@ export const CalendarPage = () => {
           </CardHeader>
           <CardContent className="space-y-3">
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">{t('conflict.start')}</label>
+              <label className="mb-1 block text-sm font-medium text-foreground">{t('conflict.start')}</label>
               <Input
                 type="datetime-local"
                 value={conflictStart}
@@ -195,14 +195,14 @@ export const CalendarPage = () => {
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">{t('conflict.end')}</label>
+              <label className="mb-1 block text-sm font-medium text-foreground">{t('conflict.end')}</label>
               <Input
                 type="datetime-local"
                 value={conflictEnd}
                 onChange={(e) => setConflictEnd(e.target.value)}
               />
             </div>
-            {conflictsQuery.isLoading && <div className="text-sm text-slate-500">{t('checking')}</div>}
+            {conflictsQuery.isLoading && <div className="text-sm text-muted-foreground">{t('checking')}</div>}
             {conflictsQuery.error && (
               <div className="text-sm text-rose-600">{conflictsQuery.error.message}</div>
             )}
@@ -231,19 +231,19 @@ export const CalendarPage = () => {
               ))}
             </Select>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">{t('availability.date')}</label>
+              <label className="mb-1 block text-sm font-medium text-foreground">{t('availability.date')}</label>
               <Input
                 type="date"
                 value={availabilityDate}
                 onChange={(e) => setAvailabilityDate(e.target.value)}
               />
             </div>
-            {availabilityQuery.isLoading && <div className="text-sm text-slate-500">{t('loading')}</div>}
+            {availabilityQuery.isLoading && <div className="text-sm text-muted-foreground">{t('loading')}</div>}
             {availabilityQuery.error && (
               <div className="text-sm text-rose-600">{availabilityQuery.error.message}</div>
             )}
             {availabilityQuery.data && availabilityQuery.data.length > 0 && (
-              <ul className="space-y-2 text-sm text-slate-700">
+              <ul className="space-y-2 text-sm text-foreground">
                 {availabilityQuery.data.map((slot) => (
                   <li key={`${slot.startTime}-${slot.endTime}`}>
                     {new Date(slot.startTime).toLocaleTimeString()} -{' '}
@@ -253,7 +253,7 @@ export const CalendarPage = () => {
               </ul>
             )}
             {availabilityQuery.data && availabilityQuery.data.length === 0 && (
-              <div className="text-sm text-slate-500">{t('availability.noAvailability')}</div>
+              <div className="text-sm text-muted-foreground">{t('availability.noAvailability')}</div>
             )}
           </CardContent>
         </Card>
@@ -278,7 +278,7 @@ export const CalendarPage = () => {
               ))}
             </Select>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">{t('suggested.startDate')}</label>
+              <label className="mb-1 block text-sm font-medium text-foreground">{t('suggested.startDate')}</label>
               <Input
                 type="date"
                 value={suggestedStartDate}
@@ -286,7 +286,7 @@ export const CalendarPage = () => {
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">{t('suggested.endDate')}</label>
+              <label className="mb-1 block text-sm font-medium text-foreground">{t('suggested.endDate')}</label>
               <Input
                 type="date"
                 value={suggestedEndDate}
@@ -294,7 +294,7 @@ export const CalendarPage = () => {
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">{t('form.duration')}</label>
+              <label className="mb-1 block text-sm font-medium text-foreground">{t('form.duration')}</label>
               <Input
                 type="number"
                 min={15}
@@ -302,12 +302,12 @@ export const CalendarPage = () => {
                 onChange={(e) => setSuggestedDuration(Number(e.target.value))}
               />
             </div>
-            {suggestedQuery.isLoading && <div className="text-sm text-slate-500">{t('loading')}</div>}
+            {suggestedQuery.isLoading && <div className="text-sm text-muted-foreground">{t('loading')}</div>}
             {suggestedQuery.error && (
               <div className="text-sm text-rose-600">{suggestedQuery.error.message}</div>
             )}
             {suggestedQuery.data && suggestedQuery.data.length > 0 && (
-              <ul className="space-y-2 text-sm text-slate-700">
+              <ul className="space-y-2 text-sm text-foreground">
                 {suggestedQuery.data.map((slot) => (
                   <li key={`${slot.startTime}-${slot.endTime}`}>
                     {new Date(slot.startTime).toLocaleString()} -{' '}
@@ -317,7 +317,7 @@ export const CalendarPage = () => {
               </ul>
             )}
             {suggestedQuery.data && suggestedQuery.data.length === 0 && (
-              <div className="text-sm text-slate-500">{t('suggested.noSuggestions')}</div>
+              <div className="text-sm text-muted-foreground">{t('suggested.noSuggestions')}</div>
             )}
           </CardContent>
         </Card>
@@ -352,7 +352,7 @@ export const CalendarPage = () => {
       >
         <div className="space-y-4">
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">{t('form.startDate')}</label>
+            <label className="mb-1 block text-sm font-medium text-foreground">{t('form.startDate')}</label>
             <Input
               type="date"
               value={leaveStartDate}
@@ -360,7 +360,7 @@ export const CalendarPage = () => {
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">{t('form.endDate')}</label>
+            <label className="mb-1 block text-sm font-medium text-foreground">{t('form.endDate')}</label>
             <Input
               type="date"
               value={leaveEndDate}
@@ -368,7 +368,7 @@ export const CalendarPage = () => {
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">{t('form.leaveType')}</label>
+            <label className="mb-1 block text-sm font-medium text-foreground">{t('form.leaveType')}</label>
             <Select value={leaveType} onChange={(e) => setLeaveType(Number(e.target.value) as LeaveType)}>
               <option value={LeaveType.Annual}>{t('leaveTypes.annual')}</option>
               <option value={LeaveType.Sick}>{t('leaveTypes.sick')}</option>
@@ -376,7 +376,7 @@ export const CalendarPage = () => {
             </Select>
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">{t('form.description')}</label>
+            <label className="mb-1 block text-sm font-medium text-foreground">{t('form.description')}</label>
             <Input
               value={leaveDescription}
               onChange={(e) => setLeaveDescription(e.target.value)}
@@ -388,3 +388,5 @@ export const CalendarPage = () => {
     </div>
   );
 };
+
+

@@ -22,8 +22,8 @@ const InvitationsManager: React.FC<InvitationsManagerProps> = ({
 }) => {
     if (invitations.length === 0) {
         return (
-            <div className="text-center py-12 bg-slate-50 rounded-xl border-2 border-dashed border-slate-200">
-                <p className="text-slate-500">No pending invitations found.</p>
+            <div className="text-center py-12 bg-muted rounded-xl border-2 border-dashed border-border">
+                <p className="text-muted-foreground">No pending invitations found.</p>
             </div>
         );
     }
@@ -35,29 +35,29 @@ const InvitationsManager: React.FC<InvitationsManagerProps> = ({
             case 'Accepted':
                 return 'bg-emerald-100 text-emerald-700';
             case 'Expired':
-                return 'bg-slate-100 text-slate-700';
+                return 'bg-muted text-foreground';
             case 'Cancelled':
                 return 'bg-red-100 text-red-700';
             default:
-                return 'bg-slate-100 text-slate-700';
+                return 'bg-muted text-foreground';
         }
     };
 
     return (
-        <div className="overflow-hidden bg-white shadow ring-1 ring-black ring-opacity-5 rounded-lg">
-            <table className="min-w-full divide-y divide-slate-300">
-                <thead className="bg-slate-50">
+        <div className="overflow-hidden bg-card shadow ring-1 ring-black ring-opacity-5 rounded-lg">
+            <table className="min-w-full divide-y divide-border">
+                <thead className="bg-muted">
                     <tr>
-                        <th className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-slate-900 sm:pl-6">
+                        <th className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-foreground sm:pl-6">
                             Email
                         </th>
-                        <th className="px-3 py-3.5 text-left text-sm font-semibold text-slate-900">
+                        <th className="px-3 py-3.5 text-left text-sm font-semibold text-foreground">
                             Role
                         </th>
-                        <th className="px-3 py-3.5 text-left text-sm font-semibold text-slate-900">
+                        <th className="px-3 py-3.5 text-left text-sm font-semibold text-foreground">
                             Status
                         </th>
-                        <th className="px-3 py-3.5 text-left text-sm font-semibold text-slate-900">
+                        <th className="px-3 py-3.5 text-left text-sm font-semibold text-foreground">
                             Expires
                         </th>
                         <th className="relative py-3.5 pl-3 pr-4 sm:pr-6">
@@ -65,21 +65,21 @@ const InvitationsManager: React.FC<InvitationsManagerProps> = ({
                         </th>
                     </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 bg-white">
+                <tbody className="divide-y divide-border bg-card">
                     {invitations.map((invite) => (
                         <tr key={invite.id}>
-                            <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-slate-900 sm:pl-6">
+                            <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-foreground sm:pl-6">
                                 {invite.email}
                             </td>
-                            <td className="whitespace-nowrap px-3 py-4 text-sm text-slate-500">
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-muted-foreground">
                                 {invite.role}
                             </td>
-                            <td className="whitespace-nowrap px-3 py-4 text-sm text-slate-500">
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-muted-foreground">
                                 <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${getStatusColor(invite.status)}`}>
                                     {invite.status}
                                 </span>
                             </td>
-                            <td className="whitespace-nowrap px-3 py-4 text-sm text-slate-500">
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-muted-foreground">
                                 {new Date(invite.expiresAt).toLocaleDateString()}
                             </td>
                             <td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
@@ -116,3 +116,4 @@ const InvitationsManager: React.FC<InvitationsManagerProps> = ({
 };
 
 export default InvitationsManager;
+

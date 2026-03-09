@@ -27,7 +27,7 @@ export const MinutesEditor = ({ initialMinutes = '', onSave, isLoading }: Minute
             {t('actions.edit')}
           </Button>
         </div>
-        <div className="bg-gray-50 p-4 rounded-lg whitespace-pre-wrap">
+        <div className="bg-muted p-4 rounded-lg whitespace-pre-wrap">
           {minutes}
         </div>
       </div>
@@ -40,7 +40,7 @@ export const MinutesEditor = ({ initialMinutes = '', onSave, isLoading }: Minute
         {initialMinutes ? t('minutes.editMinutes') : t('minutes.addMinutes')}
       </h3>
       <textarea
-        className="w-full h-64 p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="w-full h-64 p-3 border border-border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
         placeholder={t('minutes.placeholder')}
         value={minutes}
         onChange={(e) => setMinutes(e.target.value)}
@@ -58,3 +58,5 @@ export const MinutesEditor = ({ initialMinutes = '', onSave, isLoading }: Minute
     </div>
   );
 };
+
+

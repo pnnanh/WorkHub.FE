@@ -2,7 +2,7 @@
  * Teams List Page
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useTeams } from '../hooks';
 import { TeamCard, TeamForm } from '../components';
@@ -24,16 +24,11 @@ const TeamsPage: React.FC = () => {
   const [organizationId, setOrganizationId] = useState('');
 
   const { data: organizationsData } = useOrganizations({ pageSize: 50 });
-
-  useEffect(() => {
-    if (!organizationId && organizationsData?.items?.length) {
-      setOrganizationId(organizationsData.items[0].id);
-    }
-  }, [organizationId, organizationsData]);
+  const effectiveOrganizationId = organizationId || organizationsData?.items?.[0]?.id || '';
 
   const { data, isPending, error, refetch } = useTeams({
     search: search || undefined,
-    organizationId: organizationId || undefined,
+    organizationId: effectiveOrganizationId || undefined,
     status: statusFilter || undefined,
   });
   const { mutateAsync: createTeam, isPending: isCreating } = useCreateTeam();
@@ -56,14 +51,14 @@ const TeamsPage: React.FC = () => {
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900">{t('pages.list.title')}</h1>
-        <Button onClick={() => setIsCreateModalOpen(true)} disabled={!organizationId}>
+        <h1 className="text-2xl font-bold text-foreground">{t('pages.list.title')}</h1>
+        <Button onClick={() => setIsCreateModalOpen(true)} disabled={!effectiveOrganizationId}>
           {t('pages.list.create')}
         </Button>
       </div>
 
       <div className="flex items-center space-x-4">
-        <Select value={organizationId} onChange={(e) => setOrganizationId(e.target.value)}>
+        <Select value={effectiveOrganizationId} onChange={(e) => setOrganizationId(e.target.value)}>
           <option value="">{t('pages.list.selectOrganization')}</option>
           {organizationsData?.items?.map((org) => (
             <option key={org.id} value={org.id}>
@@ -99,19 +94,19 @@ const TeamsPage: React.FC = () => {
       </div>
 
       {data?.items?.length === 0 && (
-        <div className="text-center py-12 text-slate-500">
+        <div className="text-center py-12 text-muted-foreground">
           {t('pages.list.empty')}
         </div>
       )}
 
-      {organizationId && (
+      {effectiveOrganizationId && (
         <Modal
           open={isCreateModalOpen}
           onClose={() => setIsCreateModalOpen(false)}
           title={t('pages.list.create')}
         >
           <TeamForm
-            organizationId={organizationId}
+            organizationId={effectiveOrganizationId}
             onSubmit={handleCreate}
             isSubmitting={isCreating}
           />
@@ -122,3 +117,4 @@ const TeamsPage: React.FC = () => {
 };
 
 export default TeamsPage;
+

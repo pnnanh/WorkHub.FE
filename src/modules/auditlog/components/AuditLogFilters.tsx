@@ -41,21 +41,21 @@ export const AuditLogFilters = ({ onFilterChange }: AuditLogFiltersProps) => {
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-4">
-      <h3 className="text-sm font-semibold text-gray-700 mb-4">{t('filters.title')}</h3>
+    <div className="bg-card border border-border rounded-lg p-4">
+      <h3 className="text-sm font-semibold text-foreground mb-4">{t('filters.title')}</h3>
       
       <form aria-label="Audit log filters" onSubmit={(e) => { e.preventDefault(); handleApplyFilters(); }}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {/* Action Filter */}
         <div>
-          <label htmlFor="action-filter" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="action-filter" className="block text-sm font-medium text-foreground mb-1">
             {t('filters.action')}
           </label>
           <select
             id="action-filter"
             value={action}
             onChange={(e) => setAction(e.target.value === '' ? '' : Number(e.target.value) as AuditAction)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
             aria-label="Filter by action type"
           >
             <option value="">{t('filters.allActions')}</option>
@@ -79,13 +79,13 @@ export const AuditLogFilters = ({ onFilterChange }: AuditLogFiltersProps) => {
 
         {/* Entity Type Filter */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-foreground mb-1">
             {t('filters.entityType')}
           </label>
           <select
             value={entityType}
             onChange={(e) => setEntityType(e.target.value === '' ? '' : Number(e.target.value) as EntityType)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
           >
             <option value="">{t('filters.allTypes')}</option>
             <option value={EntityType.User}>{t('entityTypes.user')}</option>
@@ -102,7 +102,7 @@ export const AuditLogFilters = ({ onFilterChange }: AuditLogFiltersProps) => {
 
         {/* User ID Filter */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-foreground mb-1">
             {t('filters.userId')}
           </label>
           <input
@@ -110,33 +110,33 @@ export const AuditLogFilters = ({ onFilterChange }: AuditLogFiltersProps) => {
             value={userId}
             onChange={(e) => setUserId(e.target.value)}
             placeholder={t('filters.userIdPlaceholder')}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
 
         {/* Start Date Filter */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-foreground mb-1">
             {t('filters.startDate')}
           </label>
           <input
             type="datetime-local"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
 
         {/* End Date Filter */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-foreground mb-1">
             {t('filters.endDate')}
           </label>
           <input
             type="datetime-local"
             value={endDate}
             onChange={(e) => setEndDate(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
       </div>
@@ -154,3 +154,4 @@ export const AuditLogFilters = ({ onFilterChange }: AuditLogFiltersProps) => {
     </div>
   );
 };
+

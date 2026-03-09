@@ -2,7 +2,7 @@
  * Tasks List Page
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTasks, useTaskStatistics, useOverdueTasks } from '../hooks';
@@ -32,16 +32,12 @@ const TasksPage: React.FC = () => {
   const { data: usersData } = useUsers({ pageSize: 50 });
   const { data: organizationsData } = useOrganizations({ pageSize: 50 });
 
+  const effectiveOrganizationId = organizationId || organizationsData?.items?.[0]?.id || '';
+
   const teamId = '';
 
-  useEffect(() => {
-    if (!organizationId && organizationsData?.items?.length) {
-      setOrganizationId(organizationsData.items[0].id);
-    }
-  }, [organizationId, organizationsData]);
-
   const { data, isPending, error, refetch } = useTasks({
-    organizationId: organizationId || undefined,
+    organizationId: effectiveOrganizationId || undefined,
     search: search || undefined,
     status: statusFilter || undefined,
     priority: priorityFilter || undefined,
@@ -50,7 +46,7 @@ const TasksPage: React.FC = () => {
   });
 
   const { data: stats, isPending: isStatsLoading, error: statsError } = useTaskStatistics(
-    organizationId || undefined,
+    effectiveOrganizationId || undefined,
     teamId || undefined
   );
 
@@ -70,8 +66,8 @@ const TasksPage: React.FC = () => {
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
-        <Button onClick={() => setIsCreateModalOpen(true)} disabled={!organizationId}>
+        <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
+        <Button onClick={() => setIsCreateModalOpen(true)} disabled={!effectiveOrganizationId}>
           {t('createTask')}
         </Button>
       </div>
@@ -89,41 +85,41 @@ const TasksPage: React.FC = () => {
           )}
           {stats && !isStatsLoading && (
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="text-sm text-slate-500">{t('overview.total')}</div>
-                <div className="text-2xl font-semibold text-slate-900">{stats.totalTasks}</div>
+              <div className="rounded-lg border border-border bg-muted p-4">
+                <div className="text-sm text-muted-foreground">{t('overview.total')}</div>
+                <div className="text-2xl font-semibold text-foreground">{stats.totalTasks}</div>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="text-sm text-slate-500">{t('overview.toDo')}</div>
-                <div className="text-2xl font-semibold text-slate-900">{stats.todoCount}</div>
+              <div className="rounded-lg border border-border bg-muted p-4">
+                <div className="text-sm text-muted-foreground">{t('overview.toDo')}</div>
+                <div className="text-2xl font-semibold text-foreground">{stats.todoCount}</div>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="text-sm text-slate-500">{t('overview.inProgress')}</div>
-                <div className="text-2xl font-semibold text-slate-900">{stats.inProgressCount}</div>
+              <div className="rounded-lg border border-border bg-muted p-4">
+                <div className="text-sm text-muted-foreground">{t('overview.inProgress')}</div>
+                <div className="text-2xl font-semibold text-foreground">{stats.inProgressCount}</div>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="text-sm text-slate-500">{t('overview.inReview')}</div>
-                <div className="text-2xl font-semibold text-slate-900">{stats.inReviewCount}</div>
+              <div className="rounded-lg border border-border bg-muted p-4">
+                <div className="text-sm text-muted-foreground">{t('overview.inReview')}</div>
+                <div className="text-2xl font-semibold text-foreground">{stats.inReviewCount}</div>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="text-sm text-slate-500">{t('overview.done')}</div>
-                <div className="text-2xl font-semibold text-slate-900">{stats.doneCount}</div>
+              <div className="rounded-lg border border-border bg-muted p-4">
+                <div className="text-sm text-muted-foreground">{t('overview.done')}</div>
+                <div className="text-2xl font-semibold text-foreground">{stats.doneCount}</div>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="text-sm text-slate-500">{t('overview.cancelled')}</div>
-                <div className="text-2xl font-semibold text-slate-900">{stats.cancelledCount}</div>
+              <div className="rounded-lg border border-border bg-muted p-4">
+                <div className="text-sm text-muted-foreground">{t('overview.cancelled')}</div>
+                <div className="text-2xl font-semibold text-foreground">{stats.cancelledCount}</div>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-rose-50 p-4">
+              <div className="rounded-lg border border-border bg-rose-50 p-4">
                 <div className="text-sm text-rose-600">{t('overview.overdue')}</div>
                 <div className="text-2xl font-semibold text-rose-700">{stats.overdueCount}</div>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-amber-50 p-4">
+              <div className="rounded-lg border border-border bg-amber-50 p-4">
                 <div className="text-sm text-amber-600">{t('overview.dueToday')}</div>
                 <div className="text-2xl font-semibold text-amber-700">{stats.dueTodayCount}</div>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-blue-50 p-4">
-                <div className="text-sm text-blue-600">{t('overview.dueThisWeek')}</div>
-                <div className="text-2xl font-semibold text-blue-700">{stats.dueThisWeekCount}</div>
+              <div className="rounded-lg border border-border bg-primary/10 p-4">
+                <div className="text-sm text-primary">{t('overview.dueThisWeek')}</div>
+                <div className="text-2xl font-semibold text-primary">{stats.dueThisWeekCount}</div>
               </div>
             </div>
           )}
@@ -131,7 +127,7 @@ const TasksPage: React.FC = () => {
       </Card>
 
       <div className="flex items-center gap-4">
-        <Select value={organizationId} onChange={(e) => setOrganizationId(e.target.value)}>
+        <Select value={effectiveOrganizationId} onChange={(e) => setOrganizationId(e.target.value)}>
           <option value="">{t('filters.selectOrganization')}</option>
           {organizationsData?.items?.map((org) => (
             <option key={org.id} value={org.id}>
@@ -178,7 +174,7 @@ const TasksPage: React.FC = () => {
       />
 
       {data?.items?.length === 0 && (
-        <div className="text-center py-12 text-slate-500">
+        <div className="text-center py-12 text-muted-foreground">
           {t('noTasksFound')}
         </div>
       )}
@@ -198,19 +194,19 @@ const TasksPage: React.FC = () => {
             <TaskList tasks={overdueTasks} onViewTask={(id) => navigate(`/tasks/${id}`)} />
           )}
           {!isOverdueLoading && overdueTasks && overdueTasks.length === 0 && (
-            <div className="text-center py-8 text-slate-500">{t('overdueSection.noOverdue')}</div>
+            <div className="text-center py-8 text-muted-foreground">{t('overdueSection.noOverdue')}</div>
           )}
         </CardContent>
       </Card>
 
-      {organizationId && (
+      {effectiveOrganizationId && (
         <Modal
           open={isCreateModalOpen}
           onClose={() => setIsCreateModalOpen(false)}
           title={t('createTask')}
         >
           <TaskForm
-            organizationId={organizationId}
+            organizationId={effectiveOrganizationId}
             teamId={teamId}
             onSubmit={handleCreate}
             isSubmitting={isCreating}
@@ -222,3 +218,5 @@ const TasksPage: React.FC = () => {
 };
 
 export default TasksPage;
+
+

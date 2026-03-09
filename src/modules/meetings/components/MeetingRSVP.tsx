@@ -43,8 +43,8 @@ export const MeetingRSVP: React.FC<MeetingRSVPProps> = ({
     };
 
     return (
-        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-slate-900 mb-4 uppercase tracking-wider">
+        <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
+            <h3 className="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">
                 Meeting Attendance
             </h3>
             <div className="flex flex-wrap gap-3">
@@ -58,7 +58,7 @@ export const MeetingRSVP: React.FC<MeetingRSVPProps> = ({
                             'px-6 py-2 transition-all duration-200 min-w-[100px]',
                             currentStatus === option.status
                                 ? option.activeColor
-                                : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+                                : 'bg-card text-foreground border border-border hover:bg-muted'
                         )}
                         variant="ghost"
                     >
@@ -67,9 +67,9 @@ export const MeetingRSVP: React.FC<MeetingRSVPProps> = ({
                 ))}
             </div>
             {currentStatus !== undefined && currentStatus !== AttendeeResponseStatus.Pending && (
-                <div className="mt-4 flex items-center gap-2 text-xs text-slate-500">
-                    <span className="w-2 h-2 rounded-full bg-indigo-500" />
-                    <span>Current status: <span className="font-semibold text-slate-700">{getStatusLabel(currentStatus)}</span></span>
+                <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
+                    <span className="w-2 h-2 rounded-full bg-primary/100" />
+                    <span>Current status: <span className="font-semibold text-foreground">{getStatusLabel(currentStatus)}</span></span>
                 </div>
             )}
         </div>
@@ -77,3 +77,5 @@ export const MeetingRSVP: React.FC<MeetingRSVPProps> = ({
 };
 
 export default MeetingRSVP;
+
+

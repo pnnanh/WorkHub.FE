@@ -27,3 +27,4 @@ const UserAvatar: React.FC<UserAvatarProps> = ({ firstName = '', lastName = '', 
 };
 
 export default UserAvatar;
+

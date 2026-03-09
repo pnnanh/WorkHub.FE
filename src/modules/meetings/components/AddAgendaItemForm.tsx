@@ -48,7 +48,7 @@ export const AddAgendaItemForm = ({ onAdd, isLoading, nextOrder }: AddAgendaItem
     }
 
     return (
-        <div className="bg-gray-50 p-4 rounded-lg mt-4 border border-gray-200">
+        <div className="bg-muted p-4 rounded-lg mt-4 border border-border">
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                     <Label htmlFor="agenda-title">Title</Label>
@@ -96,3 +96,5 @@ export const AddAgendaItemForm = ({ onAdd, isLoading, nextOrder }: AddAgendaItem
         </div>
     );
 };
+
+

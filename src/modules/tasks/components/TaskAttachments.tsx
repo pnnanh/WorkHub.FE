@@ -48,7 +48,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
     return (
         <div className="space-y-4">
             <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-slate-900">{t('attachments.title')}</h3>
+                <h3 className="text-lg font-semibold text-foreground">{t('attachments.title')}</h3>
                 {!disabled && (
                     <div className="relative">
                         <input
@@ -70,20 +70,20 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
             </div>
 
             {attachments.length === 0 ? (
-                <div className="text-center py-8 bg-slate-50 rounded-lg border-2 border-dashed border-slate-200">
-                    <p className="text-sm text-slate-500">{t('attachments.noAttachments')}</p>
+                <div className="text-center py-8 bg-muted rounded-lg border-2 border-dashed border-border">
+                    <p className="text-sm text-muted-foreground">{t('attachments.noAttachments')}</p>
                 </div>
             ) : (
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {attachments.map((file) => (
                         <li
                             key={file.id}
-                            className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 transition-colors"
+                            className="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:bg-muted transition-colors"
                         >
-                            <div className="h-10 w-10 shrink-0 bg-indigo-100 rounded flex items-center justify-center">
+                            <div className="h-10 w-10 shrink-0 bg-primary/10 rounded flex items-center justify-center">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="h-6 w-6 text-indigo-600"
+                                    className="h-6 w-6 text-primary"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -97,15 +97,15 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
                                 </svg>
                             </div>
                             <div className="flex-1 min-w-0 text-sm">
-                                <p className="font-medium text-slate-900 truncate" title={file.fileName}>
+                                <p className="font-medium text-foreground truncate" title={file.fileName}>
                                     {file.fileName}
                                 </p>
-                                <p className="text-slate-500">{formatSize(file.fileSize)}</p>
+                                <p className="text-muted-foreground">{formatSize(file.fileSize)}</p>
                             </div>
                             <div className="flex items-center gap-1">
                                 <button
                                     onClick={() => onDownload(file.id, file.fileName)}
-                                    className="p-1 text-slate-400 hover:text-indigo-600 rounded transition-colors"
+                                    className="p-1 text-muted-foreground hover:text-primary rounded transition-colors"
                                     title={t('attachments.download')}
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
@@ -115,7 +115,7 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
                                 {!disabled && (
                                     <button
                                         onClick={() => onDelete(file.id)}
-                                        className="p-1 text-slate-400 hover:text-red-600 rounded transition-colors"
+                                        className="p-1 text-muted-foreground hover:text-red-600 rounded transition-colors"
                                         title={t('attachments.delete')}
                                         disabled={isDeleting}
                                     >
@@ -134,3 +134,5 @@ const TaskAttachments: React.FC<TaskAttachmentsProps> = ({
 };
 
 export default TaskAttachments;
+
+

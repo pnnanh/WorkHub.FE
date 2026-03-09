@@ -8,6 +8,9 @@ import type {
   SendNotificationRequest,
 } from '../types/notification.types';
 
+type NotificationSettingsPayload = Record<string, unknown>;
+type NotificationStatistics = Record<string, unknown>;
+
 // Get user notifications
 export const getNotifications = async (
   params?: GetNotificationsParams
@@ -82,7 +85,7 @@ export const sendNotification = async (
 };
 
 // Update notification settings
-export const updateNotificationSettings = async (settings: any): Promise<ApiResponse<void>> => {
+export const updateNotificationSettings = async (settings: NotificationSettingsPayload): Promise<ApiResponse<void>> => {
   return request<void>({
     url: API_ENDPOINTS.notifications.updateSettings,
     method: 'PUT',
@@ -91,16 +94,16 @@ export const updateNotificationSettings = async (settings: any): Promise<ApiResp
 };
 
 // Get notification settings
-export const getNotificationSettings = async (userId: string): Promise<ApiResponse<any>> => {
-  return request<any>({
+export const getNotificationSettings = async (userId: string): Promise<ApiResponse<NotificationSettingsPayload>> => {
+  return request<NotificationSettingsPayload>({
     url: API_ENDPOINTS.notifications.getSettings(userId),
     method: 'GET',
   });
 };
 
 // Get notification statistics
-export const getNotificationStatistics = async (): Promise<ApiResponse<any>> => {
-  return request<any>({
+export const getNotificationStatistics = async (): Promise<ApiResponse<NotificationStatistics>> => {
+  return request<NotificationStatistics>({
     url: API_ENDPOINTS.notifications.statistics,
     method: 'GET',
   });

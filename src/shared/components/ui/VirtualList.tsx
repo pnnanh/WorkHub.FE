@@ -70,7 +70,7 @@ export const VirtualList = memo(<T,>({
   );
 }) as <T>(props: VirtualListProps<T>) => React.ReactElement;
 
-(VirtualList as any).displayName = 'VirtualList';
+(VirtualList as { displayName?: string }).displayName = 'VirtualList';
 
 interface VirtualGridProps<T> {
   items: T[];
@@ -161,4 +161,4 @@ export const VirtualGrid = memo(<T,>({
   );
 }) as <T>(props: VirtualGridProps<T>) => React.ReactElement;
 
-(VirtualGrid as any).displayName = 'VirtualGrid';
+(VirtualGrid as { displayName?: string }).displayName = 'VirtualGrid';

@@ -34,7 +34,7 @@ const UserList: React.FC<UserListProps> = ({ items, isLoading, filters, onFilter
   return (
     <Card>
       <CardHeader className="flex items-center justify-between">
-        <CardTitle className="text-lg font-semibold text-slate-900">Users</CardTitle>
+        <CardTitle className="text-lg font-semibold text-foreground">Users</CardTitle>
         <div className="flex items-center space-x-2">
           <Input
             placeholder="Search name or email"
@@ -80,7 +80,7 @@ const UserList: React.FC<UserListProps> = ({ items, isLoading, filters, onFilter
               ))}
               {!isLoading && items.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={4} className="text-center text-sm text-slate-500">
+                  <TableCell colSpan={4} className="text-center text-sm text-muted-foreground">
                     No users found
                   </TableCell>
                 </TableRow>
@@ -94,3 +94,4 @@ const UserList: React.FC<UserListProps> = ({ items, isLoading, filters, onFilter
 };
 
 export default UserList;
+

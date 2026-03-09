@@ -19,11 +19,16 @@ const PrivacySettings: React.FC = () => {
   const [showOnlineStatus, setShowOnlineStatus] = useState(true);
   const [activityStatus, setActivityStatus] = useState(true);
 
+  const syncPrivacyPreferences = (nextPreferences: NonNullable<typeof preferences>) => {
+    setProfileVisibility(nextPreferences.profileVisibility ?? true);
+    setShowOnlineStatus(nextPreferences.showOnlineStatus ?? true);
+    setActivityStatus(nextPreferences.activityStatus ?? true);
+  };
+
   useEffect(() => {
     if (preferences) {
-      setProfileVisibility(preferences.profileVisibility ?? true);
-      setShowOnlineStatus(preferences.showOnlineStatus ?? true);
-      setActivityStatus(preferences.activityStatus ?? true);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      syncPrivacyPreferences(preferences);
     }
   }, [preferences]);
 
@@ -38,12 +43,12 @@ const PrivacySettings: React.FC = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('privacySettings.security')}</h2>
+        <h2 className="text-xl font-semibold text-foreground mb-4">{t('privacySettings.security')}</h2>
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+          <div className="flex items-center justify-between p-4 bg-muted rounded-lg">
             <div>
-              <h3 className="font-medium text-gray-900">{t('privacySettings.twoFactor')}</h3>
-              <p className="text-sm text-gray-600 mt-1">
+              <h3 className="font-medium text-foreground">{t('privacySettings.twoFactor')}</h3>
+              <p className="text-sm text-muted-foreground mt-1">
                 {t('privacySettings.twoFactorDesc')}
               </p>
             </div>
@@ -52,38 +57,38 @@ const PrivacySettings: React.FC = () => {
               className={`px-4 py-2 rounded-lg font-medium ${
                 twoFactorEnabled
                   ? 'bg-green-600 text-white hover:bg-green-700'
-                  : 'bg-blue-600 text-white hover:bg-blue-700'
+                  : 'bg-primary text-white hover:bg-primary/90'
               }`}
             >
               {twoFactorEnabled ? t('privacySettings.enabled') : t('privacySettings.enable')}
             </button>
           </div>
 
-          <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+          <div className="flex items-center justify-between p-4 bg-muted rounded-lg">
             <div>
-              <h3 className="font-medium text-gray-900">{t('privacySettings.activeSessions')}</h3>
-              <p className="text-sm text-gray-600 mt-1">
+              <h3 className="font-medium text-foreground">{t('privacySettings.activeSessions')}</h3>
+              <p className="text-sm text-muted-foreground mt-1">
                 {t('privacySettings.activeSessionsDesc')}
               </p>
             </div>
-            <button className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">
+            <button className="px-4 py-2 bg-card text-foreground border border-border rounded-lg hover:bg-accent">
               {t('privacySettings.viewSessions')}
             </button>
           </div>
         </div>
       </div>
 
-      <hr className="border-gray-200" />
+      <hr className="border-border" />
 
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('privacySettings.privacy')}</h2>
+        <h2 className="text-xl font-semibold text-foreground mb-4">{t('privacySettings.privacy')}</h2>
         {error && <div className="text-sm text-red-600 mb-3">{error.message}</div>}
-        {isLoading && <div className="text-sm text-gray-500 mb-3">{t('privacySettings.loadingPrivacy')}</div>}
+        {isLoading && <div className="text-sm text-muted-foreground mb-3">{t('privacySettings.loadingPrivacy')}</div>}
         <div className="space-y-3">
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">{t('privacySettings.profileVisibility')}</span>
-              <p className="text-sm text-gray-500">
+              <span className="text-foreground font-medium">{t('privacySettings.profileVisibility')}</span>
+              <p className="text-sm text-muted-foreground">
                 {t('privacySettings.profileVisibilityDesc')}
               </p>
             </div>
@@ -91,14 +96,14 @@ const PrivacySettings: React.FC = () => {
               type="checkbox"
               checked={profileVisibility}
               onChange={(e) => setProfileVisibility(e.target.checked)}
-              className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
+              className="ml-4 text-primary focus:ring-ring rounded"
             />
           </label>
 
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">{t('privacySettings.showOnlineStatus')}</span>
-              <p className="text-sm text-gray-500">
+              <span className="text-foreground font-medium">{t('privacySettings.showOnlineStatus')}</span>
+              <p className="text-sm text-muted-foreground">
                 {t('privacySettings.showOnlineStatusDesc')}
               </p>
             </div>
@@ -106,14 +111,14 @@ const PrivacySettings: React.FC = () => {
               type="checkbox"
               checked={showOnlineStatus}
               onChange={(e) => setShowOnlineStatus(e.target.checked)}
-              className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
+              className="ml-4 text-primary focus:ring-ring rounded"
             />
           </label>
 
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">{t('privacySettings.activityStatus')}</span>
-              <p className="text-sm text-gray-500">
+              <span className="text-foreground font-medium">{t('privacySettings.activityStatus')}</span>
+              <p className="text-sm text-muted-foreground">
                 {t('privacySettings.activityStatusDesc')}
               </p>
             </div>
@@ -121,31 +126,31 @@ const PrivacySettings: React.FC = () => {
               type="checkbox"
               checked={activityStatus}
               onChange={(e) => setActivityStatus(e.target.checked)}
-              className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
+              className="ml-4 text-primary focus:ring-ring rounded"
             />
           </label>
         </div>
       </div>
 
-      <hr className="border-gray-200" />
+      <hr className="border-border" />
 
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('privacySettings.dataPrivacy')}</h2>
+        <h2 className="text-xl font-semibold text-foreground mb-4">{t('privacySettings.dataPrivacy')}</h2>
         <div className="space-y-4">
           <div>
-            <button className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">
+            <button className="px-4 py-2 bg-card text-foreground border border-border rounded-lg hover:bg-accent">
               {t('privacySettings.downloadData')}
             </button>
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-sm text-muted-foreground mt-2">
               {t('privacySettings.downloadDataDesc')}
             </p>
           </div>
 
           <div>
-            <button className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">
+            <button className="px-4 py-2 bg-card text-foreground border border-border rounded-lg hover:bg-accent">
               {t('privacySettings.viewPolicy')}
             </button>
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-sm text-muted-foreground mt-2">
               {t('privacySettings.viewPolicyDesc')}
             </p>
           </div>
@@ -155,7 +160,7 @@ const PrivacySettings: React.FC = () => {
       <div className="flex justify-end pt-4">
         <button
           onClick={handleSave}
-          className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90"
           disabled={updatePreferences.isPending}
         >
           {updatePreferences.isPending ? t('privacySettings.saving') : t('privacySettings.savePrivacy')}
@@ -166,3 +171,4 @@ const PrivacySettings: React.FC = () => {
 };
 
 export default PrivacySettings;
+

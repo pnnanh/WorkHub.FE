@@ -131,8 +131,8 @@ export const shareFile = async (fileId: string, payload: { userIds: string[]; pe
 };
 
 // Get storage statistics
-export const getStorageStatistics = async (): Promise<ApiResponse<any>> => {
-  return request<any>({
+export const getStorageStatistics = async (): Promise<ApiResponse<Record<string, unknown>>> => {
+  return request<Record<string, unknown>>({
     url: API_ENDPOINTS.files.statistics,
     method: 'GET',
   });

@@ -16,7 +16,7 @@ const TaskHistory: React.FC<TaskHistoryProps> = ({ history, isLoading }) => {
         return (
             <div className="space-y-4 animate-pulse">
                 {[1, 2, 3].map((i) => (
-                    <div key={i} className="h-12 bg-slate-100 rounded-lg" />
+                    <div key={i} className="h-12 bg-muted rounded-lg" />
                 ))}
             </div>
         );
@@ -25,15 +25,15 @@ const TaskHistory: React.FC<TaskHistoryProps> = ({ history, isLoading }) => {
     if (history.length === 0) {
         return (
             <div className="text-center py-8">
-                <p className="text-sm text-slate-500">No history records found for this task.</p>
+                <p className="text-sm text-muted-foreground">No history records found for this task.</p>
             </div>
         );
     }
 
     const formatValue = (value?: string) => {
-        if (!value) return <span className="text-slate-400 italic">none</span>;
+        if (!value) return <span className="text-muted-foreground italic">none</span>;
         if (value.length > 50) return `${value.substring(0, 50)}...`;
-        return <span className="font-medium text-slate-900">{value}</span>;
+        return <span className="font-medium text-foreground">{value}</span>;
     };
 
     return (
@@ -44,15 +44,15 @@ const TaskHistory: React.FC<TaskHistoryProps> = ({ history, isLoading }) => {
                         <div className="relative pb-8">
                             {idx !== history.length - 1 ? (
                                 <span
-                                    className="absolute left-4 top-4 -ml-px h-full w-0.5 bg-slate-200"
+                                    className="absolute left-4 top-4 -ml-px h-full w-0.5 bg-border"
                                     aria-hidden="true"
                                 />
                             ) : null}
                             <div className="relative flex space-x-3">
                                 <div>
-                                    <span className="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center ring-8 ring-white">
+                                    <span className="h-8 w-8 rounded-full bg-muted flex items-center justify-center ring-8 ring-white">
                                         <svg
-                                            className="h-5 w-5 text-slate-500"
+                                            className="h-5 w-5 text-muted-foreground"
                                             xmlns="http://www.w3.org/2000/svg"
                                             viewBox="0 0 20 20"
                                             fill="currentColor"
@@ -67,8 +67,8 @@ const TaskHistory: React.FC<TaskHistoryProps> = ({ history, isLoading }) => {
                                 </div>
                                 <div className="flex min-w-0 flex-1 justify-between space-x-4 pt-1.5">
                                     <div>
-                                        <p className="text-sm text-slate-500">
-                                            <span className="font-medium text-slate-900">
+                                        <p className="text-sm text-muted-foreground">
+                                            <span className="font-medium text-foreground">
                                                 {entry.userName || entry.userId}
                                             </span>{' '}
                                             {entry.action.toLowerCase()}{' '}
@@ -81,7 +81,7 @@ const TaskHistory: React.FC<TaskHistoryProps> = ({ history, isLoading }) => {
                                             {entry.newValue && formatValue(entry.newValue)}
                                         </p>
                                     </div>
-                                    <div className="whitespace-nowrap text-right text-sm text-slate-500">
+                                    <div className="whitespace-nowrap text-right text-sm text-muted-foreground">
                                         <time dateTime={entry.timestamp}>
                                             {new Date(entry.timestamp).toLocaleDateString()}
                                         </time>
@@ -97,3 +97,5 @@ const TaskHistory: React.FC<TaskHistoryProps> = ({ history, isLoading }) => {
 };
 
 export default TaskHistory;
+
+

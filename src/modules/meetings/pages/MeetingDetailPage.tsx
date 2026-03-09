@@ -258,7 +258,7 @@ export const MeetingDetailPage = () => {
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-lg shadow space-y-4">
+      <div className="bg-card p-6 rounded-lg shadow space-y-4">
         <div className="flex items-start justify-between">
           <h1 className="text-2xl font-bold">{meeting.title}</h1>
           <Badge color={statusColors[meeting.status as MeetingStatus]}>
@@ -267,7 +267,7 @@ export const MeetingDetailPage = () => {
         </div>
 
         {meeting.description && (
-          <p className="text-gray-600">{meeting.description}</p>
+          <p className="text-muted-foreground">{meeting.description}</p>
         )}
 
         <div className="grid grid-cols-2 gap-4 text-sm">
@@ -289,7 +289,7 @@ export const MeetingDetailPage = () => {
                 href={meeting.meetingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 hover:underline"
+                className="text-primary hover:underline"
               >
                 {t('detail.joinOnline')}
               </a>
@@ -304,13 +304,13 @@ export const MeetingDetailPage = () => {
       </div>
 
       {meeting.attendees && meeting.attendees.length > 0 && (
-        <div className="bg-white p-6 rounded-lg shadow">
+        <div className="bg-card p-6 rounded-lg shadow">
           <h2 className="text-lg font-semibold mb-4">{t('detail.attendeesCount', { count: meeting.attendees.length })}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {meeting.attendees.map((attendee: MeetingAttendee) => (
               <div
                 key={attendee.id}
-                className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+                className="flex items-center justify-between p-3 bg-muted rounded-lg"
               >
                 <div>
                   <div className="font-medium">
@@ -340,7 +340,7 @@ export const MeetingDetailPage = () => {
       )}
 
       {isOrganizer && meeting.status === MeetingStatus.Scheduled && (
-        <div className="bg-white p-6 rounded-lg shadow space-y-4">
+        <div className="bg-card p-6 rounded-lg shadow space-y-4">
           <h2 className="text-lg font-semibold">{t('detail.manageAttendees')}</h2>
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <Select value={selectedUserId} onChange={(e) => setSelectedUserId(e.target.value)}>
@@ -353,7 +353,7 @@ export const MeetingDetailPage = () => {
                   </option>
                 ))}
             </Select>
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-foreground">
               <input
                 type="checkbox"
                 checked={isRequired}
@@ -373,12 +373,12 @@ export const MeetingDetailPage = () => {
       )}
 
       {(meeting.agendaItems?.length > 0 || (isOrganizer && meeting.status === MeetingStatus.Scheduled)) && (
-        <div className="bg-white p-6 rounded-lg shadow">
+        <div className="bg-card p-6 rounded-lg shadow">
           <h2 className="text-lg font-semibold mb-4">{t('agenda.title')}</h2>
           {meeting.agendaItems && meeting.agendaItems.length > 0 ? (
             <AgendaList items={meeting.agendaItems} />
           ) : (
-            <p className="text-gray-500 mb-4">{t('detail.noAgendaItems')}</p>
+            <p className="text-muted-foreground mb-4">{t('detail.noAgendaItems')}</p>
           )}
 
           {isOrganizer && meeting.status === MeetingStatus.Scheduled && (
@@ -392,7 +392,7 @@ export const MeetingDetailPage = () => {
       )}
 
       {(meeting.status === MeetingStatus.InProgress || meeting.status === MeetingStatus.Completed) && (
-        <div className="bg-white p-6 rounded-lg shadow">
+        <div className="bg-card p-6 rounded-lg shadow">
           <MinutesEditor
             initialMinutes={meeting.minutes}
             onSave={handleSaveMinutes}
@@ -402,7 +402,7 @@ export const MeetingDetailPage = () => {
       )}
 
       {meeting.actionItems && meeting.actionItems.length > 0 && (
-        <div className="bg-white p-6 rounded-lg shadow">
+        <div className="bg-card p-6 rounded-lg shadow">
           <h2 className="text-lg font-semibold mb-4">{t('detail.actionItems')}</h2>
           <ActionItemsList items={meeting.actionItems} />
         </div>
@@ -425,7 +425,7 @@ export const MeetingDetailPage = () => {
       >
         <div className="space-y-4">
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">{t('detail.startTime')}</label>
+            <label className="mb-1 block text-sm font-medium text-foreground">{t('detail.startTime')}</label>
             <Input
               type="datetime-local"
               value={rescheduleStart}
@@ -433,7 +433,7 @@ export const MeetingDetailPage = () => {
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">{t('detail.endTime')}</label>
+            <label className="mb-1 block text-sm font-medium text-foreground">{t('detail.endTime')}</label>
             <Input
               type="datetime-local"
               value={rescheduleEnd}
@@ -445,3 +445,5 @@ export const MeetingDetailPage = () => {
     </div>
   );
 };
+
+

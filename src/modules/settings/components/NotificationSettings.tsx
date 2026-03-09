@@ -29,12 +29,19 @@ const NotificationSettings: React.FC = () => {
     mentions: true,
   });
 
-  useEffect(() => {
-    if (settings?.emailNotifications) {
-      setEmailNotifications((prev) => ({ ...prev, ...settings.emailNotifications }));
+  const syncNotificationSettings = (nextSettings: NonNullable<typeof settings>) => {
+    if (nextSettings.emailNotifications) {
+      setEmailNotifications((prev) => ({ ...prev, ...nextSettings.emailNotifications }));
     }
-    if (settings?.pushNotifications) {
-      setPushNotifications((prev) => ({ ...prev, ...settings.pushNotifications }));
+    if (nextSettings.pushNotifications) {
+      setPushNotifications((prev) => ({ ...prev, ...nextSettings.pushNotifications }));
+    }
+  };
+
+  useEffect(() => {
+    if (settings) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      syncNotificationSettings(settings);
     }
   }, [settings]);
 
@@ -56,16 +63,16 @@ const NotificationSettings: React.FC = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">
+        <h2 className="text-xl font-semibold text-foreground mb-4">
           {t('notificationSettings.emailNotifications')}
         </h2>
         {error && <div className="text-sm text-red-600 mb-3">{error.message}</div>}
-        {isLoading && <div className="text-sm text-gray-500 mb-3">{t('notificationSettings.loadingSettings')}</div>}
+        {isLoading && <div className="text-sm text-muted-foreground mb-3">{t('notificationSettings.loadingSettings')}</div>}
         <div className="space-y-3">
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">{t('notificationSettings.taskUpdates')}</span>
-              <p className="text-sm text-gray-500">
+              <span className="text-foreground font-medium">{t('notificationSettings.taskUpdates')}</span>
+              <p className="text-sm text-muted-foreground">
                 {t('notificationSettings.taskUpdatesDesc')}
               </p>
             </div>
@@ -73,14 +80,14 @@ const NotificationSettings: React.FC = () => {
               type="checkbox"
               checked={emailNotifications.tasks}
               onChange={() => handleEmailChange('tasks')}
-              className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
+              className="ml-4 text-primary focus:ring-ring rounded"
             />
           </label>
 
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">{t('notificationSettings.meetingReminders')}</span>
-              <p className="text-sm text-gray-500">
+              <span className="text-foreground font-medium">{t('notificationSettings.meetingReminders')}</span>
+              <p className="text-sm text-muted-foreground">
                 {t('notificationSettings.meetingRemindersDesc')}
               </p>
             </div>
@@ -88,14 +95,14 @@ const NotificationSettings: React.FC = () => {
               type="checkbox"
               checked={emailNotifications.meetings}
               onChange={() => handleEmailChange('meetings')}
-              className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
+              className="ml-4 text-primary focus:ring-ring rounded"
             />
           </label>
 
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">{t('notificationSettings.chatMessages')}</span>
-              <p className="text-sm text-gray-500">
+              <span className="text-foreground font-medium">{t('notificationSettings.chatMessages')}</span>
+              <p className="text-sm text-muted-foreground">
                 {t('notificationSettings.chatMessagesDesc')}
               </p>
             </div>
@@ -103,14 +110,14 @@ const NotificationSettings: React.FC = () => {
               type="checkbox"
               checked={emailNotifications.chat}
               onChange={() => handleEmailChange('chat')}
-              className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
+              className="ml-4 text-primary focus:ring-ring rounded"
             />
           </label>
 
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">{t('notificationSettings.mentions')}</span>
-              <p className="text-sm text-gray-500">
+              <span className="text-foreground font-medium">{t('notificationSettings.mentions')}</span>
+              <p className="text-sm text-muted-foreground">
                 {t('notificationSettings.mentionsDesc')}
               </p>
             </div>
@@ -118,14 +125,14 @@ const NotificationSettings: React.FC = () => {
               type="checkbox"
               checked={emailNotifications.mentions}
               onChange={() => handleEmailChange('mentions')}
-              className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
+              className="ml-4 text-primary focus:ring-ring rounded"
             />
           </label>
 
           <label className="flex items-center justify-between">
             <div>
-              <span className="text-gray-700 font-medium">{t('notificationSettings.dailyDigest')}</span>
-              <p className="text-sm text-gray-500">
+              <span className="text-foreground font-medium">{t('notificationSettings.dailyDigest')}</span>
+              <p className="text-sm text-muted-foreground">
                 {t('notificationSettings.dailyDigestDesc')}
               </p>
             </div>
@@ -133,56 +140,56 @@ const NotificationSettings: React.FC = () => {
               type="checkbox"
               checked={emailNotifications.digest}
               onChange={() => handleEmailChange('digest')}
-              className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
+              className="ml-4 text-primary focus:ring-ring rounded"
             />
           </label>
         </div>
       </div>
 
-      <hr className="border-gray-200" />
+      <hr className="border-border" />
 
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">
+        <h2 className="text-xl font-semibold text-foreground mb-4">
           {t('notificationSettings.pushNotifications')}
         </h2>
         <div className="space-y-3">
           <label className="flex items-center justify-between">
-            <span className="text-gray-700 font-medium">{t('notificationSettings.taskUpdates')}</span>
+            <span className="text-foreground font-medium">{t('notificationSettings.taskUpdates')}</span>
             <input
               type="checkbox"
               checked={pushNotifications.tasks}
               onChange={() => handlePushChange('tasks')}
-              className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
+              className="ml-4 text-primary focus:ring-ring rounded"
             />
           </label>
 
           <label className="flex items-center justify-between">
-            <span className="text-gray-700 font-medium">{t('notificationSettings.meetingReminders')}</span>
+            <span className="text-foreground font-medium">{t('notificationSettings.meetingReminders')}</span>
             <input
               type="checkbox"
               checked={pushNotifications.meetings}
               onChange={() => handlePushChange('meetings')}
-              className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
+              className="ml-4 text-primary focus:ring-ring rounded"
             />
           </label>
 
           <label className="flex items-center justify-between">
-            <span className="text-gray-700 font-medium">{t('notificationSettings.chatMessages')}</span>
+            <span className="text-foreground font-medium">{t('notificationSettings.chatMessages')}</span>
             <input
               type="checkbox"
               checked={pushNotifications.chat}
               onChange={() => handlePushChange('chat')}
-              className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
+              className="ml-4 text-primary focus:ring-ring rounded"
             />
           </label>
 
           <label className="flex items-center justify-between">
-            <span className="text-gray-700 font-medium">{t('notificationSettings.mentions')}</span>
+            <span className="text-foreground font-medium">{t('notificationSettings.mentions')}</span>
             <input
               type="checkbox"
               checked={pushNotifications.mentions}
               onChange={() => handlePushChange('mentions')}
-              className="ml-4 text-blue-600 focus:ring-blue-500 rounded"
+              className="ml-4 text-primary focus:ring-ring rounded"
             />
           </label>
         </div>
@@ -191,7 +198,7 @@ const NotificationSettings: React.FC = () => {
       <div className="flex justify-end pt-4">
         <button
           onClick={handleSave}
-          className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
           disabled={updateSettings.isPending}
         >
           {updateSettings.isPending ? t('notificationSettings.saving') : t('notificationSettings.saveSettings')}
@@ -202,3 +209,5 @@ const NotificationSettings: React.FC = () => {
 };
 
 export default NotificationSettings;
+
+

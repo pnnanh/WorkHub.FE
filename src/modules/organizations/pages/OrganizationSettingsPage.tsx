@@ -159,8 +159,8 @@ const OrganizationSettingsPage: React.FC = () => {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-          <p className="mt-4 text-gray-600">{t('pages.settingsPage.loading')}</p>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+          <p className="mt-4 text-muted-foreground">{t('pages.settingsPage.loading')}</p>
         </div>
       </div>
     );
@@ -188,28 +188,28 @@ const OrganizationSettingsPage: React.FC = () => {
       <div className="mb-6">
         <button
           onClick={() => navigate(buildRoute(ROUTES.ORGANIZATION_DETAIL, { id: id! }))}
-          className="flex items-center text-gray-600 hover:text-gray-800 mb-4"
+          className="flex items-center text-muted-foreground hover:text-foreground mb-4"
         >
           <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
           {t('pages.settingsPage.backToOrganization', { name: organization.name })}
         </button>
-        <h1 className="text-3xl font-bold text-gray-900">{t('pages.settingsPage.title')}</h1>
-        <p className="text-gray-600 mt-1">{t('pages.settingsPage.description', { name: organization.name })}</p>
+        <h1 className="text-3xl font-bold text-foreground">{t('pages.settingsPage.title')}</h1>
+        <p className="text-muted-foreground mt-1">{t('pages.settingsPage.description', { name: organization.name })}</p>
       </div>
 
       {/* Tabs */}
-      <div className="bg-white rounded-lg shadow-md overflow-hidden">
-        <div className="border-b border-gray-200">
+      <div className="bg-card rounded-lg shadow-md overflow-hidden">
+        <div className="border-b border-border">
           <nav className="flex -mb-px">
             {tabs.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}
                 className={`px-6 py-4 text-sm font-medium border-b-2 transition-colors ${activeTab === tab.key
-                  ? 'border-blue-600 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
                   }`}
               >
                 <span className="mr-2">{tab.icon}</span>
@@ -223,46 +223,46 @@ const OrganizationSettingsPage: React.FC = () => {
         <div className="p-6">
           {activeTab === 'general' && (
             <form onSubmit={handleUpdateGeneral}>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('pages.settingsPage.general.title')}</h2>
+              <h2 className="text-xl font-semibold text-foreground mb-4">{t('pages.settingsPage.general.title')}</h2>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-foreground mb-2">
                     {t('pages.settingsPage.general.organizationName')}
                   </label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-foreground mb-2">
                     {t('pages.settingsPage.general.description')}
                   </label>
                   <textarea
                     rows={4}
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-foreground mb-2">
                     {t('pages.settingsPage.general.industry')}
                   </label>
                   <input
                     type="text"
                     value={formData.industry}
                     onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring"
                   />
                 </div>
                 <div className="flex justify-end pt-4">
                   <button
                     type="submit"
                     disabled={updateOrganization.isPending}
-                    className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+                    className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 disabled:opacity-50"
                   >
                     {updateOrganization.isPending ? t('pages.settingsPage.general.saving') : t('pages.settingsPage.general.saveChanges')}
                   </button>
@@ -274,7 +274,7 @@ const OrganizationSettingsPage: React.FC = () => {
           {activeTab === 'members' && (
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-semibold text-gray-900">{t('pages.settingsPage.members.title')}</h2>
+                <h2 className="text-xl font-semibold text-foreground">{t('pages.settingsPage.members.title')}</h2>
               </div>
 
               <Card className="mb-6">
@@ -310,15 +310,15 @@ const OrganizationSettingsPage: React.FC = () => {
                     <CardTitle>{t('pages.settingsPage.members.inviteMembers')}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    <label className="block text-sm font-medium text-gray-700">{t('pages.settingsPage.members.emails')}</label>
+                    <label className="block text-sm font-medium text-foreground">{t('pages.settingsPage.members.emails')}</label>
                     <textarea
                       rows={4}
                       value={inviteEmails}
                       onChange={(e) => setInviteEmails(e.target.value)}
-                      className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+                      className="w-full rounded-md border border-border px-3 py-2 text-sm"
                       placeholder={t('pages.settingsPage.members.emailsPlaceholder')}
                     />
-                    <label className="block text-sm font-medium text-gray-700">{t('pages.settingsPage.members.role')}</label>
+                    <label className="block text-sm font-medium text-foreground">{t('pages.settingsPage.members.role')}</label>
                     <Select
                       value={inviteRole}
                       onChange={(e) => setInviteRole(e.target.value as OrganizationMemberRole)}
@@ -372,7 +372,7 @@ const OrganizationSettingsPage: React.FC = () => {
               )}
 
               <div className="mt-8">
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('pages.settingsPage.members.pendingInvitations')}</h3>
+                <h3 className="text-lg font-semibold text-foreground mb-3">{t('pages.settingsPage.members.pendingInvitations')}</h3>
                 {invitationsLoading ? (
                   <Spinner />
                 ) : (
@@ -380,8 +380,8 @@ const OrganizationSettingsPage: React.FC = () => {
                     {(invitationsData?.items || []).map((invite) => (
                       <div key={invite.id} className="flex items-center justify-between rounded-lg border px-4 py-3">
                         <div>
-                          <div className="font-medium text-gray-900">{invite.email}</div>
-                          <div className="text-xs text-gray-500">{t('pages.settingsPage.members.inviteRole', { role: invite.role })}</div>
+                          <div className="font-medium text-foreground">{invite.email}</div>
+                          <div className="text-xs text-muted-foreground">{t('pages.settingsPage.members.inviteRole', { role: invite.role })}</div>
                         </div>
                         <div className="flex items-center gap-2">
                           <Button size="sm" variant="secondary" onClick={() => handleResendInvite(invite.id)}>
@@ -394,7 +394,7 @@ const OrganizationSettingsPage: React.FC = () => {
                       </div>
                     ))}
                     {(invitationsData?.items || []).length === 0 && (
-                      <div className="text-sm text-gray-500">{t('pages.settingsPage.members.noPendingInvitations')}</div>
+                      <div className="text-sm text-muted-foreground">{t('pages.settingsPage.members.noPendingInvitations')}</div>
                     )}
                   </div>
                 )}
@@ -404,7 +404,7 @@ const OrganizationSettingsPage: React.FC = () => {
 
           {activeTab === 'permissions' && (
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('pages.settingsPage.permissions.title')}</h2>
+              <h2 className="text-xl font-semibold text-foreground mb-4">{t('pages.settingsPage.permissions.title')}</h2>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Card>
                   <CardHeader>
@@ -428,7 +428,7 @@ const OrganizationSettingsPage: React.FC = () => {
                   <CardHeader>
                     <CardTitle>{t('pages.settingsPage.permissions.quickActions')}</CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-2 text-sm text-gray-600">
+                  <CardContent className="space-y-2 text-sm text-muted-foreground">
                     <div>{t('pages.settingsPage.permissions.quickActionInvite')}</div>
                     <div>{t('pages.settingsPage.permissions.quickActionGeneral')}</div>
                   </CardContent>
@@ -439,8 +439,8 @@ const OrganizationSettingsPage: React.FC = () => {
 
           {activeTab === 'integrations' && (
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('pages.settingsPage.integrations.title')}</h2>
-              <p className="text-gray-600 mb-6">
+              <h2 className="text-xl font-semibold text-foreground mb-4">{t('pages.settingsPage.integrations.title')}</h2>
+              <p className="text-muted-foreground mb-6">
                 {t('pages.settingsPage.integrations.description')}
               </p>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -448,7 +448,7 @@ const OrganizationSettingsPage: React.FC = () => {
                   <CardHeader>
                     <CardTitle>{t('pages.settingsPage.integrations.slackTitle')}</CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-3 text-sm text-gray-600">
+                  <CardContent className="space-y-3 text-sm text-muted-foreground">
                     <div>{t('pages.settingsPage.integrations.slackDescription')}</div>
                     <Button variant="secondary" disabled>
                       {t('pages.settingsPage.integrations.connect')}
@@ -459,7 +459,7 @@ const OrganizationSettingsPage: React.FC = () => {
                   <CardHeader>
                     <CardTitle>{t('pages.settingsPage.integrations.googleCalendarTitle')}</CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-3 text-sm text-gray-600">
+                  <CardContent className="space-y-3 text-sm text-muted-foreground">
                     <div>{t('pages.settingsPage.integrations.googleCalendarDescription')}</div>
                     <Button variant="secondary" disabled>
                       {t('pages.settingsPage.integrations.connect')}
@@ -470,7 +470,7 @@ const OrganizationSettingsPage: React.FC = () => {
                   <CardHeader>
                     <CardTitle>{t('pages.settingsPage.integrations.zoomTitle')}</CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-3 text-sm text-gray-600">
+                  <CardContent className="space-y-3 text-sm text-muted-foreground">
                     <div>{t('pages.settingsPage.integrations.zoomDescription')}</div>
                     <Button variant="secondary" disabled>
                       {t('pages.settingsPage.integrations.connect')}
@@ -481,7 +481,7 @@ const OrganizationSettingsPage: React.FC = () => {
                   <CardHeader>
                     <CardTitle>{t('pages.settingsPage.integrations.webhookTitle')}</CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-3 text-sm text-gray-600">
+                  <CardContent className="space-y-3 text-sm text-muted-foreground">
                     <div>{t('pages.settingsPage.integrations.webhookDescription')}</div>
                     <Button variant="secondary" disabled>
                       {t('pages.settingsPage.integrations.configure')}
@@ -494,24 +494,24 @@ const OrganizationSettingsPage: React.FC = () => {
 
           {activeTab === 'billing' && (
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('pages.settingsPage.billing.title')}</h2>
+              <h2 className="text-xl font-semibold text-foreground mb-4">{t('pages.settingsPage.billing.title')}</h2>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Card>
                   <CardHeader>
                     <CardTitle>{t('pages.settingsPage.billing.currentPlan')}</CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-3 text-sm text-gray-600">
+                  <CardContent className="space-y-3 text-sm text-muted-foreground">
                     <div className="flex items-center justify-between">
                       <span>{t('pages.settingsPage.billing.plan')}</span>
-                      <span className="font-semibold text-gray-900">{t('pages.settingsPage.billing.business')}</span>
+                      <span className="font-semibold text-foreground">{t('pages.settingsPage.billing.business')}</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span>{t('pages.settingsPage.billing.seats')}</span>
-                      <span className="font-semibold text-gray-900">25</span>
+                      <span className="font-semibold text-foreground">25</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span>{t('pages.settingsPage.billing.renewal')}</span>
-                      <span className="font-semibold text-gray-900">{t('pages.settingsPage.billing.monthly')}</span>
+                      <span className="font-semibold text-foreground">{t('pages.settingsPage.billing.monthly')}</span>
                     </div>
                     <Button variant="secondary" disabled>
                       {t('pages.settingsPage.billing.managePlan')}
@@ -522,7 +522,7 @@ const OrganizationSettingsPage: React.FC = () => {
                   <CardHeader>
                     <CardTitle>{t('pages.settingsPage.billing.paymentMethod')}</CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-3 text-sm text-gray-600">
+                  <CardContent className="space-y-3 text-sm text-muted-foreground">
                     <div>{t('pages.settingsPage.billing.noPaymentMethod')}</div>
                     <Button variant="secondary" disabled>
                       {t('pages.settingsPage.billing.addPaymentMethod')}
@@ -535,7 +535,7 @@ const OrganizationSettingsPage: React.FC = () => {
                 <CardHeader>
                   <CardTitle>{t('pages.settingsPage.billing.invoices')}</CardTitle>
                 </CardHeader>
-                <CardContent className="text-sm text-gray-600">
+                <CardContent className="text-sm text-muted-foreground">
                   <div>{t('pages.settingsPage.billing.noInvoices')}</div>
                 </CardContent>
               </Card>
@@ -548,3 +548,5 @@ const OrganizationSettingsPage: React.FC = () => {
 };
 
 export default OrganizationSettingsPage;
+
+

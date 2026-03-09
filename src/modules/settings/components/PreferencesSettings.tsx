@@ -29,21 +29,26 @@ const PreferencesSettings: React.FC = () => {
   const [dateFormat, setDateFormat] = useState('MM/DD/YYYY');
   const [screenReaderOptimizations, setScreenReaderOptimizations] = useState(false);
 
+  const syncPreferences = (nextPreferences: NonNullable<typeof preferences>) => {
+    setLanguage(nextPreferences.language || 'en');
+    setTimezone(nextPreferences.timezone || 'UTC');
+    setTheme(nextPreferences.theme || 'light');
+    setDateFormat(nextPreferences.dateFormat || 'MM/DD/YYYY');
+    setScreenReaderOptimizations(Boolean(nextPreferences.screenReaderOptimizations));
+
+    // Sync accessibility preferences from server
+    if (nextPreferences.highContrast !== undefined) {
+      setHighContrastEnabled(Boolean(nextPreferences.highContrast));
+    }
+    if (nextPreferences.reduceMotion !== undefined) {
+      setReducedMotionEnabled(Boolean(nextPreferences.reduceMotion));
+    }
+  };
+
   useEffect(() => {
     if (preferences) {
-      setLanguage(preferences.language || 'en');
-      setTimezone(preferences.timezone || 'UTC');
-      setTheme(preferences.theme || 'light');
-      setDateFormat(preferences.dateFormat || 'MM/DD/YYYY');
-      setScreenReaderOptimizations(Boolean(preferences.screenReaderOptimizations));
-      
-      // Sync accessibility preferences from server
-      if (preferences.highContrast !== undefined) {
-        setHighContrastEnabled(Boolean(preferences.highContrast));
-      }
-      if (preferences.reduceMotion !== undefined) {
-        setReducedMotionEnabled(Boolean(preferences.reduceMotion));
-      }
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      syncPreferences(preferences);
     }
   }, [preferences, setHighContrastEnabled, setReducedMotionEnabled]);
 
@@ -62,20 +67,20 @@ const PreferencesSettings: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">
+        <h2 className="text-xl font-semibold text-foreground mb-4">
           {t('preferencesSettings.displayPreferences')}
         </h2>
         {error && <div className="text-sm text-red-600 mb-3">{error.message}</div>}
-        {isLoading && <div className="text-sm text-gray-500 mb-3">{t('preferencesSettings.loadingPreferences')}</div>}
+        {isLoading && <div className="text-sm text-muted-foreground mb-3">{t('preferencesSettings.loadingPreferences')}</div>}
         <div className="space-y-4 max-w-md">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-foreground mb-2">
               {t('preferencesSettings.language')}
             </label>
             <select
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring"
             >
               <option value="en">{t('preferencesSettings.languageEn')}</option>
               <option value="vi">{t('preferencesSettings.languageVi')}</option>
@@ -83,13 +88,13 @@ const PreferencesSettings: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-foreground mb-2">
               {t('preferencesSettings.timezone')}
             </label>
             <select
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring"
             >
               <option value="UTC">{t('preferencesSettings.timezoneUTC')}</option>
               <option value="America/New_York">{t('preferencesSettings.timezoneET')}</option>
@@ -100,13 +105,13 @@ const PreferencesSettings: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-foreground mb-2">
               {t('preferencesSettings.dateFormat')}
             </label>
             <select
               value={dateFormat}
               onChange={(e) => setDateFormat(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring"
             >
               <option value="MM/DD/YYYY">MM/DD/YYYY</option>
               <option value="DD/MM/YYYY">DD/MM/YYYY</option>
@@ -115,7 +120,7 @@ const PreferencesSettings: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-foreground mb-2">
               {t('preferencesSettings.theme')}
             </label>
             <div className="space-y-2">
@@ -126,9 +131,9 @@ const PreferencesSettings: React.FC = () => {
                     value={t}
                     checked={theme === t}
                     onChange={(e) => setTheme(e.target.value as 'light' | 'dark' | 'auto')}
-                    className="mr-3 text-blue-600 focus:ring-blue-500"
+                    className="mr-3 text-primary focus:ring-ring"
                   />
-                  <span className="text-gray-700 capitalize">{t}</span>
+                  <span className="text-foreground capitalize">{t}</span>
                 </label>
               ))}
             </div>
@@ -136,33 +141,33 @@ const PreferencesSettings: React.FC = () => {
         </div>
       </div>
 
-      <hr className="border-gray-200" />
+      <hr className="border-border" />
 
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-2">
+        <h2 className="text-xl font-semibold text-foreground mb-2">
           {t('preferencesSettings.accessibility')}
         </h2>
-        <p className="text-sm text-gray-500 mb-6">
+        <p className="text-sm text-muted-foreground mb-6">
           {t('preferencesSettings.accessibilityDesc')}
         </p>
         
         <div className="space-y-6 max-w-2xl">
           {/* High Contrast */}
-          <div className="flex items-start justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors">
+          <div className="flex items-start justify-between p-4 bg-muted rounded-lg border border-border hover:border-primary/50 transition-colors">
             <div className="flex items-start gap-3 flex-1">
               <div className="text-2xl mt-1">
                 {highContrast ? '🌓' : '☀️'}
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-base font-semibold text-gray-900">
+                  <h3 className="text-base font-semibold text-foreground">
                     {t('preferencesSettings.highContrast')}
                   </h3>
-                  <span className="text-xs px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full font-medium">
+                  <span className="text-xs px-2 py-0.5 bg-primary/10 text-primary rounded-full font-medium">
                     Alt+Shift+H
                   </span>
                 </div>
-                <p className="text-sm text-gray-600 mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   {t('preferencesSettings.highContrastDesc')}
                 </p>
               </div>
@@ -175,27 +180,27 @@ const PreferencesSettings: React.FC = () => {
                   checked={highContrast}
                   onChange={toggleHighContrast}
                 />
-                <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                <div className="w-11 h-6 bg-muted peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-ring rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-card after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
               </label>
             </div>
           </div>
 
           {/* Reduced Motion */}
-          <div className="flex items-start justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors">
+          <div className="flex items-start justify-between p-4 bg-muted rounded-lg border border-border hover:border-primary/50 transition-colors">
             <div className="flex items-start gap-3 flex-1">
               <div className="text-2xl mt-1">
                 {reducedMotion ? '⏸️' : '▶️'}
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-base font-semibold text-gray-900">
+                  <h3 className="text-base font-semibold text-foreground">
                     {t('preferencesSettings.reduceMotion')}
                   </h3>
-                  <span className="text-xs px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full font-medium">
+                  <span className="text-xs px-2 py-0.5 bg-primary/10 text-primary rounded-full font-medium">
                     Alt+Shift+R
                   </span>
                 </div>
-                <p className="text-sm text-gray-600 mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   {t('preferencesSettings.reduceMotionDesc')}
                 </p>
               </div>
@@ -208,22 +213,22 @@ const PreferencesSettings: React.FC = () => {
                   checked={reducedMotion}
                   onChange={toggleReducedMotion}
                 />
-                <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                <div className="w-11 h-6 bg-muted peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-ring rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-card after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
               </label>
             </div>
           </div>
 
           {/* Screen Reader Optimizations */}
-          <div className="flex items-start justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition-colors">
+          <div className="flex items-start justify-between p-4 bg-muted rounded-lg border border-border hover:border-primary/50 transition-colors">
             <div className="flex items-start gap-3 flex-1">
               <div className="text-2xl mt-1">
                 🔊
               </div>
               <div className="flex-1">
-                <h3 className="text-base font-semibold text-gray-900">
+                <h3 className="text-base font-semibold text-foreground">
                   {t('preferencesSettings.screenReader')}
                 </h3>
-                <p className="text-sm text-gray-600 mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   {t('preferencesSettings.screenReaderDesc')}
                 </p>
               </div>
@@ -236,14 +241,14 @@ const PreferencesSettings: React.FC = () => {
                   checked={screenReaderOptimizations}
                   onChange={(e) => setScreenReaderOptimizations(e.target.checked)}
                 />
-                <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                <div className="w-11 h-6 bg-muted peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-ring rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-card after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
               </label>
             </div>
           </div>
           
-          <div className="flex items-center gap-2 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-            <span className="text-blue-600">ℹ️</span>
-            <p className="text-sm text-blue-800">
+          <div className="flex items-center gap-2 p-3 bg-primary/10 border border-primary/20 rounded-lg">
+            <span className="text-primary">ℹ️</span>
+            <p className="text-sm text-primary">
               <strong>{t('preferencesSettings.quickAccessInfo').split(':')[0]}:</strong> {t('preferencesSettings.quickAccessInfo').split(':')[1]}
             </p>
           </div>
@@ -253,7 +258,7 @@ const PreferencesSettings: React.FC = () => {
       <div className="flex justify-end pt-4">
         <button
           onClick={handleSave}
-          className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
           disabled={updatePreferences.isPending}
         >
           {updatePreferences.isPending ? t('preferencesSettings.saving') : t('preferencesSettings.savePreferences')}
@@ -264,3 +269,6 @@ const PreferencesSettings: React.FC = () => {
 };
 
 export default PreferencesSettings;
+
+
+

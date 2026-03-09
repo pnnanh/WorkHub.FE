@@ -35,13 +35,13 @@ export const FileSharingModal: React.FC<FileSharingModalProps> = ({
     return (
         <Modal open={isOpen} onClose={onClose} title={t('share.title')} size="sm">
             <div className="space-y-6">
-                <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
-                    <div className="w-10 h-10 bg-indigo-100 rounded flex items-center justify-center text-indigo-700">
+                <div className="flex items-center gap-3 p-3 bg-muted rounded-lg">
+                    <div className="w-10 h-10 bg-primary/10 rounded flex items-center justify-center text-primary">
                         📄
                     </div>
                     <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-slate-900 truncate">{file.fileName}</p>
-                        <p className="text-xs text-slate-500">{(file.fileSize / 1024 / 1024).toFixed(2)} MB</p>
+                        <p className="text-sm font-semibold text-foreground truncate">{file.fileName}</p>
+                        <p className="text-xs text-muted-foreground">{(file.fileSize / 1024 / 1024).toFixed(2)} MB</p>
                     </div>
                 </div>
 
@@ -70,7 +70,7 @@ export const FileSharingModal: React.FC<FileSharingModalProps> = ({
                         <select
                             value={permission}
                             onChange={(e) => setPermission(e.target.value)}
-                            className="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="w-full h-10 px-3 bg-card border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                         >
                             <option value="read">{t('viewOnly')}</option>
                             <option value="write">{t('allowEditing')}</option>
@@ -79,8 +79,8 @@ export const FileSharingModal: React.FC<FileSharingModalProps> = ({
                     </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100">
-                    <p className="text-xs text-slate-500 text-center">
+                <div className="pt-4 border-t border-border">
+                    <p className="text-xs text-muted-foreground text-center">
                         {t('shareFileDesc')}
                     </p>
                 </div>
@@ -90,3 +90,5 @@ export const FileSharingModal: React.FC<FileSharingModalProps> = ({
 };
 
 export default FileSharingModal;
+
+

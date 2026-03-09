@@ -26,10 +26,10 @@ const DashboardPage: React.FC = () => {
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">
+          <h1 className="text-3xl font-bold text-foreground">
             {t('dashboard.welcomeBack', { name: user?.firstName ? `, ${user.firstName}` : '' })}
           </h1>
-          <p className="text-slate-500">{t('dashboard.overview')}</p>
+          <p className="text-muted-foreground">{t('dashboard.overview')}</p>
         </div>
         <Button variant="outline" onClick={() => navigate('/tasks')}>
           {t('dashboard.viewTasks')}
@@ -43,9 +43,9 @@ const DashboardPage: React.FC = () => {
           </CardHeader>
           <CardContent>
             {isStatsLoading ? (
-              <div className="text-sm text-slate-500">{t('common.loading')}</div>
+              <div className="text-sm text-muted-foreground">{t('common.loading')}</div>
             ) : statsError ? (
-              <div className="text-sm text-rose-500">{t('dashboard.unableToLoadTaskStats')}</div>
+              <div className="text-sm text-destructive">{t('dashboard.unableToLoadTaskStats')}</div>
             ) : (
               <div className="space-y-2 text-sm">
                 <div className="flex items-center justify-between">
@@ -58,7 +58,7 @@ const DashboardPage: React.FC = () => {
                 </div>
                 <div className="flex items-center justify-between">
                   <span>{t('dashboard.overdue')}</span>
-                  <span className="font-semibold text-rose-600">{taskStats?.overdueCount ?? 0}</span>
+                  <span className="font-semibold text-destructive">{taskStats?.overdueCount ?? 0}</span>
                 </div>
               </div>
             )}
@@ -71,22 +71,22 @@ const DashboardPage: React.FC = () => {
           </CardHeader>
           <CardContent>
             {isUpcomingLoading ? (
-              <div className="text-sm text-slate-500">{t('common.loading')}</div>
+              <div className="text-sm text-muted-foreground">{t('common.loading')}</div>
             ) : meetingsError ? (
-              <div className="text-sm text-rose-500">{t('dashboard.unableToLoadMeetings')}</div>
+              <div className="text-sm text-destructive">{t('dashboard.unableToLoadMeetings')}</div>
             ) : upcomingMeetings && upcomingMeetings.length > 0 ? (
               <div className="space-y-2 text-sm">
                 {upcomingMeetings.slice(0, 3).map((meeting) => (
                   <div key={meeting.id} className="flex items-center justify-between">
                     <span className="truncate">{meeting.title}</span>
-                    <span className="text-slate-500">
+                    <span className="text-muted-foreground">
                       {new Date(meeting.startTime).toLocaleDateString()}
                     </span>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="text-sm text-slate-500">{t('dashboard.noUpcomingMeetings')}</div>
+              <div className="text-sm text-muted-foreground">{t('dashboard.noUpcomingMeetings')}</div>
             )}
           </CardContent>
         </Card>
@@ -97,7 +97,7 @@ const DashboardPage: React.FC = () => {
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-slate-500">{t('dashboard.unread')}</span>
+              <span className="text-sm text-muted-foreground">{t('dashboard.unread')}</span>
               <Badge variant={unreadCount > 0 ? 'warning' : 'default'}>{unreadCount}</Badge>
             </div>
             <div className="mt-3">
@@ -116,16 +116,16 @@ const DashboardPage: React.FC = () => {
           </CardHeader>
           <CardContent>
             {isNotificationsLoading ? (
-              <div className="text-sm text-slate-500">{t('common.loading')}</div>
+              <div className="text-sm text-muted-foreground">{t('common.loading')}</div>
             ) : notificationsError ? (
-              <div className="text-sm text-rose-500">{t('dashboard.unableToLoadNotifications')}</div>
+              <div className="text-sm text-destructive">{t('dashboard.unableToLoadNotifications')}</div>
             ) : notifications.length > 0 ? (
               <div className="space-y-3">
                 {notifications.map((notification) => (
-                  <div key={notification.id} className="flex items-center justify-between border-b border-slate-100 pb-2">
+                  <div key={notification.id} className="flex items-center justify-between border-b border-border pb-2">
                     <div>
-                      <div className="text-sm font-medium text-slate-900">{notification.title}</div>
-                      <div className="text-xs text-slate-500">{notification.message}</div>
+                      <div className="text-sm font-medium text-foreground">{notification.title}</div>
+                      <div className="text-xs text-muted-foreground">{notification.message}</div>
                     </div>
                     {!notification.isRead && (
                       <Badge variant="info">{t('dashboard.new')}</Badge>
@@ -134,7 +134,7 @@ const DashboardPage: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <div className="text-sm text-slate-500">{t('dashboard.noNotifications')}</div>
+              <div className="text-sm text-muted-foreground">{t('dashboard.noNotifications')}</div>
             )}
           </CardContent>
         </Card>
@@ -145,20 +145,20 @@ const DashboardPage: React.FC = () => {
           </CardHeader>
           <CardContent>
             {isOverdueLoading ? (
-              <div className="text-sm text-slate-500">{t('common.loading')}</div>
+              <div className="text-sm text-muted-foreground">{t('common.loading')}</div>
             ) : overdueError ? (
-              <div className="text-sm text-rose-500">{t('dashboard.unableToLoadOverdueTasks')}</div>
+              <div className="text-sm text-destructive">{t('dashboard.unableToLoadOverdueTasks')}</div>
             ) : overdueTasks && overdueTasks.length > 0 ? (
               <div className="space-y-2 text-sm">
                 {overdueTasks.slice(0, 5).map((task) => (
                   <div key={task.id} className="flex items-center justify-between">
                     <span className="truncate">{task.title}</span>
-                    <span className="text-rose-600">{t('dashboard.overdue')}</span>
+                    <span className="text-destructive">{t('dashboard.overdue')}</span>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="text-sm text-slate-500">{t('dashboard.noOverdueTasks')}</div>
+              <div className="text-sm text-muted-foreground">{t('dashboard.noOverdueTasks')}</div>
             )}
           </CardContent>
         </Card>
@@ -168,3 +168,4 @@ const DashboardPage: React.FC = () => {
 };
 
 export default DashboardPage;
+
