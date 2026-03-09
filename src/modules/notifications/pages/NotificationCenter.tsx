@@ -99,76 +99,123 @@ export const NotificationCenter = () => {
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] space-y-4">
-        <div className="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-        <p className="text-slate-500 font-medium">{t('notifications.center.loading')}</p>
+        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+        <p className="text-muted-foreground font-medium">{t('notifications.center.loading')}</p>
       </div>
     );
   }
 
   return (
     <>
-    <div className="relative min-h-screen bg-slate-50/50">
-      {/* Background decoration */}
-      <div className="absolute inset-0 bg-[grid-slate-200/[0.04]] bg-size-[32px_32px] pointer-events-none" />
+    <div className="relative min-h-screen bg-background">
+      {/* Enhanced Background decoration */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-size-[32px_32px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative max-w-5xl mx-auto p-4 sm:p-6 lg:p-8">
-        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 bg-indigo-600 rounded-xl shadow-lg shadow-indigo-200">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                </svg>
+      <div className="relative max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
+        <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-3">
+            <div className="flex items-center gap-4 mb-2">
+              <div className="relative">
+                <div className="absolute inset-0 bg-primary rounded-2xl blur-lg opacity-50 animate-pulse" />
+                <div className="relative p-3 bg-primary rounded-2xl shadow-xl">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                  </svg>
+                </div>
               </div>
-              <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">{t('notifications.center.title')}</h1>
+              <div>
+                <h1 className="text-4xl md:text-5xl font-extrabold text-foreground tracking-tight">
+                  {t('notifications.center.title')}
+                </h1>
+                {unreadCount > 0 && (
+                  <div className="mt-1 inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary text-sm font-bold rounded-full animate-pulse">
+                    <span className="w-2 h-2 bg-primary rounded-full" />
+                    {unreadCount} {t('notifications.center.newNotifications', { defaultValue: 'new' })}
+                  </div>
+                )}
+              </div>
             </div>
-            <p className="text-lg text-slate-500 font-medium">
+            <p className="text-base text-muted-foreground font-medium ml-18">
               {t('notifications.center.subtitle')}
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" onClick={handleMarkAllAsRead} disabled={unreadCount === 0}>
+          <div className="flex flex-wrap items-center gap-2 md:gap-3">
+            <Button 
+              variant="ghost" 
+              onClick={handleMarkAllAsRead} 
+              disabled={unreadCount === 0}
+              className="transition-all hover:scale-105 disabled:opacity-50 disabled:hover:scale-100"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
               {t('notifications.center.markAllAsRead')}
             </Button>
-            <Button variant="outline" onClick={() => setIsSendOpen(true)}>
+            <Button 
+              variant="outline" 
+              onClick={() => setIsSendOpen(true)}
+              className="transition-all hover:scale-105 bg-card/50 backdrop-blur-sm hover:bg-accent border-border"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+              </svg>
               {t('notifications.center.sendNotification')}
             </Button>
-            <Button variant="ghost" onClick={handleClearAll} className="text-red-500 hover:text-red-600 hover:bg-red-50">
+            <Button 
+              variant="ghost" 
+              onClick={handleClearAll} 
+              className="text-destructive hover:text-destructive/90 hover:bg-destructive/10 transition-all hover:scale-105"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
               {t('notifications.center.clearHistory')}
             </Button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* Sidebar Filters */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
+          {/* Enhanced Sidebar Filters */}
           <div className="lg:col-span-1 space-y-6">
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-              <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">{t('notifications.center.inbox')}</h3>
-              <nav className="space-y-1">
+            <div className="bg-card/80 backdrop-blur-xl rounded-3xl p-6 shadow-xl border border-border">
+              <h3 className="text-xs font-extrabold text-muted-foreground uppercase tracking-[0.15em] mb-5 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                </svg>
+                {t('notifications.center.inbox')}
+              </h3>
+              <nav className="space-y-2">
                 {[
-                  { label: t('notifications.center.allUpdates'), value: undefined, icon: '🌟' },
-                  { label: t('notifications.center.unread'), value: false, icon: '🔵', count: unreadCount },
-                  { label: t('notifications.center.archived'), value: true, icon: '📥' },
+                  { label: t('notifications.center.allUpdates'), value: undefined, icon: '✨', gradient: 'from-chart-2 to-chart-3' },
+                  { label: t('notifications.center.unread'), value: false, icon: '📬', count: unreadCount, gradient: 'from-primary to-secondary' },
+                  { label: t('notifications.center.archived'), value: true, icon: '📦', gradient: 'from-muted to-muted-foreground' },
                 ].map((item) => (
                   <button
                     key={item.label}
-                    onClick={() => setFilterRead(item.value as any)}
+                    onClick={() => setFilterRead(item.value as boolean | undefined)}
                     className={clsx(
-                      'w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 group',
+                      'w-full flex items-center justify-between px-4 py-3.5 rounded-2xl transition-all duration-300 group relative overflow-hidden',
                       filterRead === item.value
-                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-100'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-indigo-600'
+                        ? 'bg-linear-to-r shadow-lg scale-[1.02] text-primary-foreground ' + item.gradient
+                        : 'text-foreground hover:bg-accent hover:text-accent-foreground hover:scale-[1.02]'
                     )}
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="text-lg group-hover:scale-110 transition-transform">{item.icon}</span>
-                      <span className="font-semibold">{item.label}</span>
+                    {filterRead === item.value && (
+                      <div className="absolute inset-0 bg-card/20 animate-pulse" />
+                    )}
+                    <div className="flex items-center gap-3 relative z-10">
+                      <span className="text-xl group-hover:scale-125 group-hover:rotate-12 transition-all duration-300">{item.icon}</span>
+                      <span className="font-bold text-sm">{item.label}</span>
                     </div>
                     {item.count !== undefined && item.count > 0 && (
                       <span className={clsx(
-                        'text-xs font-bold px-2 py-0.5 rounded-full',
-                        filterRead === item.value ? 'bg-white/20 text-white' : 'bg-indigo-100 text-indigo-600'
+                        'text-xs font-extrabold px-2.5 py-1 rounded-full shadow-sm relative z-10 transition-all duration-300',
+                        filterRead === item.value 
+                          ? 'bg-primary-foreground/30 text-primary-foreground backdrop-blur-sm' 
+                          : 'bg-primary/10 text-primary group-hover:bg-primary/20'
                       )}>
                         {item.count}
                       </span>
@@ -177,37 +224,74 @@ export const NotificationCenter = () => {
                 ))}
               </nav>
             </div>
+
+            {/* Stats Card */}
+            <div className="bg-primary rounded-3xl p-6 shadow-xl text-primary-foreground">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-primary-foreground/20 rounded-xl backdrop-blur-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
+                </div>
+                <h3 className="font-bold text-sm uppercase tracking-wider">{t('notifications.center.stats', { defaultValue: 'Stats' })}</h3>
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="text-primary-foreground/80 text-sm">{t('notifications.center.total', { defaultValue: 'Total' })}</span>
+                  <span className="text-2xl font-extrabold">{notifications.length}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-primary-foreground/80 text-sm">{t('notifications.center.unread', { defaultValue: 'Unread' })}</span>
+                  <span className="text-2xl font-extrabold">{unreadCount}</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Notifications List */}
+          {/* Enhanced Notifications List */}
           <div className="lg:col-span-3">
-            <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden divide-y divide-slate-100">
+            <div className="bg-card/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-border overflow-hidden">
               {notifications && notifications.length > 0 ? (
-                notifications.map((notification: Notification) => (
-                  <NotificationItem
-                    key={notification.id}
-                    notification={notification}
-                    onMarkAsRead={(id) => markAsReadMutation.mutate(id)}
-                    onDelete={(id) => deleteNotificationMutation.mutate(id)}
-                    onClick={handleNotificationClick}
-                  />
-                ))
+                <div className="divide-y divide-border/50">
+                  {notifications.map((notification: Notification, index: number) => (
+                    <div 
+                      key={notification.id}
+                      className="animate-in fade-in slide-in-from-bottom-4"
+                      style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'backwards' }}
+                    >
+                      <NotificationItem
+                        notification={notification}
+                        onMarkAsRead={(id) => markAsReadMutation.mutate(id)}
+                        onDelete={(id) => deleteNotificationMutation.mutate(id)}
+                        onClick={handleNotificationClick}
+                      />
+                    </div>
+                  ))}
+                </div>
               ) : (
-                <div className="py-24 px-8 text-center flex flex-col items-center">
-                  <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-6">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                    </svg>
+                <div className="py-32 px-8 text-center flex flex-col items-center animate-in fade-in zoom-in-95 duration-500">
+                  <div className="relative mb-8">
+                    <div className="absolute inset-0 bg-primary/20 rounded-full blur-2xl opacity-30 animate-pulse" />
+                    <div className="relative w-24 h-24 bg-muted rounded-3xl flex items-center justify-center shadow-xl">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                      </svg>
+                    </div>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">{t('notifications.center.emptyTitle')}</h3>
-                  <p className="text-slate-500 max-w-sm">
+                  <h3 className="text-2xl font-extrabold text-foreground mb-3">
+                    {t('notifications.center.emptyTitle')}
+                  </h3>
+                  <p className="text-muted-foreground max-w-md text-base leading-relaxed mb-8">
                     {t('notifications.center.emptyMessage')}
                   </p>
                   <Button
                     variant="outline"
-                    className="mt-8"
+                    className="shadow-lg hover:shadow-xl transition-all hover:scale-105 bg-accent border-border"
                     onClick={() => setFilterRead(undefined)}
                   >
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
                     {t('notifications.center.viewArchivedInbox')}
                   </Button>
                 </div>
@@ -215,9 +299,16 @@ export const NotificationCenter = () => {
             </div>
 
             {notifications.length > 0 && (
-              <p className="mt-8 text-center text-sm text-slate-400 font-medium italic">
-                {t('notifications.center.endOfHistory')}
-              </p>
+              <div className="mt-8 text-center">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-card/60 backdrop-blur-sm rounded-full border border-border shadow-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <p className="text-sm text-muted-foreground font-medium">
+                    {t('notifications.center.endOfHistory')}
+                  </p>
+                </div>
+              </div>
             )}
           </div>
         </div>
@@ -229,59 +320,122 @@ export const NotificationCenter = () => {
       onClose={() => setIsSendOpen(false)}
       title={t('notifications.sendForm.title')}
       footer={
-        <div className="flex justify-end gap-2">
-          <Button variant="secondary" onClick={() => setIsSendOpen(false)}>
+        <div className="flex justify-end gap-3">
+          <Button 
+            variant="secondary" 
+            onClick={() => setIsSendOpen(false)}
+            className="transition-all hover:scale-105"
+          >
             {t('notifications.sendForm.cancel')}
           </Button>
-          <Button onClick={handleSend} isLoading={sendMutation.isPending} disabled={isSendDisabled}>
+          <Button 
+            onClick={handleSend} 
+            isLoading={sendMutation.isPending} 
+            disabled={isSendDisabled}
+            className="bg-primary hover:bg-primary/90 transition-all hover:scale-105 shadow-lg"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
             {t('notifications.sendForm.send')}
           </Button>
         </div>
       }
     >
-      <div className="space-y-3">
-        <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">{t('notifications.sendForm.fieldTitle')}</label>
-          <Input value={sendTitle} onChange={(e) => setSendTitle(e.target.value)} />
+      <div className="space-y-5">
+        <div className="group">
+          <label className="mb-2 block text-sm font-bold text-foreground items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+            </svg>
+            {t('notifications.sendForm.fieldTitle')}
+          </label>
+          <Input 
+            value={sendTitle} 
+            onChange={(e) => setSendTitle(e.target.value)} 
+            className="transition-all focus:scale-[1.02]"
+          />
         </div>
-        <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">{t('notifications.sendForm.fieldMessage')}</label>
-          <Input value={sendMessage} onChange={(e) => setSendMessage(e.target.value)} />
+        <div className="group">
+          <label className="mb-2 block text-sm font-bold text-foreground items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+            {t('notifications.sendForm.fieldMessage')}
+          </label>
+          <Input 
+            value={sendMessage} 
+            onChange={(e) => setSendMessage(e.target.value)} 
+            className="transition-all focus:scale-[1.02]"
+          />
         </div>
-        <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">{t('notifications.sendForm.fieldType')}</label>
-          <Select value={sendType} onChange={(e) => setSendType(Number(e.target.value) as NotificationType)}>
-            <option value={NotificationType.System}>{t('notifications.types.system')}</option>
-            <option value={NotificationType.TaskAssigned}>{t('notifications.types.taskAssigned')}</option>
-            <option value={NotificationType.TaskUpdated}>{t('notifications.types.taskUpdated')}</option>
-            <option value={NotificationType.TaskCompleted}>{t('notifications.types.taskCompleted')}</option>
-            <option value={NotificationType.MeetingInvite}>{t('notifications.types.meetingInvite')}</option>
-            <option value={NotificationType.MeetingReminder}>{t('notifications.types.meetingReminder')}</option>
-            <option value={NotificationType.ChatMention}>{t('notifications.types.chatMention')}</option>
-            <option value={NotificationType.TeamInvite}>{t('notifications.types.teamInvite')}</option>
-            <option value={NotificationType.FileShared}>{t('notifications.types.fileShared')}</option>
-          </Select>
+        <div className="grid grid-cols-2 gap-4">
+          <div className="group">
+            <label className="mb-2 block text-sm font-bold text-foreground items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+              {t('notifications.sendForm.fieldType')}
+            </label>
+            <Select 
+              value={sendType} 
+              onChange={(e) => setSendType(Number(e.target.value) as NotificationType)}
+              className="transition-all focus:scale-[1.02]"
+            >
+              <option value={NotificationType.System}>{t('notifications.types.system')}</option>
+              <option value={NotificationType.TaskAssigned}>{t('notifications.types.taskAssigned')}</option>
+              <option value={NotificationType.TaskUpdated}>{t('notifications.types.taskUpdated')}</option>
+              <option value={NotificationType.TaskCompleted}>{t('notifications.types.taskCompleted')}</option>
+              <option value={NotificationType.MeetingInvite}>{t('notifications.types.meetingInvite')}</option>
+              <option value={NotificationType.MeetingReminder}>{t('notifications.types.meetingReminder')}</option>
+              <option value={NotificationType.ChatMention}>{t('notifications.types.chatMention')}</option>
+              <option value={NotificationType.TeamInvite}>{t('notifications.types.teamInvite')}</option>
+              <option value={NotificationType.FileShared}>{t('notifications.types.fileShared')}</option>
+            </Select>
+          </div>
+          <div className="group">
+            <label className="mb-2 block text-sm font-bold text-foreground items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              {t('notifications.sendForm.fieldPriority')}
+            </label>
+            <Select 
+              value={sendPriority} 
+              onChange={(e) => setSendPriority(Number(e.target.value) as NotificationPriority)}
+              className="transition-all focus:scale-[1.02]"
+            >
+              <option value={NotificationPriority.Low}>{t('notifications.priorities.low')}</option>
+              <option value={NotificationPriority.Normal}>{t('notifications.priorities.normal')}</option>
+              <option value={NotificationPriority.High}>{t('notifications.priorities.high')}</option>
+              <option value={NotificationPriority.Urgent}>{t('notifications.priorities.urgent')}</option>
+            </Select>
+          </div>
         </div>
-        <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">{t('notifications.sendForm.fieldPriority')}</label>
-          <Select value={sendPriority} onChange={(e) => setSendPriority(Number(e.target.value) as NotificationPriority)}>
-            <option value={NotificationPriority.Low}>{t('notifications.priorities.low')}</option>
-            <option value={NotificationPriority.Normal}>{t('notifications.priorities.normal')}</option>
-            <option value={NotificationPriority.High}>{t('notifications.priorities.high')}</option>
-            <option value={NotificationPriority.Urgent}>{t('notifications.priorities.urgent')}</option>
-          </Select>
-        </div>
-        <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">{t('notifications.sendForm.fieldUserIds')}</label>
+        <div className="group">
+          <label className="mb-2 block text-sm font-bold text-foreground items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            {t('notifications.sendForm.fieldUserIds')}
+          </label>
           <Input
             value={sendUserIds}
             onChange={(e) => setSendUserIds(e.target.value)}
             placeholder={t('notifications.sendForm.userIdsPlaceholder')}
+            className="transition-all focus:scale-[1.02]"
           />
+          <p className="mt-2 text-xs text-muted-foreground flex items-start gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>{t('notifications.sendForm.userIdsHelp', { defaultValue: 'Separate multiple IDs with commas, semicolons, or new lines. Leave empty to send to all users.' })}</span>
+          </p>
         </div>
       </div>
     </Modal>
     </>
   );
 };
+
 

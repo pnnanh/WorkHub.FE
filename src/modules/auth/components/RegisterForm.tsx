@@ -44,10 +44,10 @@ const RegisterForm: React.FC = () => {
       title={t('register.layoutTitle')}
       description={t('register.layoutDescription')}
       footer={
-        <div className="flex w-full justify-between text-sm text-slate-600">
+        <div className="flex w-full justify-between text-sm text-muted-foreground">
           <span>
             {t('register.hasAccount')}{' '}
-            <Link to={ROUTES.LOGIN} className="font-semibold text-slate-900 hover:underline">
+            <Link to={ROUTES.LOGIN} className="font-semibold text-foreground hover:underline">
               {t('register.signIn')}
             </Link>
           </span>
@@ -113,3 +113,4 @@ const RegisterForm: React.FC = () => {
 };
 
 export default RegisterForm;
+

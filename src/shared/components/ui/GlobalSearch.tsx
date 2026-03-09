@@ -80,8 +80,6 @@ export const GlobalSearch = memo(() => {
 
     if (query) {
       handleSearch();
-    } else {
-      setResults([]);
     }
   }, [query]);
 
@@ -154,7 +152,14 @@ export const GlobalSearch = memo(() => {
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              const nextQuery = e.target.value;
+              setQuery(nextQuery);
+              if (!nextQuery) {
+                setResults([]);
+                setSelectedIndex(0);
+              }
+            }}
             onKeyDown={handleKeyDown}
             placeholder={t('searchUi.placeholder')}
             className="flex-1 px-3 py-1 text-lg outline-none"

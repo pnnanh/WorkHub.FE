@@ -102,7 +102,7 @@ export const FileBrowser = ({
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <p className="text-gray-500">{t('search.searching')}</p>
+        <p className="text-muted-foreground">{t('search.searching')}</p>
       </div>
     );
   }
@@ -117,18 +117,18 @@ export const FileBrowser = ({
             placeholder={t('search.placeholder')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full max-w-md px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full max-w-md px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
 
         <div className="flex items-center gap-2">
           {/* View Mode Toggle */}
-          <div className="flex border border-gray-300 rounded-lg overflow-hidden">
+          <div className="flex border border-border rounded-lg overflow-hidden">
             <button
               onClick={() => setViewMode('grid')}
               className={`px-3 py-2 text-sm ${viewMode === 'grid'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-white text-gray-700 hover:bg-gray-50'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-card text-foreground hover:bg-accent'
                 }`}
             >
               {t('viewMode.grid')}
@@ -136,8 +136,8 @@ export const FileBrowser = ({
             <button
               onClick={() => setViewMode('list')}
               className={`px-3 py-2 text-sm border-l ${viewMode === 'list'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-white text-gray-700 hover:bg-gray-50'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-card text-foreground hover:bg-accent'
                 }`}
             >
               {t('viewMode.list')}
@@ -197,7 +197,7 @@ export const FileBrowser = ({
       >
         <div className="space-y-3">
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">{t('share.invitePeople')}</label>
+            <label className="mb-1 block text-sm font-medium text-foreground">{t('share.invitePeople')}</label>
             <Input
               placeholder={t('share.emailPlaceholder')}
               value={shareUserIds}
@@ -205,7 +205,7 @@ export const FileBrowser = ({
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">{t('share.linkSettings')}</label>
+            <label className="mb-1 block text-sm font-medium text-foreground">{t('share.linkSettings')}</label>
             <Select value={sharePermissions} onChange={(e) => setSharePermissions(e.target.value)}>
               <option value="Read">Read</option>
               <option value="Edit">Edit</option>
@@ -231,15 +231,15 @@ export const FileBrowser = ({
       >
         <div className="space-y-3">
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">{t('metadata.description')}</label>
-                          placeholder={t('metadata.descriptionPlaceholder')}
+            <label className="mb-1 block text-sm font-medium text-foreground">{t('metadata.description')}</label>
             <Input
               value={metaDescription}
               onChange={(e) => setMetaDescription(e.target.value)}
+              placeholder={t('metadata.descriptionPlaceholder')}
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">{t('metadata.visibility')}</label>
+            <label className="mb-1 block text-sm font-medium text-foreground">{t('metadata.visibility')}</label>
             <Select
               value={metaVisibility}
               onChange={(e) => setMetaVisibility(Number(e.target.value) as FileVisibility)}
@@ -255,3 +255,5 @@ export const FileBrowser = ({
     </div>
   );
 };
+
+

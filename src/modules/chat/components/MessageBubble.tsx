@@ -35,23 +35,23 @@ export const MessageBubble = ({
     <div className={`flex ${isOwnMessage ? 'justify-end' : 'justify-start'} mb-4`}>
       <div className={`max-w-[70%] ${isOwnMessage ? 'items-end' : 'items-start'} flex flex-col`}>
         {!isOwnMessage && (
-          <span className="text-xs text-gray-500 mb-1">{message.senderName}</span>
+          <span className="text-xs text-muted-foreground mb-1">{message.senderName}</span>
         )}
         
         <div
           className={`rounded-lg px-4 py-2 ${
             isOwnMessage
-              ? 'bg-blue-600 text-white'
-              : 'bg-gray-100 text-gray-900'
+              ? 'bg-primary text-primary-foreground'
+              : 'bg-muted text-foreground'
           } ${message.isDeleted ? 'italic opacity-60' : ''}`}
         >
           <p className="text-sm whitespace-pre-wrap">{message.content}</p>
           <div className="flex items-center gap-2 mt-1">
-            <span className={`text-xs ${isOwnMessage ? 'text-blue-100' : 'text-gray-500'}`}>
+            <span className={`text-xs ${isOwnMessage ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
               {formatTime(message.sentAt)}
             </span>
             {message.isEdited && (
-              <span className={`text-xs ${isOwnMessage ? 'text-blue-100' : 'text-gray-500'}`}>
+              <span className={`text-xs ${isOwnMessage ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
                 ({t('edited')})
               </span>
             )}
@@ -77,13 +77,13 @@ export const MessageBubble = ({
           <div className="flex gap-2 mt-1">
             <button
               onClick={() => onEdit?.(message.id)}
-              className="text-xs text-gray-500 hover:text-gray-700"
+              className="text-xs text-muted-foreground hover:text-foreground"
             >
               {t('actions.edit')}
             </button>
             <button
               onClick={() => onDelete?.(message.id)}
-              className="text-xs text-gray-500 hover:text-red-600"
+              className="text-xs text-muted-foreground hover:text-destructive"
             >
               {t('actions.delete')}
             </button>
@@ -93,3 +93,4 @@ export const MessageBubble = ({
     </div>
   );
 };
+

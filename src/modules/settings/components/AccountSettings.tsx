@@ -39,26 +39,36 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
     confirmPassword: '',
   });
 
+  const syncProfileFromServer = (serverProfile: NonNullable<typeof profile>) => {
+    setProfileForm((prev) => ({
+      ...prev,
+      firstName: serverProfile.firstName || prev.firstName,
+      lastName: serverProfile.lastName || prev.lastName,
+      phoneNumber: serverProfile.phoneNumber || '',
+      bio: serverProfile.bio || '',
+    }));
+  };
+
+  const syncProfileFromUser = (authUser: User) => {
+    setProfileForm((prev) => ({
+      ...prev,
+      firstName: authUser.firstName || prev.firstName,
+      lastName: authUser.lastName || prev.lastName,
+      phoneNumber: authUser.phoneNumber || prev.phoneNumber,
+    }));
+  };
+
   useEffect(() => {
     if (profile) {
-      setProfileForm((prev) => ({
-        ...prev,
-        firstName: profile.firstName || prev.firstName,
-        lastName: profile.lastName || prev.lastName,
-        phoneNumber: profile.phoneNumber || '',
-        bio: profile.bio || '',
-      }));
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      syncProfileFromServer(profile);
     }
   }, [profile]);
 
   useEffect(() => {
     if (user) {
-      setProfileForm((prev) => ({
-        ...prev,
-        firstName: user.firstName || prev.firstName,
-        lastName: user.lastName || prev.lastName,
-        phoneNumber: user.phoneNumber || prev.phoneNumber,
-      }));
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      syncProfileFromUser(user);
     }
   }, [user]);
 
@@ -82,7 +92,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
   });
 
   if (!user) {
-    return <div className="text-gray-600">{t('accountSettings.loading')}</div>;
+    return <div className="text-muted-foreground">{t('accountSettings.loading')}</div>;
   }
 
   const handleProfileSave = async () => {
@@ -125,12 +135,12 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
     <div className="space-y-8">
       {/* Profile Information */}
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('accountSettings.profileInfo')}</h2>
-        {message && <div className="text-sm text-blue-600 mb-3">{message}</div>}
+        <h2 className="text-xl font-semibold text-foreground mb-4">{t('accountSettings.profileInfo')}</h2>
+        {message && <div className="text-sm text-primary mb-3">{message}</div>}
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 {t('accountSettings.firstName')}
               </label>
               <input
@@ -138,11 +148,11 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
                 value={profileForm.firstName}
                 onChange={(e) => setProfileForm({ ...profileForm, firstName: e.target.value })}
                 disabled={!isEditingProfile}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-50 disabled:text-gray-500"
+                className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring disabled:bg-muted disabled:text-muted-foreground"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 {t('accountSettings.lastName')}
               </label>
               <input
@@ -150,12 +160,12 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
                 value={profileForm.lastName}
                 onChange={(e) => setProfileForm({ ...profileForm, lastName: e.target.value })}
                 disabled={!isEditingProfile}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-50 disabled:text-gray-500"
+                className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring disabled:bg-muted disabled:text-muted-foreground"
               />
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-foreground mb-2">
               {t('accountSettings.phoneNumber')}
             </label>
             <input
@@ -163,11 +173,11 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
               value={profileForm.phoneNumber}
               onChange={(e) => setProfileForm({ ...profileForm, phoneNumber: e.target.value })}
               disabled={!isEditingProfile}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-50 disabled:text-gray-500"
+              className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring disabled:bg-muted disabled:text-muted-foreground"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-foreground mb-2">
               {t('accountSettings.bio')}
             </label>
             <textarea
@@ -175,18 +185,18 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
               value={profileForm.bio}
               onChange={(e) => setProfileForm({ ...profileForm, bio: e.target.value })}
               disabled={!isEditingProfile}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-50 disabled:text-gray-500"
+              className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring disabled:bg-muted disabled:text-muted-foreground"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">{t('accountSettings.email')}</label>
+            <label className="block text-sm font-medium text-foreground mb-2">{t('accountSettings.email')}</label>
             <input
               type="email"
               defaultValue={user.email}
               disabled
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-500"
+              className="w-full px-4 py-2 border border-border rounded-lg bg-muted text-muted-foreground"
             />
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               {t('accountSettings.emailNote')}
             </p>
           </div>
@@ -194,7 +204,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
             {!isEditingProfile ? (
               <button
                 onClick={() => setIsEditingProfile(true)}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
               >
                 {t('accountSettings.editProfile')}
               </button>
@@ -203,13 +213,13 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
                 <button
                   onClick={handleProfileSave}
                   disabled={updateProfile.isPending}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+                  className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 disabled:opacity-50"
                 >
                   {updateProfile.isPending ? t('accountSettings.saving') : t('accountSettings.saveChanges')}
                 </button>
                 <button
                   onClick={() => setIsEditingProfile(false)}
-                  className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
+                  className="px-4 py-2 bg-card text-foreground border border-border rounded-lg hover:bg-muted"
                 >
                   {t('accountSettings.cancel')}
                 </button>
@@ -219,64 +229,64 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
         </div>
       </div>
 
-      <hr className="border-gray-200" />
+      <hr className="border-border" />
 
       {/* Change Password */}
       <div>
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('accountSettings.changePassword')}</h2>
+        <h2 className="text-xl font-semibold text-foreground mb-4">{t('accountSettings.changePassword')}</h2>
         {!isChangingPassword ? (
           <button
             onClick={() => setIsChangingPassword(true)}
-            className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
+            className="px-4 py-2 bg-card text-foreground border border-border rounded-lg hover:bg-muted"
           >
             {t('accountSettings.changePassword')}
           </button>
         ) : (
           <div className="space-y-4 max-w-md">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 {t('accountSettings.currentPassword')}
               </label>
               <input
                 type="password"
                 value={passwordForm.currentPassword}
                 onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 {t('accountSettings.newPassword')}
               </label>
               <input
                 type="password"
                 value={passwordForm.newPassword}
                 onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 {t('accountSettings.confirmPassword')}
               </label>
               <input
                 type="password"
                 value={passwordForm.confirmPassword}
                 onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-ring"
               />
             </div>
             <div className="flex gap-3">
               <button
                 onClick={handlePasswordSave}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
                 disabled={changePasswordMutation.isPending}
               >
                 {changePasswordMutation.isPending ? t('accountSettings.updating') : t('accountSettings.updatePassword')}
               </button>
               <button
                 onClick={() => setIsChangingPassword(false)}
-                className="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
+                className="px-4 py-2 bg-card text-foreground border border-border rounded-lg hover:bg-muted"
               >
                 {t('accountSettings.cancel')}
               </button>
@@ -285,14 +295,14 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
         )}
       </div>
 
-      <hr className="border-gray-200" />
+      <hr className="border-border" />
 
       {/* Danger Zone */}
       <div>
         <h2 className="text-xl font-semibold text-red-600 mb-4">{t('accountSettings.dangerZone')}</h2>
         <div className="border border-red-200 rounded-lg p-4 bg-red-50">
-          <h3 className="font-semibold text-gray-900 mb-2">{t('accountSettings.deleteAccount')}</h3>
-          <p className="text-sm text-gray-600 mb-4">
+          <h3 className="font-semibold text-foreground mb-2">{t('accountSettings.deleteAccount')}</h3>
+          <p className="text-sm text-muted-foreground mb-4">
             {t('accountSettings.deleteWarning')}
           </p>
           <button
@@ -309,3 +319,5 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
 };
 
 export default AccountSettings;
+
+

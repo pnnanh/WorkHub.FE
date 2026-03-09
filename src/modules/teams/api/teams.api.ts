@@ -97,8 +97,8 @@ export const getTeamMembers = (
     params,
   });
 
-export const getTeamStatistics = (id: string): Promise<ApiResponse<any>> =>
-  request<any>({
+export const getTeamStatistics = (id: string): Promise<ApiResponse<Record<string, unknown>>> =>
+  request<Record<string, unknown>>({
     url: API_ENDPOINTS.teams.statistics(id),
     method: 'GET',
   });

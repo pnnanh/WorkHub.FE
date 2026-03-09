@@ -38,8 +38,8 @@ export const EventRSVP: React.FC<EventRSVPProps> = ({
     ];
 
     return (
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-6">
-            <h3 className="text-sm font-semibold text-slate-900 mb-4 uppercase tracking-wider">
+        <div className="bg-muted border border-border rounded-xl p-6">
+            <h3 className="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">
                 {t('yourResponse')}
             </h3>
             <div className="flex flex-wrap gap-3">
@@ -51,7 +51,7 @@ export const EventRSVP: React.FC<EventRSVPProps> = ({
                         disabled={isLoading}
                         className={clsx(
                             'px-6 py-2 transition-all duration-200',
-                            currentStatus === option.status ? option.activeColor : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+                            currentStatus === option.status ? option.activeColor : 'bg-card text-card-foreground border border-border hover:bg-accent'
                         )}
                         variant="ghost"
                     >
@@ -60,7 +60,7 @@ export const EventRSVP: React.FC<EventRSVPProps> = ({
                 ))}
             </div>
             {currentStatus !== undefined && currentStatus !== AttendeeResponseStatus.Pending && (
-                <p className="mt-3 text-xs text-slate-500">
+                <p className="mt-3 text-xs text-muted-foreground">
                     {t('youResponded')}: <span className="font-medium">{t(`responseStatus.${AttendeeResponseStatus[currentStatus].toLowerCase()}`)}</span>
                 </p>
             )}
@@ -69,3 +69,4 @@ export const EventRSVP: React.FC<EventRSVPProps> = ({
 };
 
 export default EventRSVP;
+

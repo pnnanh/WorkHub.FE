@@ -12,7 +12,7 @@ const preloadedComponents = new Set<string>();
  * Preload a lazy component
  */
 export function preloadComponent(
-  componentLoader: () => Promise<{ default: ComponentType<any> }>,
+  componentLoader: () => Promise<{ default: ComponentType<unknown> }>,
   key: string
 ): void {
   // Skip if already preloaded

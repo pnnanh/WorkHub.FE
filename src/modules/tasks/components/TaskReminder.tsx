@@ -66,7 +66,7 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
     return (
         <div className="space-y-3">
             <div className="flex items-center justify-between">
-                <h4 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         className="h-4 w-4 text-amber-500"
@@ -130,11 +130,11 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
             )}
 
             {!currentReminder && !isEditing && (
-                <p className="text-sm text-slate-500">No reminder set</p>
+                <p className="text-sm text-muted-foreground">No reminder set</p>
             )}
 
             {isEditing && (
-                <div className="space-y-3 bg-slate-50 rounded-lg p-3 border border-slate-200">
+                <div className="space-y-3 bg-muted rounded-lg p-3 border border-border">
                     {/* Quick presets */}
                     <div className="flex flex-wrap gap-2">
                         <Button
@@ -163,8 +163,8 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
                         </Button>
                     </div>
 
-                    <div className="border-t border-slate-200 pt-3">
-                        <p className="text-xs text-slate-500 mb-2">Or choose a specific date and time:</p>
+                    <div className="border-t border-border pt-3">
+                        <p className="text-xs text-muted-foreground mb-2">Or choose a specific date and time:</p>
                         <form onSubmit={handleSubmit} className="space-y-2">
                             <div className="flex gap-2">
                                 <Input
@@ -209,3 +209,5 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
 };
 
 export default TaskReminder;
+
+

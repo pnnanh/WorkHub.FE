@@ -33,32 +33,32 @@ export const RoomMembersManager: React.FC<RoomMembersManagerProps> = ({
     return (
         <div className="space-y-6">
             <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-slate-900">{t('roomMembers')}</h3>
-                <span className="text-sm text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                <h3 className="text-lg font-semibold text-foreground">{t('roomMembers')}</h3>
+                <span className="text-sm text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
                     {room.members.length} {t('total')}
                 </span>
             </div>
 
-            <div className="divide-y divide-slate-100 border border-slate-100 rounded-xl overflow-hidden">
+            <div className="divide-y divide-border border border-border rounded-xl overflow-hidden">
                 {room.members.map((member) => (
-                    <div key={member.id} className="p-4 bg-white hover:bg-slate-50 transition-colors flex items-center justify-between">
+                    <div key={member.id} className="p-4 bg-card hover:bg-muted transition-colors flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold">
+                            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
                                 {member.userName?.charAt(0).toUpperCase()}
                             </div>
                             <div>
-                                <p className="font-medium text-slate-900">{member.userName}</p>
+                                <p className="font-medium text-foreground">{member.userName}</p>
                                 <div className="flex items-center gap-2">
                                     <span className={`text-[10px] uppercase font-bold px-1.5 py-0.5 rounded ${member.role === RoomMemberRole.Creator
-                                        ? 'bg-amber-100 text-amber-700'
+                                        ? 'bg-amber-500/10 text-amber-600 dark:text-amber-500'
                                         : member.role === RoomMemberRole.Admin
-                                            ? 'bg-purple-100 text-purple-700'
-                                            : 'bg-slate-100 text-slate-600'
+                                            ? 'bg-purple-500/10 text-purple-600 dark:text-purple-500'
+                                            : 'bg-muted text-muted-foreground'
                                         }`}>
                                         {RoomMemberRole[member.role]}
                                     </span>
                                     {member.userId === currentUserId && (
-                                        <span className="text-[10px] text-slate-400 italic">(You)</span>
+                                        <span className="text-[10px] text-muted-foreground italic">(You)</span>
                                     )}
                                 </div>
                             </div>
@@ -67,15 +67,15 @@ export const RoomMembersManager: React.FC<RoomMembersManagerProps> = ({
                         <div className="flex items-center gap-2">
                             {/* Role Switcher (Admin/Creator only) */}
                             {isAdmin && member.userId !== currentUserId && member.role !== RoomMemberRole.Creator && (
-                                <div className="flex items-center gap-1 border border-slate-200 rounded-lg p-1 bg-white">
+                                <div className="flex items-center gap-1 border border-border rounded-lg p-1 bg-card">
                                     {roles.map((r) => (
                                         <button
                                             key={r.value}
                                             onClick={() => onChangeRole(member.userId, r.value)}
                                             disabled={isLoading}
                                             className={`text-[10px] px-2 py-1 rounded transition-all ${member.role === r.value
-                                                ? 'bg-indigo-600 text-white shadow-sm'
-                                                : 'text-slate-500 hover:bg-slate-100'
+                                                ? 'bg-primary text-primary-foreground shadow-sm'
+                                                : 'text-muted-foreground hover:bg-muted'
                                                 }`}
                                         >
                                             {r.label}
@@ -107,7 +107,7 @@ export const RoomMembersManager: React.FC<RoomMembersManagerProps> = ({
                                     size="sm"
                                     onClick={() => onRemoveMember(member.userId)}
                                     disabled={isLoading}
-                                    className="text-red-400 hover:text-red-600 hover:bg-red-50"
+                                    className="text-destructive hover:text-destructive hover:bg-destructive/10"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -123,3 +123,4 @@ export const RoomMembersManager: React.FC<RoomMembersManagerProps> = ({
 };
 
 export default RoomMembersManager;
+

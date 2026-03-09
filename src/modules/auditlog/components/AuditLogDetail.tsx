@@ -78,15 +78,15 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-lg max-w-2xl w-full m-4 max-h-[90vh] overflow-auto"
+        className="bg-card rounded-lg max-w-2xl w-full m-4 max-h-[90vh] overflow-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
-          <h2 className="text-xl font-semibold text-gray-900">{t('detail.title')}</h2>
+          <h2 className="text-xl font-semibold text-foreground">{t('detail.title')}</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 text-2xl"
+            className="text-muted-foreground hover:text-foreground text-2xl"
           >
             ✕
           </button>
@@ -97,13 +97,13 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
           {/* Action & Entity Type */}
           <div className="flex items-center gap-4">
             <div>
-              <p className="text-sm text-gray-500 mb-1">{t('detail.action')}</p>
+              <p className="text-sm text-muted-foreground mb-1">{t('detail.action')}</p>
               <Badge color={getActionColor(log.action)} className="text-sm">
                 {getActionLabel(log.action)}
               </Badge>
             </div>
             <div>
-              <p className="text-sm text-gray-500 mb-1">{t('detail.entityType')}</p>
+              <p className="text-sm text-muted-foreground mb-1">{t('detail.entityType')}</p>
               <Badge color="gray" className="text-sm">
                 {getEntityTypeLabel(log.entityType)}
               </Badge>
@@ -112,32 +112,32 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
 
           {/* Timestamp */}
           <div>
-            <p className="text-sm text-gray-500 mb-1">{t('detail.timestamp')}</p>
-            <p className="text-base text-gray-900">{formatDateTime(log.timestamp)}</p>
+            <p className="text-sm text-muted-foreground mb-1">{t('detail.timestamp')}</p>
+            <p className="text-base text-foreground">{formatDateTime(log.timestamp)}</p>
           </div>
 
           {/* User */}
           <div>
-            <p className="text-sm text-gray-500 mb-1">{t('detail.user')}</p>
-            <p className="text-base text-gray-900">
-              {log.userName || t('unknownUser')} <span className="text-gray-500 text-sm">({log.userId})</span>
+            <p className="text-sm text-muted-foreground mb-1">{t('detail.user')}</p>
+            <p className="text-base text-foreground">
+              {log.userName || t('unknownUser')} <span className="text-muted-foreground text-sm">({log.userId})</span>
             </p>
           </div>
 
           {/* Entity */}
           <div>
-            <p className="text-sm text-gray-500 mb-1">{t('detail.entity')}</p>
-            <p className="text-base text-gray-900">
+            <p className="text-sm text-muted-foreground mb-1">{t('detail.entity')}</p>
+            <p className="text-base text-foreground">
               {log.entityName || log.entityId}
             </p>
-            <p className="text-sm text-gray-500 mt-1">{t('detail.id', { id: log.entityId })}</p>
+            <p className="text-sm text-muted-foreground mt-1">{t('detail.id', { id: log.entityId })}</p>
           </div>
 
           {/* Details */}
           {log.details && (
             <div>
-              <p className="text-sm text-gray-500 mb-1">{t('detail.details')}</p>
-              <p className="text-base text-gray-900 whitespace-pre-wrap">{log.details}</p>
+              <p className="text-sm text-muted-foreground mb-1">{t('detail.details')}</p>
+              <p className="text-base text-foreground whitespace-pre-wrap">{log.details}</p>
             </div>
           )}
 
@@ -146,16 +146,16 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
             <div className="grid grid-cols-2 gap-4">
               {log.oldValue && (
                 <div>
-                  <p className="text-sm text-gray-500 mb-1">{t('detail.oldValue')}</p>
-                  <div className="p-3 bg-red-50 border border-red-200 rounded text-sm text-gray-900 whitespace-pre-wrap">
+                  <p className="text-sm text-muted-foreground mb-1">{t('detail.oldValue')}</p>
+                  <div className="p-3 bg-red-50 border border-red-200 rounded text-sm text-foreground whitespace-pre-wrap">
                     {log.oldValue}
                   </div>
                 </div>
               )}
               {log.newValue && (
                 <div>
-                  <p className="text-sm text-gray-500 mb-1">{t('detail.newValue')}</p>
-                  <div className="p-3 bg-green-50 border border-green-200 rounded text-sm text-gray-900 whitespace-pre-wrap">
+                  <p className="text-sm text-muted-foreground mb-1">{t('detail.newValue')}</p>
+                  <div className="p-3 bg-green-50 border border-green-200 rounded text-sm text-foreground whitespace-pre-wrap">
                     {log.newValue}
                   </div>
                 </div>
@@ -167,14 +167,14 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
           <div className="grid grid-cols-2 gap-4">
             {log.ipAddress && (
               <div>
-                <p className="text-sm text-gray-500 mb-1">{t('detail.ipAddress')}</p>
-                <p className="text-sm text-gray-900">{log.ipAddress}</p>
+                <p className="text-sm text-muted-foreground mb-1">{t('detail.ipAddress')}</p>
+                <p className="text-sm text-foreground">{log.ipAddress}</p>
               </div>
             )}
             {log.userAgent && (
               <div>
-                <p className="text-sm text-gray-500 mb-1">{t('detail.userAgent')}</p>
-                <p className="text-sm text-gray-900 truncate" title={log.userAgent}>
+                <p className="text-sm text-muted-foreground mb-1">{t('detail.userAgent')}</p>
+                <p className="text-sm text-foreground truncate" title={log.userAgent}>
                   {log.userAgent}
                 </p>
               </div>
@@ -184,9 +184,9 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
           {/* Metadata */}
           {log.metadata && Object.keys(log.metadata).length > 0 && (
             <div>
-              <p className="text-sm text-gray-500 mb-2">{t('detail.metadata')}</p>
-              <div className="p-3 bg-gray-50 border border-gray-200 rounded">
-                <pre className="text-xs text-gray-900 overflow-auto">
+              <p className="text-sm text-muted-foreground mb-2">{t('detail.metadata')}</p>
+              <div className="p-3 bg-muted border border-border rounded">
+                <pre className="text-xs text-foreground overflow-auto">
                   {JSON.stringify(log.metadata, null, 2)}
                 </pre>
               </div>
@@ -202,3 +202,4 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
     </div>
   );
 };
+

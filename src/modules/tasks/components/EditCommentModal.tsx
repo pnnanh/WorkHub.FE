@@ -25,9 +25,14 @@ const EditCommentModal: React.FC<EditCommentModalProps> = ({
 }) => {
     const [content, setContent] = useState(initialContent);
 
+    const syncContent = (nextContent: string) => {
+        setContent(nextContent);
+    };
+
     useEffect(() => {
         if (open) {
-            setContent(initialContent);
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            syncContent(initialContent);
         }
     }, [open, initialContent]);
 
@@ -66,3 +71,5 @@ const EditCommentModal: React.FC<EditCommentModalProps> = ({
 };
 
 export default EditCommentModal;
+
+

@@ -44,10 +44,10 @@ export const ChatWindow = ({
   return (
     <div className="flex-1 flex flex-col h-full">
       {/* Header */}
-      <div className="border-b p-4 bg-white flex justify-between items-center">
+      <div className="border-b p-4 bg-card flex justify-between items-center">
         <div>
           <h2 className="text-lg font-semibold">{room.name || t('chat')}</h2>
-          <p className="text-sm text-gray-500">{room.members.length} {t('members')}</p>
+          <p className="text-sm text-muted-foreground">{room.members.length} {t('members')}</p>
         </div>
         <div className="flex gap-2">
           {onAddMember && (
@@ -56,7 +56,7 @@ export const ChatWindow = ({
             </Button>
           )}
           {onLeaveRoom && (
-            <Button variant="ghost" size="sm" onClick={onLeaveRoom} className="text-red-600 hover:bg-red-50">
+            <Button variant="ghost" size="sm" onClick={onLeaveRoom} className="text-destructive hover:bg-destructive/10">
               {t('actions.leave')}
             </Button>
           )}
@@ -76,7 +76,7 @@ export const ChatWindow = ({
         ))}
 
         {typingUsers.length > 0 && (
-          <div className="text-sm text-gray-500 italic">
+          <div className="text-sm text-muted-foreground italic">
             {typingUsers.join(', ')} {typingUsers.length === 1 ? t('isTyping') : t('areTyping')}
           </div>
         )}
@@ -89,3 +89,4 @@ export const ChatWindow = ({
     </div>
   );
 };
+

@@ -44,7 +44,7 @@ export const AddMemberModal = ({
         >
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-foreground mb-1">
                         {t('addMemberModal.selectUser')}
                     </label>
                     <Select
@@ -60,7 +60,7 @@ export const AddMemberModal = ({
                         ))}
                     </Select>
                     {availableUsers.length === 0 && !usersLoading && (
-                        <p className="text-sm text-gray-500 mt-1">
+                        <p className="text-sm text-muted-foreground mt-1">
                             {t('addMemberModal.noAvailableUsers')}
                         </p>
                     )}
@@ -82,3 +82,4 @@ export const AddMemberModal = ({
         </Modal>
     );
 };
+

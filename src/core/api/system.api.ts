@@ -26,8 +26,8 @@ export const systemApi = {
             method: 'GET',
         }),
 
-    getMetrics: (): Promise<ApiResponse<any>> =>
-        request<any>({
+    getMetrics: (): Promise<ApiResponse<unknown>> =>
+        request<unknown>({
             url: API_ENDPOINTS.system.metrics,
             method: 'GET',
         }),

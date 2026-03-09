@@ -25,7 +25,7 @@ const ChecklistItem: React.FC<ChecklistItemProps> = ({ item, onToggle, onDelete,
             />
             <label
                 htmlFor={`checklist-item-${item.id}`}
-                className={`flex-1 text-sm cursor-pointer select-none transition-colors ${item.isCompleted ? 'text-slate-500 line-through' : 'text-slate-900'
+                className={`flex-1 text-sm cursor-pointer select-none transition-colors ${item.isCompleted ? 'text-muted-foreground line-through' : 'text-foreground'
                     }`}
             >
                 {item.description}
@@ -35,7 +35,7 @@ const ChecklistItem: React.FC<ChecklistItemProps> = ({ item, onToggle, onDelete,
                     variant="ghost"
                     size="sm"
                     onClick={() => onDelete(item.id)}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-red-500"
+                    className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-red-500"
                     disabled={disabled}
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -48,4 +48,6 @@ const ChecklistItem: React.FC<ChecklistItemProps> = ({ item, onToggle, onDelete,
 };
 
 export default ChecklistItem;
+
+
 

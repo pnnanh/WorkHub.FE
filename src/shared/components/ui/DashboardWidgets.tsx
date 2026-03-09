@@ -11,8 +11,8 @@ export interface Widget {
   title: string;
   type: string;
   size: 'small' | 'medium' | 'large';
-  component: React.ComponentType<any>;
-  config?: Record<string, any>;
+  component: React.ComponentType<unknown>;
+  config?: Record<string, unknown>;
 }
 
 interface DashboardWidgetProps {
@@ -41,7 +41,7 @@ export const DashboardWidget = memo<DashboardWidgetProps>(({
 
   return (
     <div
-      className={`bg-white rounded-lg shadow-sm border border-gray-200 p-4 ${sizeClasses[widget.size]}`}
+      className={`bg-card rounded-lg shadow-sm border border-border p-4 ${sizeClasses[widget.size]}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -49,13 +49,13 @@ export const DashboardWidget = memo<DashboardWidgetProps>(({
         <div className="flex items-center gap-2">
           {isDraggable && (
             <button
-              className="text-gray-400 hover:text-gray-600 cursor-grab active:cursor-grabbing"
+              className="text-muted-foreground hover:text-foreground cursor-grab active:cursor-grabbing"
               aria-label={t('a11y.dragToReorder')}
             >
               <GripVertical className="w-4 h-4" />
             </button>
           )}
-          <h3 className="font-semibold text-gray-900">{widget.title}</h3>
+          <h3 className="font-semibold text-foreground">{widget.title}</h3>
         </div>
 
         {isHovered && (
@@ -63,7 +63,7 @@ export const DashboardWidget = memo<DashboardWidgetProps>(({
             {onConfigure && (
               <button
                 onClick={onConfigure}
-                className="p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors"
+                className="p-1 text-muted-foreground hover:text-foreground hover:bg-accent rounded transition-colors"
                 aria-label={t('a11y.configureWidget')}
               >
                 <Settings className="w-4 h-4" />
@@ -72,7 +72,7 @@ export const DashboardWidget = memo<DashboardWidgetProps>(({
             {onRemove && (
               <button
                 onClick={onRemove}
-                className="p-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
+                className="p-1 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded transition-colors"
                 aria-label={t('a11y.removeWidget')}
               >
                 <X className="w-4 h-4" />
@@ -119,10 +119,10 @@ export const DashboardGrid = memo<DashboardGridProps>(({
       ))}
 
       {widgets.length === 0 && (
-        <div className="col-span-3 text-center py-12 text-gray-500">
+        <div className="col-span-3 text-center py-12 text-muted-foreground">
           <p>{t('dashboard.noWidgets')}</p>
           {editable && (
-            <button className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">
+            <button className="mt-4 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors">
               {t('dashboard.addWidget')}
             </button>
           )}
@@ -140,16 +140,16 @@ export const TaskSummaryWidget = memo(() => {
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between p-2 bg-blue-50 rounded">
-        <span className="text-sm text-gray-600">{t('dashboard.todo')}</span>
-        <span className="font-semibold text-blue-600">12</span>
+      <div className="flex items-center justify-between p-2 bg-primary/10 rounded">
+        <span className="text-sm text-muted-foreground">{t('dashboard.todo')}</span>
+        <span className="font-semibold text-primary">12</span>
       </div>
-      <div className="flex items-center justify-between p-2 bg-yellow-50 rounded">
-        <span className="text-sm text-gray-600">{t('dashboard.inProgress')}</span>
+      <div className="flex items-center justify-between p-2 bg-yellow-500/10 rounded">
+        <span className="text-sm text-muted-foreground">{t('dashboard.inProgress')}</span>
         <span className="font-semibold text-yellow-600">8</span>
       </div>
-      <div className="flex items-center justify-between p-2 bg-green-50 rounded">
-        <span className="text-sm text-gray-600">{t('dashboard.completed')}</span>
+      <div className="flex items-center justify-between p-2 bg-green-500/10 rounded">
+        <span className="text-sm text-muted-foreground">{t('dashboard.completed')}</span>
         <span className="font-semibold text-green-600">24</span>
       </div>
     </div>

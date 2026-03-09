@@ -151,7 +151,7 @@ export const ChatPage = () => {
   if (roomsLoading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-gray-500">{t('loading')}</p>
+        <p className="text-muted-foreground">{t('loading')}</p>
       </div>
     );
   }
@@ -159,7 +159,7 @@ export const ChatPage = () => {
   const selectedRoom = rooms.find((r) => r.id === selectedRoomId);
 
   return (
-    <div className="flex h-full bg-white overflow-hidden">
+    <div className="flex h-full bg-card overflow-hidden">
       <ChannelList
         channels={rooms}
         selectedChannelId={selectedRoomId}
@@ -203,12 +203,12 @@ export const ChatPage = () => {
           />
         </>
       ) : (
-        <div className="flex-1 flex items-center justify-center bg-gray-50">
+        <div className="flex-1 flex items-center justify-center bg-muted">
           <div className="text-center">
-            <h2 className="text-xl font-semibold text-gray-700 mb-2">
+            <h2 className="text-xl font-semibold text-foreground mb-2">
               {t('selectConversation')}
             </h2>
-            <p className="text-gray-500">
+            <p className="text-muted-foreground">
               {t('selectConversationHint')}
             </p>
           </div>
@@ -231,18 +231,19 @@ export const ChatPage = () => {
         }
       >
         <div className="space-y-3">
-          <label className="text-sm font-medium text-slate-700">{t('editMessage.label')}</label>
+          <label className="text-sm font-medium text-foreground">{t('editMessage.label')}</label>
           <textarea
             value={editContent}
             onChange={(e) => setEditContent(e.target.value)}
             rows={4}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-lg border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
           {editingMessage?.isDeleted && (
-            <div className="text-xs text-rose-600">{t('editMessage.deleted')}</div>
+            <div className="text-xs text-destructive">{t('editMessage.deleted')}</div>
           )}
         </div>
       </Modal>
     </div>
   );
 };
+

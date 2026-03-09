@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { useTranslation } from 'react-i18next';
 import { type SupportedLanguage } from '../../config/i18n.config';
 import { announce } from '../hooks/useAccessibility';
+/* eslint-disable react-refresh/only-export-components */
 
 interface AccessibilityPreferences {
   lang: SupportedLanguage;

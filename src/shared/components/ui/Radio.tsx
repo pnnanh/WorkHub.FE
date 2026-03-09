@@ -14,7 +14,8 @@ export type RadioProps = React.InputHTMLAttributes<HTMLInputElement> & {
 export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
   ({ className, label, checked: controlledChecked, defaultChecked, onChange, id, error, uiSize = 'md', ...props }, ref) => {
     const [internalChecked, setInternalChecked] = React.useState(!!defaultChecked);
-    const inputId = id ?? React.useId();
+    const generatedId = React.useId();
+    const inputId = id ?? generatedId;
     const isControlled = controlledChecked !== undefined;
     const isChecked = isControlled ? !!controlledChecked : internalChecked;
 

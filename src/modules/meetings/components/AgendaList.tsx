@@ -11,8 +11,8 @@ interface AgendaListProps {
 export const AgendaList = ({ items, onDelete, onEdit, isEditable }: AgendaListProps) => {
   if (items.length === 0) {
     return (
-      <div className="text-center py-10 bg-slate-50 rounded-xl border-2 border-dashed border-slate-200">
-        <p className="text-slate-500">No agenda items added yet</p>
+      <div className="text-center py-10 bg-muted rounded-xl border-2 border-dashed border-border">
+        <p className="text-muted-foreground">No agenda items added yet</p>
       </div>
     );
   }
@@ -24,20 +24,20 @@ export const AgendaList = ({ items, onDelete, onEdit, isEditable }: AgendaListPr
       {sortedItems.map((item, index) => (
         <div
           key={item.id}
-          className="group flex gap-4 p-4 bg-white border border-slate-200 rounded-xl hover:border-indigo-200 hover:shadow-sm transition-all"
+          className="group flex gap-4 p-4 bg-card border border-border rounded-xl hover:border-primary/20 hover:shadow-sm transition-all"
         >
-          <div className="shrink-0 w-10 h-10 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center font-bold text-lg">
+          <div className="shrink-0 w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center font-bold text-lg">
             {index + 1}
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between">
               <div>
-                <h4 className="font-semibold text-slate-900">{item.title}</h4>
+                <h4 className="font-semibold text-foreground">{item.title}</h4>
                 {item.description && (
-                  <p className="text-sm text-slate-600 mt-1">{item.description}</p>
+                  <p className="text-sm text-muted-foreground mt-1">{item.description}</p>
                 )}
                 <div className="flex items-center gap-2 mt-2">
-                  <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-800">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-muted text-foreground">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -53,7 +53,7 @@ export const AgendaList = ({ items, onDelete, onEdit, isEditable }: AgendaListPr
                       variant="ghost"
                       size="sm"
                       onClick={() => onEdit(item)}
-                      className="text-slate-400 hover:text-indigo-600"
+                      className="text-muted-foreground hover:text-primary"
                     >
                       Edit
                     </Button>
@@ -63,7 +63,7 @@ export const AgendaList = ({ items, onDelete, onEdit, isEditable }: AgendaListPr
                       variant="ghost"
                       size="sm"
                       onClick={() => onDelete(item.id)}
-                      className="text-slate-400 hover:text-red-600"
+                      className="text-muted-foreground hover:text-red-600"
                     >
                       Delete
                     </Button>
@@ -77,4 +77,6 @@ export const AgendaList = ({ items, onDelete, onEdit, isEditable }: AgendaListPr
     </div>
   );
 };
+
+
 

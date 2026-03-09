@@ -55,22 +55,22 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
 
   return (
     <div className="space-y-4">
-      <h3 className="text-lg font-semibold text-slate-900">{t('comments.title')}</h3>
+      <h3 className="text-lg font-semibold text-foreground">{t('comments.title')}</h3>
 
       <div className="space-y-3">
         {comments
           .filter((c) => !c.isDeleted)
           .map((comment) => (
-            <div key={comment.id} className="rounded-lg border border-slate-200 p-3">
+            <div key={comment.id} className="rounded-lg border border-border p-3">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 text-sm">
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-semibold text-foreground">
                       {comment.userFirstName && comment.userLastName
                         ? `${comment.userFirstName} ${comment.userLastName}`
                         : comment.userEmail || t('comments.unknown')}
                     </span>
-                    <span className="text-slate-500">
+                    <span className="text-muted-foreground">
                       {new Date(comment.createdAt).toLocaleString()}
                     </span>
                   </div>
@@ -89,7 +89,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
                       </div>
                     </div>
                   ) : (
-                    <p className="mt-1 text-sm text-slate-700 whitespace-pre-wrap">{comment.content}</p>
+                    <p className="mt-1 text-sm text-foreground whitespace-pre-wrap">{comment.content}</p>
                   )}
                 </div>
 
@@ -120,7 +120,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
           ))}
 
         {comments.filter((c) => !c.isDeleted).length === 0 && (
-          <p className="text-sm text-slate-500">{t('comments.noComments')}</p>
+          <p className="text-sm text-muted-foreground">{t('comments.noComments')}</p>
         )}
       </div>
 
@@ -140,3 +140,5 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
 };
 
 export default TaskComments;
+
+

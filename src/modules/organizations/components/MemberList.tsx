@@ -64,7 +64,7 @@ const MemberList: React.FC<MemberListProps> = ({ members, onRemove, isRemoving }
           ))}
           {members.length === 0 && (
             <TableRow>
-              <TableCell colSpan={onRemove ? 5 : 4} className="text-center text-sm text-slate-500">
+              <TableCell colSpan={onRemove ? 5 : 4} className="text-center text-sm text-muted-foreground">
                 No members found
               </TableCell>
             </TableRow>
@@ -76,3 +76,4 @@ const MemberList: React.FC<MemberListProps> = ({ members, onRemove, isRemoving }
 };
 
 export default MemberList;
+

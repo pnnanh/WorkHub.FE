@@ -65,7 +65,7 @@ export const MessageInput = ({ onSend, onTyping, disabled }: MessageInputProps) 
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
           placeholder={t('input.placeholder')}
-          className="flex-1 resize-none rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="flex-1 resize-none rounded-lg border border-border px-4 py-2 focus:outline-none focus:ring-2 focus:ring-ring"
           rows={3}
           disabled={disabled}
         />
@@ -76,3 +76,4 @@ export const MessageInput = ({ onSend, onTyping, disabled }: MessageInputProps) 
     </form>
   );
 };
+

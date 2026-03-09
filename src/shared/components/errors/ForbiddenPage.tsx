@@ -19,12 +19,12 @@ const ForbiddenPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="max-w-md w-full text-center">
         {/* Error Icon */}
-        <div className="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-yellow-100 mb-6">
+        <div className="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-yellow-500/10 mb-6">
           <svg
-            className="h-12 w-12 text-yellow-600"
+            className="h-12 w-12 text-yellow-500"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -40,15 +40,15 @@ const ForbiddenPage: React.FC = () => {
         </div>
 
         {/* Error Code */}
-        <h1 className="text-6xl font-bold text-gray-900 mb-4">403</h1>
+        <h1 className="text-6xl font-bold text-foreground mb-4">403</h1>
 
         {/* Error Title */}
-        <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+        <h2 className="text-2xl font-semibold text-foreground mb-4">
           Access Forbidden
         </h2>
 
         {/* Error Description */}
-        <p className="text-gray-600 mb-8">
+        <p className="text-muted-foreground mb-8">
           You don't have permission to access this resource. If you believe this
           is an error, please contact your administrator.
         </p>
@@ -57,13 +57,13 @@ const ForbiddenPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <button
             onClick={handleGoToDashboard}
-            className="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
+            className="px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors"
           >
             Go to Dashboard
           </button>
           <button
             onClick={handleGoBack}
-            className="px-6 py-3 bg-white text-gray-700 font-medium rounded-lg border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors"
+            className="px-6 py-3 bg-card text-card-foreground font-medium rounded-lg border border-border hover:bg-accent focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors"
           >
             Go Back
           </button>

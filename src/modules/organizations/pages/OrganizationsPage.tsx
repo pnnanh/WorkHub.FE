@@ -35,7 +35,7 @@ const OrganizationsPage: React.FC = () => {
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900">{t('pages.list.title')}</h1>
+        <h1 className="text-2xl font-bold text-foreground">{t('pages.list.title')}</h1>
         <Button onClick={() => setIsCreateModalOpen(true)}>{t('pages.list.create')}</Button>
       </div>
 
@@ -58,7 +58,7 @@ const OrganizationsPage: React.FC = () => {
       </div>
 
       {data?.items?.length === 0 && (
-        <div className="text-center py-12 text-slate-500">
+        <div className="text-center py-12 text-muted-foreground">
           {t('pages.list.empty')}
         </div>
       )}
@@ -75,3 +75,4 @@ const OrganizationsPage: React.FC = () => {
 };
 
 export default OrganizationsPage;
+

@@ -28,8 +28,8 @@ const MyTasksPage: React.FC = () => {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-          <p className="mt-4 text-gray-600">{t('pages.myTasks.loading')}</p>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+          <p className="mt-4 text-muted-foreground">{t('pages.myTasks.loading')}</p>
         </div>
       </div>
     );
@@ -53,8 +53,8 @@ const MyTasksPage: React.FC = () => {
     <div className="p-6">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">{t('pages.myTasks.title')}</h1>
-        <p className="text-gray-600 mt-1">
+        <h1 className="text-3xl font-bold text-foreground">{t('pages.myTasks.title')}</h1>
+        <p className="text-muted-foreground mt-1">
           {t('pages.myTasks.assignedCount', {
             count: totalCount,
             label: totalCount === 1 ? t('pages.myTasks.taskSingular') : t('pages.myTasks.taskPlural'),
@@ -64,24 +64,24 @@ const MyTasksPage: React.FC = () => {
 
       {/* Task Statistics */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <div className="text-sm text-gray-500 mb-1">{t('pages.myTasks.stats.total')}</div>
-          <div className="text-2xl font-bold text-gray-900">{totalCount}</div>
+        <div className="bg-card rounded-lg shadow-md p-4">
+          <div className="text-sm text-muted-foreground mb-1">{t('pages.myTasks.stats.total')}</div>
+          <div className="text-2xl font-bold text-foreground">{totalCount}</div>
         </div>
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <div className="text-sm text-gray-500 mb-1">{t('pages.myTasks.stats.inProgress')}</div>
-          <div className="text-2xl font-bold text-blue-600">
+        <div className="bg-card rounded-lg shadow-md p-4">
+          <div className="text-sm text-muted-foreground mb-1">{t('pages.myTasks.stats.inProgress')}</div>
+          <div className="text-2xl font-bold text-primary">
             {tasks.filter((t: Task) => t.status === TaskStatus.InProgress).length}
           </div>
         </div>
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <div className="text-sm text-gray-500 mb-1">{t('pages.myTasks.stats.completed')}</div>
+        <div className="bg-card rounded-lg shadow-md p-4">
+          <div className="text-sm text-muted-foreground mb-1">{t('pages.myTasks.stats.completed')}</div>
           <div className="text-2xl font-bold text-green-600">
             {tasks.filter((t: Task) => t.status === TaskStatus.Done).length}
           </div>
         </div>
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <div className="text-sm text-gray-500 mb-1">{t('pages.myTasks.stats.toDo')}</div>
+        <div className="bg-card rounded-lg shadow-md p-4">
+          <div className="text-sm text-muted-foreground mb-1">{t('pages.myTasks.stats.toDo')}</div>
           <div className="text-2xl font-bold text-yellow-600">
             {tasks.filter((t: Task) => t.status === TaskStatus.ToDo).length}
           </div>
@@ -90,16 +90,16 @@ const MyTasksPage: React.FC = () => {
 
       {/* Task List */}
       {tasks.length > 0 ? (
-        <div className="bg-white rounded-lg shadow-md overflow-hidden">
-          <div className="divide-y divide-gray-200">
+        <div className="bg-card rounded-lg shadow-md overflow-hidden">
+          <div className="divide-y divide-border">
             {tasks.map((task: Task) => (
-              <div key={task.id} className="p-4 hover:bg-gray-50">
-                <h3 className="text-lg font-medium text-gray-900">{task.title}</h3>
-                <p className="text-sm text-gray-600 mt-1">{task.description}</p>
+              <div key={task.id} className="p-4 hover:bg-muted">
+                <h3 className="text-lg font-medium text-foreground">{task.title}</h3>
+                <p className="text-sm text-muted-foreground mt-1">{task.description}</p>
                 <div className="mt-2 flex items-center gap-4">
                   <span className={`inline-block px-2 py-1 rounded-full text-xs font-semibold ${
                     task.status === TaskStatus.Done ? 'bg-green-100 text-green-800' :
-                    task.status === TaskStatus.InProgress ? 'bg-blue-100 text-blue-800' :
+                    task.status === TaskStatus.InProgress ? 'bg-primary/10 text-primary' :
                     'bg-yellow-100 text-yellow-800'
                   }`}>
                     {task.status === TaskStatus.ToDo
@@ -113,7 +113,7 @@ const MyTasksPage: React.FC = () => {
                             : t('status.cancelled')}
                   </span>
                   {task.priority && (
-                    <span className="text-sm text-gray-500">{t('pages.myTasks.priority')}: {task.priority}</span>
+                    <span className="text-sm text-muted-foreground">{t('pages.myTasks.priority')}: {task.priority}</span>
                   )}
                 </div>
               </div>
@@ -121,9 +121,9 @@ const MyTasksPage: React.FC = () => {
           </div>
         </div>
       ) : (
-        <div className="bg-white rounded-lg shadow-md p-8 text-center">
+        <div className="bg-card rounded-lg shadow-md p-8 text-center">
           <svg
-            className="mx-auto h-12 w-12 text-gray-400 mb-4"
+            className="mx-auto h-12 w-12 text-muted-foreground mb-4"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -135,8 +135,8 @@ const MyTasksPage: React.FC = () => {
               d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
             />
           </svg>
-          <h3 className="text-lg font-medium text-gray-900 mb-2">{t('pages.myTasks.emptyTitle')}</h3>
-          <p className="text-gray-600">
+          <h3 className="text-lg font-medium text-foreground mb-2">{t('pages.myTasks.emptyTitle')}</h3>
+          <p className="text-muted-foreground">
             {t('pages.myTasks.emptyDescription')}
           </p>
         </div>
@@ -146,3 +146,5 @@ const MyTasksPage: React.FC = () => {
 };
 
 export default MyTasksPage;
+
+

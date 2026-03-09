@@ -41,17 +41,19 @@ export const MeetingCard = ({ meeting, onClick }: MeetingCardProps) => {
       </div>
 
       {meeting.description && (
-        <p className="text-sm text-gray-600 mb-2 line-clamp-2">{meeting.description}</p>
+        <p className="text-sm text-muted-foreground mb-2 line-clamp-2">{meeting.description}</p>
       )}
 
-      <div className="space-y-1 text-sm text-gray-500">
+      <div className="space-y-1 text-sm text-muted-foreground">
         <div>📅 {formatDateTime(meeting.startTime)}</div>
         {meeting.location && <div>📍 {meeting.location}</div>}
         {meeting.meetingUrl && <div>🔗 Online Meeting</div>}
         {meeting.organizerName && (
-          <div className="text-xs text-gray-400">Organizer: {meeting.organizerName}</div>
+          <div className="text-xs text-muted-foreground">Organizer: {meeting.organizerName}</div>
         )}
       </div>
     </Card>
   );
 };
+
+

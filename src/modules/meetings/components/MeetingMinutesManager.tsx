@@ -21,13 +21,13 @@ export const MeetingMinutesManager: React.FC<MeetingMinutesManagerProps> = ({
     const [activeTab, setActiveTab] = useState<'minutes' | 'actions'>('minutes');
 
     return (
-        <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-            <div className="flex border-b border-slate-100">
+        <div className="bg-card border border-border rounded-2xl shadow-sm overflow-hidden">
+            <div className="flex border-b border-border">
                 <button
                     onClick={() => setActiveTab('minutes')}
                     className={`flex-1 py-4 text-sm font-semibold transition-colors ${activeTab === 'minutes'
-                        ? 'text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50/30'
-                        : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
+                        ? 'text-primary border-b-2 border-primary bg-primary/10'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                         }`}
                 >
                     Minutes & Summary
@@ -35,13 +35,13 @@ export const MeetingMinutesManager: React.FC<MeetingMinutesManagerProps> = ({
                 <button
                     onClick={() => setActiveTab('actions')}
                     className={`flex-1 py-4 text-sm font-semibold transition-colors ${activeTab === 'actions'
-                        ? 'text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50/30'
-                        : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
+                        ? 'text-primary border-b-2 border-primary bg-primary/10'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                         }`}
                 >
                     Action Items
                     {actionItems.length > 0 && (
-                        <span className="ml-2 px-1.5 py-0.5 rounded-full bg-slate-100 text-[10px] text-slate-600">
+                        <span className="ml-2 px-1.5 py-0.5 rounded-full bg-muted text-[10px] text-muted-foreground">
                             {actionItems.length}
                         </span>
                     )}
@@ -57,9 +57,9 @@ export const MeetingMinutesManager: React.FC<MeetingMinutesManagerProps> = ({
                 ) : (
                     <div className="space-y-6">
                         <div className="flex items-center justify-between">
-                            <h3 className="text-lg font-bold text-slate-900">Meeting Takeaways</h3>
+                            <h3 className="text-lg font-bold text-foreground">Meeting Takeaways</h3>
                             {isEditable && onAddActionItem && (
-                                <p className="text-xs text-slate-500 italic">Add items to track following steps</p>
+                                <p className="text-xs text-muted-foreground italic">Add items to track following steps</p>
                             )}
                         </div>
                         <ActionItemsList items={actionItems} />
@@ -71,3 +71,5 @@ export const MeetingMinutesManager: React.FC<MeetingMinutesManagerProps> = ({
 };
 
 export default MeetingMinutesManager;
+
+

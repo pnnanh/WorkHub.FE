@@ -1230,3 +1230,36 @@ return <div>{t('tasks:success.created')}</div>; // ✅ Correct
 7. Document any deviations or known issues in the PR description
 
 Apply these rules whenever creating scaffolding, writing specs for AI code generation, or reviewing automated output. **For AI assistants**: Use sections 1-15 as the primary reference; validate all output against section 16 before delivery.
+
+## 17. Theme Color Checklist (PR Gate)
+
+Use this checklist for every PR that touches UI files (`*.tsx`, `*.ts`, `*.css`).
+
+### 17.1 Required Rules
+- [ ] Do not introduce hard-coded palette utilities for neutral/info colors: avoid `text-gray-*`, `text-slate-*`, `bg-white`, `bg-gray-*`, `bg-slate-*`, `border-gray-*`, `border-slate-*`, `ring-blue-*`, `ring-indigo-*`.
+- [ ] Prefer semantic theme tokens for base surfaces and text: `bg-background`, `bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `border-border`, `focus:ring-ring`.
+- [ ] Keep semantic distinction for business states (status, priority, severity): use `Badge` `variant` or `color` mapping instead of ad-hoc inline class maps when possible.
+- [ ] Destructive/warning/success states must stay visually distinct from neutral state.
+- [ ] If a special accent color is necessary, document the reason in the PR description.
+
+### 17.2 Mandatory Pre-PR Scan
+Run this search before opening or updating a PR:
+
+```bash
+rg -n "(text|bg|border|divide|ring)-(gray|slate|blue|indigo)-(50|100|200|300|400|500|600|700|800|900)" src/modules
+```
+
+Expected result:
+- No matches for newly changed code.
+- If matches are intentionally kept (rare), list file paths and rationale in the PR.
+
+### 17.3 Review Notes Template
+Copy into PR description when UI is changed:
+
+```md
+### Theme Color Compliance
+- [ ] I used semantic theme tokens for base UI colors.
+- [ ] Status/priority colors remain semantically distinct.
+- [ ] I ran the hard-coded color scan and reviewed all hits.
+- [ ] I documented any intentional exceptions.
+```

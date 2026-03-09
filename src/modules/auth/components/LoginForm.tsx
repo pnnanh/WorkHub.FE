@@ -70,7 +70,7 @@ const LoginForm: React.FC = () => {
       >        
         <div className="w-full mb-2 lg:mb-0">
           {/* google button */}
-          <Button className="w-full bg-white text-black text-center border rounded-md py-2.75 px-3.75 flex items-center gap-2.5 text-[1rem] ">
+          <Button className="w-full bg-card text-foreground text-center border border-border rounded-md py-2.75 px-3.75 flex items-center gap-2.5 text-[1rem] ">
             <img
               src={googleLogo}
               alt={t('login.altGoogleLogo')}
@@ -137,3 +137,4 @@ const LoginForm: React.FC = () => {
 }
 
 export default LoginForm
+

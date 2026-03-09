@@ -82,11 +82,11 @@ const TransferOwnershipModal: React.FC<TransferOwnershipModalProps> = ({
 
                 {/* Member selection */}
                 <div className="space-y-2">
-                    <label className="block text-sm font-medium text-slate-700">
+                    <label className="block text-sm font-medium text-foreground">
                         Select new owner
                     </label>
                     {eligibleMembers.length === 0 ? (
-                        <p className="text-sm text-slate-500">
+                        <p className="text-sm text-muted-foreground">
                             No eligible members found. Add more members to the organization first.
                         </p>
                     ) : (
@@ -95,8 +95,8 @@ const TransferOwnershipModal: React.FC<TransferOwnershipModalProps> = ({
                                 <label
                                     key={member.userId}
                                     className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${selectedMemberId === member.userId
-                                        ? 'border-indigo-500 bg-indigo-50'
-                                        : 'border-slate-200 hover:border-slate-300'
+                                        ? 'border-primary bg-primary/10'
+                                        : 'border-border hover:border-border'
                                         }`}
                                 >
                                     <input
@@ -105,19 +105,19 @@ const TransferOwnershipModal: React.FC<TransferOwnershipModalProps> = ({
                                         value={member.userId}
                                         checked={selectedMemberId === member.userId}
                                         onChange={(e) => setSelectedMemberId(e.target.value)}
-                                        className="text-indigo-600 focus:ring-indigo-500"
+                                        className="text-primary focus:ring-ring"
                                     />
                                     <div className="flex-1">
-                                        <p className="font-medium text-slate-900">
+                                        <p className="font-medium text-foreground">
                                             {member.firstName && member.lastName
                                                 ? `${member.firstName} ${member.lastName}`
                                                 : member.email}
                                         </p>
-                                        <p className="text-sm text-slate-500">{member.email}</p>
+                                        <p className="text-sm text-muted-foreground">{member.email}</p>
                                     </div>
                                     <span className={`text-xs px-2 py-1 rounded-full ${member.role === 'Admin'
                                         ? 'bg-purple-100 text-purple-700'
-                                        : 'bg-slate-100 text-slate-600'
+                                        : 'bg-muted text-muted-foreground'
                                         }`}>
                                         {member.role}
                                     </span>
@@ -130,7 +130,7 @@ const TransferOwnershipModal: React.FC<TransferOwnershipModalProps> = ({
                 {/* Confirmation input */}
                 {selectedMember && (
                     <div className="space-y-2">
-                        <label className="block text-sm font-medium text-slate-700">
+                        <label className="block text-sm font-medium text-foreground">
                             Type <strong>TRANSFER</strong> to confirm
                         </label>
                         <input
@@ -138,13 +138,13 @@ const TransferOwnershipModal: React.FC<TransferOwnershipModalProps> = ({
                             value={confirmText}
                             onChange={(e) => setConfirmText(e.target.value)}
                             placeholder="TRANSFER"
-                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                            className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
                         />
                     </div>
                 )}
 
                 {/* Actions */}
-                <div className="flex justify-end gap-3 pt-4 border-t border-slate-200">
+                <div className="flex justify-end gap-3 pt-4 border-t border-border">
                     <Button variant="ghost" onClick={handleClose} disabled={isLoading}>
                         Cancel
                     </Button>
@@ -163,3 +163,4 @@ const TransferOwnershipModal: React.FC<TransferOwnershipModalProps> = ({
 };
 
 export default TransferOwnershipModal;
+

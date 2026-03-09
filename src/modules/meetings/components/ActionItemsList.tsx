@@ -21,7 +21,7 @@ export const ActionItemsList = ({ items }: ActionItemsListProps) => {
 
   if (items.length === 0) {
     return (
-      <div className="text-center py-6 text-gray-500">
+      <div className="text-center py-6 text-muted-foreground">
         No action items yet
       </div>
     );
@@ -30,10 +30,10 @@ export const ActionItemsList = ({ items }: ActionItemsListProps) => {
   return (
     <div className="space-y-2">
       {items.map((item) => (
-        <div key={item.id} className="flex items-start justify-between p-3 bg-gray-50 rounded-lg">
+        <div key={item.id} className="flex items-start justify-between p-3 bg-muted rounded-lg">
           <div className="flex-1">
             <p className="font-medium">{item.description}</p>
-            <div className="flex items-center gap-3 mt-2 text-sm text-gray-600">
+            <div className="flex items-center gap-3 mt-2 text-sm text-muted-foreground">
               {item.assignedToName && (
                 <span>👤 {item.assignedToName}</span>
               )}
@@ -50,3 +50,5 @@ export const ActionItemsList = ({ items }: ActionItemsListProps) => {
     </div>
   );
 };
+
+

@@ -29,7 +29,7 @@ const OrganizationPage: React.FC = () => {
           <div className="flex items-start justify-between">
             <div>
               <CardTitle className="text-2xl">{org.name}</CardTitle>
-              {org.industry && <p className="text-sm text-slate-600 mt-1">{org.industry}</p>}
+              {org.industry && <p className="text-sm text-muted-foreground mt-1">{org.industry}</p>}
             </div>
             <Badge variant={org.status === 'Active' ? 'success' : 'default'}>
               {org.status}
@@ -37,8 +37,8 @@ const OrganizationPage: React.FC = () => {
           </div>
         </CardHeader>
         <CardContent>
-          {org.description && <p className="text-slate-700 mb-4">{org.description}</p>}
-          <div className="flex gap-6 text-sm text-slate-600">
+          {org.description && <p className="text-foreground mb-4">{org.description}</p>}
+          <div className="flex gap-6 text-sm text-muted-foreground">
             <div>
               <span className="font-semibold">{t('pages.detail.members')}:</span> {org.memberCount || 0}
             </div>
@@ -66,3 +66,4 @@ const OrganizationPage: React.FC = () => {
 };
 
 export default OrganizationPage;
+

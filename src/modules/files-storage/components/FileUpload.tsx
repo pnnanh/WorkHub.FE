@@ -120,8 +120,8 @@ export const FileUpload = ({
         onDragLeave={handleDragLeave}
         className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
           isDragOver
-            ? 'border-blue-500 bg-blue-50'
-            : 'border-gray-300 hover:border-gray-400'
+            ? 'border-primary bg-primary/10'
+            : 'border-border hover:border-primary/50'
         }`}
         role="button"
         tabIndex={0}
@@ -129,10 +129,10 @@ export const FileUpload = ({
       >
         <div className="flex flex-col items-center">
           <span className="text-6xl mb-4">📁</span>
-          <p className="text-lg font-medium text-gray-700 mb-2">
+          <p className="text-lg font-medium text-foreground mb-2">
             {isDragOver ? t('dropFiles') : t('dragDrop')}
           </p>
-          <p className="text-sm text-gray-500 mb-4">{t('or')}</p>
+          <p className="text-sm text-muted-foreground mb-4">{t('or')}</p>
           
           <label htmlFor="file-input">
             <Button type="button" onClick={() => document.getElementById('file-input')?.click()}>
@@ -150,7 +150,7 @@ export const FileUpload = ({
             aria-label={t('selectFiles')}
           />
           
-          <p className="text-xs text-gray-400 mt-4">
+          <p className="text-xs text-muted-foreground mt-4">
             Maximum file size: {Math.round(maxSize / 1024 / 1024)}MB
           </p>
         </div>
@@ -158,8 +158,8 @@ export const FileUpload = ({
 
       {/* Selected Files List */}
       {selectedFiles.length > 0 && (
-        <div className="bg-white border border-gray-200 rounded-lg p-4">
-          <h4 className="text-sm font-medium text-gray-700 mb-3">
+        <div className="bg-card border border-border rounded-lg p-4">
+          <h4 className="text-sm font-medium text-foreground mb-3">
             {t('selectedFiles')} ({selectedFiles.length})
           </h4>
           
@@ -167,15 +167,15 @@ export const FileUpload = ({
             {selectedFiles.map((file, index) => (
               <div
                 key={index}
-                className="flex items-center justify-between p-2 bg-gray-50 rounded"
+                className="flex items-center justify-between p-2 bg-muted rounded"
               >
                 <div className="flex items-center gap-2 flex-1 min-w-0">
                   <span className="text-2xl">📄</span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-gray-900 truncate">
+                    <p className="text-sm font-medium text-foreground truncate">
                       {file.name}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-muted-foreground">
                       {formatFileSize(file.size)}
                     </p>
                   </div>
@@ -196,12 +196,12 @@ export const FileUpload = ({
           {isUploading && uploadProgress > 0 ? (
             <div className="mt-4">
               <div className="flex items-center justify-between text-sm mb-2">
-                <span className="text-gray-700">{t('uploading')}</span>
-                <span className="text-gray-500">{uploadProgress}%</span>
+                <span className="text-foreground">{t('uploading')}</span>
+                <span className="text-muted-foreground">{uploadProgress}%</span>
               </div>
-              <div className="w-full bg-gray-200 rounded-full h-2">
+              <div className="w-full bg-muted rounded-full h-2">
                 <div
-                  className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                  className="bg-primary h-2 rounded-full transition-all duration-300"
                   style={{ width: `${uploadProgress}%` }}
                 />
               </div>
@@ -229,3 +229,5 @@ export const FileUpload = ({
     </div>
   );
 };
+
+

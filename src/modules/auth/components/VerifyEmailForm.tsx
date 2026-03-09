@@ -47,9 +47,9 @@ const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({ defaultEmail = '' }) 
       title={t('verifyEmail.layoutTitle')}
       description={t('verifyEmail.layoutDescription')}
       footer={
-        <div className="text-sm text-slate-600">
+        <div className="text-sm text-muted-foreground">
           {t('verifyEmail.alreadyVerified')}{' '}
-          <Link to={ROUTES.LOGIN} className="font-semibold text-slate-900 hover:underline">
+          <Link to={ROUTES.LOGIN} className="font-semibold text-foreground hover:underline">
             {t('verifyEmail.signIn')}
           </Link>
         </div>
@@ -82,3 +82,4 @@ const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({ defaultEmail = '' }) 
 };
 
 export default VerifyEmailForm;
+

@@ -26,8 +26,8 @@ export const FileSidebar = ({ selectedType, onSelectType }: FileSidebarProps) =>
                         key={cat.label}
                         onClick={() => onSelectType(cat.type)}
                         className={`w-full flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-colors ${selectedType === cat.type
-                                ? 'bg-blue-50 text-blue-700'
-                                : 'text-gray-700 hover:bg-gray-100'
+                            ? 'bg-primary/10 text-primary'
+                            : 'text-foreground hover:bg-accent'
                             }`}
                     >
                         <span className="text-lg">{cat.icon}</span>
@@ -36,15 +36,15 @@ export const FileSidebar = ({ selectedType, onSelectType }: FileSidebarProps) =>
                 ))}
             </nav>
 
-            <div className="pt-6 border-t border-gray-200">
-                <h4 className="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
+            <div className="pt-6 border-t border-border">
+                <h4 className="px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
                     Storage
                 </h4>
                 <div className="px-4 space-y-2">
-                    <div className="w-full bg-gray-200 rounded-full h-1.5">
-                        <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: '45%' }} />
+                    <div className="w-full bg-muted rounded-full h-1.5">
+                        <div className="bg-primary h-1.5 rounded-full" style={{ width: '45%' }} />
                     </div>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-muted-foreground">
                         1.2 GB of 2.0 GB used
                     </p>
                 </div>
@@ -52,3 +52,5 @@ export const FileSidebar = ({ selectedType, onSelectType }: FileSidebarProps) =>
         </div>
     );
 };
+
+

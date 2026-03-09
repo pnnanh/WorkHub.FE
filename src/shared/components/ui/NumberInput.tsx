@@ -20,6 +20,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
   ({ className, label, value, defaultValue = 0, min = 0, max = 100, step = 1, onChange, onValueChange, id, error, ...props }, ref) => {
     const { t } = useTranslation('common');
     const [internalValue, setInternalValue] = React.useState<number>(Number(defaultValue) || min);
+    const generatedId = React.useId();
     const isControlled = value !== undefined;
     const currentValue = isControlled ? Number(value) : internalValue;
 
@@ -51,7 +52,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
       }
     };
 
-    const controlId = id ?? React.useId();
+    const controlId = id ?? generatedId;
 
     return (
       <div className="flex flex-col gap-2">
