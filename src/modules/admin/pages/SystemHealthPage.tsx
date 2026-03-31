@@ -3,12 +3,23 @@ import { useTranslation } from 'react-i18next';
 import { systemApi, HealthStatus } from '@/core/api/system.api';
 import { Button } from '@/shared/components/ui/Button';
 
+interface SystemMetrics {
+    process?: {
+        workingSet?: number;
+        cpuUsage?: number;
+        uptime?: number;
+    };
+    requests?: {
+        active?: number;
+    };
+}
+
 export const SystemHealthPage = () => {
     const { t } = useTranslation('admin');
     const [health, setHealth] = useState<HealthStatus | null>(null);
     const [liveness, setLiveness] = useState<string>('');
     const [readiness, setReadiness] = useState<string>('');
-    const [metrics, setMetrics] = useState<Record<string, unknown> | null>(null);
+    const [metrics, setMetrics] = useState<SystemMetrics | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
@@ -25,11 +36,11 @@ export const SystemHealthPage = () => {
             if (healthRes.isSuccess) setHealth(healthRes.value);
             if (liveRes.isSuccess) setLiveness(liveRes.value || '');
             if (readyRes.isSuccess) setReadiness(readyRes.value || '');
-            if (metricsRes.isSuccess) setMetrics(metricsRes.value);
+            if (metricsRes.isSuccess) setMetrics(metricsRes.value as SystemMetrics);
 
             setLastUpdated(new Date());
-        } catch (error) {
-            console.error('Failed to fetch system data:', error);
+        } catch {
+            // Fetch error handled silently
         } finally {
             setIsLoading(false);
         }

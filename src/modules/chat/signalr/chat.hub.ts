@@ -55,10 +55,8 @@ export class ChatHub {
     try {
       if (this.connection.state === signalR.HubConnectionState.Disconnected) {
         await this.connection.start();
-        console.log('Chat Hub connected');
       }
     } catch (error) {
-      console.error('Error starting Chat Hub:', error);
       throw error;
     }
   }
@@ -67,26 +65,25 @@ export class ChatHub {
     try {
       if (this.connection.state !== signalR.HubConnectionState.Disconnected) {
         await this.connection.stop();
-        console.log('Chat Hub disconnected');
       }
-    } catch (error) {
-      console.error('Error stopping Chat Hub:', error);
+    } catch {
+      // Stop failed silently
     }
   }
 
   async joinRoom(roomId: string) {
     try {
       await this.connection.invoke('JoinRoom', roomId);
-    } catch (error) {
-      console.error('Error joining room:', error);
+    } catch {
+      // Join failed silently
     }
   }
 
   async leaveRoom(roomId: string) {
     try {
       await this.connection.invoke('LeaveRoom', roomId);
-    } catch (error) {
-      console.error('Error leaving room:', error);
+    } catch {
+      // Leave failed silently
     }
   }
 
@@ -94,7 +91,6 @@ export class ChatHub {
     try {
       await this.connection.invoke('SendMessage', roomId, content);
     } catch (error) {
-      console.error('Error sending message:', error);
       throw error;
     }
   }
@@ -102,8 +98,8 @@ export class ChatHub {
   async sendTypingIndicator(roomId: string, isTyping: boolean) {
     try {
       await this.connection.invoke('TypingIndicator', roomId, isTyping);
-    } catch (error) {
-      console.error('Error sending typing indicator:', error);
+    } catch {
+      // Typing indicator failed silently
     }
   }
 

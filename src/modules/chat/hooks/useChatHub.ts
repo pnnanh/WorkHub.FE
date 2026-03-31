@@ -55,8 +55,7 @@ export const useChatHub = (roomId?: string) => {
         if (roomId) {
           await chatHub.joinRoom(roomId);
         }
-      } catch (error) {
-        console.error('Failed to start chat hub:', error);
+      } catch {
         setIsConnected(false);
       }
     };

@@ -2,6 +2,7 @@ import { http, HttpResponse } from 'msw';
 import type { ApiResponse, PaginatedResponse } from '@/core/types/api.types';
 import type { FileMetadata, FileUploadResponse } from '@/modules/files-storage/types/file.types';
 import { FileType, FileVisibility } from '@/modules/files-storage/types/file.types';
+import { API_PREFIX } from '../constants';
 
 const mockFiles: FileMetadata[] = [
   {
@@ -36,7 +37,7 @@ const mockFiles: FileMetadata[] = [
 
 export const fileHandlers = [
   // Upload file
-  http.post('https://localhost:7117/api/v1/files/upload', async () => {
+  http.post(`${API_PREFIX}/files/upload`, async () => {
     const uploadResponse: ApiResponse<FileUploadResponse> = {
       isSuccess: true,
       value: {
@@ -52,7 +53,7 @@ export const fileHandlers = [
   }),
 
   // Get files list
-  http.get('https://localhost:7117/api/v1/files', () => {
+  http.get(`${API_PREFIX}/files`, () => {
     const response: ApiResponse<PaginatedResponse<FileMetadata>> = {
       isSuccess: true,
       value: {
@@ -71,7 +72,7 @@ export const fileHandlers = [
   }),
 
   // Get file metadata
-  http.get('https://localhost:7117/api/v1/files/:fileId', ({ params }) => {
+  http.get(`${API_PREFIX}/files/:fileId`, ({ params }) => {
     const file = mockFiles.find((f) => f.id === params.fileId);
     if (!file) {
       return HttpResponse.json(
@@ -89,7 +90,7 @@ export const fileHandlers = [
   }),
 
   // Delete file
-  http.delete('https://localhost:7117/api/v1/files/:fileId', () => {
+  http.delete(`${API_PREFIX}/files/:fileId`, () => {
     const response: ApiResponse<void> = {
       isSuccess: true,
       value: null,

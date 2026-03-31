@@ -70,7 +70,7 @@ const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({ defaultEmail = '' }) 
           name="token"
           control={control}
           label={t('verifyEmail.token')}
-          inputProps={{ placeholder: t('verifyEmail.tokenPlaceholder') }}
+          inputProps={{ type: 'text'}}
         />
 
         <Button type="submit" className="w-full" isLoading={isPending}>

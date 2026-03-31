@@ -49,8 +49,8 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
       a.click();
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
-    } catch (error) {
-      console.error('Download failed:', error);
+    } catch {
+      // Download error handled silently
     }
   };
 

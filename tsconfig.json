@@ -34,9 +34,6 @@
   },
   "include": ["src"],
   "exclude": [
-    "src/**/__tests__",
-    "src/**/*.test.ts",
-    "src/**/*.test.tsx"
     // "src/test/msw/handlers/auth.handlers.ts",
     // "src/test/msw/handlers/organizations.handlers.ts",
     // "src/test/msw/handlers/teams.handlers.ts",

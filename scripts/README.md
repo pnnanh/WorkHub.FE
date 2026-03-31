@@ -56,52 +56,12 @@ npm install
 
 ---
 
-### `generate-structure-tree.ps1`
-**Purpose:** Generate visual tree of project structure for documentation
-
-**Usage:**
-```powershell
-# Display in console
-.\scripts\generate-structure-tree.ps1
-
-# Save to file
-.\scripts\generate-structure-tree.ps1 > structure-output.txt
-```
-
-**What it does:**
-- Creates visual tree diagram of project folders
-- Excludes node_modules, .git, dist, .vite
-- Shows up to 3-4 levels deep
-- Useful for updating PROJECT_STRUCTURE.md
-
-**When to use:**
-- When updating documentation
-- After adding new modules/folders
-- For onboarding presentations
-- To visualize project organization
-
-**Output example:**
-```
-WorkHub.FE/
-├── docs/
-│   ├── INDEX.md
-│   └── modules/
-├── src/
-│   ├── modules/
-│   ├── core/
-│   └── shared/
-└── ...
-```
-
----
-
 ## 🚀 Quick Reference
 
 | Task | Script | Command |
 |------|--------|---------|
 | Check for outdated packages | check-deps.ps1 | `.\scripts\check-deps.ps1` |
 | Clean install dependencies | clean-install.ps1 | `.\scripts\clean-install.ps1` |
-| Generate structure tree | generate-structure-tree.ps1 | `.\scripts\generate-structure-tree.ps1` |
 
 ---
 

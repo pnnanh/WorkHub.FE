@@ -50,17 +50,15 @@ const getStorage = (type: StorageType): Storage => {
  */
 export const setItem = <T>(key: string, value: T, type: StorageType = 'local'): void => {
   try {
-    // Don't save undefined or null values
     if (value === undefined || value === null) {
-      console.warn(`Attempted to save null/undefined to storage key: ${key}`);
       return;
     }
     
     const storage = getStorage(type);
     const serializedValue = JSON.stringify(value);
     storage.setItem(key, serializedValue);
-  } catch (error) {
-    console.error(`Error setting ${type} storage item:`, error);
+  } catch {
+    // Storage write failed silently (quota exceeded, etc.)
   }
 };
 
@@ -78,13 +76,11 @@ export const getItem = <T>(key: string, type: StorageType = 'local'): T | null =
     }
     
     return JSON.parse(item);
-  } catch (error) {
-    console.error(`Error getting ${type} storage item:`, error);
+  } catch {
     // Clean up corrupted data
     try {
       const storage = getStorage(type);
       storage.removeItem(key);
-      console.warn(`Removed corrupted ${type} storage key: ${key}`);
     } catch {
       // Ignore cleanup errors
     }
@@ -99,8 +95,8 @@ export const removeItem = (key: string, type: StorageType = 'local'): void => {
   try {
     const storage = getStorage(type);
     storage.removeItem(key);
-  } catch (error) {
-    console.error(`Error removing ${type} storage item:`, error);
+  } catch {
+    // Storage remove failed silently
   }
 };
 
@@ -111,8 +107,8 @@ export const clear = (type: StorageType = 'local'): void => {
   try {
     const storage = getStorage(type);
     storage.clear();
-  } catch (error) {
-    console.error(`Error clearing ${type} storage:`, error);
+  } catch {
+    // Storage clear failed silently
   }
 };
 
@@ -123,8 +119,7 @@ export const hasItem = (key: string, type: StorageType = 'local'): boolean => {
   try {
     const storage = getStorage(type);
     return storage.getItem(key) !== null;
-  } catch (error) {
-    console.error(`Error checking ${type} storage item:`, error);
+  } catch {
     return false;
   }
 };
@@ -136,8 +131,7 @@ export const getAllKeys = (type: StorageType = 'local'): string[] => {
   try {
     const storage = getStorage(type);
     return Object.keys(storage);
-  } catch (error) {
-    console.error(`Error getting ${type} storage keys:`, error);
+  } catch {
     return [];
   }
 };

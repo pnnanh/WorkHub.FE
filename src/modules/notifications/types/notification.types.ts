@@ -56,3 +56,8 @@ export interface SendNotificationRequest {
   actionUrl?: string;
   metadata?: Record<string, unknown>;
 }
+
+export interface NotificationSettingsPayload {
+  emailNotifications?: Record<string, boolean>;
+  pushNotifications?: Record<string, boolean>;
+}

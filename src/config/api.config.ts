@@ -101,7 +101,7 @@ export const API_ENDPOINTS = {
     list: '/api/v1/teams',
     addMember: (id: string) => `/api/v1/teams/${id}/members`,
     removeMember: (id: string, userId: string) => `/api/v1/teams/${id}/members/${userId}`,
-    transferLead: (id: string) => `/api/v1/teams/${id}/transfer-lead`, // Fixed path
+    transferLead: (id: string) => `/api/v1/teams/${id}/lead`,
     members: (id: string) => `/api/v1/teams/${id}/members`,
     archive: (id: string) => `/api/v1/teams/${id}`,
     // New endpoints
@@ -131,6 +131,8 @@ export const API_ENDPOINTS = {
     addReminder: (id: string) => `/api/v1/tasks/${id}/reminder`,
     deleteReminder: (id: string) => `/api/v1/tasks/${id}/reminder`,
     list: '/api/v1/tasks',
+    my: '/api/v1/tasks/my',
+    delete: (id: string) => `/api/v1/tasks/${id}`,
     search: '/api/v1/tasks/search',
     overdue: '/api/v1/tasks/overdue',
     statistics: '/api/v1/tasks/statistics',
@@ -177,8 +179,8 @@ export const API_ENDPOINTS = {
     getAgenda: (id: string) => `/api/v1/meetings/${id}/agenda`,
     updateAgenda: (id: string, itemId: string) => `/api/v1/meetings/${id}/agenda/${itemId}`,
     deleteAgenda: (id: string, itemId: string) => `/api/v1/meetings/${id}/agenda/${itemId}`,
-    respond: (id: string) => `/api/v1/meetings/${id}/respond`, // Fixed path
-    cancel: (id: string) => `/api/v1/meetings/${id}`,
+    respond: (id: string) => `/api/v1/meetings/${id}/respond`,
+    cancel: (id: string) => `/api/v1/meetings/${id}/cancel`,
   },
   chat: {
     createRoom: '/api/v1/chat/rooms',
@@ -200,6 +202,13 @@ export const API_ENDPOINTS = {
       `/api/v1/chat/rooms/${id}/members/${userId}/role`,
     leaveRoom: (id: string) => `/api/v1/chat/rooms/${id}/leave`,
     markRead: (id: string) => `/api/v1/chat/rooms/${id}/read`,
+    removeReaction: (id: string) => `/api/v1/chat/messages/${id}/react`,
+  },
+  presence: {
+    get: (userId: string) => `/api/users/presence/${userId}`,
+    bulk: '/api/users/presence/bulk',
+    onlineCount: '/api/users/presence/online/count',
+    onlineUsers: '/api/users/presence/online/users',
   },
   notifications: {
     send: '/api/v1/notifications/send',
@@ -214,6 +223,7 @@ export const API_ENDPOINTS = {
     updateSettings: '/api/v1/notifications/settings',
     getSettings: (userId: string) => `/api/v1/notifications/settings/${userId}`,
     statistics: '/api/v1/notifications/statistics',
+    stream: '/api/notifications/stream',
   },
   files: {
     upload: '/api/v1/files/upload',

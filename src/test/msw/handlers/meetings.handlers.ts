@@ -83,6 +83,19 @@ const paginate = <T,>(items: T[], page: number, pageSize: number) => {
 const findMeetingIndex = (id: string) => mockMeetings.findIndex((meeting) => meeting.id === id);
 
 export const meetingHandlers = [
+  http.get(`${API_PREFIX}/meetings/upcoming`, ({ request }) => {
+    const url = new URL(request.url);
+    const limit = parseInt(url.searchParams.get('limit') ?? '5', 10);
+
+    const now = new Date();
+    const upcoming = [...mockMeetings]
+      .filter((m) => m.status === MeetingStatus.Scheduled && new Date(m.startTime) >= now)
+      .sort((a, b) => new Date(a.startTime).getTime() - new Date(b.startTime).getTime())
+      .slice(0, limit);
+
+    return HttpResponse.json(createSuccessResponse(upcoming));
+  }),
+
   http.get(`${API_PREFIX}/meetings`, ({ request }) => {
     const url = new URL(request.url);
     const { page, pageSize } = getPaginationParams(url);

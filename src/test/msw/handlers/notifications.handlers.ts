@@ -1,7 +1,8 @@
 import { http, HttpResponse } from 'msw';
-import type { ApiResponse, PaginatedResponse } from '@/core/types/api.types';
+import type { ApiResponse } from '@/core/types/api.types';
 import type { Notification } from '@/modules/notifications/types/notification.types';
 import { NotificationType, NotificationPriority } from '@/modules/notifications/types/notification.types';
+import { API_PREFIX } from '../constants';
 
 const mockNotifications: Notification[] = [
   {
@@ -31,18 +32,10 @@ const mockNotifications: Notification[] = [
 
 export const notificationHandlers = [
   // Get notifications list
-  http.get('https://localhost:7117/api/v1/notifications', () => {
-    const response: ApiResponse<PaginatedResponse<Notification>> = {
+  http.get(`${API_PREFIX}/notifications`, () => {
+    const response: ApiResponse<Notification[]> = {
       isSuccess: true,
-      value: {
-        items: mockNotifications,
-        totalCount: mockNotifications.length,
-        pageNumber: 1,
-        pageSize: 50,
-        totalPages: 1,
-        hasNextPage: false,
-        hasPreviousPage: false
-      },
+      value: mockNotifications,
       isFailure: false,
       error: null
     };
@@ -50,7 +43,7 @@ export const notificationHandlers = [
   }),
 
   // Mark notification as read
-  http.put('https://localhost:7117/api/v1/notifications/:id/read', () => {
+  http.put(`${API_PREFIX}/notifications/:id/read`, () => {
     const response: ApiResponse<void> = {
       isSuccess: true,
       value: null,
@@ -61,7 +54,18 @@ export const notificationHandlers = [
   }),
 
   // Mark all as read
-  http.put('https://localhost:7117/api/v1/notifications/mark-all-read', () => {
+  http.put(`${API_PREFIX}/notifications/read-all`, () => {
+    const response: ApiResponse<void> = {
+      isSuccess: true,
+      value: null,
+      isFailure: false,
+      error: null
+    };
+    return HttpResponse.json(response);
+  }),
+
+  // Mark multiple as read
+  http.put(`${API_PREFIX}/notifications/read`, () => {
     const response: ApiResponse<void> = {
       isSuccess: true,
       value: null,
@@ -72,7 +76,7 @@ export const notificationHandlers = [
   }),
 
   // Delete notification
-  http.delete('https://localhost:7117/api/v1/notifications/:id', () => {
+  http.delete(`${API_PREFIX}/notifications/:id`, () => {
     const response: ApiResponse<void> = {
       isSuccess: true,
       value: null,
@@ -83,7 +87,7 @@ export const notificationHandlers = [
   }),
 
   // Clear all notifications
-  http.delete('https://localhost:7117/api/v1/notifications', () => {
+  http.delete(`${API_PREFIX}/notifications/clear`, () => {
     const response: ApiResponse<void> = {
       isSuccess: true,
       value: null,
@@ -94,7 +98,7 @@ export const notificationHandlers = [
   }),
 
   // Get unread count
-  http.get('https://localhost:7117/api/v1/notifications/unread/count', () => {
+  http.get(`${API_PREFIX}/notifications/unread-count`, () => {
     const unreadCount = mockNotifications.filter((n) => !n.isRead).length;
     const response: ApiResponse<{ count: number }> = {
       isSuccess: true,

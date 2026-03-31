@@ -13,8 +13,8 @@ describe('useNotifications', () => {
       expect(result.current.isSuccess).toBe(true);
     });
 
-    expect(result.current.data?.value?.items).toHaveLength(2);
-    expect(result.current.data?.value?.items[0]).toMatchObject({
+    expect(result.current.data?.value).toHaveLength(2);
+    expect(result.current.data?.value?.[0]).toMatchObject({
       id: 'notif-1',
       type: NotificationType.TaskAssigned,
       priority: NotificationPriority.High,
@@ -31,6 +31,6 @@ describe('useNotifications', () => {
 
     // MSW handler returns all notifications (mock doesn't filter)
     // In real implementation, backend would filter
-    expect(result.current.data?.value?.items).toBeDefined();
+    expect(result.current.data?.value).toBeDefined();
   });
 });

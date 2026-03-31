@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Badge } from '@/shared/components/ui/Badge';
+import { Badge, type BadgeColor } from '@/shared/components/ui/Badge';
 import { EventRSVP } from './EventRSVP';
 import type { CalendarEventDetails, AttendeeResponseStatus } from '../types/calendar.types';
 import { EventType } from '../types/calendar.types';
@@ -18,7 +18,7 @@ export const EventDetails = ({
   isResponding
 }: EventDetailsProps) => {
   const { t } = useTranslation('calendar');
-  const eventTypeColors: Record<EventType, string> = {
+  const eventTypeColors: Record<EventType, BadgeColor> = {
     [EventType.Meeting]: 'blue',
     [EventType.Personal]: 'green',
     [EventType.Leave]: 'orange',
@@ -32,7 +32,7 @@ export const EventDetails = ({
     [EventType.TaskDeadline]: t('eventTypes.taskDeadline'),
   };
 
-  const responseStatusColors: Record<number, string> = {
+  const responseStatusColors: Record<number, BadgeColor> = {
     0: 'gray',   // Pending
     1: 'green',  // Accepted
     2: 'red',    // Declined

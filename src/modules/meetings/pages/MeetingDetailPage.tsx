@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Badge } from '@/shared/components/ui/Badge';
+import { Badge, type BadgeColor } from '@/shared/components/ui/Badge';
 import { Button } from '@/shared/components/ui/Button';
 import { Modal } from '@/shared/components/ui/Modal';
 import Input from '@/shared/components/ui/Input';
@@ -149,7 +149,7 @@ export const MeetingDetailPage = () => {
   const attendeeRecord = meeting.attendees.find(a => a.userId === user?.id);
   const attendeeUserIds = new Set(meeting.attendees.map((a) => a.userId));
 
-  const statusColors: Record<MeetingStatus, string> = {
+  const statusColors: Record<MeetingStatus, BadgeColor> = {
     [MeetingStatus.Scheduled]: 'blue',
     [MeetingStatus.InProgress]: 'green',
     [MeetingStatus.Completed]: 'gray',
@@ -163,7 +163,7 @@ export const MeetingDetailPage = () => {
     [MeetingStatus.Cancelled]: t('status.cancelled'),
   };
 
-  const responseStatusColors: Record<AttendeeResponseStatus, string> = {
+  const responseStatusColors: Record<AttendeeResponseStatus, BadgeColor> = {
     [AttendeeResponseStatus.Pending]: 'gray',
     [AttendeeResponseStatus.Accepted]: 'green',
     [AttendeeResponseStatus.Declined]: 'red',

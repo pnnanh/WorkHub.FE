@@ -29,8 +29,8 @@ export const EventDetailPage = () => {
     try {
       await deleteEvent.mutateAsync(id!);
       navigate('/calendar');
-    } catch (err) {
-      console.error('Failed to delete event:', err);
+    } catch {
+      // Error handled by mutation
     }
   };
 
@@ -39,8 +39,8 @@ export const EventDetailPage = () => {
     try {
       await respondToEvent.mutateAsync({ eventId: id, status });
       refetch();
-    } catch (err) {
-      console.error('Failed to respond to event:', err);
+    } catch {
+      // Error handled by mutation
     }
   };
 

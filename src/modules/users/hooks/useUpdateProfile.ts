@@ -19,7 +19,9 @@ export const useUpdateProfile = (userId: string | undefined) => {
       return undefined;
     },
     onError: (error) => {
-      console.error('Update profile failed', getApiErrorMessage(error));
+      if (import.meta.env.DEV) {
+        console.error('Update profile failed', getApiErrorMessage(error));
+      }
     },
   });
 };

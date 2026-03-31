@@ -106,7 +106,19 @@
     "addWidget": "Thêm widget",
     "todo": "Cần làm",
     "inProgress": "Đang thực hiện",
-    "completed": "Hoàn thành"
+    "completed": "Hoàn thành",
+    "quickActions": "Thao tác nhanh",
+    "createTask": "Tạo nhiệm vụ",
+    "scheduleMeeting": "Lên lịch họp",
+    "viewCalendar": "Xem lịch",
+    "openChat": "Mở tin nhắn",
+    "myTasks": "Nhiệm vụ của tôi",
+    "noMyTasks": "Bạn không có nhiệm vụ nào được giao",
+    "unableToLoadMyTasks": "Không thể tải nhiệm vụ của bạn",
+    "viewAllTasks": "Xem tất cả nhiệm vụ",
+    "taskProgress": "Tiến độ nhiệm vụ",
+    "completedOf": "{{completed}} / {{total}} hoàn thành",
+    "dueDate": "Hạn {{date}}"
   },
   "kanban": {
     "emptyColumn": "Không có nhiệm vụ trong cột này"

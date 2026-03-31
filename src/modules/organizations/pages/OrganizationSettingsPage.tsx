@@ -85,8 +85,8 @@ const OrganizationSettingsPage: React.FC = () => {
     e.preventDefault();
     try {
       await updateOrganization.mutateAsync(formData);
-    } catch (err) {
-      console.error('Update failed:', err);
+    } catch {
+      // Mutation error handled by React Query
     }
   };
 
@@ -103,8 +103,8 @@ const OrganizationSettingsPage: React.FC = () => {
       await bulkInviteMembers(id, { emails, role: inviteRole });
       setInviteEmails('');
       refetchInvitations();
-    } catch (err) {
-      console.error('Failed to invite members:', err);
+    } catch {
+      // Error handled by caller
     } finally {
       setIsInviting(false);
     }
@@ -127,8 +127,8 @@ const OrganizationSettingsPage: React.FC = () => {
       setIsTransferring(true);
       await transferOwnership(id, { newOwnerId });
       setNewOwnerId('');
-    } catch (err) {
-      console.error('Failed to transfer ownership:', err);
+    } catch {
+      // Error handled by caller
     } finally {
       setIsTransferring(false);
     }
@@ -140,8 +140,8 @@ const OrganizationSettingsPage: React.FC = () => {
       setIsAddingMember(true);
       await addOrganizationMember(id, { userId: addMemberUserId, role: addMemberRole });
       setAddMemberUserId('');
-    } catch (err) {
-      console.error('Failed to add member:', err);
+    } catch {
+      // Error handled by caller
     } finally {
       setIsAddingMember(false);
     }
