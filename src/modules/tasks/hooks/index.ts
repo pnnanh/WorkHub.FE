@@ -1,5 +1,6 @@
 export * from './useTask';
 export * from './useTasks';
+export * from './useMyTasks';
 export * from './useTaskMutations';
 export * from './useTaskStatistics';
 export * from './useOverdueTasks';

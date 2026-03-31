@@ -95,8 +95,8 @@ export const FileUpload = ({
       try {
         upload(request);
         onUploadComplete?.('uploaded');
-      } catch (err) {
-        console.error('Upload failed:', err);
+      } catch {
+        // Upload error handled by hook
       }
     }
 

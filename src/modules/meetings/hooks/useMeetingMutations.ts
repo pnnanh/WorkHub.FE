@@ -21,6 +21,16 @@ export const useMeetingMutations = () => {
     },
   });
 
+  const updateMeeting = useApiMutation({
+    mutationFn: ({ id, data }: { id: string; data: Partial<CreateMeetingRequest> }) =>
+      meetingsApi.updateMeeting(id, data),
+    onSuccess: (_data, variables: { id: string; data: Partial<CreateMeetingRequest> }) => {
+      queryClient.invalidateQueries({ queryKey: ['meetings'] });
+      queryClient.invalidateQueries({ queryKey: ['meetings', variables.id] });
+      queryClient.invalidateQueries({ queryKey: ['calendar'] });
+    },
+  });
+
   const rescheduleMeeting = useApiMutation({
     mutationFn: ({ id, data }: { id: string; data: RescheduleMeetingRequest }) =>
       meetingsApi.rescheduleMeeting(id, data),
@@ -97,15 +107,43 @@ export const useMeetingMutations = () => {
     },
   });
 
+  const updateAgendaItem = useApiMutation({
+    mutationFn: ({ meetingId, itemId, data }: { meetingId: string; itemId: string; data: Partial<AddAgendaItemRequest> }) =>
+      meetingsApi.updateAgendaItem(meetingId, itemId, data),
+    onSuccess: (_data, variables: { meetingId: string; itemId: string; data: Partial<AddAgendaItemRequest> }) => {
+      queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
+    },
+  });
+
+  const deleteAgendaItem = useApiMutation({
+    mutationFn: ({ meetingId, itemId }: { meetingId: string; itemId: string }) =>
+      meetingsApi.deleteAgendaItem(meetingId, itemId),
+    onSuccess: (_data, variables: { meetingId: string; itemId: string }) => {
+      queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
+    },
+  });
+
+  const updateMinutes = useApiMutation({
+    mutationFn: ({ meetingId, data }: { meetingId: string; data: Partial<AddMinutesRequest> }) =>
+      meetingsApi.updateMinutes(meetingId, data),
+    onSuccess: (_data, variables: { meetingId: string; data: Partial<AddMinutesRequest> }) => {
+      queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
+    },
+  });
+
   return {
     createMeeting,
+    updateMeeting,
     rescheduleMeeting,
     addAttendee,
     removeAttendee,
     addAgendaItem,
+    updateAgendaItem,
+    deleteAgendaItem,
     startMeeting,
     endMeeting,
     addMinutes,
+    updateMinutes,
     respondToMeeting,
     cancelMeeting,
   };

@@ -66,8 +66,8 @@ export const AuditLogPage = () => {
         link.click();
         link.remove();
       }
-    } catch (error) {
-      console.error('Export failed:', error);
+    } catch {
+      // Export error handled silently
     }
   };
 

@@ -202,4 +202,23 @@ export const calendarHandlers = [
 
     return HttpResponse.json(createSuccessResponse<void>(undefined));
   }),
+
+  // Alias: getCalendar uses /api/v1/calendar, not /calendar/events
+  http.get(`${API_PREFIX}/calendar`, ({ request }) => {
+    const url = new URL(request.url);
+    const startDate = url.searchParams.get('startDate');
+    const endDate = url.searchParams.get('endDate');
+
+    let filteredEvents = [...mockEvents];
+
+    if (startDate) {
+      filteredEvents = filteredEvents.filter((event) => new Date(event.startTime) >= new Date(startDate));
+    }
+
+    if (endDate) {
+      filteredEvents = filteredEvents.filter((event) => new Date(event.endTime) <= new Date(endDate));
+    }
+
+    return HttpResponse.json(createSuccessResponse(filteredEvents));
+  }),
 ];

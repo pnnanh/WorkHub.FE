@@ -6,9 +6,9 @@ import type {
   GetNotificationsParams,
   MarkNotificationsReadRequest,
   SendNotificationRequest,
+  NotificationSettingsPayload,
 } from '../types/notification.types';
 
-type NotificationSettingsPayload = Record<string, unknown>;
 type NotificationStatistics = Record<string, unknown>;
 
 // Get user notifications

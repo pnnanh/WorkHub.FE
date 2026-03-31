@@ -12,8 +12,7 @@ export const formatDate = (date: Date | string, formatStr: string = APP_CONFIG.D
   try {
     const dateObj = typeof date === 'string' ? parseISO(date) : date;
     return isValid(dateObj) ? format(dateObj, formatStr) : '';
-  } catch (error) {
-    console.error('Error formatting date:', error);
+  } catch {
     return '';
   }
 };
@@ -39,8 +38,7 @@ export const formatRelativeTime = (date: Date | string): string => {
   try {
     const dateObj = typeof date === 'string' ? parseISO(date) : date;
     return isValid(dateObj) ? formatDistance(dateObj, new Date(), { addSuffix: true }) : '';
-  } catch (error) {
-    console.error('Error formatting relative time:', error);
+  } catch {
     return '';
   }
 };
@@ -52,8 +50,7 @@ export const formatRelativeDate = (date: Date | string): string => {
   try {
     const dateObj = typeof date === 'string' ? parseISO(date) : date;
     return isValid(dateObj) ? formatRelative(dateObj, new Date()) : '';
-  } catch (error) {
-    console.error('Error formatting relative date:', error);
+  } catch {
     return '';
   }
 };
@@ -65,8 +62,7 @@ export const parseDate = (dateString: string): Date | null => {
   try {
     const date = parseISO(dateString);
     return isValid(date) ? date : null;
-  } catch (error) {
-    console.error('Error parsing date:', error);
+  } catch {
     return null;
   }
 };

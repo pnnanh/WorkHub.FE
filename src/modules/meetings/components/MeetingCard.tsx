@@ -1,4 +1,4 @@
-import { Badge } from '@/shared/components/ui/Badge';
+import { Badge, type BadgeColor } from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
 import type { Meeting } from '../types/meeting.types';
 import { MeetingStatus } from '../types/meeting.types';
@@ -9,7 +9,7 @@ interface MeetingCardProps {
 }
 
 export const MeetingCard = ({ meeting, onClick }: MeetingCardProps) => {
-  const statusColors: Record<MeetingStatus, string> = {
+  const statusColors: Record<MeetingStatus, BadgeColor> = {
     [MeetingStatus.Scheduled]: 'blue',
     [MeetingStatus.InProgress]: 'green',
     [MeetingStatus.Completed]: 'gray',

@@ -17,6 +17,7 @@ import {
   deleteReminder,
   addTaskAttachment,
   duplicateTask,
+  deleteTask,
 } from '../api';
 import type {
   CreateTaskRequest,
@@ -223,6 +224,20 @@ export const useDuplicateTask = () => {
         throw new Error(response.error?.message || 'Failed to duplicate task');
       }
       return response.value;
+    },
+    meta: {
+      invalidateQueries: [['tasks']],
+    },
+  });
+};
+
+export const useDeleteTask = () => {
+  return useApiMutation<void, Error, string>({
+    mutationFn: async (taskId) => {
+      const response = await deleteTask(taskId);
+      if (!response.isSuccess) {
+        throw new Error(response.error?.message || 'Failed to delete task');
+      }
     },
     meta: {
       invalidateQueries: [['tasks']],

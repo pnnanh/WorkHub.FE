@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Card, { CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
 import Badge from '@/shared/components/ui/Badge';
 import Button from '@/shared/components/ui/Button';
-import { useTaskStatistics, useOverdueTasks } from '@/modules/tasks/hooks';
+import { useTaskStatistics, useOverdueTasks, useMyTasks } from '@/modules/tasks/hooks';
 import { useUpcomingMeetings } from '@/modules/meetings/hooks';
 import { useNotifications, useUnreadCount } from '@/modules/notifications/hooks';
 import { useNavigate } from 'react-router-dom';
@@ -15,15 +15,22 @@ const DashboardPage: React.FC = () => {
   const { user } = useAuth();
   const { data: taskStats, isPending: isStatsLoading, error: statsError } = useTaskStatistics();
   const { data: overdueTasks, isPending: isOverdueLoading, error: overdueError } = useOverdueTasks();
+  const { data: myTasksResponse, isPending: isMyTasksLoading, error: myTasksError } = useMyTasks({ pageSize: 5 });
   const { data: upcomingMeetings, isLoading: isUpcomingLoading, error: meetingsError } = useUpcomingMeetings(5);
   const { data: notificationsResponse, isLoading: isNotificationsLoading, error: notificationsError } = useNotifications({ pageSize: 5 });
   const { data: unreadCountResponse } = useUnreadCount();
 
   const unreadCount = unreadCountResponse?.value ?? 0;
   const notifications = notificationsResponse?.value || [];
+  const myTasks = myTasksResponse?.items || [];
+
+  const totalTasks = taskStats?.totalTasks ?? 0;
+  const completedCount = taskStats?.doneCount ?? 0;
+  const progressPercent = totalTasks > 0 ? Math.round((completedCount / totalTasks) * 100) : 0;
 
   return (
     <div className="p-6 space-y-6">
+      {/* Header */}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-foreground">
@@ -36,7 +43,24 @@ const DashboardPage: React.FC = () => {
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {/* Quick Actions */}
+      <div className="flex flex-wrap gap-3">
+        <Button size="sm" onClick={() => navigate('/tasks/create')}>
+          {t('dashboard.createTask')}
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => navigate('/meetings/create')}>
+          {t('dashboard.scheduleMeeting')}
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => navigate('/calendar')}>
+          {t('dashboard.viewCalendar')}
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => navigate('/chat')}>
+          {t('dashboard.openChat')}
+        </Button>
+      </div>
+
+      {/* Stats Row */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
         <Card>
           <CardHeader>
             <CardTitle>{t('dashboard.tasks')}</CardTitle>
@@ -50,7 +74,7 @@ const DashboardPage: React.FC = () => {
               <div className="space-y-2 text-sm">
                 <div className="flex items-center justify-between">
                   <span>{t('dashboard.total')}</span>
-                  <span className="font-semibold">{taskStats?.totalTasks ?? 0}</span>
+                  <span className="font-semibold">{totalTasks}</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>{t('dashboard.inProgress')}</span>
@@ -60,6 +84,32 @@ const DashboardPage: React.FC = () => {
                   <span>{t('dashboard.overdue')}</span>
                   <span className="font-semibold text-destructive">{taskStats?.overdueCount ?? 0}</span>
                 </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Task Progress */}
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('dashboard.taskProgress')}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {isStatsLoading ? (
+              <div className="text-sm text-muted-foreground">{t('common.loading')}</div>
+            ) : statsError ? (
+              <div className="text-sm text-destructive">{t('dashboard.unableToLoadTaskStats')}</div>
+            ) : (
+              <div className="space-y-3">
+                <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
+                  <div
+                    className="bg-primary h-3 rounded-full transition-all duration-300"
+                    style={{ width: `${progressPercent}%` }}
+                  />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {t('dashboard.completedOf', { completed: completedCount, total: totalTasks })}
+                </p>
               </div>
             )}
           </CardContent>
@@ -109,8 +159,46 @@ const DashboardPage: React.FC = () => {
         </Card>
       </div>
 
+      {/* Content Row */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        {/* My Tasks */}
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle>{t('dashboard.myTasks')}</CardTitle>
+            <Button variant="ghost" size="sm" onClick={() => navigate('/tasks?assignee=me')}>
+              {t('dashboard.viewAllTasks')}
+            </Button>
+          </CardHeader>
+          <CardContent>
+            {isMyTasksLoading ? (
+              <div className="text-sm text-muted-foreground">{t('common.loading')}</div>
+            ) : myTasksError ? (
+              <div className="text-sm text-destructive">{t('dashboard.unableToLoadMyTasks')}</div>
+            ) : myTasks.length > 0 ? (
+              <div className="space-y-2 text-sm">
+                {myTasks.slice(0, 5).map((task) => (
+                  <div
+                    key={task.id}
+                    className="flex items-center justify-between cursor-pointer hover:bg-accent rounded p-1 -mx-1 transition-colors"
+                    onClick={() => navigate(`/tasks/${task.id}`)}
+                  >
+                    <span className="truncate flex-1">{task.title}</span>
+                    {task.dueDate && (
+                      <span className="text-xs text-muted-foreground ml-2 shrink-0">
+                        {t('dashboard.dueDate', { date: new Date(task.dueDate).toLocaleDateString() })}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-sm text-muted-foreground">{t('dashboard.noMyTasks')}</div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Recent Notifications */}
+        <Card>
           <CardHeader>
             <CardTitle>{t('dashboard.recentNotifications')}</CardTitle>
           </CardHeader>
@@ -139,6 +227,7 @@ const DashboardPage: React.FC = () => {
           </CardContent>
         </Card>
 
+        {/* Overdue Tasks */}
         <Card>
           <CardHeader>
             <CardTitle>{t('dashboard.overdueTasks')}</CardTitle>

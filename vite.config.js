@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { VitePWA } from 'vite-plugin-pwa';
+const devProxyTarget = process.env.VITE_DEV_PROXY_TARGET || 'http://localhost:5000';
 // https://vitejs.dev/config/
 export default defineConfig({
     plugins: [
@@ -69,13 +70,13 @@ export default defineConfig({
         open: true,
         proxy: {
             '/api': {
-                target: 'https://localhost:7117',
+                target: devProxyTarget,
                 changeOrigin: true,
                 secure: false,
                 rewrite: (path) => path,
             },
             '/hubs': {
-                target: 'https://localhost:7117',
+                target: devProxyTarget,
                 changeOrigin: true,
                 secure: false,
                 ws: true,

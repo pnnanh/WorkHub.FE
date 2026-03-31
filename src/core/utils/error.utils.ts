@@ -129,14 +129,12 @@ export const getValidationErrors = (error: unknown): Record<string, string> => {
  * Log error to console (in development) or to error tracking service (in production)
  */
 export const logError = (error: unknown, context?: string): void => {
-  const errorMessage = getErrorMessage(error);
   const contextStr = context ? `[${context}]` : '';
 
   if (import.meta.env.DEV) {
     console.error(`${contextStr} Error:`, error);
   } else {
     trackError(error, context || 'error.utils');
-    console.error(`${contextStr} ${errorMessage}`);
   }
 };
 

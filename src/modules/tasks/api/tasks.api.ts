@@ -234,3 +234,20 @@ export const addTaskAttachment = (
     data: payload,
   });
 
+// Get current user's assigned tasks
+export const getMyTasks = (
+  params?: TasksQueryParams
+): Promise<ApiResponse<PaginatedResponse<Task>>> =>
+  request<PaginatedResponse<Task>>({
+    url: API_ENDPOINTS.tasks.my,
+    method: 'GET',
+    params,
+  });
+
+// Delete/cancel a task
+export const deleteTask = (id: string): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.delete(id),
+    method: 'DELETE',
+  });
+

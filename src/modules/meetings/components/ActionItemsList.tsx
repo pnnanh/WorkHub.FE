@@ -1,4 +1,4 @@
-import { Badge } from '@/shared/components/ui/Badge';
+import { Badge, type BadgeColor } from '@/shared/components/ui/Badge';
 import type { ActionItem } from '../types/meeting.types';
 import { ActionItemStatus } from '../types/meeting.types';
 
@@ -7,7 +7,7 @@ interface ActionItemsListProps {
 }
 
 export const ActionItemsList = ({ items }: ActionItemsListProps) => {
-  const statusColors: Record<ActionItemStatus, string> = {
+  const statusColors: Record<ActionItemStatus, BadgeColor> = {
     [ActionItemStatus.Open]: 'blue',
     [ActionItemStatus.InProgress]: 'yellow',
     [ActionItemStatus.Completed]: 'green',

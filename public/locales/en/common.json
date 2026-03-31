@@ -106,7 +106,19 @@
     "addWidget": "Add Widget",
     "todo": "To Do",
     "inProgress": "In Progress",
-    "completed": "Completed"
+    "completed": "Completed",
+    "quickActions": "Quick Actions",
+    "createTask": "Create Task",
+    "scheduleMeeting": "Schedule Meeting",
+    "viewCalendar": "View Calendar",
+    "openChat": "Open Chat",
+    "myTasks": "My Tasks",
+    "noMyTasks": "You have no assigned tasks",
+    "unableToLoadMyTasks": "Unable to load your tasks",
+    "viewAllTasks": "View All Tasks",
+    "taskProgress": "Task Progress",
+    "completedOf": "{{completed}} of {{total}} completed",
+    "dueDate": "Due {{date}}"
   },
   "kanban": {
     "emptyColumn": "No tasks in this column"

@@ -37,7 +37,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
     
       {/* Right Pane - Auth Form */}
       <div className="lg:px-10 md:px-7 flex items-center h-screen w-full lg:w-1/2">
-        <div className="w-full max-w-md">
+        <div className="w-ful mx-auto max-w-md">
           <div className="mb-8 text-center">
             <h1 className="text-2xl font-semibold mb-4">{title}</h1>
             {helperText && <p className="text-sm text-muted-foreground">{helperText}</p>}

@@ -4,3 +4,4 @@ export * from './useCalendarMutations';
 export * from './useCalendarConflicts';
 export * from './useUserAvailability';
 export * from './useSuggestedTimes';
+export * from './useEventAttendees';

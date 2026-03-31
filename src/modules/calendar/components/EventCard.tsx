@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Badge } from '@/shared/components/ui/Badge';
+import { Badge, type BadgeColor } from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
 import type { CalendarEvent } from '../types/calendar.types';
 import { EventType } from '../types/calendar.types';
@@ -11,7 +11,7 @@ interface EventCardProps {
 
 export const EventCard = ({ event, onClick }: EventCardProps) => {
   const { t } = useTranslation('calendar');
-  const eventTypeColors: Record<EventType, string> = {
+  const eventTypeColors: Record<EventType, BadgeColor> = {
     [EventType.Meeting]: 'blue',
     [EventType.Personal]: 'green',
     [EventType.Leave]: 'orange',

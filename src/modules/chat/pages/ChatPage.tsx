@@ -99,7 +99,8 @@ export const ChatPage = () => {
         data: { userId }
       });
     } catch (err) {
-      console.error('Failed to add member:', err);
+      // Mutation error handled by React Query
+      void err;
     }
   };
 
@@ -112,8 +113,8 @@ export const ChatPage = () => {
         roomId: selectedRoomId,
         userId
       });
-    } catch (err) {
-      console.error('Failed to remove member:', err);
+    } catch {
+      // Mutation error handled by React Query
     }
   };
 
@@ -124,8 +125,8 @@ export const ChatPage = () => {
     try {
       await leaveRoomMutation.mutateAsync(selectedRoomId);
       setSelectedRoomId(undefined);
-    } catch (err) {
-      console.error('Failed to leave room:', err);
+    } catch {
+      // Mutation error handled by React Query
     }
   };
 

@@ -124,6 +124,13 @@ export const chatApi = {
       data,
     }),
 
+  removeReaction: (messageId: string, data: ReactToMessageRequest) =>
+    request<void>({
+      url: API_ENDPOINTS.chat.removeReaction(messageId),
+      method: 'DELETE',
+      data,
+    }),
+
   searchMessages: (roomId: string, params: SearchMessagesParams) =>
     request<PaginatedResponse<Message>>({
       url: API_ENDPOINTS.chat.searchMessages(roomId),

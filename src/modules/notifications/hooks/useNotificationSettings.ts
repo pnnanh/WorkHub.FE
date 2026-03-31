@@ -4,11 +4,9 @@
 
 import { useApiQuery, useApiMutation } from '@/core/hooks/useApi';
 import { getNotificationSettings, updateNotificationSettings } from '../api/notification.api';
+import type { NotificationSettingsPayload } from '../types/notification.types';
 
-export interface NotificationSettingsPayload {
-  emailNotifications?: Record<string, boolean>;
-  pushNotifications?: Record<string, boolean>;
-}
+export type { NotificationSettingsPayload };
 
 export const useNotificationSettings = (userId?: string) => {
   return useApiQuery<NotificationSettingsPayload, Error>({

@@ -6,7 +6,7 @@ import React from 'react';
 import clsx from 'clsx';
 
 type BadgeVariant = 'default' | 'success' | 'warning' | 'danger' | 'info' | 'destructive' | 'primary' | 'secondary';
-type BadgeColor = 'gray' | 'blue' | 'green' | 'yellow' | 'red' | 'indigo' | 'purple';
+export type BadgeColor = 'gray' | 'blue' | 'green' | 'yellow' | 'red' | 'indigo' | 'purple' | 'orange';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
@@ -30,6 +30,7 @@ const badgeColorToVariant: Record<BadgeColor, BadgeVariant> = {
   indigo: 'info',
   green: 'success',
   yellow: 'warning',
+  orange: 'warning',
   red: 'danger',
   purple: 'secondary',
 };
