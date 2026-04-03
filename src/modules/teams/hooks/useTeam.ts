@@ -2,21 +2,19 @@
  * Hook to fetch team details
  */
 
-import { useApiQuery } from '../../../core/hooks/useApi';
+import { createClientApiError, unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
 import { getTeam } from '../api';
+import type { ApiError } from '../../../core/types/api.types';
 import type { TeamDetails } from '../types';
 
 export const useTeam = (id?: string) => {
-  return useApiQuery<TeamDetails, Error>({
+  return useApiQuery<TeamDetails, ApiError>({
     queryKey: ['team', id],
     enabled: Boolean(id),
     queryFn: async () => {
-      if (!id) throw new Error('Team ID is required');
+      if (!id) throw createClientApiError('Team ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await getTeam(id);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load team');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load team');
     },
   });
 };

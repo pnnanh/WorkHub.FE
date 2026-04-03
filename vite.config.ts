@@ -1,13 +1,15 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 import { visualizer } from 'rollup-plugin-visualizer'
 import { VitePWA } from 'vite-plugin-pwa'
 
-const devProxyTarget = process.env.VITE_DEV_PROXY_TARGET || 'http://localhost:5000'
-
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '')
+  const devProxyTarget = env.VITE_DEV_PROXY_TARGET || 'http://localhost:5000'
+
+  return {
   plugins: [
     react(),
     VitePWA({
@@ -122,4 +124,5 @@ export default defineConfig({
       'zustand',
     ],
   },
+}
 })

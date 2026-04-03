@@ -5,6 +5,8 @@
 import React, { useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import type { ApiError } from '../../../core/types/api.types';
+import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
 import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import FormTextarea from '../../../shared/components/forms/FormTextarea';
@@ -16,12 +18,12 @@ interface UserProfileEditProps {
   profile: UserProfile;
   onSubmit: (values: UpdateProfileFormValues) => void;
   isSubmitting?: boolean;
-  errorMessage?: string | null;
+  apiError?: ApiError | null;
   successMessage?: string | null;
 }
 
-const UserProfileEdit: React.FC<UserProfileEditProps> = ({ profile, onSubmit, isSubmitting, errorMessage, successMessage }) => {
-  const { control, handleSubmit, reset } = useForm<UpdateProfileFormValues>({
+const UserProfileEdit: React.FC<UserProfileEditProps> = ({ profile, onSubmit, isSubmitting, apiError, successMessage }) => {
+  const { control, handleSubmit, reset, setError } = useForm<UpdateProfileFormValues>({
     resolver: zodResolver(updateProfileSchema),
     defaultValues: {
       firstName: profile.firstName,
@@ -41,6 +43,9 @@ const UserProfileEdit: React.FC<UserProfileEditProps> = ({ profile, onSubmit, is
       bio: profile.bio || '',
     });
   }, [profile, reset]);
+
+  useApiFormErrors(apiError, setError);
+  const errorMessage = getApiFormErrorMessage(apiError);
 
   return (
     <div className="space-y-4">

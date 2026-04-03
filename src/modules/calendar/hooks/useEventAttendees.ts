@@ -1,18 +1,16 @@
-import { useApiQuery } from '@/core/hooks/useApi';
+import { createClientApiError, unwrapApiResponse, useApiQuery } from '@/core/hooks/useApi';
 import { calendarApi } from '../api/calendar.api';
+import type { ApiError } from '@/core/types/api.types';
 import type { EventAttendee } from '../types/calendar.types';
 
 export const useEventAttendees = (eventId?: string) => {
-  return useApiQuery<EventAttendee[], Error>({
+  return useApiQuery<EventAttendee[], ApiError>({
     queryKey: ['calendar', 'event', eventId, 'attendees'],
     enabled: Boolean(eventId),
     queryFn: async () => {
-      if (!eventId) throw new Error('Event ID is required');
+      if (!eventId) throw createClientApiError('Event ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await calendarApi.getAttendees(eventId);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load attendees');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load attendees');
     },
   });
 };

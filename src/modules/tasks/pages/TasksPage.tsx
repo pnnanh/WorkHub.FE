@@ -52,10 +52,11 @@ const TasksPage: React.FC = () => {
 
   const { data: overdueTasks, isPending: isOverdueLoading, error: overdueError } = useOverdueTasks();
 
-  const { mutateAsync: createTask, isPending: isCreating } = useCreateTask();
+  const createTask = useCreateTask();
+  const isCreating = createTask.isPending;
 
   const handleCreate = async (values: CreateTaskFormValues) => {
-    await createTask(values);
+    await createTask.mutateAsync(values);
     setIsCreateModalOpen(false);
     refetch();
   };
@@ -210,6 +211,7 @@ const TasksPage: React.FC = () => {
             teamId={teamId}
             onSubmit={handleCreate}
             isSubmitting={isCreating}
+            apiError={createTask.error ?? null}
           />
         </Modal>
       )}

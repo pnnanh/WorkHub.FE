@@ -31,17 +31,19 @@ const TeamsPage: React.FC = () => {
     organizationId: effectiveOrganizationId || undefined,
     status: statusFilter || undefined,
   });
-  const { mutateAsync: createTeam, isPending: isCreating } = useCreateTeam();
-  const { mutateAsync: unarchiveTeam, isPending: isUnarchiving } = useUnarchiveTeam();
+  const createTeam = useCreateTeam();
+  const isCreating = createTeam.isPending;
+  const unarchiveTeam = useUnarchiveTeam();
+  const isUnarchiving = unarchiveTeam.isPending;
 
   const handleCreate = async (values: CreateTeamFormValues) => {
-    await createTeam(values);
+    await createTeam.mutateAsync(values);
     setIsCreateModalOpen(false);
     refetch();
   };
 
   const handleUnarchive = async (teamId: string) => {
-    await unarchiveTeam(teamId);
+    await unarchiveTeam.mutateAsync(teamId);
     refetch();
   };
 
@@ -109,6 +111,7 @@ const TeamsPage: React.FC = () => {
             organizationId={effectiveOrganizationId}
             onSubmit={handleCreate}
             isSubmitting={isCreating}
+            apiError={createTeam.error ?? null}
           />
         </Modal>
       )}

@@ -2,21 +2,19 @@
  * Fetch a single user profile
  */
 
-import { useApiQuery } from '../../../core/hooks/useApi';
+import { createClientApiError, unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
 import { getUserProfile } from '../api';
+import type { ApiError } from '../../../core/types/api.types';
 import type { UserProfile } from '../types';
 
 export const useUserProfile = (id?: string) => {
-  return useApiQuery<UserProfile, Error>({
+  return useApiQuery<UserProfile, ApiError>({
     queryKey: ['user', 'profile', id],
     enabled: Boolean(id),
     queryFn: async () => {
-      if (!id) throw new Error('User id is required');
+      if (!id) throw createClientApiError('User id is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await getUserProfile(id);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load profile');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load profile');
     },
   });
 };

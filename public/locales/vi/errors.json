@@ -1,0 +1,228 @@
+{
+  "Auth": {
+    "AccountLocked": "Tài khoản của bạn đã bị khóa sau quá nhiều lần đăng nhập sai.",
+    "EmailExists": "Đã tồn tại tài khoản với email này.",
+    "EmailNotConfirmed": "Vui lòng xác minh email trước khi đăng nhập.",
+    "Forbidden": "Bạn không có quyền thực hiện thao tác này.",
+    "InvalidCredentials": "Email hoặc mật khẩu không đúng. Vui lòng thử lại.",
+    "InvalidRefreshToken": "Refresh token không hợp lệ. Vui lòng đăng nhập lại.",
+    "InvalidToken": "Token được cung cấp không hợp lệ.",
+    "Password": {
+      "Digit": "Mật khẩu phải có ít nhất một chữ số.",
+      "Empty": "Mật khẩu không được để trống.",
+      "Length": "Mật khẩu phải có ít nhất 8 ký tự.",
+      "Lowercase": "Mật khẩu phải có ít nhất một chữ thường.",
+      "Uppercase": "Mật khẩu phải có ít nhất một chữ hoa."
+    },
+    "TokenExpired": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+    "TokenInvalid": "Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại.",
+    "Unauthorized": "Bạn không được phép thực hiện thao tác này.",
+    "UserNotActive": "Tài khoản của bạn chưa hoạt động."
+  },
+  "Client": {
+    "NetworkError": "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối Internet.",
+    "Timeout": "Yêu cầu đã vượt quá thời gian chờ. Vui lòng thử lại."
+  },
+  "General": {
+    "BadRequest": "Yêu cầu không thể được xử lý.",
+    "Conflict": "Thao tác hiện tại bị xung đột với trạng thái dữ liệu.",
+    "InternalError": "Đã xảy ra lỗi không mong muốn.",
+    "NotFound": "Không tìm thấy tài nguyên được yêu cầu.",
+    "RateLimitExceeded": "Bạn gửi quá nhiều yêu cầu. Vui lòng thử lại sau.",
+    "ServiceUnavailable": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau."
+  },
+  "Invitation": {
+    "Invalid": "Lời mời không hợp lệ hoặc đã hết hạn."
+  },
+  "Organization": {
+    "AlreadyArchived": "Tổ chức này đã được lưu trữ trước đó.",
+    "Archived": "Tổ chức này đang ở trạng thái lưu trữ.",
+    "IdMismatch": "Định danh tổ chức không khớp với yêu cầu.",
+    "InsufficientPermissions": "Bạn không có đủ quyền trên tổ chức này.",
+    "LastOwner": "Không thể thay đổi hoặc xóa chủ sở hữu cuối cùng của tổ chức.",
+    "MemberAlreadyExists": "Người dùng này đã là thành viên của tổ chức.",
+    "MemberNotFound": "Không tìm thấy thành viên của tổ chức.",
+    "Name": {
+      "Empty": "Tên tổ chức là bắt buộc.",
+      "TooLong": "Tên tổ chức quá dài.",
+      "TooShort": "Tên tổ chức quá ngắn."
+    },
+    "NameAlreadyExists": "Đã tồn tại tổ chức với tên này.",
+    "NotAuthorized": "Bạn không được phép truy cập tổ chức này.",
+    "NotFound": "Không tìm thấy tổ chức.",
+    "NotOwner": "Chỉ chủ sở hữu tổ chức mới có thể thực hiện thao tác này.",
+    "SelfTransfer": "Bạn không thể chuyển quyền sở hữu cho chính mình."
+  },
+  "Team": {
+    "AlreadyArchived": "Nhóm này đã được lưu trữ trước đó.",
+    "Archived": "Nhóm này đang ở trạng thái lưu trữ.",
+    "CannotRemoveLead": "Không thể xóa trưởng nhóm khỏi nhóm.",
+    "IdMismatch": "Định danh nhóm không khớp với yêu cầu.",
+    "InsufficientPermissions": "Bạn không có đủ quyền trên nhóm này.",
+    "LeadNotOrganizationMember": "Trưởng nhóm được chọn không phải là thành viên của tổ chức.",
+    "MemberAlreadyExists": "Người dùng này đã là thành viên của nhóm.",
+    "MemberNotFound": "Không tìm thấy thành viên của nhóm.",
+    "Name": {
+      "Empty": "Tên nhóm là bắt buộc.",
+      "TooLong": "Tên nhóm quá dài.",
+      "TooShort": "Tên nhóm quá ngắn."
+    },
+    "NameAlreadyExists": "Đã tồn tại nhóm với tên này.",
+    "NewLeadNotMember": "Trưởng nhóm mới phải là thành viên hiện tại của nhóm.",
+    "NotArchived": "Nhóm này chưa được lưu trữ.",
+    "NotFound": "Không tìm thấy nhóm.",
+    "UserNotOrganizationMember": "Người dùng được chọn không phải thành viên của tổ chức."
+  },
+  "Task": {
+    "AlreadyCompleted": "Nhiệm vụ này đã được hoàn thành.",
+    "AssigneeNotInTeam": "Người được giao không phải thành viên của nhóm.",
+    "Cancelled": "Nhiệm vụ này đã bị hủy.",
+    "CannotUnassign": "Không thể bỏ gán nhiệm vụ này.",
+    "Checklist": {
+      "Empty": "Nội dung mục checklist là bắt buộc.",
+      "MaxItems": "Checklist đã đạt số lượng mục tối đa.",
+      "NotFound": "Không tìm thấy mục checklist.",
+      "TooLong": "Nội dung mục checklist quá dài."
+    },
+    "Comment": {
+      "EditExpired": "Bình luận này đã hết thời gian chỉnh sửa.",
+      "Empty": "Nội dung bình luận là bắt buộc.",
+      "NotFound": "Không tìm thấy bình luận.",
+      "TooLong": "Nội dung bình luận quá dài.",
+      "Unauthorized": "Bạn không có quyền chỉnh sửa bình luận này."
+    },
+    "Completed": "Nhiệm vụ này đã được hoàn thành.",
+    "DueDate": {
+      "Past": "Hạn hoàn thành phải ở trong tương lai."
+    },
+    "InvalidStatus": "Trạng thái nhiệm vụ không hợp lệ.",
+    "InvalidStatusTransition": "Không thể chuyển nhiệm vụ sang trạng thái này.",
+    "NotFound": "Không tìm thấy nhiệm vụ.",
+    "Reminder": {
+      "AfterDueDate": "Thời gian nhắc phải trước hạn hoàn thành.",
+      "Past": "Thời gian nhắc phải ở trong tương lai."
+    },
+    "Title": {
+      "Empty": "Tiêu đề nhiệm vụ là bắt buộc.",
+      "TooLong": "Tiêu đề nhiệm vụ quá dài.",
+      "TooShort": "Tiêu đề nhiệm vụ quá ngắn."
+    },
+    "TitleAlreadyExists": "Đã tồn tại nhiệm vụ với tiêu đề này."
+  },
+  "AgendaItem": {
+    "InvalidDuration": "Thời lượng mục chương trình không hợp lệ.",
+    "NotFound": "Không tìm thấy mục chương trình.",
+    "TitleRequired": "Tiêu đề mục chương trình là bắt buộc."
+  },
+  "Meeting": {
+    "AlreadyStarted": "Cuộc họp này đã bắt đầu.",
+    "AttendeeAlreadyExists": "Người tham gia này đã được thêm vào cuộc họp.",
+    "AttendeeNotFound": "Không tìm thấy người tham gia cuộc họp.",
+    "Attendees": {
+      "Required": "Cần có ít nhất một người tham gia."
+    },
+    "CancellationReasonTooLong": "Lý do hủy cuộc họp quá dài.",
+    "CannotAddAgenda": "Không thể thêm chương trình họp ở giai đoạn hiện tại.",
+    "CannotAddAttendee": "Không thể thêm người tham gia ở giai đoạn hiện tại.",
+    "CannotDeleteAgenda": "Không thể xóa chương trình họp ở giai đoạn hiện tại.",
+    "CannotRemoveAttendee": "Không thể xóa người tham gia ở giai đoạn hiện tại.",
+    "CannotReschedule": "Không thể đổi lịch cuộc họp này.",
+    "CannotUpdate": "Không thể cập nhật cuộc họp này.",
+    "InvalidTimeRange": "Khoảng thời gian cuộc họp không hợp lệ.",
+    "MeetingEnded": "Cuộc họp này đã kết thúc.",
+    "MinutesUpdateExpired": "Biên bản cuộc họp đã hết thời gian cập nhật.",
+    "NotAnAttendee": "Bạn không phải người tham gia của cuộc họp này.",
+    "NotAuthorized": "Bạn không được phép truy cập cuộc họp này.",
+    "NotCompleted": "Cuộc họp này chưa hoàn thành.",
+    "NotFound": "Không tìm thấy cuộc họp.",
+    "NotInProgress": "Cuộc họp này hiện không diễn ra.",
+    "NotOrganizer": "Chỉ người tổ chức mới có thể thực hiện thao tác này.",
+    "NotStarted": "Cuộc họp này chưa bắt đầu.",
+    "NotStartTime": "Không thể thực hiện thao tác này tại thời điểm hiện tại của cuộc họp.",
+    "OrganizerAsAttendee": "Người tổ chức không thể được thêm như một người tham gia riêng.",
+    "OrganizerCannotRespond": "Người tổ chức không thể phản hồi như người tham gia.",
+    "PastStartTime": "Thời gian bắt đầu cuộc họp phải ở trong tương lai.",
+    "Title": {
+      "Empty": "Tiêu đề cuộc họp là bắt buộc.",
+      "TooLong": "Tiêu đề cuộc họp quá dài.",
+      "TooShort": "Tiêu đề cuộc họp quá ngắn."
+    }
+  },
+  "SuggestMeetingTimes": {
+    "InvalidDuration": "Thời lượng cuộc họp đề xuất không hợp lệ.",
+    "NoAttendees": "Cần có ít nhất một người tham gia để đề xuất thời gian họp."
+  },
+  "ChatRoom": {
+    "CannotAddToDirectChat": "Không thể thêm thành viên vào cuộc trò chuyện trực tiếp.",
+    "CannotChangeCreatorRole": "Không thể thay đổi vai trò của người tạo trực tiếp.",
+    "CannotChangeRoleInDirectChat": "Không thể thay đổi vai trò trong cuộc trò chuyện trực tiếp.",
+    "CannotRemoveCreator": "Không thể xóa người tạo khỏi phòng chat.",
+    "CannotRemoveFromDirectChat": "Không thể xóa thành viên khỏi cuộc trò chuyện trực tiếp.",
+    "CannotTransferInDirectChat": "Không thể chuyển quyền sở hữu trong cuộc trò chuyện trực tiếp.",
+    "CannotTransferToSelf": "Bạn không thể chuyển quyền sở hữu cho chính mình.",
+    "CannotUpdateDirectChat": "Không thể cập nhật cài đặt của cuộc trò chuyện trực tiếp.",
+    "CreatorCannotLeave": "Người tạo không thể rời phòng chat trước khi chuyển quyền sở hữu.",
+    "DirectRoomMembers": "Cuộc trò chuyện trực tiếp phải có đúng hai thành viên.",
+    "GroupMinMembers": "Nhóm chat cần có tối thiểu số thành viên theo yêu cầu.",
+    "GroupNameRequired": "Tên nhóm chat là bắt buộc.",
+    "InsufficientPermission": "Bạn không có quyền quản lý phòng chat này.",
+    "MemberAlreadyExists": "Người dùng này đã là thành viên của phòng chat.",
+    "MemberNotFound": "Không tìm thấy thành viên của phòng chat.",
+    "NameTooLong": "Tên phòng chat quá dài.",
+    "NewCreatorNotMember": "Người tạo mới phải là thành viên hiện tại của phòng.",
+    "NotCreator": "Chỉ người tạo phòng mới có thể thực hiện thao tác này.",
+    "NotFound": "Không tìm thấy phòng chat.",
+    "NotMember": "Bạn không phải thành viên của phòng chat này.",
+    "OnlyCreatorCanChangeRole": "Chỉ người tạo mới có thể thay đổi vai trò thành viên.",
+    "UseTransferForCreator": "Hãy chuyển quyền sở hữu thay vì thay đổi trực tiếp vai trò người tạo."
+  },
+  "Message": {
+    "AlreadyDeleted": "Tin nhắn này đã bị xóa.",
+    "CannotEditDeleted": "Không thể chỉnh sửa tin nhắn đã xóa.",
+    "CannotReactToDeleted": "Không thể thả cảm xúc vào tin nhắn đã xóa.",
+    "Content": {
+      "Empty": "Nội dung tin nhắn là bắt buộc.",
+      "TooLong": "Nội dung tin nhắn quá dài."
+    },
+    "DeleteTimeExpired": "Đã hết thời gian cho phép xóa tin nhắn này.",
+    "EditTimeExpired": "Đã hết thời gian cho phép chỉnh sửa tin nhắn này.",
+    "NotFound": "Không tìm thấy tin nhắn.",
+    "NotSender": "Chỉ người gửi mới có thể thực hiện thao tác này với tin nhắn.",
+    "ReactionNotFound": "Không tìm thấy cảm xúc của tin nhắn.",
+    "TooManyAttachments": "Tin nhắn này có quá nhiều tệp đính kèm."
+  },
+  "File": {
+    "Empty": "Vui lòng chọn tệp.",
+    "NotFound": "Không tìm thấy tệp.",
+    "NotOwner": "Bạn không sở hữu tệp này.",
+    "TooLarge": "Tệp được chọn quá lớn."
+  },
+  "FileMetadata": {
+    "ContentTypeRequired": "Loại nội dung của tệp là bắt buộc.",
+    "FileNameRequired": "Tên tệp là bắt buộc.",
+    "FileNameTooLong": "Tên tệp quá dài.",
+    "FileTooLarge": "Tệp vượt quá kích thước cho phép.",
+    "InvalidSize": "Kích thước tệp không hợp lệ.",
+    "InvalidUploadedBy": "Thông tin người tải lên không hợp lệ.",
+    "OriginalFileNameRequired": "Tên tệp gốc là bắt buộc.",
+    "StoragePathRequired": "Đường dẫn lưu trữ là bắt buộc."
+  },
+  "FileStorage": {
+    "DeleteFailed": "Không thể xóa tệp.",
+    "FileNotFound": "Không tìm thấy tệp trong kho lưu trữ.",
+    "ReadFailed": "Không thể đọc tệp.",
+    "SaveFailed": "Không thể lưu tệp."
+  },
+  "User": {
+    "AlreadyVerified": "Người dùng này đã được xác minh trước đó.",
+    "InvalidPassword": "Mật khẩu hiện tại không đúng.",
+    "InvalidToken": "Token không hợp lệ hoặc đã hết hạn.",
+    "NoResetToken": "Không tìm thấy mã đặt lại cho tài khoản này.",
+    "NoVerificationToken": "Không tìm thấy mã xác minh cho tài khoản này.",
+    "NotActive": "Tài khoản của bạn chưa hoạt động.",
+    "TokenExpired": "Token đã hết hạn. Vui lòng yêu cầu token mới."
+  },
+  "Validation": {
+    "Failed": "Vui lòng kiểm tra lại các trường đã nhập và thử lại."
+  }
+}

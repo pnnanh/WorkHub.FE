@@ -21,10 +21,11 @@ const OrganizationsPage: React.FC = () => {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   const { data, isPending, error, refetch } = useOrganizations({ search: search || undefined });
-  const { mutateAsync: createOrg, isPending: isCreating } = useCreateOrganization();
+  const createOrg = useCreateOrganization();
+  const isCreating = createOrg.isPending;
 
   const handleCreate = async (values: CreateOrganizationFormValues) => {
-    await createOrg(values);
+    await createOrg.mutateAsync(values);
     setIsCreateModalOpen(false);
     refetch();
   };
@@ -68,7 +69,7 @@ const OrganizationsPage: React.FC = () => {
         onClose={() => setIsCreateModalOpen(false)}
         title={t('pages.list.create')}
       >
-        <OrganizationForm onSubmit={handleCreate} isSubmitting={isCreating} />
+        <OrganizationForm onSubmit={handleCreate} isSubmitting={isCreating} apiError={createOrg.error ?? null} />
       </Modal>
     </div>
   );

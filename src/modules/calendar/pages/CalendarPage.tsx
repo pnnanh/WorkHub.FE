@@ -332,6 +332,7 @@ export const CalendarPage = () => {
           onSubmit={handleCreateEvent}
           onCancel={() => setShowCreateModal(false)}
           isLoading={createEvent.isPending}
+          apiError={createEvent.error ?? null}
         />
       </Modal>
 

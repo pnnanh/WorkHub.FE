@@ -37,7 +37,7 @@ const ProfilePage: React.FC = () => {
         profile={data}
         onSubmit={handleSubmit}
         isSubmitting={isUpdating}
-        errorMessage={updateError?.message || null}
+        apiError={updateError ?? null}
         successMessage={successMessage}
       />
     </div>

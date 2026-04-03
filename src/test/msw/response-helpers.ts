@@ -3,7 +3,16 @@
  * Helper functions to create properly typed mock API responses
  */
 
-import type { ApiResponse, PaginatedResponse, ApiError } from '@/core/types/api.types';
+import type { ApiResponse, PaginatedResponse } from '@/core/types/api.types';
+
+type ProblemDetailsResponse = {
+  status: number;
+  title: string;
+  detail: string;
+  errorCode: string;
+  metadata?: Record<string, unknown>;
+  errors?: Record<string, string[]>;
+};
 
 /**
  * Create a successful API response
@@ -20,22 +29,33 @@ export function createSuccessResponse<T>(value: T): ApiResponse<T> {
 /**
  * Create a failed API response
  */
-export function createErrorResponse<T = never>(
+export function createErrorResponse(
   message: string,
   statusCode: number = 400,
-  type: string = 'ERROR'
-): ApiResponse<T> {
-  const error: ApiError = {
-    type,
-    message,
-    statusCode,
-  };
+  errorCode: string = 'General.BadRequest',
+  details?: Record<string, string[]>,
+  metadata?: Record<string, unknown>
+): ProblemDetailsResponse {
+  const title =
+    statusCode === 400
+      ? 'Bad Request'
+      : statusCode === 401
+        ? 'Unauthorized'
+        : statusCode === 403
+          ? 'Forbidden'
+          : statusCode === 404
+            ? 'Not Found'
+            : statusCode === 409
+              ? 'Conflict'
+              : 'Error';
 
   return {
-    value: null,
-    isSuccess: false,
-    isFailure: true,
-    error,
+    status: statusCode,
+    title,
+    detail: message,
+    errorCode,
+    ...(details ? { errors: details } : {}),
+    ...(metadata ? { metadata } : {}),
   };
 }
 

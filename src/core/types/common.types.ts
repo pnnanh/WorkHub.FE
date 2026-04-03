@@ -16,10 +16,15 @@ export interface ApiResponse<T = unknown> {
  * API Error structure
  */
 export interface ApiError {
+  code?: string;
   type: string;
+  title?: string;
   message: string;
   statusCode: number;
-  details?: Record<string, unknown>;
+  details?: Record<string, string[]>;
+  metadata?: Record<string, unknown>;
+  traceId?: string;
+  timestamp?: string;
 }
 
 /**

@@ -5,6 +5,7 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useApiMutation, getApiErrorMessage } from '../../../core/hooks/useApi';
 import { useAuth } from '../../../core/hooks/useAuth';
+import type { ApiError } from '../../../core/types/api.types';
 import { ROUTES } from '../../../shared/constants/routes';
 import type { LoginFormValues, LoginResponse } from '../types';
 
@@ -13,7 +14,7 @@ export const useLogin = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  return useApiMutation<LoginResponse, Error, LoginFormValues>({
+  return useApiMutation<LoginResponse, ApiError, LoginFormValues>({
     mutationFn: async (values) => {
       console.log('%c→ Login Request Starting', 'color: #8b5cf6; font-weight: bold', values);
       
@@ -39,7 +40,12 @@ export const useLogin = () => {
           hasValue: !!response?.value,
           errorMessage: response?.error?.message,
         });
-        throw new Error(response.error?.message || 'Login failed');
+        throw response.error ?? {
+          type: 'Error',
+          title: 'Error',
+          message: 'Login failed',
+          statusCode: 500,
+        };
       }
       return response.value;
     },

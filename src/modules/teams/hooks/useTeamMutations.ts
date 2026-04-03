@@ -2,7 +2,8 @@
  * Mutation hooks for team operations
  */
 
-import { useApiMutation } from '../../../core/hooks/useApi';
+import { createClientApiError, ensureApiResponseSuccess, unwrapApiResponse, useApiMutation } from '../../../core/hooks/useApi';
+import type { ApiError } from '../../../core/types/api.types';
 import {
   createTeam,
   updateTeam,
@@ -21,13 +22,10 @@ import type {
 } from '../types';
 
 export const useCreateTeam = () => {
-  return useApiMutation<Team, Error, CreateTeamRequest>({
+  return useApiMutation<Team, ApiError, CreateTeamRequest>({
     mutationFn: async (payload) => {
       const response = await createTeam(payload);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to create team');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to create team');
     },
     meta: {
       invalidateQueries: [['teams']],
@@ -36,13 +34,11 @@ export const useCreateTeam = () => {
 };
 
 export const useUpdateTeam = (id?: string) => {
-  return useApiMutation<void, Error, UpdateTeamRequest>({
+  return useApiMutation<void, ApiError, UpdateTeamRequest>({
     mutationFn: async (payload) => {
-      if (!id) throw new Error('Team ID is required');
+      if (!id) throw createClientApiError('Team ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await updateTeam(id, payload);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to update team');
-      }
+      ensureApiResponseSuccess(response, 'Failed to update team');
     },
     meta: {
       invalidateQueries: [['team', id], ['teams']],
@@ -51,13 +47,11 @@ export const useUpdateTeam = (id?: string) => {
 };
 
 export const useArchiveTeam = (id?: string) => {
-  return useApiMutation<void, Error, void>({
+  return useApiMutation<void, ApiError, void>({
     mutationFn: async () => {
-      if (!id) throw new Error('Team ID is required');
+      if (!id) throw createClientApiError('Team ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await archiveTeam(id);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to archive team');
-      }
+      ensureApiResponseSuccess(response, 'Failed to archive team');
     },
     meta: {
       invalidateQueries: [['team', id], ['teams']],
@@ -66,13 +60,11 @@ export const useArchiveTeam = (id?: string) => {
 };
 
 export const useUnarchiveTeam = () => {
-  return useApiMutation<void, Error, string>({
+  return useApiMutation<void, ApiError, string>({
     mutationFn: async (teamId) => {
-      if (!teamId) throw new Error('Team ID is required');
+      if (!teamId) throw createClientApiError('Team ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await unarchiveTeam(teamId);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to unarchive team');
-      }
+      ensureApiResponseSuccess(response, 'Failed to unarchive team');
     },
     meta: {
       invalidateQueries: [['teams']],
@@ -81,13 +73,11 @@ export const useUnarchiveTeam = () => {
 };
 
 export const useAddTeamMember = (teamId?: string) => {
-  return useApiMutation<void, Error, AddTeamMemberRequest>({
+  return useApiMutation<void, ApiError, AddTeamMemberRequest>({
     mutationFn: async (payload) => {
-      if (!teamId) throw new Error('Team ID is required');
+      if (!teamId) throw createClientApiError('Team ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await addTeamMember(teamId, payload);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to add member');
-      }
+      ensureApiResponseSuccess(response, 'Failed to add member');
     },
     meta: {
       invalidateQueries: [['team', teamId, 'members']],
@@ -96,13 +86,11 @@ export const useAddTeamMember = (teamId?: string) => {
 };
 
 export const useRemoveTeamMember = (teamId?: string) => {
-  return useApiMutation<void, Error, string>({
+  return useApiMutation<void, ApiError, string>({
     mutationFn: async (userId) => {
-      if (!teamId) throw new Error('Team ID is required');
+      if (!teamId) throw createClientApiError('Team ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await removeTeamMember(teamId, userId);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to remove member');
-      }
+      ensureApiResponseSuccess(response, 'Failed to remove member');
     },
     meta: {
       invalidateQueries: [['team', teamId, 'members']],
@@ -111,13 +99,11 @@ export const useRemoveTeamMember = (teamId?: string) => {
 };
 
 export const useTransferLead = (teamId?: string) => {
-  return useApiMutation<void, Error, TransferLeadRequest>({
+  return useApiMutation<void, ApiError, TransferLeadRequest>({
     mutationFn: async (payload) => {
-      if (!teamId) throw new Error('Team ID is required');
+      if (!teamId) throw createClientApiError('Team ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await transferLead(teamId, payload);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to transfer lead');
-      }
+      ensureApiResponseSuccess(response, 'Failed to transfer lead');
     },
     meta: {
       invalidateQueries: [['team', teamId], ['team', teamId, 'members']],

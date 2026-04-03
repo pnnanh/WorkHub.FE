@@ -1,4 +1,5 @@
-import { useApiMutation } from '@/core/hooks/useApi';
+import { ensureApiResponseSuccess, unwrapApiResponse, useApiMutation } from '@/core/hooks/useApi';
+import type { ApiError } from '@/core/types/api.types';
 import { useQueryClient } from '@tanstack/react-query';
 import { calendarApi } from '../api/calendar.api';
 import type {
@@ -12,57 +13,62 @@ import type {
 export const useCalendarMutations = () => {
   const queryClient = useQueryClient();
 
-  const createEvent = useApiMutation({
-    mutationFn: (data: CreateEventRequest) => calendarApi.createEvent(data),
+  const createEvent = useApiMutation<unknown, ApiError, CreateEventRequest>({
+    mutationFn: async (data: CreateEventRequest) => unwrapApiResponse(await calendarApi.createEvent(data), 'Failed to create event'),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
     },
   });
 
-  const updateEvent = useApiMutation({
-    mutationFn: ({ id, data }: { id: string; data: UpdateEventRequest }) =>
-      calendarApi.updateEvent(id, data),
+  const updateEvent = useApiMutation<unknown, ApiError, { id: string; data: UpdateEventRequest }>({
+    mutationFn: async ({ id, data }: { id: string; data: UpdateEventRequest }) =>
+      unwrapApiResponse(await calendarApi.updateEvent(id, data), 'Failed to update event'),
     onSuccess: (_data, variables: { id: string; data: UpdateEventRequest }) => {
       queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
       queryClient.invalidateQueries({ queryKey: ['calendar', 'events', variables.id] });
     },
   });
 
-  const deleteEvent = useApiMutation({
-    mutationFn: (id: string) => calendarApi.deleteEvent(id),
+  const deleteEvent = useApiMutation<void, ApiError, string>({
+    mutationFn: async (id: string) => {
+      ensureApiResponseSuccess(await calendarApi.deleteEvent(id), 'Failed to delete event');
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
     },
   });
 
-  const addAttendee = useApiMutation({
-    mutationFn: ({ eventId, data }: { eventId: string; data: AddAttendeeRequest }) =>
-      calendarApi.addAttendee(eventId, data),
+  const addAttendee = useApiMutation<void, ApiError, { eventId: string; data: AddAttendeeRequest }>({
+    mutationFn: async ({ eventId, data }: { eventId: string; data: AddAttendeeRequest }) => {
+      ensureApiResponseSuccess(await calendarApi.addAttendee(eventId, data), 'Failed to add attendee');
+    },
     onSuccess: (_data, variables: { eventId: string; data: AddAttendeeRequest }) => {
       queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
       queryClient.invalidateQueries({ queryKey: ['calendar', 'events', variables.eventId] });
     },
   });
 
-  const removeAttendee = useApiMutation({
-    mutationFn: ({ eventId, userId }: { eventId: string; userId: string }) =>
-      calendarApi.removeAttendee(eventId, userId),
+  const removeAttendee = useApiMutation<void, ApiError, { eventId: string; userId: string }>({
+    mutationFn: async ({ eventId, userId }: { eventId: string; userId: string }) => {
+      ensureApiResponseSuccess(await calendarApi.removeAttendee(eventId, userId), 'Failed to remove attendee');
+    },
     onSuccess: (_data, variables: { eventId: string; userId: string }) => {
       queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
       queryClient.invalidateQueries({ queryKey: ['calendar', 'events', variables.eventId] });
     },
   });
 
-  const markLeave = useApiMutation({
-    mutationFn: (data: MarkLeaveRequest) => calendarApi.markLeave(data),
+  const markLeave = useApiMutation<unknown, ApiError, MarkLeaveRequest>({
+    mutationFn: async (data: MarkLeaveRequest) => unwrapApiResponse(await calendarApi.markLeave(data), 'Failed to mark leave'),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
     },
   });
 
-  const respondToEvent = useApiMutation({
-    mutationFn: ({ eventId, status }: { eventId: string; status: AttendeeResponseStatus }) =>
-      calendarApi.respondToEvent(eventId, status),
+  const respondToEvent = useApiMutation<void, ApiError, { eventId: string; status: AttendeeResponseStatus }>({
+    mutationFn: async ({ eventId, status }: { eventId: string; status: AttendeeResponseStatus }) => {
+      ensureApiResponseSuccess(await calendarApi.respondToEvent(eventId, status), 'Failed to respond to event');
+    },
     onSuccess: (_data, variables: { eventId: string; status: AttendeeResponseStatus }) => {
       queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
       queryClient.invalidateQueries({ queryKey: ['calendar', 'events', variables.eventId] });

@@ -223,12 +223,12 @@ describe('AuthService', () => {
 
   describe('verifyEmail', () => {
     it('returns success for valid token', async () => {
-      const response = await AuthService.verifyEmail({ email: 'test@example.com', token: 'valid-verification-token' });
+      const response = await AuthService.verifyEmail({ userId: '11111111-1111-1111-1111-111111111111', verificationToken: 'valid-verification-token' });
       expect(response.isSuccess).toBe(true);
     });
 
     it('returns error for invalid token', async () => {
-      const response = await AuthService.verifyEmail({ email: 'test@example.com', token: 'bad-token' });
+      const response = await AuthService.verifyEmail({ userId: '11111111-1111-1111-1111-111111111111', verificationToken: 'bad-token' });
       expect(response.isSuccess).toBe(false);
     });
   });

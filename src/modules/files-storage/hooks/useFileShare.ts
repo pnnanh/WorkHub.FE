@@ -2,16 +2,15 @@
  * Hook to share files
  */
 
-import { useApiMutation } from '@/core/hooks/useApi';
+import { ensureApiResponseSuccess, useApiMutation } from '@/core/hooks/useApi';
+import type { ApiError } from '@/core/types/api.types';
 import { shareFile } from '../api/files.api';
 
 export const useFileShare = () => {
-  return useApiMutation<void, Error, { fileId: string; userIds: string[]; permissions: string }>({
+  return useApiMutation<void, ApiError, { fileId: string; userIds: string[]; permissions: string }>({
     mutationFn: async ({ fileId, userIds, permissions }) => {
       const response = await shareFile(fileId, { userIds, permissions });
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to share file');
-      }
+      ensureApiResponseSuccess(response, 'Failed to share file');
     },
     meta: {
       invalidateQueries: [['files']],

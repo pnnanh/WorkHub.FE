@@ -2,21 +2,19 @@
  * Hook to fetch organization statistics
  */
 
-import { useApiQuery } from '@/core/hooks/useApi';
+import { createClientApiError, unwrapApiResponse, useApiQuery } from '@/core/hooks/useApi';
 import { getOrganizationStatistics } from '../api/organizations.api';
+import type { ApiError } from '@/core/types/api.types';
 import type { OrganizationStatistics } from '../types/organization.types';
 
 export const useOrganizationStatistics = (organizationId?: string) => {
-  return useApiQuery<OrganizationStatistics, Error>({
+  return useApiQuery<OrganizationStatistics, ApiError>({
     queryKey: ['organization', organizationId, 'statistics'],
     enabled: Boolean(organizationId),
     queryFn: async () => {
-      if (!organizationId) throw new Error('Organization ID is required');
+      if (!organizationId) throw createClientApiError('Organization ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await getOrganizationStatistics(organizationId);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load statistics');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load statistics');
     },
   });
 };

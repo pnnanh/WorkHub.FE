@@ -3,11 +3,12 @@
  */
 
 import { useApiMutation, getApiErrorMessage } from '../../../core/hooks/useApi';
+import type { ApiError } from '../../../core/types/api.types';
 import type { ResetPasswordFormValues } from '../types';
 import { resetPassword } from '../api';
 
 export const useResetPassword = () => {
-  return useApiMutation<void, Error, ResetPasswordFormValues>({
+  return useApiMutation<void, ApiError, ResetPasswordFormValues>({
     mutationFn: async (values) => {
       const response = await resetPassword({
         email: values.email,
@@ -16,7 +17,12 @@ export const useResetPassword = () => {
         confirmPassword: values.confirmPassword,
       });
       if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Reset failed');
+        throw response.error ?? {
+          type: 'Error',
+          title: 'Error',
+          message: 'Reset failed',
+          statusCode: 500,
+        };
       }
       return undefined;
     },

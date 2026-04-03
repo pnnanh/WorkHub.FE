@@ -2,22 +2,20 @@
  * Hook to check calendar conflicts
  */
 
-import { useApiQuery } from '@/core/hooks/useApi';
+import { unwrapApiResponse, useApiQuery } from '@/core/hooks/useApi';
 import { calendarApi } from '../api/calendar.api';
+import type { ApiError } from '@/core/types/api.types';
 
 export const useCalendarConflicts = (
   params: { startTime: string; endTime: string },
   enabled: boolean = true
 ) => {
-  return useApiQuery<boolean, Error>({
+  return useApiQuery<boolean, ApiError>({
     queryKey: ['calendar', 'conflicts', params],
     enabled: Boolean(params.startTime && params.endTime) && enabled,
     queryFn: async () => {
       const response = await calendarApi.checkConflicts(params);
-      if (!response.isSuccess || response.value === undefined || response.value === null) {
-        throw new Error(response.error?.message || 'Failed to check conflicts');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to check conflicts');
     },
   });
 };

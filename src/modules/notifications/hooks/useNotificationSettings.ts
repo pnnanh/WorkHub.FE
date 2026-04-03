@@ -2,34 +2,30 @@
  * Hooks for notification settings
  */
 
-import { useApiQuery, useApiMutation } from '@/core/hooks/useApi';
+import { createClientApiError, ensureApiResponseSuccess, unwrapApiResponse, useApiQuery, useApiMutation } from '@/core/hooks/useApi';
 import { getNotificationSettings, updateNotificationSettings } from '../api/notification.api';
+import type { ApiError } from '@/core/types/api.types';
 import type { NotificationSettingsPayload } from '../types/notification.types';
 
 export type { NotificationSettingsPayload };
 
 export const useNotificationSettings = (userId?: string) => {
-  return useApiQuery<NotificationSettingsPayload, Error>({
+  return useApiQuery<NotificationSettingsPayload, ApiError>({
     queryKey: ['notifications', 'settings', userId],
     enabled: Boolean(userId),
     queryFn: async () => {
-      if (!userId) throw new Error('User id is required');
+      if (!userId) throw createClientApiError('User id is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await getNotificationSettings(userId);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load notification settings');
-      }
-      return response.value as NotificationSettingsPayload;
+      return unwrapApiResponse(response, 'Failed to load notification settings') as NotificationSettingsPayload;
     },
   });
 };
 
 export const useUpdateNotificationSettings = () => {
-  return useApiMutation<void, Error, NotificationSettingsPayload>({
+  return useApiMutation<void, ApiError, NotificationSettingsPayload>({
     mutationFn: async (settings) => {
       const response = await updateNotificationSettings(settings);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to update notification settings');
-      }
+      ensureApiResponseSuccess(response, 'Failed to update notification settings');
     },
     meta: {
       invalidateQueries: [['notifications', 'settings']],

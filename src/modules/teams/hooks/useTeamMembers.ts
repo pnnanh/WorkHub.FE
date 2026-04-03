@@ -2,22 +2,19 @@
  * Hook to fetch team members
  */
 
-import { useApiQuery } from '../../../core/hooks/useApi';
+import { createClientApiError, unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
 import { getTeamMembers } from '../api';
 import type { TeamMembersQueryParams, TeamMember } from '../types';
-import type { PaginatedResponse } from '../../../core/types/api.types';
+import type { ApiError, PaginatedResponse } from '../../../core/types/api.types';
 
 export const useTeamMembers = (teamId?: string, params?: TeamMembersQueryParams) => {
-  return useApiQuery<PaginatedResponse<TeamMember>, Error>({
+  return useApiQuery<PaginatedResponse<TeamMember>, ApiError>({
     queryKey: ['team', teamId, 'members', params],
     enabled: Boolean(teamId),
     queryFn: async () => {
-      if (!teamId) throw new Error('Team ID is required');
+      if (!teamId) throw createClientApiError('Team ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await getTeamMembers(teamId, params);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load members');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load members');
     },
   });
 };

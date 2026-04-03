@@ -12,6 +12,7 @@ import AuthLayout from './AuthLayout'
 import { loginSchema } from '../validators'
 import type { LoginFormValues } from '../types'
 import { useLogin } from '../hooks'
+import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors'
 
 import Button from '../../../shared/components/ui/Button'
 import Alert from '../../../shared/components/ui/Alert'
@@ -19,7 +20,6 @@ import Checkbox from '../../../shared/components/ui/Checkbox'
 import Input from '@/shared/components/ui/Input'
 
 import { ROUTES } from '../../../shared/constants/routes'
-import { getApiErrorMessage } from '../../../core/hooks/useApi'
 import googleLogo from '../../../assets/icons/logo-google.png'
 
 const LoginForm: React.FC = () => {
@@ -28,6 +28,7 @@ const LoginForm: React.FC = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -40,13 +41,14 @@ const LoginForm: React.FC = () => {
   })
 
   const { mutate, isPending, error } = useLogin()
+  useApiFormErrors(error, setError)
 
   const onSubmit = (values: LoginFormValues) => {
     if (isPending) return
     mutate(values)
   }
 
-  const errorMessage = error ? getApiErrorMessage(error) : null
+  const errorMessage = getApiFormErrorMessage(error)
 
   return (
     <AuthLayout

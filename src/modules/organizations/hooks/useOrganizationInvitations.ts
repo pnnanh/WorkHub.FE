@@ -2,25 +2,22 @@
  * Hook to fetch organization invitations
  */
 
-import { useApiQuery } from '@/core/hooks/useApi';
+import { createClientApiError, unwrapApiResponse, useApiQuery } from '@/core/hooks/useApi';
 import { getInvitations } from '../api/organizations.api';
 import type { OrganizationInvitation, InvitationsQueryParams } from '../types/organization.types';
-import type { PaginatedResponse } from '@/core/types/api.types';
+import type { ApiError, PaginatedResponse } from '@/core/types/api.types';
 
 export const useOrganizationInvitations = (
   organizationId?: string,
   params?: InvitationsQueryParams
 ) => {
-  return useApiQuery<PaginatedResponse<OrganizationInvitation>, Error>({
+  return useApiQuery<PaginatedResponse<OrganizationInvitation>, ApiError>({
     queryKey: ['organization', organizationId, 'invitations', params],
     enabled: Boolean(organizationId),
     queryFn: async () => {
-      if (!organizationId) throw new Error('Organization ID is required');
+      if (!organizationId) throw createClientApiError('Organization ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await getInvitations(organizationId, params);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load invitations');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load invitations');
     },
   });
 };

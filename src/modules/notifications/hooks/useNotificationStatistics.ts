@@ -1,15 +1,13 @@
-import { useApiQuery } from '@/core/hooks/useApi';
+import { unwrapApiResponse, useApiQuery } from '@/core/hooks/useApi';
 import { getNotificationStatistics } from '../api/notification.api';
+import type { ApiError } from '@/core/types/api.types';
 
 export const useNotificationStatistics = () => {
-  return useApiQuery<Record<string, unknown>, Error>({
+  return useApiQuery<Record<string, unknown>, ApiError>({
     queryKey: ['notifications', 'statistics'],
     queryFn: async () => {
       const response = await getNotificationStatistics();
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load notification statistics');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load notification statistics');
     },
   });
 };

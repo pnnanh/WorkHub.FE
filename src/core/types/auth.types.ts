@@ -101,8 +101,8 @@ export interface ChangePasswordRequest {
  * Verify email request
  */
 export interface VerifyEmailRequest {
-  email: string;
-  token: string;
+  userId: string;
+  verificationToken: string;
 }
 
 /**

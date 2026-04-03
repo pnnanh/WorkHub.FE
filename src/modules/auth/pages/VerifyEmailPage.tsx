@@ -18,9 +18,10 @@ const VerifyEmailPage: React.FC = () => {
   }
 
   const emailFromState = (location.state as { email?: string } | null)?.email;
-  const email = emailFromState || searchParams.get('email') || '';
+  const userId = searchParams.get('userId') || '';
+  const verificationToken = searchParams.get('token') || searchParams.get('verificationToken') || '';
 
-  return <VerifyEmailForm defaultEmail={email} />;
+  return <VerifyEmailForm defaultEmail={emailFromState || searchParams.get('email') || ''} defaultUserId={userId} defaultVerificationToken={verificationToken} />;
 };
 
 export default VerifyEmailPage;
