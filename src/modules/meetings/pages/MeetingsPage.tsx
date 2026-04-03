@@ -54,7 +54,7 @@ export const MeetingsPage = () => {
   const isSearching = searchQuery.trim().length > 0;
   const meetings = isSearching
     ? searchQueryResult.data?.items || []
-    : listQuery.data?.value?.items || [];
+    : listQuery.data?.items || [];
 
   return (
     <div className="space-y-6">
@@ -124,6 +124,7 @@ export const MeetingsPage = () => {
           onSubmit={handleCreateMeeting}
           onCancel={() => setShowCreateModal(false)}
           isLoading={createMeeting.isPending}
+          apiError={createMeeting.error ?? null}
         />
       </Modal>
     </div>

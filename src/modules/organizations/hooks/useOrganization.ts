@@ -2,21 +2,19 @@
  * Hook to fetch organization details
  */
 
-import { useApiQuery } from '../../../core/hooks/useApi';
+import { createClientApiError, unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
 import { getOrganization } from '../api';
+import type { ApiError } from '../../../core/types/api.types';
 import type { OrganizationDetails } from '../types';
 
 export const useOrganization = (id?: string) => {
-  return useApiQuery<OrganizationDetails, Error>({
+  return useApiQuery<OrganizationDetails, ApiError>({
     queryKey: ['organization', id],
     enabled: Boolean(id),
     queryFn: async () => {
-      if (!id) throw new Error('Organization ID is required');
+      if (!id) throw createClientApiError('Organization ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await getOrganization(id);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load organization');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load organization');
     },
   });
 };

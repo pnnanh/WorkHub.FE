@@ -5,6 +5,9 @@
 import React from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import type { ApiError } from '../../../core/types/api.types';
+import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
+import Alert from '../../../shared/components/ui/Alert';
 import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import FormTextarea from '../../../shared/components/forms/FormTextarea';
@@ -14,20 +17,26 @@ interface OrganizationFormProps {
   onSubmit: (values: CreateOrganizationFormValues) => void;
   isSubmitting?: boolean;
   defaultValues?: Partial<CreateOrganizationFormValues>;
+  apiError?: ApiError | null;
 }
 
 const OrganizationForm: React.FC<OrganizationFormProps> = ({
   onSubmit,
   isSubmitting,
   defaultValues,
+  apiError,
 }) => {
-  const { control, handleSubmit } = useForm<CreateOrganizationFormValues>({
+  const { control, handleSubmit, setError } = useForm<CreateOrganizationFormValues>({
     resolver: zodResolver(createOrganizationSchema),
     defaultValues: defaultValues || { name: '', description: '', industry: '', logoUrl: '' },
   });
 
+  useApiFormErrors(apiError, setError);
+  const errorMessage = getApiFormErrorMessage(apiError);
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      {errorMessage && <Alert variant="error" description={errorMessage} />}
       <FormInput<CreateOrganizationFormValues>
         name="name"
         control={control}

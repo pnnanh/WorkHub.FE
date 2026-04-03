@@ -1,18 +1,16 @@
-import { useApiQuery } from '@/core/hooks/useApi';
+import { createClientApiError, unwrapApiResponse, useApiQuery } from '@/core/hooks/useApi';
 import { meetingsApi } from '../api/meetings.api';
+import type { ApiError } from '@/core/types/api.types';
 import type { AgendaItem } from '../types/meeting.types';
 
 export const useMeetingAgenda = (meetingId?: string) => {
-  return useApiQuery<AgendaItem[], Error>({
+  return useApiQuery<AgendaItem[], ApiError>({
     queryKey: ['meetings', meetingId, 'agenda'],
     enabled: Boolean(meetingId),
     queryFn: async () => {
-      if (!meetingId) throw new Error('Meeting ID is required');
+      if (!meetingId) throw createClientApiError('Meeting ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await meetingsApi.getAgenda(meetingId);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load agenda');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load agenda');
     },
   });
 };

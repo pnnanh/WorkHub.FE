@@ -5,6 +5,9 @@
 import React from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import type { ApiError } from '../../../core/types/api.types';
+import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
+import Alert from '../../../shared/components/ui/Alert';
 import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import FormTextarea from '../../../shared/components/forms/FormTextarea';
@@ -15,6 +18,7 @@ interface TeamFormProps {
   onSubmit: (values: CreateTeamFormValues) => void;
   isSubmitting?: boolean;
   defaultValues?: Partial<CreateTeamFormValues>;
+  apiError?: ApiError | null;
 }
 
 const TeamForm: React.FC<TeamFormProps> = ({
@@ -22,8 +26,9 @@ const TeamForm: React.FC<TeamFormProps> = ({
   onSubmit,
   isSubmitting,
   defaultValues,
+  apiError,
 }) => {
-  const { control, handleSubmit } = useForm<CreateTeamFormValues>({
+  const { control, handleSubmit, setError } = useForm<CreateTeamFormValues>({
     resolver: zodResolver(createTeamSchema),
     defaultValues: defaultValues || {
       organizationId,
@@ -33,8 +38,12 @@ const TeamForm: React.FC<TeamFormProps> = ({
     },
   });
 
+  useApiFormErrors(apiError, setError);
+  const errorMessage = getApiFormErrorMessage(apiError);
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      {errorMessage && <Alert variant="error" description={errorMessage} />}
       <FormInput<CreateTeamFormValues>
         name="name"
         control={control}

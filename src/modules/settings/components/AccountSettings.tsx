@@ -9,7 +9,8 @@ import { User } from '../../../core/types/auth.types';
 import { useAuth } from '../../../core/hooks/useAuth';
 import { useUpdateProfile, useUserProfile } from '../../users/hooks';
 import { changePassword } from '../../auth/api/auth.api';
-import { useApiMutation } from '../../../core/hooks/useApi';
+import { createClientApiError, ensureApiResponseSuccess, useApiMutation } from '../../../core/hooks/useApi';
+import type { ApiError } from '../../../core/types/api.types';
 import { deactivateUser } from '../../users/api/users.api';
 
 interface AccountSettingsProps {
@@ -72,22 +73,18 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
     }
   }, [user]);
 
-  const changePasswordMutation = useApiMutation<void, Error, typeof passwordForm>({
+  const changePasswordMutation = useApiMutation<void, ApiError, typeof passwordForm>({
     mutationFn: async (payload) => {
       const response = await changePassword(payload);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to change password');
-      }
+      ensureApiResponseSuccess(response, 'Failed to change password');
     },
   });
 
-  const deactivateMutation = useApiMutation<void, Error, void>({
+  const deactivateMutation = useApiMutation<void, ApiError, void>({
     mutationFn: async () => {
-      if (!user?.id) throw new Error('User ID is required');
+      if (!user?.id) throw createClientApiError('User ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await deactivateUser(user.id);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to deactivate account');
-      }
+      ensureApiResponseSuccess(response, 'Failed to deactivate account');
     },
   });
 

@@ -1,4 +1,5 @@
-import { useApiMutation } from '@/core/hooks/useApi';
+import { ensureApiResponseSuccess, unwrapApiResponse, useApiMutation } from '@/core/hooks/useApi';
+import type { ApiError } from '@/core/types/api.types';
 import { useQueryClient } from '@tanstack/react-query';
 import { meetingsApi } from '../api/meetings.api';
 import type {
@@ -13,8 +14,8 @@ import type {
 export const useMeetingMutations = () => {
   const queryClient = useQueryClient();
 
-  const createMeeting = useApiMutation({
-    mutationFn: (data: CreateMeetingRequest) => meetingsApi.createMeeting(data),
+  const createMeeting = useApiMutation<unknown, ApiError, CreateMeetingRequest>({
+    mutationFn: async (data: CreateMeetingRequest) => unwrapApiResponse(await meetingsApi.createMeeting(data), 'Failed to create meeting'),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['meetings'] });
       queryClient.invalidateQueries({ queryKey: ['calendar'] });
@@ -22,8 +23,8 @@ export const useMeetingMutations = () => {
   });
 
   const updateMeeting = useApiMutation({
-    mutationFn: ({ id, data }: { id: string; data: Partial<CreateMeetingRequest> }) =>
-      meetingsApi.updateMeeting(id, data),
+    mutationFn: async ({ id, data }: { id: string; data: Partial<CreateMeetingRequest> }) =>
+      unwrapApiResponse(await meetingsApi.updateMeeting(id, data), 'Failed to update meeting'),
     onSuccess: (_data, variables: { id: string; data: Partial<CreateMeetingRequest> }) => {
       queryClient.invalidateQueries({ queryKey: ['meetings'] });
       queryClient.invalidateQueries({ queryKey: ['meetings', variables.id] });
@@ -32,8 +33,8 @@ export const useMeetingMutations = () => {
   });
 
   const rescheduleMeeting = useApiMutation({
-    mutationFn: ({ id, data }: { id: string; data: RescheduleMeetingRequest }) =>
-      meetingsApi.rescheduleMeeting(id, data),
+    mutationFn: async ({ id, data }: { id: string; data: RescheduleMeetingRequest }) =>
+      unwrapApiResponse(await meetingsApi.rescheduleMeeting(id, data), 'Failed to reschedule meeting'),
     onSuccess: (_data, variables: { id: string; data: RescheduleMeetingRequest }) => {
       queryClient.invalidateQueries({ queryKey: ['meetings'] });
       queryClient.invalidateQueries({ queryKey: ['meetings', variables.id] });
@@ -41,32 +42,35 @@ export const useMeetingMutations = () => {
     },
   });
 
-  const addAttendee = useApiMutation({
-    mutationFn: ({ meetingId, data }: { meetingId: string; data: AddAttendeeRequest }) =>
-      meetingsApi.addAttendee(meetingId, data),
+  const addAttendee = useApiMutation<void, ApiError, { meetingId: string; data: AddAttendeeRequest }>({
+    mutationFn: async ({ meetingId, data }: { meetingId: string; data: AddAttendeeRequest }) => {
+      ensureApiResponseSuccess(await meetingsApi.addAttendee(meetingId, data), 'Failed to add attendee');
+    },
     onSuccess: (_data, variables: { meetingId: string; data: AddAttendeeRequest }) => {
       queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
     },
   });
 
-  const removeAttendee = useApiMutation({
-    mutationFn: ({ meetingId, userId }: { meetingId: string; userId: string }) =>
-      meetingsApi.removeAttendee(meetingId, userId),
+  const removeAttendee = useApiMutation<void, ApiError, { meetingId: string; userId: string }>({
+    mutationFn: async ({ meetingId, userId }: { meetingId: string; userId: string }) => {
+      ensureApiResponseSuccess(await meetingsApi.removeAttendee(meetingId, userId), 'Failed to remove attendee');
+    },
     onSuccess: (_data, variables: { meetingId: string; userId: string }) => {
       queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
     },
   });
 
-  const addAgendaItem = useApiMutation({
-    mutationFn: ({ meetingId, data }: { meetingId: string; data: AddAgendaItemRequest }) =>
-      meetingsApi.addAgendaItem(meetingId, data),
+  const addAgendaItem = useApiMutation<void, ApiError, { meetingId: string; data: AddAgendaItemRequest }>({
+    mutationFn: async ({ meetingId, data }: { meetingId: string; data: AddAgendaItemRequest }) => {
+      ensureApiResponseSuccess(await meetingsApi.addAgendaItem(meetingId, data), 'Failed to add agenda item');
+    },
     onSuccess: (_data, variables: { meetingId: string; data: AddAgendaItemRequest }) => {
       queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
     },
   });
 
   const startMeeting = useApiMutation({
-    mutationFn: (meetingId: string) => meetingsApi.startMeeting(meetingId),
+    mutationFn: async (meetingId: string) => unwrapApiResponse(await meetingsApi.startMeeting(meetingId), 'Failed to start meeting'),
     onSuccess: (_data, meetingId: string) => {
       queryClient.invalidateQueries({ queryKey: ['meetings'] });
       queryClient.invalidateQueries({ queryKey: ['meetings', meetingId] });
@@ -74,7 +78,7 @@ export const useMeetingMutations = () => {
   });
 
   const endMeeting = useApiMutation({
-    mutationFn: (meetingId: string) => meetingsApi.endMeeting(meetingId),
+    mutationFn: async (meetingId: string) => unwrapApiResponse(await meetingsApi.endMeeting(meetingId), 'Failed to end meeting'),
     onSuccess: (_data, meetingId: string) => {
       queryClient.invalidateQueries({ queryKey: ['meetings'] });
       queryClient.invalidateQueries({ queryKey: ['meetings', meetingId] });
@@ -82,16 +86,17 @@ export const useMeetingMutations = () => {
   });
 
   const addMinutes = useApiMutation({
-    mutationFn: ({ meetingId, data }: { meetingId: string; data: AddMinutesRequest }) =>
-      meetingsApi.addMinutes(meetingId, data),
+    mutationFn: async ({ meetingId, data }: { meetingId: string; data: AddMinutesRequest }) =>
+      unwrapApiResponse(await meetingsApi.addMinutes(meetingId, data), 'Failed to add minutes'),
     onSuccess: (_data, variables: { meetingId: string; data: AddMinutesRequest }) => {
       queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
     },
   });
 
-  const respondToMeeting = useApiMutation({
-    mutationFn: ({ meetingId, data }: { meetingId: string; data: RespondMeetingRequest }) =>
-      meetingsApi.respondToMeeting(meetingId, data),
+  const respondToMeeting = useApiMutation<void, ApiError, { meetingId: string; data: RespondMeetingRequest }>({
+    mutationFn: async ({ meetingId, data }: { meetingId: string; data: RespondMeetingRequest }) => {
+      ensureApiResponseSuccess(await meetingsApi.respondToMeeting(meetingId, data), 'Failed to respond to meeting');
+    },
     onSuccess: (_data, variables: { meetingId: string; data: RespondMeetingRequest }) => {
       queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
       queryClient.invalidateQueries({ queryKey: ['calendar'] });
@@ -99,7 +104,7 @@ export const useMeetingMutations = () => {
   });
 
   const cancelMeeting = useApiMutation({
-    mutationFn: (meetingId: string) => meetingsApi.cancelMeeting(meetingId),
+    mutationFn: async (meetingId: string) => unwrapApiResponse(await meetingsApi.cancelMeeting(meetingId), 'Failed to cancel meeting'),
     onSuccess: (_data, meetingId: string) => {
       queryClient.invalidateQueries({ queryKey: ['meetings'] });
       queryClient.invalidateQueries({ queryKey: ['meetings', meetingId] });
@@ -107,25 +112,27 @@ export const useMeetingMutations = () => {
     },
   });
 
-  const updateAgendaItem = useApiMutation({
-    mutationFn: ({ meetingId, itemId, data }: { meetingId: string; itemId: string; data: Partial<AddAgendaItemRequest> }) =>
-      meetingsApi.updateAgendaItem(meetingId, itemId, data),
+  const updateAgendaItem = useApiMutation<void, ApiError, { meetingId: string; itemId: string; data: Partial<AddAgendaItemRequest> }>({
+    mutationFn: async ({ meetingId, itemId, data }: { meetingId: string; itemId: string; data: Partial<AddAgendaItemRequest> }) => {
+      ensureApiResponseSuccess(await meetingsApi.updateAgendaItem(meetingId, itemId, data), 'Failed to update agenda item');
+    },
     onSuccess: (_data, variables: { meetingId: string; itemId: string; data: Partial<AddAgendaItemRequest> }) => {
       queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
     },
   });
 
-  const deleteAgendaItem = useApiMutation({
-    mutationFn: ({ meetingId, itemId }: { meetingId: string; itemId: string }) =>
-      meetingsApi.deleteAgendaItem(meetingId, itemId),
+  const deleteAgendaItem = useApiMutation<void, ApiError, { meetingId: string; itemId: string }>({
+    mutationFn: async ({ meetingId, itemId }: { meetingId: string; itemId: string }) => {
+      ensureApiResponseSuccess(await meetingsApi.deleteAgendaItem(meetingId, itemId), 'Failed to delete agenda item');
+    },
     onSuccess: (_data, variables: { meetingId: string; itemId: string }) => {
       queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
     },
   });
 
   const updateMinutes = useApiMutation({
-    mutationFn: ({ meetingId, data }: { meetingId: string; data: Partial<AddMinutesRequest> }) =>
-      meetingsApi.updateMinutes(meetingId, data),
+    mutationFn: async ({ meetingId, data }: { meetingId: string; data: Partial<AddMinutesRequest> }) =>
+      unwrapApiResponse(await meetingsApi.updateMinutes(meetingId, data), 'Failed to update minutes'),
     onSuccess: (_data, variables: { meetingId: string; data: Partial<AddMinutesRequest> }) => {
       queryClient.invalidateQueries({ queryKey: ['meetings', variables.meetingId] });
     },

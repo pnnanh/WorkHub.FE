@@ -42,8 +42,8 @@ export const resetPasswordSchema = z
   });
 
 export const verifyEmailSchema = z.object({
-  email: emailField(),
-  token: stringField('Verification token', 6, 200),
+  userId: z.uuid('Invalid user id'),
+  verificationToken: stringField('Verification token', 6, 200),
 });
 
 export const changePasswordSchema = z

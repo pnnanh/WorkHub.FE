@@ -2,21 +2,19 @@
  * Hook to fetch task details
  */
 
-import { useApiQuery } from '../../../core/hooks/useApi';
+import { createClientApiError, unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
 import { getTask } from '../api';
+import type { ApiError } from '../../../core/types/api.types';
 import type { TaskDetails } from '../types';
 
 export const useTask = (id?: string) => {
-  return useApiQuery<TaskDetails, Error>({
+  return useApiQuery<TaskDetails, ApiError>({
     queryKey: ['task', id],
     enabled: Boolean(id),
     queryFn: async () => {
-      if (!id) throw new Error('Task ID is required');
+      if (!id) throw createClientApiError('Task ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await getTask(id);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load task');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load task');
     },
   });
 };

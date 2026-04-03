@@ -12,7 +12,8 @@ import Modal from '@/shared/components/ui/Modal';
 import Input from '@/shared/components/ui/Input';
 import Select from '@/shared/components/ui/Select';
 import { NotificationType, NotificationPriority } from '../types/notification.types';
-import { useApiMutation } from '@/core/hooks/useApi';
+import { ensureApiResponseSuccess, useApiMutation } from '@/core/hooks/useApi';
+import type { ApiError } from '@/core/types/api.types';
 import { useTranslation } from 'react-i18next';
 
 export const NotificationCenter = () => {
@@ -36,7 +37,7 @@ export const NotificationCenter = () => {
   const { markAllAsReadMutation, clearAllMutation, markAsReadMutation, deleteNotificationMutation } =
     useNotificationMutations();
 
-  const sendMutation = useApiMutation<void, Error, void>({
+  const sendMutation = useApiMutation<void, ApiError, void>({
     mutationFn: async () => {
       const userIds = sendUserIds
         .split(/[\n,;]+/)
@@ -49,9 +50,7 @@ export const NotificationCenter = () => {
         priority: sendPriority,
         userIds: userIds.length > 0 ? userIds : undefined,
       });
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || t('errors.unknown'));
-      }
+      ensureApiResponseSuccess(response, t('errors.unknown'));
     },
     meta: {
       invalidateQueries: [['notifications']],

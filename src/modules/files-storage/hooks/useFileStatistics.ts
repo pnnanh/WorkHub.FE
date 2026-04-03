@@ -2,7 +2,8 @@
  * Hook to fetch storage statistics
  */
 
-import { useApiQuery } from '@/core/hooks/useApi';
+import { unwrapApiResponse, useApiQuery } from '@/core/hooks/useApi';
+import type { ApiError } from '@/core/types/api.types';
 import { getStorageStatistics } from '../api/files.api';
 
 export interface StorageStatistics {
@@ -15,14 +16,11 @@ export interface StorageStatistics {
 }
 
 export const useFileStatistics = () => {
-  return useApiQuery<StorageStatistics, Error>({
+  return useApiQuery<StorageStatistics, ApiError>({
     queryKey: ['files', 'statistics'],
     queryFn: async () => {
       const response = await getStorageStatistics();
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load storage statistics');
-      }
-      return response.value as StorageStatistics;
+      return unwrapApiResponse(response, 'Failed to load storage statistics') as StorageStatistics;
     },
   });
 };

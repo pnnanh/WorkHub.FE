@@ -2,32 +2,28 @@
  * Hooks for user preferences
  */
 
-import { useApiQuery, useApiMutation } from '../../../core/hooks/useApi';
+import { createClientApiError, ensureApiResponseSuccess, unwrapApiResponse, useApiQuery, useApiMutation } from '../../../core/hooks/useApi';
 import { getUserPreferences, updatePreferences } from '../api';
+import type { ApiError } from '../../../core/types/api.types';
 import type { UserPreferences } from '../types';
 
 export const useUserPreferences = (userId?: string) => {
-  return useApiQuery<UserPreferences, Error>({
+  return useApiQuery<UserPreferences, ApiError>({
     queryKey: ['user', 'preferences', userId],
     enabled: Boolean(userId),
     queryFn: async () => {
-      if (!userId) throw new Error('User id is required');
+      if (!userId) throw createClientApiError('User id is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await getUserPreferences(userId);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load preferences');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load preferences');
     },
   });
 };
 
 export const useUpdatePreferences = () => {
-  return useApiMutation<void, Error, UserPreferences>({
+  return useApiMutation<void, ApiError, UserPreferences>({
     mutationFn: async (preferences) => {
       const response = await updatePreferences(preferences);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to update preferences');
-      }
+      ensureApiResponseSuccess(response, 'Failed to update preferences');
     },
     meta: {
       invalidateQueries: [['user', 'preferences']],

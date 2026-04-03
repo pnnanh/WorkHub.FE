@@ -6,42 +6,52 @@ import HttpBackend from 'i18next-http-backend';
 export const RTL_LANGS = [] as const;
 export type SupportedLanguage = 'en' | 'vi';
 
-i18n
-  .use(HttpBackend)
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    fallbackLng: {
-      default: ['en'],
-      vi: ['vi'],
-    },
-    debug: import.meta.env.DEV,
+const isTest = import.meta.env.MODE === 'test';
 
-    supportedLngs: ['en', 'vi'],
-    load: 'languageOnly',
-    nonExplicitSupportedLngs: true,
+if (!isTest) {
+  i18n.use(HttpBackend).use(LanguageDetector);
+}
 
-    interpolation: {
-      escapeValue: false, // React already escapes values
-    },
+i18n.use(initReactI18next).init({
+  fallbackLng: {
+    default: ['en'],
+    vi: ['vi'],
+  },
+  debug: import.meta.env.DEV,
 
-    backend: {
-      loadPath: '/locales/{{lng}}/{{ns}}.json',
-    },
+  supportedLngs: ['en', 'vi'],
+  load: 'languageOnly',
+  nonExplicitSupportedLngs: true,
 
-    ns: ['common', 'auth', 'users', 'organizations', 'teams', 'tasks', 'calendar', 'meetings', 'chat', 'files', 'settings', 'admin'],
-    defaultNS: 'common',
+  interpolation: {
+    escapeValue: false, // React already escapes values
+  },
 
-    detection: {
-      order: ['localStorage', 'querystring', 'cookie', 'htmlTag', 'navigator'],
-      caches: ['localStorage', 'cookie'],
-      lookupLocalStorage: 'i18nextLng',
-      lookupCookie: 'i18nextLng',
-    },
+  ...(isTest
+    ? {}
+    : {
+        backend: {
+          loadPath: '/locales/{{lng}}/{{ns}}.json',
+        },
+      }),
 
-    react: {
-      useSuspense: true,
-    },
-  });
+  ns: ['common', 'auth', 'errors', 'users', 'organizations', 'teams', 'tasks', 'calendar', 'meetings', 'chat', 'files', 'settings', 'admin'],
+  defaultNS: 'common',
+
+  ...(isTest
+    ? {}
+    : {
+        detection: {
+          order: ['localStorage', 'querystring', 'cookie', 'htmlTag', 'navigator'],
+          caches: ['localStorage', 'cookie'],
+          lookupLocalStorage: 'i18nextLng',
+          lookupCookie: 'i18nextLng',
+        },
+      }),
+
+  react: {
+    useSuspense: true,
+  },
+});
 
 export default i18n;

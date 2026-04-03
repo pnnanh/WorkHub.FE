@@ -1,0 +1,228 @@
+{
+  "Auth": {
+    "AccountLocked": "Your account has been locked after too many failed attempts.",
+    "EmailExists": "An account with this email already exists.",
+    "EmailNotConfirmed": "Please verify your email before signing in.",
+    "Forbidden": "You do not have permission to perform this action.",
+    "InvalidCredentials": "Invalid email or password. Please try again.",
+    "InvalidRefreshToken": "Your refresh token is invalid. Please sign in again.",
+    "InvalidToken": "The provided token is invalid.",
+    "Password": {
+      "Digit": "Password must include at least one number.",
+      "Empty": "Password is required.",
+      "Length": "Password must be at least 8 characters long.",
+      "Lowercase": "Password must include at least one lowercase letter.",
+      "Uppercase": "Password must include at least one uppercase letter."
+    },
+    "TokenExpired": "Your session has expired. Please sign in again.",
+    "TokenInvalid": "Your session is no longer valid. Please sign in again.",
+    "Unauthorized": "You are not authorized to perform this action.",
+    "UserNotActive": "Your account is not active."
+  },
+  "Client": {
+    "NetworkError": "Unable to connect to the server. Please check your internet connection.",
+    "Timeout": "The request took too long. Please try again."
+  },
+  "General": {
+    "BadRequest": "The request could not be processed.",
+    "Conflict": "The requested operation conflicts with the current state.",
+    "InternalError": "An unexpected error occurred.",
+    "NotFound": "The requested resource was not found.",
+    "RateLimitExceeded": "Too many requests. Please try again later.",
+    "ServiceUnavailable": "The service is temporarily unavailable. Please try again later."
+  },
+  "Invitation": {
+    "Invalid": "The invitation is invalid or has expired."
+  },
+  "Organization": {
+    "AlreadyArchived": "This organization has already been archived.",
+    "Archived": "This organization is archived.",
+    "IdMismatch": "The organization identifier does not match the request.",
+    "InsufficientPermissions": "You do not have enough permissions for this organization.",
+    "LastOwner": "You cannot remove or change the last organization owner.",
+    "MemberAlreadyExists": "This user is already a member of the organization.",
+    "MemberNotFound": "The organization member could not be found.",
+    "Name": {
+      "Empty": "Organization name is required.",
+      "TooLong": "Organization name is too long.",
+      "TooShort": "Organization name is too short."
+    },
+    "NameAlreadyExists": "An organization with this name already exists.",
+    "NotAuthorized": "You are not authorized to access this organization.",
+    "NotFound": "The organization could not be found.",
+    "NotOwner": "Only the organization owner can perform this action.",
+    "SelfTransfer": "You cannot transfer ownership to yourself."
+  },
+  "Team": {
+    "AlreadyArchived": "This team has already been archived.",
+    "Archived": "This team is archived.",
+    "CannotRemoveLead": "The team lead cannot be removed from the team.",
+    "IdMismatch": "The team identifier does not match the request.",
+    "InsufficientPermissions": "You do not have enough permissions for this team.",
+    "LeadNotOrganizationMember": "The selected team lead is not an organization member.",
+    "MemberAlreadyExists": "This user is already a member of the team.",
+    "MemberNotFound": "The team member could not be found.",
+    "Name": {
+      "Empty": "Team name is required.",
+      "TooLong": "Team name is too long.",
+      "TooShort": "Team name is too short."
+    },
+    "NameAlreadyExists": "A team with this name already exists.",
+    "NewLeadNotMember": "The selected new lead is not a member of this team.",
+    "NotArchived": "This team is not archived.",
+    "NotFound": "The team could not be found.",
+    "UserNotOrganizationMember": "The selected user is not a member of the organization."
+  },
+  "Task": {
+    "AlreadyCompleted": "This task has already been completed.",
+    "AssigneeNotInTeam": "The selected assignee is not a member of the team.",
+    "Cancelled": "This task has been cancelled.",
+    "CannotUnassign": "This task cannot be unassigned.",
+    "Checklist": {
+      "Empty": "Checklist item content is required.",
+      "MaxItems": "The checklist has reached the maximum number of items.",
+      "NotFound": "The checklist item could not be found.",
+      "TooLong": "Checklist item content is too long."
+    },
+    "Comment": {
+      "EditExpired": "The comment can no longer be edited.",
+      "Empty": "Comment content is required.",
+      "NotFound": "The comment could not be found.",
+      "TooLong": "Comment content is too long.",
+      "Unauthorized": "You are not allowed to modify this comment."
+    },
+    "Completed": "This task has already been completed.",
+    "DueDate": {
+      "Past": "The due date must be in the future."
+    },
+    "InvalidStatus": "The task status is invalid.",
+    "InvalidStatusTransition": "The task status transition is not allowed.",
+    "NotFound": "The task could not be found.",
+    "Reminder": {
+      "AfterDueDate": "The reminder must be before the due date.",
+      "Past": "The reminder time must be in the future."
+    },
+    "Title": {
+      "Empty": "Task title is required.",
+      "TooLong": "Task title is too long.",
+      "TooShort": "Task title is too short."
+    },
+    "TitleAlreadyExists": "A task with this title already exists."
+  },
+  "AgendaItem": {
+    "InvalidDuration": "Agenda item duration is invalid.",
+    "NotFound": "The agenda item could not be found.",
+    "TitleRequired": "Agenda item title is required."
+  },
+  "Meeting": {
+    "AlreadyStarted": "This meeting has already started.",
+    "AttendeeAlreadyExists": "This attendee has already been added to the meeting.",
+    "AttendeeNotFound": "The meeting attendee could not be found.",
+    "Attendees": {
+      "Required": "At least one attendee is required."
+    },
+    "CancellationReasonTooLong": "The cancellation reason is too long.",
+    "CannotAddAgenda": "Agenda items cannot be added at this stage of the meeting.",
+    "CannotAddAttendee": "Attendees cannot be added at this stage of the meeting.",
+    "CannotDeleteAgenda": "Agenda items cannot be deleted at this stage of the meeting.",
+    "CannotRemoveAttendee": "Attendees cannot be removed at this stage of the meeting.",
+    "CannotReschedule": "This meeting cannot be rescheduled.",
+    "CannotUpdate": "This meeting cannot be updated.",
+    "InvalidTimeRange": "The meeting time range is invalid.",
+    "MeetingEnded": "This meeting has already ended.",
+    "MinutesUpdateExpired": "Meeting minutes can no longer be updated.",
+    "NotAnAttendee": "You are not an attendee of this meeting.",
+    "NotAuthorized": "You are not authorized to access this meeting.",
+    "NotCompleted": "This meeting has not been completed yet.",
+    "NotFound": "The meeting could not be found.",
+    "NotInProgress": "This meeting is not in progress.",
+    "NotOrganizer": "Only the organizer can perform this action.",
+    "NotStarted": "This meeting has not started yet.",
+    "NotStartTime": "This action is not allowed at the current meeting time.",
+    "OrganizerAsAttendee": "The organizer cannot be added as a separate attendee.",
+    "OrganizerCannotRespond": "The organizer cannot respond as an attendee.",
+    "PastStartTime": "The meeting start time must be in the future.",
+    "Title": {
+      "Empty": "Meeting title is required.",
+      "TooLong": "Meeting title is too long.",
+      "TooShort": "Meeting title is too short."
+    }
+  },
+  "SuggestMeetingTimes": {
+    "InvalidDuration": "The suggested meeting duration is invalid.",
+    "NoAttendees": "At least one attendee is required to suggest meeting times."
+  },
+  "ChatRoom": {
+    "CannotAddToDirectChat": "You cannot add members to a direct chat.",
+    "CannotChangeCreatorRole": "The creator's role cannot be changed directly.",
+    "CannotChangeRoleInDirectChat": "Roles cannot be changed in a direct chat.",
+    "CannotRemoveCreator": "The creator cannot be removed from the chat room.",
+    "CannotRemoveFromDirectChat": "Members cannot be removed from a direct chat.",
+    "CannotTransferInDirectChat": "Ownership cannot be transferred in a direct chat.",
+    "CannotTransferToSelf": "You cannot transfer ownership to yourself.",
+    "CannotUpdateDirectChat": "Direct chat settings cannot be updated.",
+    "CreatorCannotLeave": "The creator cannot leave the chat room before transferring ownership.",
+    "DirectRoomMembers": "A direct chat must contain exactly two members.",
+    "GroupMinMembers": "A group chat requires at least the minimum number of members.",
+    "GroupNameRequired": "A group chat name is required.",
+    "InsufficientPermission": "You do not have permission to manage this chat room.",
+    "MemberAlreadyExists": "This user is already a member of the chat room.",
+    "MemberNotFound": "The chat room member could not be found.",
+    "NameTooLong": "The chat room name is too long.",
+    "NewCreatorNotMember": "The new creator must already be a member of the room.",
+    "NotCreator": "Only the room creator can perform this action.",
+    "NotFound": "The chat room could not be found.",
+    "NotMember": "You are not a member of this chat room.",
+    "OnlyCreatorCanChangeRole": "Only the creator can change member roles.",
+    "UseTransferForCreator": "Transfer ownership instead of changing the creator role directly."
+  },
+  "Message": {
+    "AlreadyDeleted": "This message has already been deleted.",
+    "CannotEditDeleted": "Deleted messages cannot be edited.",
+    "CannotReactToDeleted": "You cannot react to a deleted message.",
+    "Content": {
+      "Empty": "Message content is required.",
+      "TooLong": "Message content is too long."
+    },
+    "DeleteTimeExpired": "The time limit to delete this message has expired.",
+    "EditTimeExpired": "The time limit to edit this message has expired.",
+    "NotFound": "The message could not be found.",
+    "NotSender": "Only the sender can perform this action on this message.",
+    "ReactionNotFound": "The message reaction could not be found.",
+    "TooManyAttachments": "Too many attachments were added to this message."
+  },
+  "File": {
+    "Empty": "Please select a file.",
+    "NotFound": "The file could not be found.",
+    "NotOwner": "You do not own this file.",
+    "TooLarge": "The selected file is too large."
+  },
+  "FileMetadata": {
+    "ContentTypeRequired": "File content type is required.",
+    "FileNameRequired": "File name is required.",
+    "FileNameTooLong": "File name is too long.",
+    "FileTooLarge": "The file exceeds the allowed size.",
+    "InvalidSize": "The file size is invalid.",
+    "InvalidUploadedBy": "The uploader information is invalid.",
+    "OriginalFileNameRequired": "Original file name is required.",
+    "StoragePathRequired": "Storage path is required."
+  },
+  "FileStorage": {
+    "DeleteFailed": "The file could not be deleted.",
+    "FileNotFound": "The file could not be found in storage.",
+    "ReadFailed": "The file could not be read.",
+    "SaveFailed": "The file could not be saved."
+  },
+  "User": {
+    "AlreadyVerified": "This user has already been verified.",
+    "InvalidPassword": "The current password is incorrect.",
+    "InvalidToken": "The provided token is invalid or has expired.",
+    "NoResetToken": "No reset token was found for this account.",
+    "NoVerificationToken": "No verification token was found for this account.",
+    "NotActive": "Your account is not active.",
+    "TokenExpired": "The token has expired. Please request a new one."
+  },
+  "Validation": {
+    "Failed": "Please review the highlighted fields and try again."
+  }
+}

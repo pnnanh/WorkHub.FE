@@ -2,7 +2,7 @@
  * Verify email form
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -11,30 +11,94 @@ import AuthLayout from './AuthLayout';
 import { verifyEmailSchema } from '../validators';
 import type { VerifyEmailFormValues } from '../types';
 import { useVerifyEmail } from '../hooks';
+import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
 import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import Alert from '../../../shared/components/ui/Alert';
 import { ROUTES } from '../../../shared/constants/routes';
-import { getApiErrorMessage } from '../../../core/hooks/useApi';
+
+const attemptedAutoVerifications = new Set<string>();
 
 interface VerifyEmailFormProps {
   defaultEmail?: string;
+  defaultUserId?: string;
+  defaultVerificationToken?: string;
 }
 
-const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({ defaultEmail = '' }) => {
+const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
+  defaultEmail = '',
+  defaultUserId = '',
+  defaultVerificationToken = '',
+}) => {
   const { t } = useTranslation('auth');
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const hasAutoSubmittedRef = useRef(false);
+  const autoVerificationKey = defaultUserId && defaultVerificationToken
+    ? `${defaultUserId}:${defaultVerificationToken}`
+    : null;
 
-  const { control, handleSubmit } = useForm<VerifyEmailFormValues>({
+  const { control, handleSubmit, setError } = useForm<VerifyEmailFormValues>({
     resolver: zodResolver(verifyEmailSchema),
     defaultValues: {
-      email: defaultEmail,
-      token: '',
+      userId: defaultUserId,
+      verificationToken: defaultVerificationToken,
     },
   });
 
   const { mutate, isPending, error } = useVerifyEmail();
-  const errorMessage = error ? getApiErrorMessage(error) : null;
+  useApiFormErrors(error, setError);
+  const errorMessage = getApiFormErrorMessage(error);
+
+  useEffect(() => {
+    if (!defaultUserId || !defaultVerificationToken || hasAutoSubmittedRef.current || !autoVerificationKey) {
+      return;
+    }
+
+    if (attemptedAutoVerifications.has(autoVerificationKey)) {
+      hasAutoSubmittedRef.current = true;
+      return;
+    }
+
+    hasAutoSubmittedRef.current = true;
+    attemptedAutoVerifications.add(autoVerificationKey);
+
+    mutate(
+      {
+        userId: defaultUserId,
+        verificationToken: defaultVerificationToken,
+      },
+      {
+        onSuccess: () => setSuccessMessage(t('verifyEmail.successMessage')),
+        onError: () => {
+          attemptedAutoVerifications.delete(autoVerificationKey);
+          hasAutoSubmittedRef.current = false;
+        },
+      }
+    );
+  }, [autoVerificationKey, defaultUserId, defaultVerificationToken, mutate, t]);
+
+  const retryAutoVerification = () => {
+    if (!defaultUserId || !defaultVerificationToken || !autoVerificationKey) {
+      return;
+    }
+
+    hasAutoSubmittedRef.current = true;
+    attemptedAutoVerifications.add(autoVerificationKey);
+
+    mutate(
+      {
+        userId: defaultUserId,
+        verificationToken: defaultVerificationToken,
+      },
+      {
+        onSuccess: () => setSuccessMessage(t('verifyEmail.successMessage')),
+        onError: () => {
+          attemptedAutoVerifications.delete(autoVerificationKey);
+          hasAutoSubmittedRef.current = false;
+        },
+      }
+    );
+  };
 
   const onSubmit = handleSubmit((values) => {
     mutate(values, {
@@ -58,25 +122,43 @@ const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({ defaultEmail = '' }) 
       {successMessage && <Alert variant="success" description={successMessage} />}
       {errorMessage && <Alert variant="error" description={errorMessage} />}
 
-      <form onSubmit={onSubmit} className="space-y-3">
-        <FormInput<VerifyEmailFormValues>
-          name="email"
-          control={control}
-          label={t('verifyEmail.email')}
-          inputProps={{ type: 'email', autoComplete: 'email', placeholder: t('verifyEmail.emailPlaceholder') }}
-        />
+      {defaultUserId && defaultVerificationToken ? (
+        <div className="space-y-3 text-sm text-muted-foreground">
+          <p>{defaultEmail ? `Verifying ${defaultEmail}...` : 'Verifying your email address...'}</p>
+          <p className="text-xs text-muted-foreground/80">Please wait while we confirm your email verification link.</p>
+          {!successMessage && (
+            <Button
+              type="button"
+              className="w-full"
+              isLoading={isPending}
+              onClick={retryAutoVerification}
+              disabled={isPending}
+            >
+              {t('verifyEmail.submitVerify')}
+            </Button>
+          )}
+        </div>
+      ) : (
+        <form onSubmit={onSubmit} className="space-y-3">
+          <FormInput<VerifyEmailFormValues>
+            name="userId"
+            control={control}
+            label="User ID"
+            inputProps={{ type: 'text', autoComplete: 'off' }}
+          />
 
-        <FormInput<VerifyEmailFormValues>
-          name="token"
-          control={control}
-          label={t('verifyEmail.token')}
-          inputProps={{ type: 'text'}}
-        />
+          <FormInput<VerifyEmailFormValues>
+            name="verificationToken"
+            control={control}
+            label={t('verifyEmail.token')}
+            inputProps={{ type: 'text', autoComplete: 'off' }}
+          />
 
-        <Button type="submit" className="w-full" isLoading={isPending}>
-          {t('verifyEmail.submitVerify')}
-        </Button>
-      </form>
+          <Button type="submit" className="w-full" isLoading={isPending}>
+            {t('verifyEmail.submitVerify')}
+          </Button>
+        </form>
+      )}
     </AuthLayout>
   );
 };

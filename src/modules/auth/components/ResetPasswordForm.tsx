@@ -11,11 +11,11 @@ import AuthLayout from './AuthLayout';
 import { resetPasswordSchema } from '../validators';
 import type { ResetPasswordFormValues } from '../types';
 import { useResetPassword } from '../hooks';
+import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
 import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import Alert from '../../../shared/components/ui/Alert';
 import { ROUTES } from '../../../shared/constants/routes';
-import { getApiErrorMessage } from '../../../core/hooks/useApi';
 
 interface ResetPasswordFormProps {
   defaultEmail?: string;
@@ -27,7 +27,7 @@ const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ defaultEmail = ''
   const { t } = useTranslation('auth');
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  const { control, handleSubmit, reset } = useForm<ResetPasswordFormValues>({
+  const { control, handleSubmit, reset, setError } = useForm<ResetPasswordFormValues>({
     resolver: zodResolver(resetPasswordSchema),
     defaultValues: {
       email: defaultEmail,
@@ -38,7 +38,8 @@ const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ defaultEmail = ''
   });
 
   const { mutate, isPending, error } = useResetPassword();
-  const errorMessage = error ? getApiErrorMessage(error) : null;
+  useApiFormErrors(error, setError);
+  const errorMessage = getApiFormErrorMessage(error);
 
   const onSubmit = handleSubmit((values) => {
     mutate(values, {

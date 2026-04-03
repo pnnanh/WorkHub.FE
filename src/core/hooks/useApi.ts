@@ -4,7 +4,39 @@
  */
 
 import { useMutation, useQuery, useQueryClient, QueryKey, UseMutationOptions, UseQueryOptions } from '@tanstack/react-query';
+import type { ApiError, ApiResponse } from '../types/api.types';
 import { getUserFriendlyError, logError } from '../utils/error.utils';
+
+export const createClientApiError = (
+  message: string,
+  options?: Partial<Pick<ApiError, 'code' | 'statusCode' | 'type' | 'title' | 'details' | 'metadata'>>
+): ApiError => {
+  return {
+    code: options?.code,
+    type: options?.type || 'Error',
+    title: options?.title || options?.type || 'Error',
+    message,
+    statusCode: options?.statusCode ?? 500,
+    details: options?.details,
+    metadata: options?.metadata,
+  };
+};
+
+export const ensureApiResponseSuccess = <T>(response: ApiResponse<T>, fallbackMessage: string): void => {
+  if (!response.isSuccess) {
+    throw response.error ?? createClientApiError(fallbackMessage);
+  }
+};
+
+export const unwrapApiResponse = <T>(response: ApiResponse<T>, fallbackMessage: string): T => {
+  ensureApiResponseSuccess(response, fallbackMessage);
+
+  if (response.value === null || response.value === undefined) {
+    throw createClientApiError(fallbackMessage);
+  }
+
+  return response.value;
+};
 
 export const useApiQuery = <TQueryFnData = unknown, TError = unknown, TData = TQueryFnData, TQueryKey extends QueryKey = QueryKey>(
   options: UseQueryOptions<TQueryFnData, TError, TData, TQueryKey>

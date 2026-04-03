@@ -3,11 +3,12 @@
  */
 
 import { useApiMutation, getApiErrorMessage } from '../../../core/hooks/useApi';
+import type { ApiError } from '../../../core/types/api.types';
 import type { ChangePasswordFormValues } from '../types';
 import { changePassword } from '../api';
 
 export const useChangePassword = () => {
-  return useApiMutation<void, Error, ChangePasswordFormValues>({
+  return useApiMutation<void, ApiError, ChangePasswordFormValues>({
     mutationFn: async (values) => {
       const response = await changePassword({
         currentPassword: values.currentPassword,
@@ -15,7 +16,12 @@ export const useChangePassword = () => {
         confirmPassword: values.confirmPassword,
       });
       if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Change password failed');
+        throw response.error ?? {
+          type: 'Error',
+          title: 'Error',
+          message: 'Change password failed',
+          statusCode: 500,
+        };
       }
       return undefined;
     },

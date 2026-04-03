@@ -11,17 +11,17 @@ import AuthLayout from './AuthLayout';
 import { forgotPasswordSchema } from '../validators';
 import type { ForgotPasswordFormValues } from '../types';
 import { useForgotPassword } from '../hooks';
+import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
 import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import Alert from '../../../shared/components/ui/Alert';
 import { ROUTES } from '../../../shared/constants/routes';
-import { getApiErrorMessage } from '../../../core/hooks/useApi';
 
 const ForgotPasswordForm: React.FC = () => {
   const { t } = useTranslation('auth');
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  const { control, handleSubmit, reset } = useForm<ForgotPasswordFormValues>({
+  const { control, handleSubmit, reset, setError } = useForm<ForgotPasswordFormValues>({
     resolver: zodResolver(forgotPasswordSchema),
     defaultValues: {
       email: '',
@@ -29,7 +29,8 @@ const ForgotPasswordForm: React.FC = () => {
   });
 
   const { mutate, isPending, error } = useForgotPassword();
-  const errorMessage = error ? getApiErrorMessage(error) : null;
+  useApiFormErrors(error, setError);
+  const errorMessage = getApiFormErrorMessage(error);
 
   const onSubmit = handleSubmit((values) => {
     mutate(values, {

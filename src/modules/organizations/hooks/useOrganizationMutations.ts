@@ -2,7 +2,8 @@
  * Mutation hooks for organization operations
  */
 
-import { useApiMutation } from '../../../core/hooks/useApi';
+import { createClientApiError, ensureApiResponseSuccess, unwrapApiResponse, useApiMutation } from '../../../core/hooks/useApi';
+import type { ApiError } from '../../../core/types/api.types';
 import {
   createOrganization,
   updateOrganization,
@@ -20,13 +21,10 @@ import type {
 } from '../types';
 
 export const useCreateOrganization = () => {
-  return useApiMutation<Organization, Error, CreateOrganizationRequest>({
+  return useApiMutation<Organization, ApiError, CreateOrganizationRequest>({
     mutationFn: async (payload) => {
       const response = await createOrganization(payload);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to create organization');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to create organization');
     },
     meta: {
       invalidateQueries: [['organizations']],
@@ -35,13 +33,11 @@ export const useCreateOrganization = () => {
 };
 
 export const useUpdateOrganization = (id?: string) => {
-  return useApiMutation<void, Error, UpdateOrganizationRequest>({
+  return useApiMutation<void, ApiError, UpdateOrganizationRequest>({
     mutationFn: async (payload) => {
-      if (!id) throw new Error('Organization ID is required');
+      if (!id) throw createClientApiError('Organization ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await updateOrganization(id, payload);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to update organization');
-      }
+      ensureApiResponseSuccess(response, 'Failed to update organization');
     },
     meta: {
       invalidateQueries: [['organization', id], ['organizations']],
@@ -50,13 +46,11 @@ export const useUpdateOrganization = (id?: string) => {
 };
 
 export const useArchiveOrganization = (id?: string) => {
-  return useApiMutation<void, Error, void>({
+  return useApiMutation<void, ApiError, void>({
     mutationFn: async () => {
-      if (!id) throw new Error('Organization ID is required');
+      if (!id) throw createClientApiError('Organization ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await archiveOrganization(id);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to archive organization');
-      }
+      ensureApiResponseSuccess(response, 'Failed to archive organization');
     },
     meta: {
       invalidateQueries: [['organization', id], ['organizations']],
@@ -65,13 +59,11 @@ export const useArchiveOrganization = (id?: string) => {
 };
 
 export const useAddMember = (organizationId?: string) => {
-  return useApiMutation<void, Error, AddMemberRequest>({
+  return useApiMutation<void, ApiError, AddMemberRequest>({
     mutationFn: async (payload) => {
-      if (!organizationId) throw new Error('Organization ID is required');
+      if (!organizationId) throw createClientApiError('Organization ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await addOrganizationMember(organizationId, payload);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to add member');
-      }
+      ensureApiResponseSuccess(response, 'Failed to add member');
     },
     meta: {
       invalidateQueries: [['organization', organizationId, 'members']],
@@ -80,13 +72,11 @@ export const useAddMember = (organizationId?: string) => {
 };
 
 export const useRemoveMember = (organizationId?: string) => {
-  return useApiMutation<void, Error, string>({
+  return useApiMutation<void, ApiError, string>({
     mutationFn: async (userId) => {
-      if (!organizationId) throw new Error('Organization ID is required');
+      if (!organizationId) throw createClientApiError('Organization ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await removeOrganizationMember(organizationId, userId);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to remove member');
-      }
+      ensureApiResponseSuccess(response, 'Failed to remove member');
     },
     meta: {
       invalidateQueries: [['organization', organizationId, 'members']],
@@ -95,13 +85,11 @@ export const useRemoveMember = (organizationId?: string) => {
 };
 
 export const useUpdateMemberRole = (organizationId?: string) => {
-  return useApiMutation<void, Error, { userId: string; payload: UpdateMemberRoleRequest }>({
+  return useApiMutation<void, ApiError, { userId: string; payload: UpdateMemberRoleRequest }>({
     mutationFn: async ({ userId, payload }) => {
-      if (!organizationId) throw new Error('Organization ID is required');
+      if (!organizationId) throw createClientApiError('Organization ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await updateMemberRole(organizationId, userId, payload);
-      if (!response.isSuccess) {
-        throw new Error(response.error?.message || 'Failed to update member role');
-      }
+      ensureApiResponseSuccess(response, 'Failed to update member role');
     },
     meta: {
       invalidateQueries: [['organization', organizationId, 'members']],

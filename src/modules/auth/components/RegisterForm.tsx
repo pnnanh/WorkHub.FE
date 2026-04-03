@@ -11,16 +11,16 @@ import AuthLayout from './AuthLayout';
 import { registerSchema } from '../validators';
 import type { RegisterFormValues } from '../types';
 import { useRegister } from '../hooks';
+import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
 import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import Alert from '../../../shared/components/ui/Alert';
 import { ROUTES } from '../../../shared/constants/routes';
-import { getApiErrorMessage } from '../../../core/hooks/useApi';
 
 const RegisterForm: React.FC = () => {
   const { t } = useTranslation('auth');
   
-  const { control, handleSubmit } = useForm<RegisterFormValues>({
+  const { control, handleSubmit, setError } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
       firstName: '',
@@ -33,7 +33,8 @@ const RegisterForm: React.FC = () => {
   });
 
   const { mutate, isPending, error } = useRegister();
-  const errorMessage = error ? getApiErrorMessage(error) : null;
+  useApiFormErrors(error, setError);
+  const errorMessage = getApiFormErrorMessage(error);
 
   const onSubmit = handleSubmit((values) => {
     mutate(values);

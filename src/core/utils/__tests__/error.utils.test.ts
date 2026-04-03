@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { AxiosError, AxiosHeaders } from 'axios';
 import {
+  isApiError,
   isAxiosError,
   getErrorMessage,
   toApiError,
@@ -37,6 +38,23 @@ function makeAxiosError(
 }
 
 describe('error.utils', () => {
+  describe('isApiError', () => {
+    it('returns true for parsed ApiError objects', () => {
+      expect(
+        isApiError({
+          code: 'Auth.InvalidCredentials',
+          type: 'Unauthorized',
+          message: 'Invalid email or password',
+          statusCode: 401,
+        })
+      ).toBe(true);
+    });
+
+    it('returns false for objects without the ApiError shape', () => {
+      expect(isApiError({ message: 'oops' })).toBe(false);
+    });
+  });
+
   describe('isAxiosError', () => {
     it('returns true for AxiosError', () => {
       expect(isAxiosError(makeAxiosError(400))).toBe(true);
@@ -61,6 +79,27 @@ describe('error.utils', () => {
     it('extracts message from axios error with response data.message', () => {
       const err = makeAxiosError(400, { message: 'Something wrong' });
       expect(getErrorMessage(err)).toBe('Something wrong');
+    });
+
+    it('extracts detail from ProblemDetails payload', () => {
+      const err = makeAxiosError(401, {
+        title: 'Unauthorized',
+        detail: 'Invalid email or password',
+        errorCode: 'Auth.InvalidCredentials',
+      });
+      expect(getErrorMessage(err)).toBe('Invalid email or password');
+    });
+
+    it('extracts the first validation message from ValidationProblemDetails', () => {
+      const err = makeAxiosError(400, {
+        title: 'Validation Failed',
+        errorCode: 'Validation.Failed',
+        errors: {
+          Email: ['Email is required'],
+          Password: ['Password must be at least 8 characters'],
+        },
+      });
+      expect(getErrorMessage(err)).toBe('Email is required');
     });
 
     it('returns network-friendly message for ERR_NETWORK without response', () => {
@@ -95,13 +134,17 @@ describe('error.utils', () => {
   describe('toApiError', () => {
     it('converts axios error with response to ApiError', () => {
       const err = makeAxiosError(422, {
-        error: { type: 'VALIDATION', message: 'Invalid field', details: { name: 'required' } },
+        title: 'Validation Failed',
+        detail: 'Invalid field',
+        errorCode: 'Validation.Failed',
+        errors: { name: ['required'] },
       });
       const apiError = toApiError(err);
-      expect(apiError.type).toBe('VALIDATION');
+      expect(apiError.code).toBe('Validation.Failed');
+      expect(apiError.type).toBe('Validation Failed');
       expect(apiError.message).toBe('Invalid field');
       expect(apiError.statusCode).toBe(422);
-      expect(apiError.details).toEqual({ name: 'required' });
+      expect(apiError.details).toEqual({ name: ['required'] });
     });
 
     it('converts axios error without structured error to ApiError', () => {
@@ -109,6 +152,23 @@ describe('error.utils', () => {
       const apiError = toApiError(err);
       expect(apiError.statusCode).toBe(500);
       expect(apiError.type).toBe('Error');
+    });
+
+    it('preserves ApiError instances as-is', () => {
+      const apiError = {
+        code: 'Auth.InvalidCredentials',
+        type: 'Unauthorized',
+        message: 'Invalid email or password',
+        statusCode: 401,
+      };
+
+      expect(toApiError(apiError)).toEqual(apiError);
+    });
+
+    it('converts network errors to client error codes', () => {
+      const apiError = toApiError(new AxiosError('Network Error', 'ERR_NETWORK'));
+      expect(apiError.code).toBe('Client.NetworkError');
+      expect(apiError.statusCode).toBe(0);
     });
 
     it('converts non-axios error to ApiError with status 500', () => {
@@ -157,7 +217,9 @@ describe('error.utils', () => {
   describe('getValidationErrors', () => {
     it('extracts details from axios error', () => {
       const err = makeAxiosError(400, {
-        error: { details: { email: 'invalid', name: 'required' } },
+        title: 'Validation Failed',
+        errorCode: 'Validation.Failed',
+        errors: { email: ['invalid'], name: ['required'] },
       });
       expect(getValidationErrors(err)).toEqual({ email: 'invalid', name: 'required' });
     });
@@ -178,14 +240,25 @@ describe('error.utils', () => {
       expect(msg).toContain('took too long');
     });
 
-    it('returns auth message for 401/403', () => {
-      const msg = getUserFriendlyError(makeAxiosError(401));
-      expect(msg).toContain('not authorized');
+    it('returns translated message for known backend error codes', () => {
+      const msg = getUserFriendlyError(
+        makeAxiosError(401, {
+          title: 'Unauthorized',
+          detail: 'Invalid email or password',
+          errorCode: 'Auth.InvalidCredentials',
+        })
+      );
+      expect(msg).toContain('Invalid email or password');
     });
 
-    it('returns validation message for 400', () => {
-      const msg = getUserFriendlyError(makeAxiosError(400));
-      expect(msg).toContain('check your input');
+    it('returns translated validation fallback for generic 400 errors', () => {
+      const msg = getUserFriendlyError(
+        makeAxiosError(400, {
+          title: 'Validation Failed',
+          errorCode: 'Validation.Failed',
+        })
+      );
+      expect(msg).toContain('highlighted fields');
     });
 
     it('returns original message for other errors', () => {

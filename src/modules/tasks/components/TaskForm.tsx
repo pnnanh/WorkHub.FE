@@ -6,6 +6,9 @@ import React from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import type { ApiError } from '../../../core/types/api.types';
+import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
+import Alert from '../../../shared/components/ui/Alert';
 import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import FormTextarea from '../../../shared/components/forms/FormTextarea';
@@ -19,6 +22,7 @@ interface TaskFormProps {
   onSubmit: (values: CreateTaskFormValues) => void;
   isSubmitting?: boolean;
   defaultValues?: Partial<CreateTaskFormValues>;
+  apiError?: ApiError | null;
 }
 
 const TaskForm: React.FC<TaskFormProps> = ({
@@ -27,10 +31,11 @@ const TaskForm: React.FC<TaskFormProps> = ({
   onSubmit,
   isSubmitting,
   defaultValues,
+  apiError,
 }) => {
   const { t } = useTranslation('tasks');
   
-  const { control, handleSubmit } = useForm<CreateTaskFormValues>({
+  const { control, handleSubmit, setError } = useForm<CreateTaskFormValues>({
     resolver: zodResolver(createTaskSchema),
     defaultValues: defaultValues || {
       organizationId,
@@ -43,8 +48,12 @@ const TaskForm: React.FC<TaskFormProps> = ({
     },
   });
 
+  useApiFormErrors(apiError, setError);
+  const errorMessage = getApiFormErrorMessage(apiError);
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      {errorMessage && <Alert variant="error" description={errorMessage} />}
       <FormInput<CreateTaskFormValues>
         name="title"
         control={control}

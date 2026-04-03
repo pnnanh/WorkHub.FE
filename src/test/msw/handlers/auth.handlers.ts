@@ -46,7 +46,7 @@ export const authHandlers = [
       return HttpResponse.json(createSuccessResponse<LoginResponse>(buildLoginResponse()));
     }
 
-    return HttpResponse.json(createErrorResponse('Invalid email or password', 401, 'INVALID_CREDENTIALS'), {
+    return HttpResponse.json(createErrorResponse('Invalid email or password', 401, 'Auth.InvalidCredentials'), {
       status: 401,
     });
   }),
@@ -87,7 +87,7 @@ export const authHandlers = [
       );
     }
 
-    return HttpResponse.json(createErrorResponse('Invalid refresh token', 401, 'INVALID_TOKEN'), {
+    return HttpResponse.json(createErrorResponse('Invalid refresh token', 401, 'Auth.InvalidRefreshToken'), {
       status: 401,
     });
   }),
@@ -105,7 +105,7 @@ export const authHandlers = [
       return HttpResponse.json(createSuccessResponse<void>(undefined));
     }
 
-    return HttpResponse.json(createErrorResponse('Invalid or expired reset token', 400, 'INVALID_TOKEN'), {
+    return HttpResponse.json(createErrorResponse('Invalid or expired reset token', 400, 'User.InvalidToken'), {
       status: 400,
     });
   }),
@@ -113,11 +113,11 @@ export const authHandlers = [
   http.post(`${API_PREFIX}/auth/verify-email`, async ({ request }) => {
     const body = (await request.json()) as VerifyEmailRequest;
 
-    if (body.token === 'valid-verification-token') {
+    if (body.verificationToken === 'valid-verification-token') {
       return HttpResponse.json(createSuccessResponse<void>(undefined));
     }
 
-    return HttpResponse.json(createErrorResponse('Invalid or expired verification token', 400, 'INVALID_TOKEN'), {
+    return HttpResponse.json(createErrorResponse('Invalid or expired verification token', 400, 'User.InvalidToken'), {
       status: 400,
     });
   }),
@@ -126,7 +126,7 @@ export const authHandlers = [
     const body = (await request.json()) as ChangePasswordRequest;
 
     if (body.currentPassword !== 'oldpassword') {
-      return HttpResponse.json(createErrorResponse('Current password is incorrect', 400, 'INVALID_PASSWORD'), {
+      return HttpResponse.json(createErrorResponse('Current password is incorrect', 400, 'User.InvalidPassword'), {
         status: 400,
       });
     }

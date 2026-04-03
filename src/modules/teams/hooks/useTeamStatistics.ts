@@ -2,7 +2,8 @@
  * Hook to fetch team statistics
  */
 
-import { useApiQuery } from '../../../core/hooks/useApi';
+import { createClientApiError, unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
+import type { ApiError } from '../../../core/types/api.types';
 import { getTeamStatistics } from '../api';
 
 export interface TeamStatistics {
@@ -14,16 +15,13 @@ export interface TeamStatistics {
 }
 
 export const useTeamStatistics = (teamId?: string) => {
-  return useApiQuery<TeamStatistics, Error>({
+  return useApiQuery<TeamStatistics, ApiError>({
     queryKey: ['team', teamId, 'statistics'],
     enabled: Boolean(teamId),
     queryFn: async () => {
-      if (!teamId) throw new Error('Team ID is required');
+      if (!teamId) throw createClientApiError('Team ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await getTeamStatistics(teamId);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load team statistics');
-      }
-      return response.value as TeamStatistics;
+      return unwrapApiResponse(response, 'Failed to load team statistics') as TeamStatistics;
     },
   });
 };

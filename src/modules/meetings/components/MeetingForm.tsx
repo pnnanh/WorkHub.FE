@@ -1,7 +1,10 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslation } from 'react-i18next';
+import type { ApiError } from '@/core/types/api.types';
+import { getApiFormErrorMessage, useApiFormErrors } from '@/core/hooks/useApiFormErrors';
 import { Button } from '@/shared/components/ui/Button';
+import Alert from '@/shared/components/ui/Alert';
 import FormInput from '@/shared/components/forms/FormInput';
 import FormTextarea from '@/shared/components/forms/FormTextarea';
 import { createMeetingSchema, type CreateMeetingFormData } from '../validators/meeting.validators';
@@ -11,17 +14,22 @@ interface MeetingFormProps {
   onCancel: () => void;
   isLoading?: boolean;
   defaultValues?: Partial<CreateMeetingFormData>;
+  apiError?: ApiError | null;
 }
 
-export const MeetingForm = ({ onSubmit, onCancel, isLoading, defaultValues }: MeetingFormProps) => {
+export const MeetingForm = ({ onSubmit, onCancel, isLoading, defaultValues, apiError }: MeetingFormProps) => {
   const { t } = useTranslation('meetings');
-  const { control, handleSubmit } = useForm<CreateMeetingFormData>({
+  const { control, handleSubmit, setError } = useForm<CreateMeetingFormData>({
     resolver: zodResolver(createMeetingSchema),
     defaultValues,
   });
 
+  useApiFormErrors(apiError, setError);
+  const errorMessage = getApiFormErrorMessage(apiError);
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      {errorMessage && <Alert variant="error" description={errorMessage} />}
       <FormInput<CreateMeetingFormData>
         name="title"
         control={control}

@@ -2,18 +2,17 @@
  * Mutation hooks for user operations
  */
 
-import { useApiMutation } from '../../../core/hooks/useApi';
+import { createClientApiError, ensureApiResponseSuccess, useApiMutation } from '../../../core/hooks/useApi';
+import type { ApiError } from '../../../core/types/api.types';
 import { activateUser, deactivateUser } from '../api/users.api';
 import type { DeactivateUserRequest } from '../types';
 
 export const useActivateUser = (id?: string) => {
-    return useApiMutation<void, Error, void>({
+    return useApiMutation<void, ApiError, void>({
         mutationFn: async () => {
-            if (!id) throw new Error('User ID is required');
+            if (!id) throw createClientApiError('User ID is required', { code: 'General.BadRequest', statusCode: 400 });
             const response = await activateUser(id);
-            if (!response.isSuccess) {
-                throw new Error(response.error?.message || 'Failed to activate user');
-            }
+            ensureApiResponseSuccess(response, 'Failed to activate user');
         },
         meta: {
             invalidateQueries: [['user', id], ['users']],
@@ -22,13 +21,11 @@ export const useActivateUser = (id?: string) => {
 };
 
 export const useDeactivateUser = (id?: string) => {
-    return useApiMutation<void, Error, DeactivateUserRequest | undefined>({
+    return useApiMutation<void, ApiError, DeactivateUserRequest | undefined>({
         mutationFn: async (payload) => {
-            if (!id) throw new Error('User ID is required');
+            if (!id) throw createClientApiError('User ID is required', { code: 'General.BadRequest', statusCode: 400 });
             const response = await deactivateUser(id, payload);
-            if (!response.isSuccess) {
-                throw new Error(response.error?.message || 'Failed to deactivate user');
-            }
+            ensureApiResponseSuccess(response, 'Failed to deactivate user');
         },
         meta: {
             invalidateQueries: [['user', id], ['users']],

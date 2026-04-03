@@ -2,21 +2,19 @@
  * Hook to fetch task history
  */
 
-import { useApiQuery } from '../../../core/hooks/useApi';
+import { createClientApiError, unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
 import { getTaskHistory } from '../api';
+import type { ApiError } from '../../../core/types/api.types';
 import type { TaskHistoryEntry } from '../types';
 
 export const useTaskHistory = (taskId?: string, enabled: boolean = true) => {
-  return useApiQuery<TaskHistoryEntry[], Error>({
+  return useApiQuery<TaskHistoryEntry[], ApiError>({
     queryKey: ['task-history', taskId],
     enabled: Boolean(taskId) && enabled,
     queryFn: async () => {
-      if (!taskId) throw new Error('Task ID is required');
+      if (!taskId) throw createClientApiError('Task ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await getTaskHistory(taskId);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load task history');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load task history');
     },
   });
 };

@@ -2,8 +2,9 @@
  * Hook to fetch task statistics
  */
 
-import { useApiQuery } from '../../../core/hooks/useApi';
+import { unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
 import { getTaskStatistics } from '../api';
+import type { ApiError } from '../../../core/types/api.types';
 import type { TaskStatistics } from '../types';
 
 export const useTaskStatistics = (
@@ -11,15 +12,12 @@ export const useTaskStatistics = (
   teamId?: string,
   enabled: boolean = true
 ) => {
-  return useApiQuery<TaskStatistics, Error>({
+  return useApiQuery<TaskStatistics, ApiError>({
     queryKey: ['task-statistics', organizationId, teamId],
     enabled,
     queryFn: async () => {
       const response = await getTaskStatistics(organizationId, teamId);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load task statistics');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load task statistics');
     },
   });
 };

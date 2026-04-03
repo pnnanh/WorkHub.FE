@@ -2,20 +2,17 @@
  * Hook to fetch organizations list
  */
 
-import { useApiQuery } from '../../../core/hooks/useApi';
+import { unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
 import { listOrganizations } from '../api';
 import type { OrganizationsQueryParams, Organization } from '../types';
-import type { PaginatedResponse } from '../../../core/types/api.types';
+import type { ApiError, PaginatedResponse } from '../../../core/types/api.types';
 
 export const useOrganizations = (params?: OrganizationsQueryParams) => {
-  return useApiQuery<PaginatedResponse<Organization>, Error>({
+  return useApiQuery<PaginatedResponse<Organization>, ApiError>({
     queryKey: ['organizations', params],
     queryFn: async () => {
       const response = await listOrganizations(params);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load organizations');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load organizations');
     },
   });
 };

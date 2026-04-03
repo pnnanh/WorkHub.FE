@@ -2,25 +2,22 @@
  * Hook to fetch organization members
  */
 
-import { useApiQuery } from '../../../core/hooks/useApi';
+import { createClientApiError, unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
 import { getOrganizationMembers } from '../api';
 import type { OrganizationMembersQueryParams, OrganizationMember } from '../types';
-import type { PaginatedResponse } from '../../../core/types/api.types';
+import type { ApiError, PaginatedResponse } from '../../../core/types/api.types';
 
 export const useOrganizationMembers = (
   organizationId?: string,
   params?: OrganizationMembersQueryParams
 ) => {
-  return useApiQuery<PaginatedResponse<OrganizationMember>, Error>({
+  return useApiQuery<PaginatedResponse<OrganizationMember>, ApiError>({
     queryKey: ['organization', organizationId, 'members', params],
     enabled: Boolean(organizationId),
     queryFn: async () => {
-      if (!organizationId) throw new Error('Organization ID is required');
+      if (!organizationId) throw createClientApiError('Organization ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await getOrganizationMembers(organizationId, params);
-      if (!response.isSuccess || !response.value) {
-        throw new Error(response.error?.message || 'Failed to load members');
-      }
-      return response.value;
+      return unwrapApiResponse(response, 'Failed to load members');
     },
   });
 };
