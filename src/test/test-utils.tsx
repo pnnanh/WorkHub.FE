@@ -49,5 +49,6 @@ export const renderHook = <Result, Props>(
 };
 
 // Re-export everything except components to avoid react-refresh/only-export-components
-export { screen, waitFor, within, fireEvent, cleanup } from '@testing-library/react';
+export { screen, waitFor, within, fireEvent } from '@testing-library/dom';
+export { cleanup } from '@testing-library/react';
 export { userEvent };
