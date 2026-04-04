@@ -2,16 +2,17 @@
  * User profile edit form
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import type { ApiError } from '../../../core/types/api.types';
 import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
 import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import FormTextarea from '../../../shared/components/forms/FormTextarea';
 import Alert from '../../../shared/components/ui/Alert';
-import { updateProfileSchema, type UpdateProfileFormValues } from '../validators';
+import { createUserSchemas, type UpdateProfileFormValues } from '../validators';
 import type { UserProfile } from '../types';
 
 interface UserProfileEditProps {
@@ -23,6 +24,9 @@ interface UserProfileEditProps {
 }
 
 const UserProfileEdit: React.FC<UserProfileEditProps> = ({ profile, onSubmit, isSubmitting, apiError, successMessage }) => {
+  const { t, i18n } = useTranslation('users');
+  const { updateProfileSchema } = useMemo(() => createUserSchemas(t), [t, i18n.language]);
+
   const { control, handleSubmit, reset, setError } = useForm<UpdateProfileFormValues>({
     resolver: zodResolver(updateProfileSchema),
     defaultValues: {
@@ -57,13 +61,13 @@ const UserProfileEdit: React.FC<UserProfileEditProps> = ({ profile, onSubmit, is
           <FormInput<UpdateProfileFormValues>
             name="firstName"
             control={control}
-            label="First name"
+            label={t('form.firstName', { defaultValue: 'First name' })}
             inputProps={{ placeholder: 'Jane' }}
           />
           <FormInput<UpdateProfileFormValues>
             name="lastName"
             control={control}
-            label="Last name"
+            label={t('form.lastName', { defaultValue: 'Last name' })}
             inputProps={{ placeholder: 'Doe' }}
           />
         </div>
@@ -71,26 +75,26 @@ const UserProfileEdit: React.FC<UserProfileEditProps> = ({ profile, onSubmit, is
         <FormInput<UpdateProfileFormValues>
           name="phoneNumber"
           control={control}
-          label="Phone"
+          label={t('form.phoneNumber', { defaultValue: 'Phone' })}
           inputProps={{ placeholder: '+1 555 000 0000' }}
         />
 
         <FormInput<UpdateProfileFormValues>
           name="avatar"
           control={control}
-          label="Avatar URL"
+          label={t('form.avatar', { defaultValue: 'Avatar URL' })}
           inputProps={{ placeholder: 'https://...' }}
         />
 
         <FormTextarea<UpdateProfileFormValues>
           name="bio"
           control={control}
-          label="Bio"
+          label={t('form.bio', { defaultValue: 'Bio' })}
           textareaProps={{ rows: 4, placeholder: 'A short bio (optional)' }}
         />
 
         <Button type="submit" isLoading={isSubmitting}>
-          Save changes
+          {t('form.saveChanges', { defaultValue: 'Save changes' })}
         </Button>
       </form>
     </div>

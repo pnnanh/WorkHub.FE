@@ -3,45 +3,98 @@
  */
 
 import { z } from 'zod';
+import type { TFunction } from 'i18next';
 import { stringField } from '../../../core/utils/validation.utils';
 import { TaskPriority, TaskStatus } from '../types/task.types';
 
-export const createTaskSchema = z.object({
-  organizationId: z.string().uuid('Invalid organization ID'),
-  teamId: z.string().uuid('Invalid team ID').optional(),
-  title: stringField('Task title', 1, 200),
-  description: z.string().max(5000, 'Description must be at most 5000 characters').optional(),
-  priority: z.nativeEnum(TaskPriority),
-  assigneeId: z.string().uuid('Invalid assignee ID').optional(),
-  dueDate: z.string().datetime().optional(),
-});
+type TasksTranslator = TFunction<'tasks'>;
 
-export const updateTaskSchema = z.object({
-  title: stringField('Task title', 1, 200),
-  description: z.string().max(5000, 'Description must be at most 5000 characters').optional(),
-  priority: z.nativeEnum(TaskPriority),
-  dueDate: z.string().datetime().optional().or(z.literal('')),
-});
+const buildTaskSchemas = (t: TasksTranslator) => {
+  const message = (key: string, defaultValue: string, options?: Record<string, unknown>) =>
+    t(key, { defaultValue, ...options });
 
-export const assignTaskSchema = z.object({
-  assigneeId: z.string().uuid('Invalid assignee ID'),
-});
+  const titleLabel = t('form.title', { defaultValue: 'Task title' });
+  const descriptionLabel = t('form.description', { defaultValue: 'Description' });
 
-export const changeStatusSchema = z.object({
-  status: z.nativeEnum(TaskStatus),
-});
+  const createTaskSchema = z.object({
+    organizationId: z.string().uuid(message('validation.invalidOrganizationId', 'Invalid organization ID')),
+    teamId: z.string().uuid(message('validation.invalidTeamId', 'Invalid team ID')).optional(),
+    title: stringField(titleLabel, 1, 200, {
+      min: message('validation.requiredField', '{{field}} is required', { field: titleLabel }),
+      max: message('validation.maxLength', '{{field}} must be at most {{max}} characters', { field: titleLabel, max: 200 }),
+    }),
+    description: z.string().max(5000, message('validation.maxLength', '{{field}} must be at most {{max}} characters', { field: descriptionLabel, max: 5000 })).optional(),
+    priority: z.nativeEnum(TaskPriority),
+    assigneeId: z.string().uuid(message('validation.invalidAssigneeId', 'Invalid assignee ID')).optional(),
+    dueDate: z.string().datetime().optional(),
+  });
 
-export const addCommentSchema = z.object({
-  content: stringField('Comment', 1, 2000),
-});
+  const updateTaskSchema = z.object({
+    title: stringField(titleLabel, 1, 200, {
+      min: message('validation.requiredField', '{{field}} is required', { field: titleLabel }),
+      max: message('validation.maxLength', '{{field}} must be at most {{max}} characters', { field: titleLabel, max: 200 }),
+    }),
+    description: z.string().max(5000, message('validation.maxLength', '{{field}} must be at most {{max}} characters', { field: descriptionLabel, max: 5000 })).optional(),
+    priority: z.nativeEnum(TaskPriority),
+    dueDate: z.string().datetime().optional().or(z.literal('')),
+  });
 
-export const updateCommentSchema = z.object({
-  content: stringField('Comment', 1, 2000),
-});
+  const assignTaskSchema = z.object({
+    assigneeId: z.string().uuid(message('validation.invalidAssigneeId', 'Invalid assignee ID')),
+  });
 
-export const addChecklistItemSchema = z.object({
-  description: stringField('Checklist item', 1, 200),
-});
+  const changeStatusSchema = z.object({
+    status: z.nativeEnum(TaskStatus),
+  });
+
+  const addCommentSchema = z.object({
+    content: stringField(t('comments.title', { defaultValue: 'Comment' }), 1, 2000, {
+      min: message('validation.requiredField', '{{field}} is required', { field: t('comments.title', { defaultValue: 'Comment' }) }),
+      max: message('validation.maxLength', '{{field}} must be at most {{max}} characters', { field: t('comments.title', { defaultValue: 'Comment' }), max: 2000 }),
+    }),
+  });
+
+  const updateCommentSchema = z.object({
+    content: stringField(t('comments.title', { defaultValue: 'Comment' }), 1, 2000, {
+      min: message('validation.requiredField', '{{field}} is required', { field: t('comments.title', { defaultValue: 'Comment' }) }),
+      max: message('validation.maxLength', '{{field}} must be at most {{max}} characters', { field: t('comments.title', { defaultValue: 'Comment' }), max: 2000 }),
+    }),
+  });
+
+  const addChecklistItemSchema = z.object({
+    description: stringField(t('checklist.title', { defaultValue: 'Checklist item' }), 1, 200, {
+      min: message('validation.requiredField', '{{field}} is required', { field: t('checklist.title', { defaultValue: 'Checklist item' }) }),
+      max: message('validation.maxLength', '{{field}} must be at most {{max}} characters', { field: t('checklist.title', { defaultValue: 'Checklist item' }), max: 200 }),
+    }),
+  });
+
+  return {
+    createTaskSchema,
+    updateTaskSchema,
+    assignTaskSchema,
+    changeStatusSchema,
+    addCommentSchema,
+    updateCommentSchema,
+    addChecklistItemSchema,
+  };
+};
+
+const defaultTranslator = ((key: string, options?: Record<string, unknown>) =>
+  String(options?.defaultValue ?? key)) as unknown as TasksTranslator;
+
+const defaultSchemas = buildTaskSchemas(defaultTranslator);
+
+export const {
+  createTaskSchema,
+  updateTaskSchema,
+  assignTaskSchema,
+  changeStatusSchema,
+  addCommentSchema,
+  updateCommentSchema,
+  addChecklistItemSchema,
+} = defaultSchemas;
+
+export const createTaskSchemas = (t: TasksTranslator) => buildTaskSchemas(t);
 
 export type CreateTaskFormValues = z.infer<typeof createTaskSchema>;
 export type UpdateTaskFormValues = z.infer<typeof updateTaskSchema>;

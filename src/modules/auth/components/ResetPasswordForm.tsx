@@ -2,13 +2,13 @@
  * Reset password form
  */
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import AuthLayout from './AuthLayout';
-import { resetPasswordSchema } from '../validators';
+import { createAuthSchemas } from '../validators';
 import type { ResetPasswordFormValues } from '../types';
 import { useResetPassword } from '../hooks';
 import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
@@ -24,7 +24,8 @@ interface ResetPasswordFormProps {
 }
 
 const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ defaultEmail = '', defaultToken = '', onSuccess }) => {
-  const { t } = useTranslation('auth');
+  const { t, i18n } = useTranslation('auth');
+  const { resetPasswordSchema } = useMemo(() => createAuthSchemas(t), [t, i18n.language]);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const { control, handleSubmit, reset, setError } = useForm<ResetPasswordFormValues>({

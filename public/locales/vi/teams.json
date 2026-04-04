@@ -32,5 +32,12 @@
       "transferLead": "Chuyển trưởng nhóm",
       "membersSectionTitle": "Thành viên nhóm"
     }
+  },
+  "validation": {
+    "requiredField": "{{field}} là bắt buộc",
+    "maxLength": "{{field}} phải có tối đa {{max}} ký tự",
+    "invalidOrganizationId": "Mã tổ chức không hợp lệ",
+    "invalidLeadUserId": "Mã trưởng nhóm không hợp lệ",
+    "invalidUserId": "Mã người dùng không hợp lệ"
   }
 }

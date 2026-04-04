@@ -127,5 +127,12 @@
       "cancel": "Cancel",
       "history": "History"
     }
+  },
+  "validation": {
+    "requiredField": "{{field}} is required",
+    "maxLength": "{{field}} must be at most {{max}} characters",
+    "invalidOrganizationId": "Invalid organization ID",
+    "invalidTeamId": "Invalid team ID",
+    "invalidAssigneeId": "Invalid assignee ID"
   }
 }

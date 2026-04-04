@@ -126,5 +126,16 @@
       "declined": "Declined",
       "tentative": "Tentative"
     }
+  },
+  "validation": {
+    "requiredField": "{{field}} is required",
+    "maxLength": "{{field}} must be at most {{max}} characters",
+    "invalidDateTime": "Invalid {{field}}",
+    "invalidUrl": "Invalid URL",
+    "atLeastOneAttendee": "At least one attendee is required",
+    "endAfterStart": "{{end}} must be after {{start}}",
+    "durationMin": "Duration must be at least 1 minute",
+    "minutesRequired": "Minutes cannot be empty",
+    "invalidDueDate": "Invalid due date"
   }
 }

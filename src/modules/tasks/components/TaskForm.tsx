@@ -2,7 +2,7 @@
  * Task Form component
  */
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -13,7 +13,7 @@ import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import FormTextarea from '../../../shared/components/forms/FormTextarea';
 import FormSelect from '../../../shared/components/forms/FormSelect';
-import { createTaskSchema, type CreateTaskFormValues } from '../validators';
+import { createTaskSchemas, type CreateTaskFormValues } from '../validators';
 import { TaskPriority } from '../types';
 
 interface TaskFormProps {
@@ -33,7 +33,8 @@ const TaskForm: React.FC<TaskFormProps> = ({
   defaultValues,
   apiError,
 }) => {
-  const { t } = useTranslation('tasks');
+  const { t, i18n } = useTranslation('tasks');
+  const { createTaskSchema } = useMemo(() => createTaskSchemas(t), [t, i18n.language]);
   
   const { control, handleSubmit, setError } = useForm<CreateTaskFormValues>({
     resolver: zodResolver(createTaskSchema),

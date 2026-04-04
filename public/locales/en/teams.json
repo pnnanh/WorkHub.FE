@@ -32,5 +32,12 @@
       "transferLead": "Transfer Lead",
       "membersSectionTitle": "Team Members"
     }
+  },
+  "validation": {
+    "requiredField": "{{field}} is required",
+    "maxLength": "{{field}} must be at most {{max}} characters",
+    "invalidOrganizationId": "Invalid organization ID",
+    "invalidLeadUserId": "Invalid lead user ID",
+    "invalidUserId": "Invalid user ID"
   }
 }

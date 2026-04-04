@@ -28,5 +28,11 @@
     "profileUpdated": "Cập nhật hồ sơ thành công",
     "noSession": "Không tìm thấy phiên người dùng.",
     "failedToLoadProfile": "Không thể tải hồ sơ"
+  },
+  "validation": {
+    "requiredField": "{{field}} là bắt buộc",
+    "maxLength": "{{field}} phải có tối đa {{max}} ký tự",
+    "invalidPhoneNumber": "Số điện thoại không hợp lệ",
+    "invalidUrl": "URL không hợp lệ"
   }
 }

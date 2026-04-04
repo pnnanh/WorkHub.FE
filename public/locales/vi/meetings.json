@@ -118,5 +118,16 @@
       "declined": "Đã từ chối",
       "tentative": "Tạm thời"
     }
+  },
+  "validation": {
+    "requiredField": "{{field}} là bắt buộc",
+    "maxLength": "{{field}} phải có tối đa {{max}} ký tự",
+    "invalidDateTime": "{{field}} không hợp lệ",
+    "invalidUrl": "URL không hợp lệ",
+    "atLeastOneAttendee": "Cần ít nhất một người tham dự",
+    "endAfterStart": "{{end}} phải sau {{start}}",
+    "durationMin": "Thời gian phải ít nhất 1 phút",
+    "minutesRequired": "Biên bản không được trống",
+    "invalidDueDate": "Ngày hạn không hợp lệ"
   }
 }

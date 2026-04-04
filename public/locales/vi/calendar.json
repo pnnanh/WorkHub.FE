@@ -110,5 +110,13 @@
     "addAttendee": "Không thể thêm người tham dự",
     "removeAttendee": "Không thể xóa người tham dự",
     "markLeave": "Không thể đánh dấu nghỉ phép"
+  },
+  "validation": {
+    "requiredField": "{{field}} là bắt buộc",
+    "maxLength": "{{field}} phải có tối đa {{max}} ký tự",
+    "invalidDateTime": "{{field}} không hợp lệ",
+    "invalidDate": "{{field}} không hợp lệ",
+    "endAfterStart": "{{end}} phải sau {{start}}",
+    "endDateAfterStartDate": "{{end}} phải bằng hoặc sau {{start}}"
   }
 }

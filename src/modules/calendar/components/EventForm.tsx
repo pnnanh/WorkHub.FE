@@ -1,6 +1,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslation } from 'react-i18next';
+import { useMemo } from 'react';
 import type { ApiError } from '@/core/types/api.types';
 import { getApiFormErrorMessage, useApiFormErrors } from '@/core/hooks/useApiFormErrors';
 import { Button } from '@/shared/components/ui/Button';
@@ -9,7 +10,7 @@ import FormInput from '@/shared/components/forms/FormInput';
 import FormTextarea from '@/shared/components/forms/FormTextarea';
 import FormSelect from '@/shared/components/forms/FormSelect';
 import FormCheckbox from '@/shared/components/forms/FormCheckbox';
-import { createEventSchema, type CreateEventFormData } from '../validators/calendar.validators';
+import { createCalendarSchemas, type CreateEventFormData } from '../validators/calendar.validators';
 import { EventType } from '../types/calendar.types';
 
 interface EventFormProps {
@@ -21,7 +22,8 @@ interface EventFormProps {
 }
 
 export const EventForm = ({ onSubmit, onCancel, isLoading, defaultValues, apiError }: EventFormProps) => {
-  const { t } = useTranslation('calendar');
+  const { t, i18n } = useTranslation('calendar');
+  const { createEventSchema } = useMemo(() => createCalendarSchemas(t), [t, i18n.language]);
   const { control, handleSubmit, setError } = useForm<CreateEventFormData>({
     resolver: zodResolver(createEventSchema),
     defaultValues: {
@@ -92,7 +94,7 @@ export const EventForm = ({ onSubmit, onCancel, isLoading, defaultValues, apiErr
       <div className="flex items-center">
         <FormCheckbox
           label={t('form.isAllDay')}
-          {...control.register('isAllDay')}
+          {...(useForm<CreateEventFormData>().register('isAllDay'))}
         />
       </div>
 

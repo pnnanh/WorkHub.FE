@@ -102,5 +102,11 @@
         "noInvoices": "Chưa có hóa đơn nào."
       }
     }
+  },
+  "validation": {
+    "requiredField": "{{field}} là bắt buộc",
+    "maxLength": "{{field}} phải có tối đa {{max}} ký tự",
+    "invalidUrl": "{{field}} phải là URL hợp lệ",
+    "invalidUserId": "Mã người dùng không hợp lệ"
   }
 }

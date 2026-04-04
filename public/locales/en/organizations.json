@@ -102,5 +102,11 @@
         "noInvoices": "No invoices available yet."
       }
     }
+  },
+  "validation": {
+    "requiredField": "{{field}} is required",
+    "maxLength": "{{field}} must be at most {{max}} characters",
+    "invalidUrl": "{{field}} must be a valid URL",
+    "invalidUserId": "Invalid user ID"
   }
 }
