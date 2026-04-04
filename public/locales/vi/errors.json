@@ -16,8 +16,14 @@
     },
     "TokenExpired": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
     "TokenInvalid": "Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại.",
+    "TokenMismatch": "Token không khớp với yêu cầu hiện tại.",
+    "TokenNotFound": "Không tìm thấy token cho yêu cầu này.",
+    "TokenRevoked": "Token này đã bị thu hồi.",
+    "SessionInvalidated": "Phiên đăng nhập đã bị vô hiệu hóa. Vui lòng đăng nhập lại.",
+    "PasswordResetTokenGenerationFailed": "Không thể tạo mã đặt lại mật khẩu. Vui lòng thử lại.",
     "Unauthorized": "Bạn không được phép thực hiện thao tác này.",
-    "UserNotActive": "Tài khoản của bạn chưa hoạt động."
+    "UserNotActive": "Tài khoản của bạn chưa hoạt động.",
+    "UserNotFound": "Không tìm thấy người dùng với thông tin đăng nhập đã cung cấp."
   },
   "Client": {
     "NetworkError": "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối Internet.",
@@ -31,8 +37,62 @@
     "RateLimitExceeded": "Bạn gửi quá nhiều yêu cầu. Vui lòng thử lại sau.",
     "ServiceUnavailable": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau."
   },
+  "Feature": {
+    "NotImplemented": "Tính năng này chưa được triển khai."
+  },
+  "Idempotency": {
+    "DuplicateRequest": "Yêu cầu này đã được xử lý trước đó."
+  },
   "Invitation": {
     "Invalid": "Lời mời không hợp lệ hoặc đã hết hạn."
+  },
+  "Address": {
+    "CityEmpty": "Thành phố là bắt buộc.",
+    "CountryEmpty": "Quốc gia là bắt buộc.",
+    "PostalCodeEmpty": "Mã bưu chính là bắt buộc.",
+    "StateEmpty": "Tỉnh/Bang là bắt buộc.",
+    "StreetEmpty": "Địa chỉ đường/phố là bắt buộc."
+  },
+  "Email": {
+    "Empty": "Email là bắt buộc.",
+    "InvalidFormat": "Định dạng email không hợp lệ.",
+    "TooLong": "Email quá dài.",
+    "TemplateNotFound": "Không tìm thấy mẫu email."
+  },
+  "PhoneNumber": {
+    "Empty": "Số điện thoại là bắt buộc.",
+    "InvalidFormat": "Định dạng số điện thoại không hợp lệ.",
+    "InvalidLength": "Độ dài số điện thoại không hợp lệ."
+  },
+  "AuditLog": {
+    "EntityTypeRequired": "Loại thực thể là bắt buộc.",
+    "InvalidEntityId": "ID thực thể không hợp lệ.",
+    "InvalidUserId": "ID người dùng không hợp lệ.",
+    "UserEmailRequired": "Email người dùng là bắt buộc."
+  },
+  "Calendar": {
+    "DateRangeTooLarge": "Khoảng ngày được chọn quá lớn."
+  },
+  "CalendarEvent": {
+    "AttendeeAlreadyExists": "Người tham gia này đã có trong sự kiện.",
+    "AttendeeNotFound": "Không tìm thấy người tham gia sự kiện.",
+    "CreatorAsAttendee": "Người tạo sự kiện không thể được thêm làm người tham gia.",
+    "CreatorCannotRespond": "Người tạo sự kiện không thể phản hồi như người tham gia.",
+    "EventEnded": "Sự kiện này đã kết thúc.",
+    "EventStarted": "Sự kiện này đã bắt đầu.",
+    "NotAnAttendee": "Bạn không phải người tham gia sự kiện này.",
+    "NotCreator": "Chỉ người tạo sự kiện mới có thể thực hiện thao tác này.",
+    "NotFound": "Không tìm thấy sự kiện lịch.",
+    "Overlap": "Sự kiện này bị trùng với một sự kiện khác.",
+    "Title": {
+      "Empty": "Tiêu đề sự kiện là bắt buộc.",
+      "TooLong": "Tiêu đề sự kiện quá dài.",
+      "TooShort": "Tiêu đề sự kiện quá ngắn."
+    }
+  },
+  "DateTimeRange": {
+    "InvalidRange": "Khoảng ngày/giờ không hợp lệ.",
+    "PastStartTime": "Thời gian bắt đầu phải ở trong tương lai."
   },
   "Organization": {
     "AlreadyArchived": "Tổ chức này đã được lưu trữ trước đó.",
@@ -148,6 +208,21 @@
       "TooShort": "Tiêu đề cuộc họp quá ngắn."
     }
   },
+  "Notification": {
+    "AlreadyRead": "Thông báo này đã được đánh dấu đã đọc.",
+    "InvalidUserId": "Định danh người dùng của thông báo không hợp lệ.",
+    "MessageRequired": "Nội dung thông báo là bắt buộc.",
+    "MessageTooLong": "Nội dung thông báo quá dài.",
+    "NotFound": "Không tìm thấy thông báo.",
+    "TitleRequired": "Tiêu đề thông báo là bắt buộc.",
+    "Title": {
+      "TooLong": "Tiêu đề thông báo quá dài."
+    }
+  },
+  "RefreshToken": {
+    "AlreadyRevoked": "Refresh token này đã bị thu hồi.",
+    "InvalidUser": "Refresh token này không thuộc về người dùng hiện tại."
+  },
   "SuggestMeetingTimes": {
     "InvalidDuration": "Thời lượng cuộc họp đề xuất không hợp lệ.",
     "NoAttendees": "Cần có ít nhất một người tham gia để đề xuất thời gian họp."
@@ -214,15 +289,42 @@
     "SaveFailed": "Không thể lưu tệp."
   },
   "User": {
+    "AlreadyActive": "Người dùng này đã ở trạng thái hoạt động.",
+    "AlreadyExists": "Đã tồn tại người dùng với thông tin này.",
+    "AlreadyInactive": "Người dùng này đã ở trạng thái không hoạt động.",
+    "AlreadySuspended": "Người dùng này đã bị tạm ngưng.",
     "AlreadyVerified": "Người dùng này đã được xác minh trước đó.",
+    "BioTooLong": "Tiểu sử quá dài.",
+    "EmailAlreadyExists": "Email này đã được sử dụng.",
+    "IdMismatch": "Định danh người dùng không khớp với yêu cầu.",
+    "InvalidName": "Tên người dùng không hợp lệ.",
     "InvalidPassword": "Mật khẩu hiện tại không đúng.",
     "InvalidToken": "Token không hợp lệ hoặc đã hết hạn.",
     "NoResetToken": "Không tìm thấy mã đặt lại cho tài khoản này.",
     "NoVerificationToken": "Không tìm thấy mã xác minh cho tài khoản này.",
+    "NotAuthenticated": "Bạn cần đăng nhập để tiếp tục.",
+    "NotFound": "Không tìm thấy người dùng.",
     "NotActive": "Tài khoản của bạn chưa hoạt động.",
+    "Password": {
+      "Digit": "Mật khẩu phải có ít nhất một chữ số.",
+      "Empty": "Mật khẩu là bắt buộc.",
+      "Length": "Độ dài mật khẩu không hợp lệ.",
+      "Lower": "Mật khẩu phải có ít nhất một chữ thường.",
+      "Upper": "Mật khẩu phải có ít nhất một chữ hoa."
+    },
+    "PasswordTooWeak": "Mật khẩu quá yếu.",
+    "ReasonRequired": "Cần nhập lý do cho thao tác này.",
+    "SamePassword": "Mật khẩu mới phải khác mật khẩu hiện tại.",
     "TokenExpired": "Token đã hết hạn. Vui lòng yêu cầu token mới."
   },
   "Validation": {
-    "Failed": "Vui lòng kiểm tra lại các trường đã nhập và thử lại."
+    "DuplicateValue": "Giá trị này đã được sử dụng.",
+    "Failed": "Vui lòng kiểm tra lại các trường đã nhập và thử lại.",
+    "InvalidEmail": "Định dạng email không hợp lệ.",
+    "InvalidFormat": "Định dạng dữ liệu không hợp lệ.",
+    "InvalidRange": "Giá trị nằm ngoài phạm vi cho phép.",
+    "LengthExceeded": "Giá trị vượt quá độ dài tối đa cho phép.",
+    "LengthTooShort": "Giá trị ngắn hơn độ dài tối thiểu yêu cầu.",
+    "RequiredField": "Trường này là bắt buộc."
   }
 }

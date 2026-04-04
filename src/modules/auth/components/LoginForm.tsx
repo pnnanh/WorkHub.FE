@@ -7,9 +7,10 @@ import { Link } from 'react-router-dom'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useMemo } from 'react'
 
 import AuthLayout from './AuthLayout'
-import { loginSchema } from '../validators'
+import { createAuthSchemas } from '../validators'
 import type { LoginFormValues } from '../types'
 import { useLogin } from '../hooks'
 import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors'
@@ -23,7 +24,8 @@ import { ROUTES } from '../../../shared/constants/routes'
 import googleLogo from '../../../assets/icons/logo-google.png'
 
 const LoginForm: React.FC = () => {
-  const { t } = useTranslation('auth')
+  const { t, i18n } = useTranslation('auth')
+  const { loginSchema } = useMemo(() => createAuthSchemas(t), [t, i18n.language])
   
   const {
     register,

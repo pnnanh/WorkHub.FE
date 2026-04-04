@@ -2,16 +2,17 @@
  * Organization Form component
  */
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import type { ApiError } from '../../../core/types/api.types';
 import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
 import Alert from '../../../shared/components/ui/Alert';
 import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import FormTextarea from '../../../shared/components/forms/FormTextarea';
-import { createOrganizationSchema, type CreateOrganizationFormValues } from '../validators';
+import { createOrganizationSchemas, type CreateOrganizationFormValues } from '../validators';
 
 interface OrganizationFormProps {
   onSubmit: (values: CreateOrganizationFormValues) => void;
@@ -26,6 +27,9 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
   defaultValues,
   apiError,
 }) => {
+  const { t, i18n } = useTranslation('organizations');
+  const { createOrganizationSchema } = useMemo(() => createOrganizationSchemas(t), [t, i18n.language]);
+
   const { control, handleSubmit, setError } = useForm<CreateOrganizationFormValues>({
     resolver: zodResolver(createOrganizationSchema),
     defaultValues: defaultValues || { name: '', description: '', industry: '', logoUrl: '' },
@@ -40,33 +44,33 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
       <FormInput<CreateOrganizationFormValues>
         name="name"
         control={control}
-        label="Organization Name"
-        inputProps={{ placeholder: 'Acme Inc.' }}
+        label={t('form.name', { defaultValue: 'Organization Name' })}
+        inputProps={{ placeholder: t('form.namePlaceholder', { defaultValue: 'Acme Inc.' }) }}
       />
 
       <FormTextarea<CreateOrganizationFormValues>
         name="description"
         control={control}
-        label="Description"
-        textareaProps={{ rows: 3, placeholder: 'Brief description of your organization' }}
+        label={t('form.description', { defaultValue: 'Description' })}
+        textareaProps={{ rows: 3, placeholder: t('form.descriptionPlaceholder', { defaultValue: 'Brief description of your organization' }) }}
       />
 
       <FormInput<CreateOrganizationFormValues>
         name="industry"
         control={control}
-        label="Industry"
-        inputProps={{ placeholder: 'Technology, Healthcare, etc.' }}
+        label={t('form.industry', { defaultValue: 'Industry' })}
+        inputProps={{ placeholder: t('form.industryPlaceholder', { defaultValue: 'Technology, Healthcare, etc.' }) }}
       />
 
       <FormInput<CreateOrganizationFormValues>
         name="logoUrl"
         control={control}
-        label="Logo URL"
-        inputProps={{ placeholder: 'https://example.com/logo.png' }}
+        label={t('form.logoUrl', { defaultValue: 'Logo URL' })}
+        inputProps={{ placeholder: t('form.logoUrlPlaceholder', { defaultValue: 'https://example.com/logo.png' }) }}
       />
 
       <Button type="submit" isLoading={isSubmitting} className="w-full">
-        Create Organization
+        {t('form.submit', { defaultValue: 'Create Organization' })}
       </Button>
     </form>
   );

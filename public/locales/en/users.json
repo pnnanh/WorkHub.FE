@@ -28,5 +28,11 @@
     "profileUpdated": "Profile updated",
     "noSession": "No user session found.",
     "failedToLoadProfile": "Failed to load profile"
+  },
+  "validation": {
+    "requiredField": "{{field}} is required",
+    "maxLength": "{{field}} must be at most {{max}} characters",
+    "invalidPhoneNumber": "Invalid phone number",
+    "invalidUrl": "Invalid URL"
   }
 }

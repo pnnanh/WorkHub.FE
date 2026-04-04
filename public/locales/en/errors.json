@@ -16,8 +16,14 @@
     },
     "TokenExpired": "Your session has expired. Please sign in again.",
     "TokenInvalid": "Your session is no longer valid. Please sign in again.",
+    "TokenMismatch": "The token does not match this request.",
+    "TokenNotFound": "No token was found for this request.",
+    "TokenRevoked": "This token has been revoked.",
+    "SessionInvalidated": "Your session was invalidated. Please sign in again.",
+    "PasswordResetTokenGenerationFailed": "Failed to generate password reset token. Please try again.",
     "Unauthorized": "You are not authorized to perform this action.",
-    "UserNotActive": "Your account is not active."
+    "UserNotActive": "Your account is not active.",
+    "UserNotFound": "No user was found with the provided credentials."
   },
   "Client": {
     "NetworkError": "Unable to connect to the server. Please check your internet connection.",
@@ -31,8 +37,62 @@
     "RateLimitExceeded": "Too many requests. Please try again later.",
     "ServiceUnavailable": "The service is temporarily unavailable. Please try again later."
   },
+  "Feature": {
+    "NotImplemented": "This feature is not implemented yet."
+  },
+  "Idempotency": {
+    "DuplicateRequest": "This request has already been processed."
+  },
   "Invitation": {
     "Invalid": "The invitation is invalid or has expired."
+  },
+  "Address": {
+    "CityEmpty": "City is required.",
+    "CountryEmpty": "Country is required.",
+    "PostalCodeEmpty": "Postal code is required.",
+    "StateEmpty": "State/Province is required.",
+    "StreetEmpty": "Street address is required."
+  },
+  "Email": {
+    "Empty": "Email is required.",
+    "InvalidFormat": "Email format is invalid.",
+    "TooLong": "Email is too long.",
+    "TemplateNotFound": "Email template was not found."
+  },
+  "PhoneNumber": {
+    "Empty": "Phone number is required.",
+    "InvalidFormat": "Phone number format is invalid.",
+    "InvalidLength": "Phone number length is invalid."
+  },
+  "AuditLog": {
+    "EntityTypeRequired": "Entity type is required.",
+    "InvalidEntityId": "Entity ID is invalid.",
+    "InvalidUserId": "User ID is invalid.",
+    "UserEmailRequired": "User email is required."
+  },
+  "Calendar": {
+    "DateRangeTooLarge": "The selected date range is too large."
+  },
+  "CalendarEvent": {
+    "AttendeeAlreadyExists": "This attendee is already in the event.",
+    "AttendeeNotFound": "The event attendee could not be found.",
+    "CreatorAsAttendee": "The event creator cannot be added as attendee.",
+    "CreatorCannotRespond": "The event creator cannot respond as attendee.",
+    "EventEnded": "This event has already ended.",
+    "EventStarted": "This event has already started.",
+    "NotAnAttendee": "You are not an attendee of this event.",
+    "NotCreator": "Only the event creator can perform this action.",
+    "NotFound": "The calendar event could not be found.",
+    "Overlap": "This event overlaps with another event.",
+    "Title": {
+      "Empty": "Event title is required.",
+      "TooLong": "Event title is too long.",
+      "TooShort": "Event title is too short."
+    }
+  },
+  "DateTimeRange": {
+    "InvalidRange": "The date/time range is invalid.",
+    "PastStartTime": "Start time must be in the future."
   },
   "Organization": {
     "AlreadyArchived": "This organization has already been archived.",
@@ -148,6 +208,21 @@
       "TooShort": "Meeting title is too short."
     }
   },
+  "Notification": {
+    "AlreadyRead": "This notification has already been marked as read.",
+    "InvalidUserId": "Notification user identifier is invalid.",
+    "MessageRequired": "Notification message is required.",
+    "MessageTooLong": "Notification message is too long.",
+    "NotFound": "The notification could not be found.",
+    "TitleRequired": "Notification title is required.",
+    "Title": {
+      "TooLong": "Notification title is too long."
+    }
+  },
+  "RefreshToken": {
+    "AlreadyRevoked": "This refresh token has already been revoked.",
+    "InvalidUser": "This refresh token does not belong to the current user."
+  },
   "SuggestMeetingTimes": {
     "InvalidDuration": "The suggested meeting duration is invalid.",
     "NoAttendees": "At least one attendee is required to suggest meeting times."
@@ -214,15 +289,42 @@
     "SaveFailed": "The file could not be saved."
   },
   "User": {
+    "AlreadyActive": "This user is already active.",
+    "AlreadyExists": "A user with this information already exists.",
+    "AlreadyInactive": "This user is already inactive.",
+    "AlreadySuspended": "This user is already suspended.",
     "AlreadyVerified": "This user has already been verified.",
+    "BioTooLong": "Bio is too long.",
+    "EmailAlreadyExists": "This email is already in use.",
+    "IdMismatch": "The user identifier does not match the request.",
+    "InvalidName": "User name is invalid.",
     "InvalidPassword": "The current password is incorrect.",
     "InvalidToken": "The provided token is invalid or has expired.",
     "NoResetToken": "No reset token was found for this account.",
     "NoVerificationToken": "No verification token was found for this account.",
+    "NotAuthenticated": "You must sign in to continue.",
+    "NotFound": "The user could not be found.",
     "NotActive": "Your account is not active.",
+    "Password": {
+      "Digit": "Password must include at least one number.",
+      "Empty": "Password is required.",
+      "Length": "Password must have a valid length.",
+      "Lower": "Password must include at least one lowercase letter.",
+      "Upper": "Password must include at least one uppercase letter."
+    },
+    "PasswordTooWeak": "Password is too weak.",
+    "ReasonRequired": "A reason is required for this action.",
+    "SamePassword": "The new password must be different from the current password.",
     "TokenExpired": "The token has expired. Please request a new one."
   },
   "Validation": {
-    "Failed": "Please review the highlighted fields and try again."
+    "DuplicateValue": "This value is already used.",
+    "Failed": "Please review the highlighted fields and try again.",
+    "InvalidEmail": "Email format is invalid.",
+    "InvalidFormat": "The provided format is invalid.",
+    "InvalidRange": "The provided value is out of allowed range.",
+    "LengthExceeded": "The value exceeds the maximum allowed length.",
+    "LengthTooShort": "The value is shorter than the minimum required length.",
+    "RequiredField": "This field is required."
   }
 }

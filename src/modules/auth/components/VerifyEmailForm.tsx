@@ -2,13 +2,13 @@
  * Verify email form
  */
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import AuthLayout from './AuthLayout';
-import { verifyEmailSchema } from '../validators';
+import { createAuthSchemas } from '../validators';
 import type { VerifyEmailFormValues } from '../types';
 import { useVerifyEmail } from '../hooks';
 import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
@@ -30,7 +30,8 @@ const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
   defaultUserId = '',
   defaultVerificationToken = '',
 }) => {
-  const { t } = useTranslation('auth');
+  const { t, i18n } = useTranslation('auth');
+  const { verifyEmailSchema } = useMemo(() => createAuthSchemas(t), [t, i18n.language]);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const hasAutoSubmittedRef = useRef(false);
   const autoVerificationKey = defaultUserId && defaultVerificationToken
@@ -143,7 +144,7 @@ const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
           <FormInput<VerifyEmailFormValues>
             name="userId"
             control={control}
-            label="User ID"
+            label={t('verifyEmail.userId')}
             inputProps={{ type: 'text', autoComplete: 'off' }}
           />
 

@@ -2,16 +2,17 @@
  * Team Form component
  */
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import type { ApiError } from '../../../core/types/api.types';
 import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
 import Alert from '../../../shared/components/ui/Alert';
 import Button from '../../../shared/components/ui/Button';
 import FormInput from '../../../shared/components/forms/FormInput';
 import FormTextarea from '../../../shared/components/forms/FormTextarea';
-import { createTeamSchema, type CreateTeamFormValues } from '../validators';
+import { createTeamSchemas, type CreateTeamFormValues } from '../validators';
 
 interface TeamFormProps {
   organizationId: string;
@@ -28,6 +29,9 @@ const TeamForm: React.FC<TeamFormProps> = ({
   defaultValues,
   apiError,
 }) => {
+  const { t, i18n } = useTranslation('teams');
+  const { createTeamSchema } = useMemo(() => createTeamSchemas(t), [t, i18n.language]);
+
   const { control, handleSubmit, setError } = useForm<CreateTeamFormValues>({
     resolver: zodResolver(createTeamSchema),
     defaultValues: defaultValues || {
@@ -47,26 +51,26 @@ const TeamForm: React.FC<TeamFormProps> = ({
       <FormInput<CreateTeamFormValues>
         name="name"
         control={control}
-        label="Team Name"
-        inputProps={{ placeholder: 'Engineering Team' }}
+        label={t('form.name', { defaultValue: 'Team Name' })}
+        inputProps={{ placeholder: t('form.namePlaceholder', { defaultValue: 'Engineering Team' }) }}
       />
 
       <FormTextarea<CreateTeamFormValues>
         name="description"
         control={control}
-        label="Description"
-        textareaProps={{ rows: 3, placeholder: 'Brief description of the team' }}
+        label={t('form.description', { defaultValue: 'Description' })}
+        textareaProps={{ rows: 3, placeholder: t('form.descriptionPlaceholder', { defaultValue: 'Brief description of the team' }) }}
       />
 
       <FormInput<CreateTeamFormValues>
         name="leadId"
         control={control}
-        label="Team Lead ID (Optional)"
-        inputProps={{ placeholder: 'Leave empty to assign yourself' }}
+        label={t('form.leadId', { defaultValue: 'Team Lead ID (Optional)' })}
+        inputProps={{ placeholder: t('form.leadIdPlaceholder', { defaultValue: 'Leave empty to assign yourself' }) }}
       />
 
       <Button type="submit" isLoading={isSubmitting} className="w-full">
-        Create Team
+        {t('form.submit', { defaultValue: 'Create Team' })}
       </Button>
     </form>
   );

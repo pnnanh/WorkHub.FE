@@ -127,5 +127,12 @@
       "cancel": "Hủy",
       "history": "Lịch sử"
     }
+  },
+  "validation": {
+    "requiredField": "{{field}} là bắt buộc",
+    "maxLength": "{{field}} phải có tối đa {{max}} ký tự",
+    "invalidOrganizationId": "Mã tổ chức không hợp lệ",
+    "invalidTeamId": "Mã nhóm không hợp lệ",
+    "invalidAssigneeId": "Mã người được phân công không hợp lệ"
   }
 }

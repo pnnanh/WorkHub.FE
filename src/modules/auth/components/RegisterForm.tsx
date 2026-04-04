@@ -2,13 +2,13 @@
  * Registration form
  */
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import AuthLayout from './AuthLayout';
-import { registerSchema } from '../validators';
+import { createAuthSchemas } from '../validators';
 import type { RegisterFormValues } from '../types';
 import { useRegister } from '../hooks';
 import { getApiFormErrorMessage, useApiFormErrors } from '../../../core/hooks/useApiFormErrors';
@@ -18,7 +18,8 @@ import Alert from '../../../shared/components/ui/Alert';
 import { ROUTES } from '../../../shared/constants/routes';
 
 const RegisterForm: React.FC = () => {
-  const { t } = useTranslation('auth');
+  const { t, i18n } = useTranslation('auth');
+  const { registerSchema } = useMemo(() => createAuthSchemas(t), [t, i18n.language]);
   
   const { control, handleSubmit, setError } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),

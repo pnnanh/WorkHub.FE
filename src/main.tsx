@@ -82,10 +82,30 @@ if ('requestIdleCallback' in window) {
 }
 
 // Register service worker for PWA
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  window.addEventListener('load', () => {
+const canRegisterServiceWorker =
+  import.meta.env.PROD &&
+  'serviceWorker' in navigator &&
+  window.isSecureContext &&
+  location.protocol !== 'file:' &&
+  !location.protocol.startsWith('vscode-');
+
+if (canRegisterServiceWorker) {
+  const registerServiceWorker = () => {
+    // Skip registration when the page is not fully active (e.g. webview/pre-render states)
+    const isPrerendering =
+      'prerendering' in document &&
+      (document as Document & { prerendering?: boolean }).prerendering === true;
+
+    if (isPrerendering) return;
+
     navigator.serviceWorker.register('/sw.js').catch(() => {
       // SW registration failed silently in production
     });
-  });
+  };
+
+  if (document.readyState === 'complete') {
+    registerServiceWorker();
+  } else {
+    window.addEventListener('load', registerServiceWorker, { once: true });
+  }
 }

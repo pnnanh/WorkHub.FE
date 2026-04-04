@@ -110,5 +110,13 @@
     "addAttendee": "Failed to add attendee",
     "removeAttendee": "Failed to remove attendee",
     "markLeave": "Failed to mark leave"
+  },
+  "validation": {
+    "requiredField": "{{field}} is required",
+    "maxLength": "{{field}} must be at most {{max}} characters",
+    "invalidDateTime": "Invalid {{field}}",
+    "invalidDate": "Invalid {{field}}",
+    "endAfterStart": "{{end}} must be after {{start}}",
+    "endDateAfterStartDate": "{{end}} must be on or after {{start}}"
   }
 }
