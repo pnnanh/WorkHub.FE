@@ -8,11 +8,11 @@ Quick reference for common issues, frequently asked questions, and terminology.
 
 ## 📋 Table of Contents
 
-1. [Troubleshooting](#troubleshooting)
-2. [FAQ](#faq)
-3. [Glossary](#glossary)
-4. [Keyboard Shortcuts](#keyboard-shortcuts)
-5. [Command Reference](#command-reference)
+1. Troubleshooting
+2. FAQ
+3. Glossary
+4. Keyboard Shortcuts
+5. Command Reference
 
 ---
 
@@ -22,13 +22,15 @@ Quick reference for common issues, frequently asked questions, and terminology.
 
 #### npm install fails
 
-**Error:**
-```
+### Error
+
+```text
 npm ERR! code ERESOLVE
 npm ERR! ERESOLVE unable to resolve dependency tree
 ```
 
-**Solution:**
+### Solution
+
 ```bash
 # Clear npm cache
 npm cache clean --force
@@ -42,12 +44,14 @@ npm install
 
 #### Port already in use
 
-**Error:**
-```
+### Error (2)
+
+```text
 Port 5173 is already in use
 ```
 
-**Solution:**
+### Solution (2)
+
 ```bash
 # Option 1: Kill process using port
 # Windows
@@ -60,14 +64,17 @@ npm run dev -- --port 3001
 
 #### Module not found
 
-**Error:**
-```
+### Error (3)
+
+```text
 Cannot find module '@/shared/components/Button'
 ```
 
-**Solution:**
+### Solution (3)
+
 - Check import path is correct
 - Verify `tsconfig.json` has correct path aliases:
+
 ```json
 {
   "compilerOptions": {
@@ -77,29 +84,34 @@ Cannot find module '@/shared/components/Button'
   }
 }
 ```
+
 - Restart dev server
 
 ### Development Server Issues
 
 #### White screen / blank page
 
-**Causes:**
+### Causes
+
 - JavaScript errors
 - Missing environment variables
 - API connection issues
 
-**Solutions:**
+### Solutions
+
 1. **Check browser console:**
    - Open DevTools (F12)
    - Look for error messages
 
 2. **Verify environment variables:**
+
    ```bash
    # Check .env.development exists
    cat .env.development
    ```
 
 3. **Check API connection:**
+
    ```typescript
    // Test API endpoint
    fetch('http://localhost:5188/api/health')
@@ -110,7 +122,8 @@ Cannot find module '@/shared/components/Button'
 
 #### Hot reload not working
 
-**Solutions:**
+### Solutions (2)
+
 ```bash
 # 1. Restart dev server
 # Ctrl+C to stop, then:
@@ -127,12 +140,14 @@ sudo sysctl -p
 
 #### Slow dev server startup
 
-**Causes:**
+### Causes (2)
+
 - Large node_modules
 - Many files in project
 - Antivirus scanning
 
-**Solutions:**
+### Solutions (3)
+
 ```bash
 # Add exclusions to antivirus for:
 # - node_modules/
@@ -152,7 +167,8 @@ export default defineConfig({
 
 #### Build fails with TypeScript errors
 
-**Solution:**
+### Solution (4)
+
 ```bash
 # Check specific errors
 npm run type-check
@@ -163,12 +179,14 @@ npm run build
 
 #### Out of memory during build
 
-**Error:**
-```
+### Error (4)
+
+```text
 FATAL ERROR: Ineffective mark-compacts near heap limit
 ```
 
-**Solution:**
+### Solution (5)
+
 ```bash
 # Increase Node.js memory
 set NODE_OPTIONS=--max_old_space_size=4096
@@ -177,12 +195,14 @@ npm run build
 
 #### Build succeeds but app doesn't work
 
-**Causes:**
+### Causes (3)
+
 - Wrong API endpoints
 - Missing environment variables
 - CORS issues
 
-**Solutions:**
+### Solutions (4)
+
 1. Check `.env.production`
 2. Verify API is accessible
 3. Check browser console for errors
@@ -191,15 +211,19 @@ npm run build
 
 #### 401 Unauthorized errors
 
-**Causes:**
+### Causes (4)
+
 - Token expired
 - Invalid token
 - No token
 
-**Solutions:**
+### Solutions (5)
+
 ```typescript
-// Check token in localStorage
-console.log(localStorage.getItem('token'));
+// Access token is in-memory only (tokenStore), not persisted to localStorage.
+// Check refresh token/user persistence keys instead:
+console.log(localStorage.getItem('workhub_refresh_token'));
+console.log(localStorage.getItem('workhub_user'));
 
 // Test token validity
 const response = await fetch('/api/auth/verify', {
@@ -211,15 +235,18 @@ const response = await fetch('/api/auth/verify', {
 
 #### CORS errors
 
-**Error:**
-```
+### Error (5)
+
+```text
 Access to fetch at 'http://localhost:5188' from origin 
 'http://localhost:5173' has been blocked by CORS policy
 ```
 
-**Solution:**
+### Solution (6)
+
 - Backend must allow frontend origin
 - Check backend CORS configuration:
+
 ```csharp
 // Backend (C#)
 app.UseCors(policy => policy
@@ -232,12 +259,14 @@ app.UseCors(policy => policy
 
 #### Network request failed
 
-**Causes:**
+### Causes (5)
+
 - API server not running
 - Wrong API URL
 - Firewall blocking
 
-**Solutions:**
+### Solutions (6)
+
 ```bash
 # 1. Verify API is running
 curl http://localhost:5188/api/health
@@ -252,10 +281,12 @@ VITE_API_BASE_URL=http://localhost:5188
 
 #### Infinite refetch loop
 
-**Cause:**
+### Cause
+
 - Query key changes on every render
 
-**Solution:**
+### Solution (7)
+
 ```typescript
 // ❌ Bad - new object on every render
 useQuery({ queryKey: ['tasks', { status: 'active' }] })
@@ -267,10 +298,12 @@ useQuery({ queryKey: ['tasks', filters] })
 
 #### Data not updating after mutation
 
-**Cause:**
+### Cause (2)
+
 - Cache not invalidated
 
-**Solution:**
+### Solution (8)
+
 ```typescript
 const mutation = useMutation({
   mutationFn: updateTask,
@@ -285,10 +318,12 @@ const mutation = useMutation({
 
 #### Zustand store not updating
 
-**Cause:**
+### Cause (3)
+
 - Not using set() correctly
 
-**Solution:**
+### Solution (9)
+
 ```typescript
 // ✅ Correct
 set((state) => ({ count: state.count + 1 }))
@@ -301,7 +336,8 @@ set((state) => { state.count++; return state; })
 
 #### Tests fail with "not wrapped in act(...)"
 
-**Solution:**
+### Solution (10)
+
 ```typescript
 // Use waitFor for async operations
 import { waitFor } from '@testing-library/react';
@@ -313,7 +349,8 @@ await waitFor(() => {
 
 #### Mock not working
 
-**Solution:**
+### Solution (11)
+
 ```typescript
 // Mock before importing component
 vi.mock('./api/tasks', () => ({
@@ -344,7 +381,8 @@ A: Backend is separate repository using .NET 8, Entity Framework Core, PostgreSQ
 A: Follow [Module Architecture Guide](ARCHITECTURE.md#module-architecture) to create proper structure with api/, components/, hooks/, pages/, types/.
 
 **Q: How do I add a new API endpoint?**  
-A: 
+A:
+
 1. Add to `src/modules/[module]/api/[module].api.ts`
 2. Create TypeScript types
 3. Use in React Query hook
@@ -354,7 +392,7 @@ A:
 A: Use REST for CRUD operations, GraphQL for complex queries with related data. See [API Integration](DEVELOPMENT_GUIDE.md#api-integration).
 
 **Q: How do I handle authentication?**  
-A: Use `useAuth()` hook from auth module. Token stored in localStorage, automatically added to requests. See [Auth Module](modules/AUTH_BUSINESS_LOGIC.md).
+A: Use `useAuth()` from core auth context. Access token is stored in memory (`tokenStore`), refresh token in localStorage for session restore. See [Auth Module](modules/01_AUTH.md).
 
 **Q: How do I add real-time features?**  
 A: Use SignalR via `@/core/api/signalr.config.ts`. Subscribe to events in components. See [Real-time Guide](DEVELOPMENT_GUIDE.md#real-time).
@@ -398,6 +436,7 @@ A: Check if state is being updated correctly. Use React DevTools to inspect stat
 
 **Q: Why are my API calls failing?**  
 A: Check:
+
 1. API server is running
 2. Correct API URL in .env
 3. CORS configured on backend
@@ -405,6 +444,7 @@ A: Check:
 
 **Q: How do I debug React Query?**  
 A: Use React Query DevTools:
+
 ```typescript
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
@@ -416,6 +456,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
 **Q: My changes aren't showing up. What do I do?**  
 A:
+
 1. Hard refresh browser (Ctrl+Shift+R)
 2. Clear Vite cache (`rm -rf node_modules/.vite`)
 3. Restart dev server
@@ -646,11 +687,11 @@ CSS file scoped to single component.
 ### VS Code
 
 | Shortcut | Action |
-|----------|--------|
+| ---------- | -------- |
 | `Ctrl+P` | Quick Open file |
 | `Ctrl+Shift+P` | Command Palette |
 | `Ctrl+B` | Toggle Sidebar |
-| `Ctrl+``  | Toggle Terminal |
+| `Ctrl+`` | Toggle Terminal |
 | `Ctrl+/` | Toggle Comment |
 | `Ctrl+D` | Select Next Occurrence |
 | `Alt+Up/Down` | Move Line Up/Down |
@@ -662,7 +703,7 @@ CSS file scoped to single component.
 ### Browser DevTools
 
 | Shortcut | Action |
-|----------|--------|
+| ---------- | -------- |
 | `F12` | Open DevTools |
 | `Ctrl+Shift+C` | Inspect Element |
 | `Ctrl+Shift+J` | Console |
@@ -741,12 +782,12 @@ docker system prune -a          # Remove unused images
 
 ## 📞 Getting Help
 
-**Still stuck?**
+### Still stuck
 
 1. 📖 Check [Documentation](README.md)
 2. 🔍 Search existing issues on GitHub
 3. 💬 Ask in team chat
-4. 📧 Email: dev@workhub.com
+4. 📧 Email: <dev@workhub.com>
 
 ---
 

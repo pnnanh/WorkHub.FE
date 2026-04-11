@@ -8,20 +8,21 @@ Comprehensive guide to WorkHub's shared component library and design system.
 
 ## 📋 Table of Contents
 
-1. [Overview](#overview)
-2. [Design System](#design-system)
-3. [Form Components](#form-components)
-4. [Layout Components](#layout-components)
-5. [Navigation Components](#navigation-components)
-6. [Data Display Components](#data-display-components)
-7. [Feedback Components](#feedback-components)
-8. [Creating New Components](#creating-new-components)
+1. Overview
+2. Design System
+3. Form Components
+4. Layout Components
+5. Navigation Components
+6. Data Display Components
+7. Feedback Components
+8. Creating New Components
 
 ---
 
 ## 📖 Overview
 
 WorkHub's component library provides:
+
 - **Reusable UI components** built with React + TypeScript
 - **Consistent design system** using Tailwind CSS
 - **Accessible components** following WAI-ARIA guidelines
@@ -31,7 +32,7 @@ WorkHub's component library provides:
 
 All shared components are in `src/shared/components/`:
 
-```
+```text
 src/shared/components/
 ├── Button/
 │   ├── Button.tsx
@@ -66,7 +67,8 @@ function MyComponent() {
 
 ### Colors
 
-**Primary Colors:**
+### Primary Colors
+
 ```typescript
 primary: {
   50: '#eff6ff',
@@ -76,18 +78,21 @@ primary: {
 }
 ```
 
-**Usage:**
+### Usage
+
 ```tsx
 <div className="bg-primary-500 text-white">Content</div>
 ```
 
 ### Typography
 
-**Font Family:**
+### Font Family
+
 - Primary: Inter (sans-serif)
 - Monospace: JetBrains Mono
 
-**Font Sizes:**
+### Font Sizes
+
 ```typescript
 text-xs:   0.75rem   (12px)
 text-sm:   0.875rem  (14px)
@@ -171,7 +176,8 @@ import { Button } from '@/shared/components/Button';
 <Button icon={<PlusIcon />}>Add Task</Button>
 ```
 
-**Props:**
+### Props
+
 ```typescript
 interface ButtonProps {
   variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
@@ -221,7 +227,8 @@ import { Input } from '@/shared/components/Input';
 />
 ```
 
-**Props:**
+### Props (2)
+
 ```typescript
 interface InputProps {
   type?: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url';
@@ -609,7 +616,8 @@ When creating new components:
 
 ### Best Practices
 
-**1. Keep components pure:**
+### 1. Keep components pure
+
 ```tsx
 // ✅ Good - pure component
 function UserCard({ user }: Props) {
@@ -626,7 +634,8 @@ function UserCard({ user }: Props) {
 }
 ```
 
-**2. Compose components:**
+### 2. Compose components
+
 ```tsx
 function TaskCard({ task }: Props) {
   return (
@@ -642,7 +651,8 @@ function TaskCard({ task }: Props) {
 }
 ```
 
-**3. Use semantic HTML:**
+### 3. Use semantic HTML
+
 ```tsx
 // ✅ Good
 <button type="button">Click me</button>
@@ -651,7 +661,8 @@ function TaskCard({ task }: Props) {
 <div onClick={handleClick}>Click me</div>
 ```
 
-**4. Accessibility:**
+### 4. Accessibility
+
 ```tsx
 <button
   aria-label="Close modal"

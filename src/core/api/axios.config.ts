@@ -3,25 +3,26 @@
  * Centralized Axios instance with interceptors
  */
 
-import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig, AxiosResponse } from 'axios';
+import axios from 'axios';
+import type { AxiosInstance, AxiosError, InternalAxiosRequestConfig, AxiosResponse } from 'axios';
 import { API_CONFIG } from '../../config/api.config';
 import { APP_CONFIG } from '../../config/app.config';
 import { storage } from '../utils/storage.utils';
+import { tokenStore } from '../auth/token.store';
 import { toApiError } from '../utils/error.utils';
 import type { ApiResponse } from '../types/api.types';
 
 const isDev = import.meta.env.DEV;
 
 /**
- * Request deduplication cache
+ * In-flight GET request deduplication — keyed at the request() wrapper level.
+ * Maps a stable key → the in-flight Promise so concurrent identical GETs share
+ * a single network call instead of creating a race.
  */
-const pendingRequests = new Map<string, Promise<AxiosResponse>>();
+const inFlightRequests = new Map<string, Promise<ApiResponse<unknown>>>();
 
-/**
- * Generate cache key for request deduplication
- */
-function getRequestKey(config: InternalAxiosRequestConfig): string {
-  return `${config.method}:${config.url}:${JSON.stringify(config.params)}`;
+function getRequestKey(url: string, params?: Record<string, unknown>): string {
+  return `GET:${url}:${JSON.stringify(params ?? null)}`;
 }
 
 /**
@@ -62,7 +63,7 @@ const checkApiConnection = async () => {
 };
 
 /**
- * Request interceptor - Add auth token and handle deduplication
+ * Request interceptor - Attach the in-memory access token to every request.
  */
 axiosInstance.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
@@ -73,34 +74,15 @@ axiosInstance.interceptors.request.use(
       });
     }
 
-    // Get access token from storage
-    const token = storage.local.get<string>(APP_CONFIG.TOKEN_STORAGE_KEY);
-
-    // Add authorization header if token exists
+    // Read access token from memory (never from localStorage).
+    const token = tokenStore.getAccessToken();
     if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
     }
 
-    // Request deduplication for GET requests
-    if (config.method?.toUpperCase() === 'GET') {
-      const requestKey = getRequestKey(config);
-      const pendingRequest = pendingRequests.get(requestKey);
-
-      if (pendingRequest) {
-        return Promise.reject({
-          config,
-          message: 'Duplicate request',
-          __DUPLICATE__: true,
-          pendingRequest,
-        });
-      }
-    }
-
     return config;
   },
-  (error: AxiosError) => {
-    return Promise.reject(error);
-  }
+  (error: AxiosError) => Promise.reject(error)
 );
 
 /**
@@ -117,20 +99,13 @@ axiosInstance.interceptors.response.use(
       });
     }
 
-    // Mark API as connected on successful response
     if (!isApiConnected) {
       isApiConnected = true;
     }
 
-    // Clean up pending request cache for GET requests
-    if (response.config.method?.toUpperCase() === 'GET') {
-      const requestKey = getRequestKey(response.config);
-      pendingRequests.delete(requestKey);
-    }
-
     return response;
   },
-  async (error: AxiosError & { __DUPLICATE__?: boolean; pendingRequest?: Promise<AxiosResponse> }) => {
+  async (error: AxiosError) => {
     if (isDev) {
       console.error('%c✖ API Error', 'color: #ef4444; font-weight: bold', {
         url: error.config?.url,
@@ -139,25 +114,13 @@ axiosInstance.interceptors.response.use(
       });
     }
 
-    // Mark API as disconnected on network errors
     if (!error.response && error.code === 'ERR_NETWORK') {
       isApiConnected = false;
     }
 
-    // Handle duplicate request
-    if (error.__DUPLICATE__ && error.pendingRequest) {
-      return error.pendingRequest;
-    }
-
     const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean; _retryCount?: number };
 
-    // Clean up pending request cache on error
-    if (originalRequest?.method?.toUpperCase() === 'GET') {
-      const requestKey = getRequestKey(originalRequest);
-      pendingRequests.delete(requestKey);
-    }
-
-    // Handle network errors with retry
+    // Handle network errors with exponential-backoff retry (max 3 attempts)
     if (!error.response && error.code === 'ERR_NETWORK' && originalRequest) {
       originalRequest._retryCount = originalRequest._retryCount || 0;
 
@@ -174,7 +137,7 @@ axiosInstance.interceptors.response.use(
       }
     }
 
-    // Handle 401 Unauthorized - Token expired
+    // Handle 401 Unauthorized — attempt token refresh once.
     if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
       originalRequest._retry = true;
 
@@ -185,7 +148,7 @@ axiosInstance.interceptors.response.use(
           throw new Error('No refresh token available');
         }
 
-        // Call refresh endpoint — BE returns raw { accessToken, refreshToken } object
+        // Call refresh endpoint directly (bypass axiosInstance to avoid interceptor loops)
         const response = await axios.post(
           `${API_CONFIG.BASE_URL}/api/v1/auth/refresh`,
           { refreshToken }
@@ -194,11 +157,10 @@ axiosInstance.interceptors.response.use(
         const data = response.data as { accessToken?: string; refreshToken?: string };
 
         if (data?.accessToken && data?.refreshToken) {
-          // Save new tokens
-          storage.local.set(APP_CONFIG.TOKEN_STORAGE_KEY, data.accessToken);
+          // Store new access token in memory; persist new refresh token
+          tokenStore.setAccessToken(data.accessToken);
           storage.local.set(APP_CONFIG.REFRESH_TOKEN_STORAGE_KEY, data.refreshToken);
 
-          // Retry original request with new token
           if (originalRequest.headers) {
             originalRequest.headers.Authorization = `Bearer ${data.accessToken}`;
           }
@@ -208,12 +170,11 @@ axiosInstance.interceptors.response.use(
 
         throw new Error('Invalid refresh response');
       } catch {
-        // Refresh failed — clear storage, let auth context handle redirect
-        storage.local.remove(APP_CONFIG.TOKEN_STORAGE_KEY);
+        // Refresh failed — wipe all auth state and notify the app
+        tokenStore.clear();
         storage.local.remove(APP_CONFIG.REFRESH_TOKEN_STORAGE_KEY);
         storage.local.remove(APP_CONFIG.USER_STORAGE_KEY);
 
-        // Use event to notify auth context instead of hard redirect
         window.dispatchEvent(new CustomEvent('auth:session-expired'));
 
         return Promise.reject(error);
@@ -225,9 +186,11 @@ axiosInstance.interceptors.response.use(
 );
 
 /**
- * Generic request wrapper — normalizes all BE responses into ApiResponse<T>.
- * BE returns raw objects; this function wraps them uniformly so all consumers
- * can rely on { isSuccess, value, error } regardless of backend format.
+ * Executes an HTTP request and normalises the response into ApiResponse<T>.
+ *
+ * Concurrent identical GET calls share a single in-flight network request
+ * (deduplication). React Query's own key-based deduplication already prevents
+ * most duplicates; this layer protects calls made outside query hooks.
  */
 export const request = async <T>(config: {
   url: string;
@@ -237,6 +200,32 @@ export const request = async <T>(config: {
   headers?: Record<string, string>;
   responseType?: 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream';
 }): Promise<ApiResponse<T>> => {
+  // Deduplication: if an identical GET is already in flight, reuse its promise.
+  const isGet = !config.method || config.method === 'GET';
+  if (isGet) {
+    const key = getRequestKey(config.url, config.params);
+    const existing = inFlightRequests.get(key);
+    if (existing) {
+      return existing as Promise<ApiResponse<T>>;
+    }
+
+    const promise = executeRequest<T>(config);
+    inFlightRequests.set(key, promise as Promise<ApiResponse<unknown>>);
+    promise.finally(() => inFlightRequests.delete(key));
+    return promise;
+  }
+
+  return executeRequest<T>(config);
+};
+
+async function executeRequest<T>(config: {
+  url: string;
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  data?: unknown;
+  params?: Record<string, unknown>;
+  headers?: Record<string, string>;
+  responseType?: 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream';
+}): Promise<ApiResponse<T>> {
   try {
     const response = await axiosInstance.request<unknown>({
       url: config.url,
@@ -289,7 +278,7 @@ export const request = async <T>(config: {
       error: apiError,
     };
   }
-};
+}
 
 
 // Export for manual API connection checking

@@ -18,8 +18,6 @@ interface UseTaskDetailPageActionsParams {
   taskId?: string;
   entityTaskId?: string;
   attachments?: TaskAttachment[];
-  refetchTask: () => unknown;
-  refetchAttachments: () => unknown;
   navigateToTask: (taskId: string) => void;
 }
 
@@ -27,8 +25,6 @@ export const useTaskDetailPageActions = ({
   taskId,
   entityTaskId,
   attachments,
-  refetchTask,
-  refetchAttachments,
   navigateToTask,
 }: UseTaskDetailPageActionsParams) => {
   const { mutateAsync: addComment, isPending: isAddingComment } = useAddComment(taskId);
@@ -47,32 +43,26 @@ export const useTaskDetailPageActions = ({
 
   const handleAddComment = async (content: string) => {
     await addComment({ content });
-    await Promise.resolve(refetchTask());
   };
 
   const handleUpdateComment = async (commentId: string, content: string) => {
     await updateComment({ commentId, payload: { content } });
-    await Promise.resolve(refetchTask());
   };
 
   const handleDeleteComment = async (commentId: string) => {
     await deleteComment(commentId);
-    await Promise.resolve(refetchTask());
   };
 
   const handleStatusChange = async (status: TaskStatus) => {
     await changeStatus({ newStatus: status });
-    await Promise.resolve(refetchTask());
   };
 
   const handleAddChecklist = async (description: string) => {
     await addChecklistItem({ description });
-    await Promise.resolve(refetchTask());
   };
 
   const handleToggleChecklist = async (itemId: string) => {
     await toggleChecklistItem(itemId);
-    await Promise.resolve(refetchTask());
   };
 
   const handleSetReminder = async () => {
@@ -108,7 +98,6 @@ export const useTaskDetailPageActions = ({
     }
 
     await addAttachment({ fileId: uploadResponse.value.fileId });
-    await Promise.resolve(refetchAttachments());
   };
 
   const handleDownloadAttachment = async (attachmentId: string, fileName: string) => {
@@ -133,7 +122,6 @@ export const useTaskDetailPageActions = ({
     setIsDeletingAttachment(true);
     try {
       await deleteFile(attachment.fileId);
-      await Promise.resolve(refetchAttachments());
     } finally {
       setIsDeletingAttachment(false);
     }

@@ -93,21 +93,33 @@ export default defineConfig(({ mode }) => {
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router')) {
-              return 'react-vendor';
-            }
-            if (id.includes('@tanstack/react-query')) {
-              return 'query-vendor';
-            }
+            // Core React runtime — loaded immediately
+            if (id.includes('react-router')) return 'react-vendor';
+            if (id.includes('react-dom') || id.includes('/react/')) return 'react-vendor';
+
+            // Data fetching
+            if (id.includes('@tanstack/react-query')) return 'query-vendor';
+
+            // GraphQL / Apollo — lazy, large
+            if (id.includes('@apollo/client') || id.includes('graphql')) return 'apollo-vendor';
+
+            // Forms & validation
             if (id.includes('react-hook-form') || id.includes('@hookform') || id.includes('zod')) {
               return 'form-vendor';
             }
-            if (id.includes('lucide-react') || id.includes('react-hot-toast') || id.includes('date-fns')) {
-              return 'ui-vendor';
-            }
-            if (id.includes('@microsoft/signalr')) {
-              return 'signalr';
-            }
+
+            // Icon libraries — can be very large, isolate so they don't inflate other chunks
+            if (id.includes('react-icons')) return 'icons-vendor';
+            if (id.includes('lucide-react')) return 'icons-vendor';
+
+            // Misc UI helpers
+            if (id.includes('react-hot-toast') || id.includes('date-fns')) return 'ui-vendor';
+
+            // Real-time transport
+            if (id.includes('@microsoft/signalr')) return 'signalr';
+
+            // HTTP client
+            if (id.includes('axios')) return 'http-vendor';
           }
         },
       },

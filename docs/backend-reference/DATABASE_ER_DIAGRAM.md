@@ -525,6 +525,7 @@ graph LR
 ## ?? Table Access Patterns
 
 ### High Frequency (Hot Tables)
+
 ```mermaid
 graph TD
     subgraph Hot["?? Hot Tables - High Transaction Rate"]
@@ -541,6 +542,7 @@ graph TD
 ```
 
 ### Medium Frequency (Warm Tables)
+
 ```mermaid
 graph TD
     subgraph Warm["??? Warm Tables - Regular Updates"]
@@ -557,6 +559,7 @@ graph TD
 ```
 
 ### Low Frequency (Cold Tables)
+
 ```mermaid
 graph TD
     subgraph Cold["?? Cold Tables - Infrequent Updates"]

@@ -8,7 +8,9 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { listTasks } from '../api/tasks.api';
 import { useAuth } from '../../../core/hooks/useAuth';
-import { Task, TaskStatus } from '../types/task.types';
+import { DataState } from '../../../shared/components/feedback';
+import type { Task } from '../types/task.types';
+import { TaskStatus } from '../types/task.types';
 
 const MyTasksPage: React.FC = () => {
   const { t } = useTranslation('tasks');
@@ -24,24 +26,12 @@ const MyTasksPage: React.FC = () => {
       }).then((res) => res.value),
   });
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-          <p className="mt-4 text-muted-foreground">{t('pages.myTasks.loading')}</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
+  if (isLoading || error) {
     return (
       <div className="p-6">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <h3 className="text-red-800 font-semibold mb-2">{t('pages.myTasks.errorTitle')}</h3>
-          <p className="text-red-600">{t('pages.myTasks.errorDescription')}</p>
-        </div>
+        <DataState isLoading={isLoading} error={error} loadingText={t('pages.myTasks.loading')}>
+          <></>
+        </DataState>
       </div>
     );
   }

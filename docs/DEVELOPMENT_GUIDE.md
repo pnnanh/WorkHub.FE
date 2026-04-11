@@ -8,16 +8,16 @@ Complete guide for daily development in WorkHub Frontend.
 
 ## 📋 Table of Contents
 
-1. [Development Workflow](#development-workflow)
-2. [Code Style Guide](#code-style-guide)
-3. [Component Guidelines](#component-guidelines)
-4. [Form Handling](#form-handling)
-5. [API Integration](#api-integration)
-6. [State Management](#state-management)
-7. [Real-time Features](#real-time-features)
-8. [Internationalization](#internationalization)
-9. [Testing](#testing)
-10. [Error Handling](#error-handling)
+1. Development Workflow
+2. Code Style Guide
+3. Component Guidelines
+4. Form Handling
+5. API Integration
+6. State Management
+7. Real-time Features
+8. Internationalization
+9. Testing
+10. Error Handling
 
 ---
 
@@ -71,19 +71,22 @@ git checkout -b feature/add-task-filters
 
 ### Step 3: Development
 
-**Before coding:**
+### Before coding
+
 - [ ] Understand the requirements
 - [ ] Check existing similar features
 - [ ] Plan your approach
 - [ ] Identify files you'll modify
 
-**While coding:**
+### While coding
+
 - [ ] Follow code style guide
 - [ ] Write clean, readable code
 - [ ] Add comments for complex logic
 - [ ] Keep components small and focused
 
-**Testing as you go:**
+### Testing as you go
+
 ```bash
 # Run dev server
 npm run dev
@@ -133,7 +136,8 @@ git commit -m "refactor(api): simplify error handling"
 git commit -m "docs(readme): update setup instructions"
 ```
 
-**Commit message rules:**
+### Commit message rules
+
 - Keep first line under 72 characters
 - Use present tense ("add" not "added")
 - Be descriptive but concise
@@ -163,6 +167,7 @@ git push origin feature/add-task-filters
 ### Step 8: Merge
 
 After approval:
+
 - Ensure tests pass in CI
 - Merge using squash or merge commit (follow team convention)
 - Delete feature branch
@@ -173,7 +178,8 @@ After approval:
 
 ### TypeScript Best Practices
 
-**Use strict types:**
+### Use strict types
+
 ```typescript
 // ✅ Good
 interface User {
@@ -192,7 +198,8 @@ function getUser(id: any): any {
 }
 ```
 
-**Avoid `any`:**
+### Avoid `any`
+
 ```typescript
 // ✅ Good - use unknown and type guard
 function processData(data: unknown) {
@@ -208,7 +215,8 @@ function processData(data: any) {
 }
 ```
 
-**Use type inference when obvious:**
+### Use type inference when obvious
+
 ```typescript
 // ✅ Good - type inferred
 const count = 5;
@@ -221,7 +229,8 @@ const message: string = "Hello";
 
 ### React Best Practices
 
-**Functional components only:**
+### Functional components only
+
 ```typescript
 // ✅ Good
 function TaskCard({ task }: Props) {
@@ -236,7 +245,8 @@ class TaskCard extends React.Component {
 }
 ```
 
-**Extract logic into hooks:**
+### Extract logic into hooks
+
 ```typescript
 // ✅ Good
 function useTasks(filters: Filters) {
@@ -263,7 +273,8 @@ function TaskList({ filters }: Props) {
 }
 ```
 
-**Keep components small:**
+### Keep components small
+
 ```typescript
 // ✅ Good - single responsibility
 function TaskCard({ task }: Props) {
@@ -288,13 +299,15 @@ function TaskCard({ task }: Props) {
 
 ### Naming Conventions
 
-**Files:**
+### Files
+
 - Components: `PascalCase.tsx` (e.g., `TaskCard.tsx`)
 - Hooks: `useSomething.ts` (e.g., `useTasks.ts`)
 - Utils: `kebab-case.ts` (e.g., `date-utils.ts`)
 - Types: `something.types.ts` (e.g., `task.types.ts`)
 
-**Variables:**
+### Variables
+
 - camelCase for variables and functions
 - PascalCase for components and classes
 - UPPER_CASE for constants
@@ -378,7 +391,8 @@ export function TaskCard({ task, onEdit, onDelete }: TaskCardProps) {
 
 ### Props Guidelines
 
-**Always type props:**
+### Always type props
+
 ```typescript
 interface Props {
   title: string;
@@ -387,7 +401,8 @@ interface Props {
 }
 ```
 
-**Use destructuring:**
+### Use destructuring
+
 ```typescript
 // ✅ Good
 function Component({ title, description }: Props) {
@@ -400,7 +415,8 @@ function Component(props: Props) {
 }
 ```
 
-**Default props:**
+### Default props
+
 ```typescript
 function Component({ 
   title, 
@@ -412,7 +428,8 @@ function Component({
 
 ### State Management in Components
 
-**Use appropriate hooks:**
+### Use appropriate hooks
+
 ```typescript
 // Local UI state
 const [isOpen, setIsOpen] = useState(false);
@@ -432,7 +449,8 @@ const filteredTasks = useMemo(
 
 ### Event Handlers
 
-**Naming convention:**
+### Naming convention
+
 ```typescript
 // handle[Event]
 const handleClick = () => {};
@@ -440,7 +458,8 @@ const handleSubmit = () => {};
 const handleChange = (e: ChangeEvent) => {};
 ```
 
-**Avoid inline functions in loops:**
+### Avoid inline functions in loops
+
 ```typescript
 // ✅ Good
 const handleDelete = (id: string) => () => {
@@ -467,7 +486,8 @@ return tasks.map(task => (
 
 ### Loading States
 
-**Always handle loading states:**
+### Always handle loading states
+
 ```typescript
 function TaskList() {
   const { data: tasks, isLoading, error } = useTasks();
@@ -486,7 +506,8 @@ function TaskList() {
 
 ### React Hook Form + Zod
 
-**Basic form setup:**
+### Basic form setup
+
 ```typescript
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -537,7 +558,8 @@ function TaskForm({ onSubmit }: Props) {
 
 ### Advanced Form Patterns
 
-**Controlled components:**
+### Controlled components
+
 ```typescript
 <Controller
   name="assignee"
@@ -551,7 +573,8 @@ function TaskForm({ onSubmit }: Props) {
 />
 ```
 
-**Form with mutation:**
+### Form with mutation
+
 ```typescript
 function TaskForm() {
   const { createTask } = useTaskMutations();
@@ -662,7 +685,8 @@ export const useTaskMutations = () => {
 
 ### React Query (Server State)
 
-**Query keys:**
+### Query keys
+
 ```typescript
 // Follow hierarchical pattern
 ['tasks']                    // All tasks
@@ -671,7 +695,8 @@ export const useTaskMutations = () => {
 ['task', id, 'comments']     // Task comments
 ```
 
-**Cache invalidation:**
+### Cache invalidation
+
 ```typescript
 // Invalidate specific query
 queryClient.invalidateQueries({ queryKey: ['tasks'] });
@@ -683,7 +708,8 @@ queryClient.invalidateQueries({ queryKey: ['tasks'] });
 
 ### Zustand (Client State)
 
-**Creating a store:**
+### Creating a store
+
 ```typescript
 // store/uiStore.ts
 interface UiState {
@@ -703,7 +729,8 @@ export const useUiStore = create<UiState>((set) => ({
 }));
 ```
 
-**Using the store:**
+### Using the store
+
 ```typescript
 function ThemeToggle() {
   const theme = useUiStore((state) => state.theme);
@@ -723,7 +750,8 @@ function ThemeToggle() {
 
 ### SignalR Integration
 
-**Hub setup:**
+### Hub setup
+
 ```typescript
 // modules/chat/signalr/chat.hub.ts
 import { HubConnectionBuilder } from '@microsoft/signalr';
@@ -754,7 +782,8 @@ export const chatHub = {
 };
 ```
 
-**Using in hook:**
+### Using in hook
+
 ```typescript
 export const useChatHub = (roomId: string) => {
   const queryClient = useQueryClient();
@@ -882,6 +911,7 @@ try {
 ## 📚 Best Practices Summary
 
 ✅ **DO:**
+
 - Write type-safe code
 - Extract logic into hooks
 - Keep components small and focused
@@ -891,6 +921,7 @@ try {
 - Run linter before committing
 
 ❌ **DON'T:**
+
 - Use `any` type
 - Make components too large
 - Duplicate code
@@ -902,7 +933,8 @@ try {
 
 ## 🎯 Quick Reference
 
-**Common Commands:**
+### Common Commands
+
 ```bash
 npm run dev          # Start dev server
 npm run test         # Run tests
@@ -910,7 +942,8 @@ npm run lint         # Check code quality
 npm run type-check   # Check types
 ```
 
-**Useful Hooks:**
+### Useful Hooks
+
 - `useQuery` - Fetch data
 - `useMutation` - Mutate data
 - `useState` - Local state
@@ -918,7 +951,8 @@ npm run type-check   # Check types
 - `useMemo` - Memoized values
 - `useCallback` - Memoized functions
 
-**Further Reading:**
+### Further Reading
+
 - [Architecture](ARCHITECTURE.md)
 - [Component Library](COMPONENT_LIBRARY.md)
 - [Module Docs](modules/)

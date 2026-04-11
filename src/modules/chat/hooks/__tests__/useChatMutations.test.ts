@@ -32,7 +32,6 @@ const createWrapper = () => {
     createElement(QueryClientProvider, { client: queryClient }, children);
 };
 
-const apiFailure = { isSuccess: false, isFailure: true, value: null, error: { code: 'General.InternalError', message: 'Server error', statusCode: 500, type: 'Error', title: 'Error' } };
 const apiSuccess = <T>(value: T) => ({ isSuccess: true, isFailure: false, value, error: null });
 // Chat mutations don't call ensureApiResponseSuccess, so failure mode is a network-level rejection
 const networkError = new Error('Network error');

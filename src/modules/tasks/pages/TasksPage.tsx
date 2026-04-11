@@ -122,9 +122,13 @@ const TasksPage: React.FC = () => {
   const handleCloseCreate = useCallback(() => setIsCreateModalOpen(false), [setIsCreateModalOpen]);
 
   const handleCreate = async (values: CreateTaskFormValues) => {
-    await createTask.mutateAsync(values);
-    setIsCreateModalOpen(false);
-    refetch();
+    try {
+      await createTask.mutateAsync(values);
+      setIsCreateModalOpen(false);
+    } catch {
+      // createTask.error is updated by useApiMutation; the modal stays open
+      // so the user sees the error rendered inside TaskForm.
+    }
   };
 
   if (isPending) {
@@ -218,7 +222,7 @@ const TasksPage: React.FC = () => {
           {overdueError && (
             <div className="space-y-2">
               <Alert variant="error" description={overdueError.message} />
-              <Button variant="outline" size="sm" onClick={refetchOverdue}>
+              <Button variant="outline" size="sm" onClick={() => { void refetchOverdue(); }}>
                 {t('refresh')}
               </Button>
             </div>

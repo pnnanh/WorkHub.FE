@@ -16,20 +16,17 @@ const TaskDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
 
-  const { data: task, isPending, error, refetch } = useTask(id);
+  const { data: task, isPending, error } = useTask(id);
   const { data: history, isPending: isHistoryLoading, error: historyError } = useTaskHistory(id);
   const {
     data: attachments,
     isPending: isAttachmentsLoading,
     error: attachmentsError,
-    refetch: refetchAttachments,
   } = useTaskAttachments(id);
   const taskActions = useTaskDetailPageActions({
     taskId: id,
     entityTaskId: task?.id,
     attachments,
-    refetchTask: refetch,
-    refetchAttachments,
     navigateToTask: (nextTaskId) => navigate(`/tasks/${nextTaskId}`),
   });
 

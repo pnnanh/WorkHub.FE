@@ -9,20 +9,20 @@
 
 ## 📋 Table of Contents
 
-1. [Project Root](#project-root)
-2. [Source Code Structure](#source-code-structure)
-3. [Module Architecture](#module-architecture)
-4. [Core System](#core-system)
-5. [Shared Resources](#shared-resources)
-6. [Configuration Files](#configuration-files)
-7. [Naming Conventions](#naming-conventions)
-8. [Adding New Features](#adding-new-features)
+1. Project Root
+2. Source Code Structure
+3. Module Architecture
+4. Core System
+5. Shared Resources
+6. Configuration Files
+7. Naming Conventions
+8. Adding New Features
 
 ---
 
 ## 📂 Project Root
 
-```
+```text
 WorkHub.FE/
 ├── .github/                  # GitHub Actions workflows and CI/CD
 │   └── workflows/           # Automated build, test, deploy workflows
@@ -116,7 +116,7 @@ WorkHub.FE/
 
 ### Overview
 
-```
+```text
 src/
 ├── main.tsx                 # 🚀 Application entry point
 ├── App.tsx                  # Root React component
@@ -141,7 +141,7 @@ src/
 ### `/src` - Root Level Files
 
 | File | Purpose |
-|------|---------|
+| ------ | --------- |
 | `main.tsx` | **Application entry point** - Renders React app, sets up providers (QueryClient, Router, i18n) |
 | `App.tsx` | **Root component** - Main app shell, router outlet, global providers |
 | `App.css` | **App-level styles** - Styles specific to App component |
@@ -151,7 +151,7 @@ src/
 
 ### `/src/assets` - Static Assets
 
-```
+```text
 assets/
 ├── fonts/                   # Custom web fonts
 ├── icons/                   # SVG icons, icon sets
@@ -160,7 +160,8 @@ assets/
 
 **Purpose:** Store static assets imported in components (not public assets)
 
-**Usage:**
+### Usage
+
 ```tsx
 import logo from '@/assets/images/logo.svg';
 import CustomIcon from '@/assets/icons/custom-icon.svg';
@@ -170,7 +171,7 @@ import CustomIcon from '@/assets/icons/custom-icon.svg';
 
 ### `/src/config` - Application Configuration
 
-```
+```text
 config/
 ├── api.config.ts            # API endpoints, base URLs
 ├── app.config.ts            # App settings (name, version, features)
@@ -179,7 +180,7 @@ config/
 ```
 
 | File | Purpose | Example |
-|------|---------|---------|
+| ------ | --------- | --------- |
 | `api.config.ts` | API base URLs, endpoints, timeouts | `export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL` |
 | `app.config.ts` | App-wide constants and settings | `export const APP_NAME = 'WorkHub'` |
 | `i18n.config.ts` | i18next setup, language detection, namespaces | Configures translation loading |
@@ -191,7 +192,7 @@ config/
 
 ### `/src/core` - Core System
 
-```
+```text
 core/
 ├── accessibility/           # Accessibility features
 │   └── AccessibilityProvider.tsx  # A11y context and utilities
@@ -205,12 +206,14 @@ core/
 │
 ├── auth/                    # Authentication system
 │   ├── auth.context.tsx     # Auth context provider
-│   └── auth.service.ts      # Auth service (login, logout, token refresh)
+│   ├── auth.service.ts      # Auth service (login, logout, token refresh)
+│   └── token.store.ts       # In-memory access token store
 │
 ├── hooks/                   # Core React hooks
+│   ├── useApi.ts            # Query/mutation wrappers
+│   ├── useAuth.ts           # Auth consumer hook
 │   ├── useDebounce.ts       # Debounce hook
-│   ├── useLocalStorage.ts   # LocalStorage hook
-│   ├── useMediaQuery.ts     # Responsive media queries
+│   ├── useSessionTimeout.ts # Inactivity session timeout
 │   └── [other utility hooks]
 │
 ├── preferences/             # User preferences management
@@ -230,7 +233,8 @@ core/
 
 **Purpose:** Core functionality used across the entire application
 
-**Key Points:**
+### Key Points
+
 - `core/api/` - All API communication goes through here
 - `core/auth/` - Authentication state and token management
 - `core/hooks/` - Reusable React hooks (NOT business logic hooks)
@@ -240,7 +244,7 @@ core/
 
 ### `/src/modules` - Feature Modules
 
-```
+```text
 modules/
 ├── admin/                   # Admin panel
 ├── auditlog/               # Audit log viewer
@@ -258,9 +262,9 @@ modules/
 └── users/                  # User management
 ```
 
-**Each module follows this structure:**
+### Each module follows this structure
 
-```
+```text
 [module-name]/
 ├── api/                     # Module-specific API calls
 │   └── [module].api.ts      # API functions for this module
@@ -286,9 +290,9 @@ modules/
     └── [module].validators.ts
 ```
 
-**Example: `/src/modules/tasks`**
+### Example: `/src/modules/tasks`
 
-```
+```text
 tasks/
 ├── api/
 │   └── tasks.api.ts         # getTasks(), createTask(), updateTask(), deleteTask()
@@ -311,7 +315,8 @@ tasks/
     └── task.validators.ts   # taskSchema (Zod)
 ```
 
-**Module Rules:**
+### Module Rules
+
 - ✅ Each module is **self-contained**
 - ✅ Modules communicate via **core/api/** or **store/**
 - ✅ Share UI components via **shared/components/**
@@ -322,7 +327,7 @@ tasks/
 
 ### `/src/router` - Routing
 
-```
+```text
 router/
 ├── index.tsx                # Main router configuration
 ├── PrivateRoute.tsx         # Protected route wrapper
@@ -330,12 +335,13 @@ router/
 ```
 
 | File | Purpose |
-|------|---------|
+| ------ | --------- |
 | `index.tsx` | React Router setup, route definitions, lazy loading |
 | `PrivateRoute.tsx` | HOC for authenticated routes, redirects to login if not authenticated |
 | `preload.ts` | Preload critical data before route renders |
 
-**Usage:**
+### Usage (2)
+
 ```tsx
 // router/index.tsx
 const TasksPage = lazy(() => import('@/modules/tasks/pages/TasksPage'));
@@ -356,7 +362,7 @@ const TasksPage = lazy(() => import('@/modules/tasks/pages/TasksPage'));
 
 ### `/src/shared` - Shared Resources
 
-```
+```text
 shared/
 ├── components/              # Reusable UI components
 │   ├── errors/              # Error components
@@ -400,13 +406,15 @@ shared/
 
 **Purpose:** Reusable components and constants used across multiple modules
 
-**Component Guidelines:**
+### Component Guidelines
+
 - Keep components **generic** and **configurable**
 - No business logic (use in modules instead)
 - Fully typed with TypeScript
 - Include JSDoc comments
 
-**Example:**
+### Example
+
 ```tsx
 /**
  * Reusable button component
@@ -423,49 +431,47 @@ export function Button({ variant, size, disabled, children }: ButtonProps) {
 
 ### `/src/store` - Global State
 
-```
+```text
 store/
 ├── index.ts                 # Export all stores
-├── authStore.ts             # Authentication state
 ├── uiStore.ts               # UI state (sidebar, theme, modals)
 └── userStore.ts             # Current user state
 ```
 
 **Purpose:** Global application state using Zustand
 
-**Store Pattern:**
+### Store Pattern
+
 ```tsx
-// store/authStore.ts
+// store/uiStore.ts
 import { create } from 'zustand';
 
-interface AuthState {
-  token: string | null;
-  user: User | null;
-  isAuthenticated: boolean;
-  setAuth: (token: string, user: User) => void;
-  logout: () => void;
+interface UiState {
+  sidebarOpen: boolean;
+  theme: 'light' | 'dark';
+  setSidebarOpen: (value: boolean) => void;
+  setTheme: (value: 'light' | 'dark') => void;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
-  token: localStorage.getItem('token'),
-  user: null,
-  isAuthenticated: false,
-  
-  setAuth: (token, user) => set({ token, user, isAuthenticated: true }),
-  logout: () => set({ token: null, user: null, isAuthenticated: false }),
+export const useUiStore = create<UiState>((set) => ({
+  sidebarOpen: true,
+  theme: 'light',
+  setSidebarOpen: (sidebarOpen) => set({ sidebarOpen }),
+  setTheme: (theme) => set({ theme }),
 }));
 ```
 
-**Usage:**
+### Usage (3)
+
 ```tsx
-const { user, logout } = useAuthStore();
+const { sidebarOpen, setSidebarOpen } = useUiStore();
 ```
 
 ---
 
 ### `/src/styles` - Global Styles
 
-```
+```text
 styles/
 ├── global.css               # Global CSS styles
 └── themes/                  # Theme definitions
@@ -479,7 +485,7 @@ styles/
 
 ### `/src/test` - Test Utilities
 
-```
+```text
 test/
 ├── setupTests.ts            # Vitest setup, global test config
 ├── test-utils.tsx           # Testing utilities (custom render, mocks)
@@ -498,7 +504,7 @@ test/
 
 Every feature module follows this pattern:
 
-```
+```text
 [module]/
 ├── api/                     # Backend integration
 │   └── [module].api.ts
@@ -512,12 +518,14 @@ Every feature module follows this pattern:
 ### When to Create a New Module
 
 Create a new module when:
+
 - ✅ Adding a new major feature (e.g., new domain entity)
 - ✅ Feature has multiple related components
 - ✅ Feature needs dedicated routes
 - ✅ Feature has its own API endpoints
 
 **Don't** create a module for:
+
 - ❌ Simple utility functions (use `core/utils/`)
 - ❌ Reusable UI components (use `shared/components/`)
 - ❌ Single-page features (add to existing module)
@@ -529,7 +537,7 @@ Create a new module when:
 ### Files
 
 | Type | Convention | Example |
-|------|------------|---------|
+| ------ | ------------ | --------- |
 | React Components | PascalCase.tsx | `TaskCard.tsx`, `UserProfile.tsx` |
 | Hooks | camelCase.ts with "use" prefix | `useTasks.ts`, `useAuth.ts` |
 | Utilities | camelCase.ts | `date.utils.ts`, `string.utils.ts` |
@@ -537,13 +545,13 @@ Create a new module when:
 | Constants | camelCase.constants.ts | `api.constants.ts` |
 | API files | camelCase.api.ts | `tasks.api.ts` |
 | Validators | camelCase.validators.ts | `task.validators.ts` |
-| Tests | *.test.tsx or *.test.ts | `TaskCard.test.tsx` |
+| Tests | *.test.tsx or*.test.ts | `TaskCard.test.tsx` |
 | Config | camelCase.config.ts | `api.config.ts` |
 
 ### Folders
 
 | Type | Convention | Example |
-|------|------------|---------|
+| ------ | ------------ | --------- |
 | Modules | kebab-case | `tasks/`, `files-storage/` |
 | Components | kebab-case | `shared/components/forms/` |
 | Core folders | kebab-case | `core/`, `core/api/` |
@@ -551,7 +559,7 @@ Create a new module when:
 ### Code Elements
 
 | Type | Convention | Example |
-|------|------------|---------|
+| ------ | ------------ | --------- |
 | Components | PascalCase | `TaskCard`, `UserProfile` |
 | Functions | camelCase | `getTasks()`, `formatDate()` |
 | Hooks | camelCase with "use" | `useTasks()`, `useAuth()` |
@@ -565,7 +573,8 @@ Create a new module when:
 
 ### Step 1: Determine Scope
 
-**Is it a new module?**
+### Is it a new module
+
 - If yes: Create new folder in `/src/modules/`
 - If no: Add to existing module
 
@@ -584,6 +593,7 @@ touch src/modules/[module-name]/pages/[Module]Page.tsx
 ### Step 3: Implement Components
 
 Follow this order:
+
 1. **Types** (`types/[module].types.ts`) - Define data structures
 2. **API** (`api/[module].api.ts`) - Backend integration
 3. **Validators** (`validators/[module].validators.ts`) - Form validation
@@ -684,7 +694,8 @@ import { TaskList } from './components/TaskList';
 
 ## 📊 Project Statistics
 
-**Current Structure:**
+### Current Structure
+
 - **14 modules** (admin, auditlog, auth, calendar, chat, dashboard, files-storage, meetings, notifications, organizations, settings, tasks, teams, users)
 - **7 core documentation files**
 - **11 module documentation files**
@@ -702,9 +713,10 @@ import { TaskList } from './components/TaskList';
 
 ---
 
-## 📞 Questions?
+## 📞 Questions
 
 If you're unsure where to put something:
+
 1. Check existing similar features
 2. Consult [Architecture Guide](ARCHITECTURE.md)
 3. Ask the team

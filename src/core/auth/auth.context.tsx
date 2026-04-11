@@ -4,19 +4,30 @@
  */
 
 /* eslint-disable react-refresh/only-export-components */
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import AuthService from './auth.service';
 import { request } from '../api/axios.config';
 import { API_ENDPOINTS } from '../../config/api.config';
 import type { AuthContextType, AuthState, LoginRequest, RegisterRequest, User } from '../types/auth.types';
 
-const initialState: AuthState = {
+/**
+ * Initial state:
+ * - isAuthenticated is always false on page load because the access token lives
+ *   in memory and is gone on reload. AuthProvider mounts a restore effect.
+ * - isLoading is true when a refresh token is stored so PrivateRoute shows a
+ *   spinner instead of immediately redirecting to login.
+ */
+// A factory rather than a module-level constant so each AuthProvider instance
+// evaluates current storage state at mount time, not at module-import time.
+// This matters in tests (multiple mounts per file) and in React Strict Mode
+// (double-invocation).
+const getInitialState = (): AuthState => ({
   user: AuthService.getUser(),
-  isAuthenticated: AuthService.isAuthenticated(),
-  isLoading: false,
+  isAuthenticated: false,
+  isLoading: AuthService.hasStoredSession(),
   error: null,
-};
+});
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -25,8 +36,47 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
-  const [state, setState] = useState<AuthState>(initialState);
+  const [state, setState] = useState<AuthState>(getInitialState);
   const queryClient = useQueryClient();
+
+  // Keep a ref to the current state so callbacks that depend on it (e.g.
+  // refreshToken) don't need state in their dependency array, avoiding
+  // unnecessary re-creations on every state update.
+  const stateRef = useRef(state);
+  stateRef.current = state;
+
+  // On mount: if a refresh token exists but the access token is not yet in
+  // memory (page reload), attempt to restore the session silently.
+  useEffect(() => {
+    if (!AuthService.hasStoredSession()) {
+      setState((prev) => ({ ...prev, isLoading: false }));
+      return;
+    }
+
+    const restoreSession = async () => {
+      const refreshed = await AuthService.refreshToken();
+
+      if (!refreshed.isSuccess) {
+        AuthService.clearAll();
+        setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
+        return;
+      }
+
+      // Fetch the full profile (includes roles) before marking authenticated.
+      const profileRes = await request<User>({ url: API_ENDPOINTS.users.me });
+
+      if (profileRes.isSuccess && profileRes.value) {
+        AuthService.saveUser(profileRes.value);
+        setState({ user: profileRes.value, isAuthenticated: true, isLoading: false, error: null });
+      } else {
+        AuthService.clearAll();
+        setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
+      }
+    };
+
+    restoreSession();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Listen for session-expired events dispatched by axios interceptor
   useEffect(() => {
@@ -45,8 +95,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const response = await AuthService.login(credentials);
 
     if (response.isSuccess && response.value) {
-      // Convert LoginResponse to User object
-      const user: User = {
+      // Fetch the full user profile (with roles) BEFORE marking as authenticated
+      // so role-gated routes never see an empty-roles window.
+      const profileRes = await request<User>({ url: API_ENDPOINTS.users.me });
+
+      const baseUser: User = {
         id: response.value.userId,
         email: response.value.email,
         firstName: response.value.firstName,
@@ -59,20 +112,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         updatedAt: new Date().toISOString(),
       };
 
+      const fullUser = profileRes.isSuccess && profileRes.value
+        ? { ...baseUser, ...profileRes.value }
+        : baseUser;
+
+      AuthService.saveUser(fullUser);
+
       setState({
-        user,
+        user: fullUser,
         isAuthenticated: true,
         isLoading: false,
         error: null,
-      });
-
-      // Hydrate full user profile (with roles) from /users/me
-      request<User>({ url: API_ENDPOINTS.users.me }).then((profileRes) => {
-        if (profileRes.isSuccess && profileRes.value) {
-          const fullUser: User = { ...user, ...profileRes.value };
-          setState((prev) => prev.isAuthenticated ? { ...prev, user: fullUser } : prev);
-          AuthService.saveUser(fullUser);
-        }
       });
     } else {
       setState((prev) => ({
@@ -113,14 +163,16 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const refreshToken = useCallback(async () => {
     const response = await AuthService.refreshToken();
-    if (response.isSuccess && state.user) {
+    // Read current user via ref — avoids stale closure and prevents this
+    // callback from being recreated on every state.user change.
+    if (response.isSuccess && stateRef.current.user) {
       setState((prev) => ({ ...prev, isAuthenticated: true }));
     } else if (!response.isSuccess) {
       queryClient.clear();
       setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
     }
     return response;
-  }, [state.user, queryClient]);
+  }, [queryClient]);
 
   const clearError = useCallback(() => {
     setState((prev) => ({ ...prev, error: null }));

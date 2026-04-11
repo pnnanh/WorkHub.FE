@@ -1,5 +1,6 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { Message } from '../types/chat.types';
 import {
   AddMemberModal,
   ChatDesktopNavigation,
@@ -56,8 +57,16 @@ export const ChatPage = () => {
     sendTypingIndicator,
   } = useChatHub(selectedRoomId || '');
 
-  // Combine API messages with real-time messages
-  const allMessages = [...messagesFromApi, ...realtimeMessages];
+  // Combine API messages with real-time messages, deduplicating by id so that
+  // a message arriving via SignalR is not shown again when the API refetch
+  // returns the same message.
+  const allMessages = useMemo(() => {
+    const seen = new Set((messagesFromApi as Message[]).map((m) => m.id));
+    return [
+      ...messagesFromApi as Message[],
+      ...(realtimeMessages as Message[]).filter((m) => !seen.has(m.id)),
+    ];
+  }, [messagesFromApi, realtimeMessages]);
   const editingMessage = allMessages.find((message) => message.id === editingMessageId);
   const lastMessageId = useMemo(() => allMessages[allMessages.length - 1]?.id, [allMessages]);
 
@@ -72,12 +81,22 @@ export const ChatPage = () => {
     removeMember: removeMemberMutation,
   } = useChatMutations();
 
+  // Track the last message ID we already sent a markRead for so the effect
+  // does not fire repeatedly when unrelated state (typing indicators, connection
+  // status) causes the component to re-render.
+  const lastMarkedRef = useRef<string | null>(null);
+
   // Mark room as read when selected
   useEffect(() => {
-    if (selectedRoomId && lastMessageId) {
+    if (selectedRoomId && lastMessageId && lastMessageId !== lastMarkedRef.current) {
+      lastMarkedRef.current = lastMessageId;
       markReadMutation.mutate({ roomId: selectedRoomId, messageId: lastMessageId });
     }
-  }, [lastMessageId, markReadMutation, selectedRoomId]);
+  // markReadMutation is intentionally omitted — its identity changes on every
+  // render but the function itself is stable. Including it would re-run the
+  // effect after every successful mutation invalidation.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedRoomId, lastMessageId]);
 
   const handleSendMessage = async (content: string) => {
     if (!selectedRoomId) return;

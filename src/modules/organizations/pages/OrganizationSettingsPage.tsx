@@ -24,6 +24,7 @@ import {
 } from '../components';
 import { useUsers } from '../../users/hooks';
 import { useDialog } from '@/shared/components/ui';
+import { DataState } from '@/shared/components/feedback';
 import { useState } from 'react';
 
 type SettingsTab = 'general' | 'members' | 'permissions' | 'integrations' | 'billing';
@@ -79,29 +80,18 @@ const OrganizationSettingsPage: React.FC = () => {
     { key: 'billing', label: t('pages.settingsPage.tabs.billing'), icon: '💳' },
   ];
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-          <p className="mt-4 text-muted-foreground">{t('pages.settingsPage.loading')}</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!organization) {
+  if (isLoading || !organization) {
     return (
       <div className="p-6">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <h3 className="text-red-800 font-semibold mb-2">{t('pages.settingsPage.notFoundTitle')}</h3>
-          <button
-            onClick={() => navigate(ROUTES.ORGANIZATIONS)}
-            className="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
-          >
-            {t('pages.settingsPage.backToOrganizations')}
-          </button>
-        </div>
+        <DataState
+          isLoading={isLoading}
+          error={!isLoading && !organization ? new Error(t('pages.settingsPage.notFoundTitle')) : undefined}
+          loadingText={t('pages.settingsPage.loading')}
+          onRetry={() => navigate(ROUTES.ORGANIZATIONS)}
+          retryLabel={t('pages.settingsPage.backToOrganizations')}
+        >
+          <></>
+        </DataState>
       </div>
     );
   }

@@ -1,19 +1,23 @@
 ﻿# Organizations Module (Frontend Business Logic)
 
 ## 1. Scope and Responsibility
+
 Organizations module handles multi-tenant organization lifecycle:
+
 - List/create/update organizations
 - Organization detail and settings
 - Member and role management
 - Invitation workflows and ownership transfer
 
 ## 2. Route Mapping and Access
+
 - `/organizations` (admin only)
 - `/organizations/:id` (member access)
 - `/organizations/:id/settings` (admin only)
 Configured in `src/router/index.tsx`.
 
 ## 3. Real Code Map
+
 - API: `src/modules/organizations/api/organizations.api.ts`
 - Pages: `OrganizationsPage.tsx`, `OrganizationPage.tsx`, `OrganizationSettingsPage.tsx`
 - Components: `OrganizationCard`, `OrganizationForm`, `MemberList`, `InvitationsManager`, `TransferOwnershipModal`
@@ -22,7 +26,9 @@ Configured in `src/router/index.tsx`.
 - Validators: `organization.validators.ts`
 
 ## 4. API Surface Used by Frontend
+
 From `organizations.api.ts`:
+
 - `createOrganization(payload)`
 - `updateOrganization(id, payload)`
 - `getOrganization(id)`
@@ -40,12 +46,14 @@ From `organizations.api.ts`:
 - `getOrganizationStatistics(id)`
 
 ## 5. Business Rules in Frontend
+
 - Role-sensitive UI actions for owner/admin/member
 - Invitation operations should refresh invitation and member lists
 - Settings screen should isolate destructive actions (archive/transfer)
 - Detail and settings pages should share organization context/query key strategy
 
 ## 6. Query Key Conventions
+
 From `src/modules/organizations/hooks/*`:
 
 ```typescript
@@ -57,14 +65,17 @@ From `src/modules/organizations/hooks/*`:
 ```
 
 **Reasoning**:
+
 - Nested resource keys: org detail → members/invitations/stats
 - Parameters included for filtered/paginated sub-resources
 - Consistent with hierarchical data structure
 
 ## 7. Cache Invalidation Strategy
+
 From `src/modules/organizations/hooks/useOrganizationMutations.ts`:
 
 **Mutation → Invalidation Matrix**:
+
 - `createOrganization()` → invalidate `['organizations']`
 - `updateOrganization(id)` → invalidate `['organization', id]`, `['organizations']`
 - `archiveOrganization(id)` → invalidate `['organization', id]`, `['organizations']`
@@ -76,14 +87,17 @@ From `src/modules/organizations/hooks/useOrganizationMutations.ts`:
 - `cancelInvitation()` / `resendInvitation()` → invalidate `['organization', id, 'invitations']`
 
 **Reasoning**:
+
 - CRUD operations invalidate both detail and list
 - Member/invitation operations only invalidate their specific sub-collection
 - Ownership transfer affects both detail and members (role changes)
 
 ## 8. Error Handling
+
 Uses standard `src/core/utils/error.utils.ts`:
 
 **Common Error Scenarios**:
+
 - **404 Not Found**: Organization doesn't exist → Show "Organization not found"
 - **403 Forbidden**: Not a member or insufficient role → Show "Access denied"
 - **400 Validation Error**: Invalid data → Show field-specific errors (e.g., "Organization name already exists")
@@ -91,15 +105,18 @@ Uses standard `src/core/utils/error.utils.ts`:
 - **Network Error**: Connection lost → Show "Unable to load organization"
 
 **Error Display**:
+
 - Organization form: Inline validation errors
 - Member/invitation actions: Toast notifications
 - Archive/transfer actions: Confirmation dialog + error toast
 
 **Error Recovery**:
+
 - Retry button on network errors
 - Form preserves input on validation errors
 - Invitation operations can be retried from list
 
 ## 9. i18n Namespace
+
 - `public/locales/en/organizations.json`
 - `public/locales/vi/organizations.json`
