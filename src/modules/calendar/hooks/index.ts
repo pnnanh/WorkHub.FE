@@ -5,3 +5,8 @@ export * from './useCalendarConflicts';
 export * from './useUserAvailability';
 export * from './useSuggestedTimes';
 export * from './useEventAttendees';
+export * from './useCalendarDateRange';
+export * from './useCalendarLeaveForm';
+export * from './useCalendarConflictChecker';
+export * from './useCalendarAvailabilityChecker';
+export * from './useCalendarSuggestedTimesTool';

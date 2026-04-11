@@ -8,6 +8,8 @@
       "title": "Organizations",
       "create": "Create Organization",
       "searchPlaceholder": "Search organizations...",
+      "statusActive": "Active",
+      "statusArchived": "Archived",
       "refresh": "Refresh",
       "empty": "No organizations found"
     },
@@ -102,6 +104,47 @@
         "noInvoices": "No invoices available yet."
       }
     }
+  },
+  "memberList": {
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "joined": "Joined",
+      "actions": "Actions"
+    },
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "member": "Member"
+    },
+    "unknown": "Unknown",
+    "notAvailable": "N/A",
+    "remove": "Remove",
+    "empty": "No members found"
+  },
+  "invitations": {
+    "empty": "No pending invitations found.",
+    "columns": {
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "expires": "Expires",
+      "actions": "Actions"
+    },
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "member": "Member"
+    },
+    "status": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    },
+    "resend": "Resend",
+    "cancel": "Cancel"
   },
   "validation": {
     "requiredField": "{{field}} is required",

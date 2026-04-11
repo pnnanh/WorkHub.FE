@@ -2,7 +2,7 @@
  * Kanban Board Component for Task Management
  */
 
-import { memo, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import {
   DndContext,
   closestCenter,
@@ -117,6 +117,10 @@ export const KanbanBoard = memo<KanbanBoardProps>(({
 }) => {
   const { t } = useTranslation('common');
   const [columns, setColumns] = useState(initialColumns);
+
+  useEffect(() => {
+    setColumns(initialColumns);
+  }, [initialColumns]);
 
   const sensors = useSensors(
     useSensor(PointerSensor),

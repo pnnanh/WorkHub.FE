@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '@/shared/components/ui/Badge';
 import type { Message } from '../types/chat.types';
 import { Reaction } from '../types/chat.types';
+import { formatLocaleTime } from '@/core/utils/date.utils';
 
 interface MessageBubbleProps {
   message: Message;
@@ -17,10 +18,6 @@ export const MessageBubble = ({
   onDelete,
 }: MessageBubbleProps) => {
   const { t } = useTranslation('chat');
-  const formatTime = (dateStr: string) => {
-    const date = new Date(dateStr);
-    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-  };
 
   const reactionEmojis: Record<Reaction, string> = {
     [Reaction.ThumbsUp]: '👍',
@@ -48,7 +45,7 @@ export const MessageBubble = ({
           <p className="text-sm whitespace-pre-wrap">{message.content}</p>
           <div className="flex items-center gap-2 mt-1">
             <span className={`text-xs ${isOwnMessage ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
-              {formatTime(message.sentAt)}
+              {formatLocaleTime(message.sentAt)}
             </span>
             {message.isEdited && (
               <span className={`text-xs ${isOwnMessage ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>

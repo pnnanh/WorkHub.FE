@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/shared/components/ui/Button';
@@ -6,8 +6,8 @@ import { Modal } from '@/shared/components/ui/Modal';
 import { Select } from '@/shared/components/ui/Select';
 import Input from '@/shared/components/ui/Input';
 import Card, { CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
-import Loading from '@/shared/components/feedback/Loading';
-import ErrorMessage from '@/shared/components/feedback/ErrorMessage';
+import Alert from '@/shared/components/ui/Alert';
+import { DataState } from '@/shared/components/feedback';
 import { MeetingCard } from '../components/MeetingCard';
 import { MeetingForm } from '../components/MeetingForm';
 import { UpcomingMeetings } from '../components/UpcomingMeetings';
@@ -44,17 +44,49 @@ export const MeetingsPage = () => {
     }
   };
 
-  const handleMeetingClick = (meetingId: string) => {
-    navigate(`/meetings/${meetingId}`);
-  };
-
-  if (listQuery.isLoading) return <Loading />;
-  if (listQuery.error) return <ErrorMessage message={t('page.failedToLoad')} />;
-
   const isSearching = searchQuery.trim().length > 0;
-  const meetings = isSearching
-    ? searchQueryResult.data?.items || []
-    : listQuery.data?.items || [];
+  const meetings = useMemo(
+    () => (isSearching ? searchQueryResult.data?.items : listQuery.data?.items) ?? [],
+    [isSearching, searchQueryResult.data?.items, listQuery.data?.items]
+  );
+
+  const handleMeetingClick = useCallback(
+    (meetingId: string) => { navigate(`/meetings/${meetingId}`); },
+    [navigate]
+  );
+  const handleCloseModal = useCallback(() => setShowCreateModal(false), []);
+  const handleRetry = useCallback(
+    () => (isSearching ? searchQueryResult.refetch() : listQuery.refetch()),
+    [isSearching, searchQueryResult, listQuery]
+  );
+
+  if (listQuery.isLoading) {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <div className="h-10 w-48 animate-pulse rounded-lg bg-muted" />
+          <div className="h-10 w-40 animate-pulse rounded-lg bg-muted" />
+        </div>
+        <div className="h-16 animate-pulse rounded-xl bg-muted/80" />
+        <div className="h-40 animate-pulse rounded-2xl bg-muted/70" />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="h-48 animate-pulse rounded-2xl bg-muted/60" />
+          <div className="h-48 animate-pulse rounded-2xl bg-muted/60" />
+          <div className="h-48 animate-pulse rounded-2xl bg-muted/60" />
+        </div>
+      </div>
+    );
+  }
+  if (listQuery.error) {
+    return (
+      <div className="space-y-4">
+        <Alert variant="error" description={t('page.failedToLoad')} />
+        <Button variant="outline" onClick={() => listQuery.refetch()}>
+          {t('page.retry')}
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -85,6 +117,9 @@ export const MeetingsPage = () => {
             placeholder={t('searchPlaceholder')}
           />
         </div>
+        <Button variant="outline" onClick={() => listQuery.refetch()}>
+          {t('page.retry')}
+        </Button>
       </div>
 
       <Card>
@@ -92,18 +127,25 @@ export const MeetingsPage = () => {
           <CardTitle>{t('page.upcomingMeetings')}</CardTitle>
         </CardHeader>
         <CardContent>
+          {upcomingQuery.error && <Alert variant="error" description={upcomingQuery.error.message} />}
           {upcomingQuery.error && (
-            <div className="text-sm text-rose-600">{upcomingQuery.error.message}</div>
+            <div className="mt-2">
+              <Button variant="outline" size="sm" onClick={() => upcomingQuery.refetch()}>
+                {t('page.retry')}
+              </Button>
+            </div>
           )}
           <UpcomingMeetings meetings={upcomingQuery.data || []} isLoading={upcomingQuery.isLoading} />
         </CardContent>
       </Card>
 
-      {meetings.length === 0 ? (
-        <div className="text-center py-12 text-muted-foreground">
-          {isSearching ? t('page.noMeetingsMatch') : t('page.noMeetingsFound')}
-        </div>
-      ) : (
+      <DataState
+        isLoading={isSearching ? searchQueryResult.isLoading : listQuery.isLoading}
+        error={isSearching ? searchQueryResult.error : listQuery.error}
+        isEmpty={meetings.length === 0}
+        emptyTitle={isSearching ? t('page.noMeetingsMatch') : t('page.noMeetingsFound')}
+        onRetry={handleRetry}
+      >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {meetings.map((meeting: Meeting) => (
             <MeetingCard
@@ -113,16 +155,16 @@ export const MeetingsPage = () => {
             />
           ))}
         </div>
-      )}
+      </DataState>
 
       <Modal
         open={showCreateModal}
-        onClose={() => setShowCreateModal(false)}
+        onClose={handleCloseModal}
         title={t('page.scheduleNewMeeting')}
       >
         <MeetingForm
           onSubmit={handleCreateMeeting}
-          onCancel={() => setShowCreateModal(false)}
+          onCancel={handleCloseModal}
           isLoading={createMeeting.isPending}
           apiError={createMeeting.error ?? null}
         />

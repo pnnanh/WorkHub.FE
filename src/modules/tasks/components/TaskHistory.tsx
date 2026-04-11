@@ -4,6 +4,8 @@
  */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { formatLocaleDate } from '@/core/utils/date.utils';
 import type { TaskHistoryEntry } from '../types';
 
 interface TaskHistoryProps {
@@ -12,6 +14,8 @@ interface TaskHistoryProps {
 }
 
 const TaskHistory: React.FC<TaskHistoryProps> = ({ history, isLoading }) => {
+    const { t } = useTranslation('tasks');
+
     if (isLoading) {
         return (
             <div className="space-y-4 animate-pulse">
@@ -25,15 +29,38 @@ const TaskHistory: React.FC<TaskHistoryProps> = ({ history, isLoading }) => {
     if (history.length === 0) {
         return (
             <div className="text-center py-8">
-                <p className="text-sm text-muted-foreground">No history records found for this task.</p>
+                <p className="text-sm text-muted-foreground">{t('history.empty')}</p>
             </div>
         );
     }
 
     const formatValue = (value?: string) => {
-        if (!value) return <span className="text-muted-foreground italic">none</span>;
+        if (!value) return <span className="text-muted-foreground italic">{t('history.none')}</span>;
         if (value.length > 50) return `${value.substring(0, 50)}...`;
         return <span className="font-medium text-foreground">{value}</span>;
+    };
+
+    const getHistoryMessage = (entry: TaskHistoryEntry) => {
+        if (entry.oldValue && entry.newValue) {
+            return t('history.changedFromTo', {
+                user: entry.userName || entry.userId,
+                action: entry.action.toLowerCase(),
+                oldValue: entry.oldValue.length > 50 ? `${entry.oldValue.substring(0, 50)}...` : entry.oldValue,
+                newValue: entry.newValue.length > 50 ? `${entry.newValue.substring(0, 50)}...` : entry.newValue,
+            });
+        }
+
+        if (entry.newValue) {
+            return t('history.changedTo', {
+                user: entry.userName || entry.userId,
+                action: entry.action.toLowerCase(),
+            });
+        }
+
+        return t('history.performedAction', {
+            user: entry.userName || entry.userId,
+            action: entry.action.toLowerCase(),
+        });
     };
 
     return (
@@ -71,19 +98,19 @@ const TaskHistory: React.FC<TaskHistoryProps> = ({ history, isLoading }) => {
                                             <span className="font-medium text-foreground">
                                                 {entry.userName || entry.userId}
                                             </span>{' '}
-                                            {entry.action.toLowerCase()}{' '}
+                                            {getHistoryMessage(entry).replace(`${entry.userName || entry.userId} `, '')}{' '}
                                             {entry.oldValue && (
                                                 <>
-                                                    from {formatValue(entry.oldValue)} to{' '}
+                                                    {t('history.from')} {formatValue(entry.oldValue)} {t('history.to')}{' '}
                                                 </>
                                             )}
-                                            {entry.newValue && !entry.oldValue && <>to </>}
+                                            {entry.newValue && !entry.oldValue && <>{t('history.to')} </>}
                                             {entry.newValue && formatValue(entry.newValue)}
                                         </p>
                                     </div>
                                     <div className="whitespace-nowrap text-right text-sm text-muted-foreground">
                                         <time dateTime={entry.timestamp}>
-                                            {new Date(entry.timestamp).toLocaleDateString()}
+                                            {formatLocaleDate(entry.timestamp)}
                                         </time>
                                     </div>
                                 </div>

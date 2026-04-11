@@ -4,6 +4,7 @@
 
 import { createClientApiError, ensureApiResponseSuccess, unwrapApiResponse, useApiQuery, useApiMutation } from '@/core/hooks/useApi';
 import { getNotificationSettings, updateNotificationSettings } from '../api/notification.api';
+import { notificationKeys } from '../api/queryKeys';
 import type { ApiError } from '@/core/types/api.types';
 import type { NotificationSettingsPayload } from '../types/notification.types';
 
@@ -11,7 +12,7 @@ export type { NotificationSettingsPayload };
 
 export const useNotificationSettings = (userId?: string) => {
   return useApiQuery<NotificationSettingsPayload, ApiError>({
-    queryKey: ['notifications', 'settings', userId],
+    queryKey: notificationKeys.settings(userId),
     enabled: Boolean(userId),
     queryFn: async () => {
       if (!userId) throw createClientApiError('User id is required', { code: 'General.BadRequest', statusCode: 400 });
@@ -28,7 +29,7 @@ export const useUpdateNotificationSettings = () => {
       ensureApiResponseSuccess(response, 'Failed to update notification settings');
     },
     meta: {
-      invalidateQueries: [['notifications', 'settings']],
+      invalidateQueries: [notificationKeys.settings()],
     },
   });
 };

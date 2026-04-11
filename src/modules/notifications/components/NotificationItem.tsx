@@ -1,5 +1,7 @@
+import { useTranslation } from 'react-i18next';
 import type { Notification, NotificationType, NotificationPriority } from '../types/notification.types';
 import clsx from 'clsx';
+import { formatLocaleDate } from '@/core/utils/date.utils';
 
 interface NotificationItemProps {
   notification: Notification;
@@ -14,6 +16,8 @@ export const NotificationItem = ({
   onDelete,
   onClick,
 }: NotificationItemProps) => {
+  const { t } = useTranslation('common');
+
   const getIcon = (type: NotificationType) => {
     switch (type) {
       case 0: // System
@@ -89,10 +93,10 @@ export const NotificationItem = ({
     const now = new Date();
     const diff = now.getTime() - date.getTime();
 
-    if (diff < 60000) return 'Just now';
-    if (diff < 3600000) return `${Math.floor(diff / 60000)}m ago`;
-    if (diff < 86400000) return `${Math.floor(diff / 3600000)}h ago`;
-    return date.toLocaleDateString();
+    if (diff < 60000) return t('time.now');
+    if (diff < 3600000) return t('time.minutesAgo', { count: Math.floor(diff / 60000) });
+    if (diff < 86400000) return t('time.hoursAgo', { count: Math.floor(diff / 3600000) });
+    return formatLocaleDate(dateStr);
   };
 
   return (
@@ -102,6 +106,12 @@ export const NotificationItem = ({
         getPriorityClasses(notification.priority),
         notification.isRead ? 'opacity-80 grayscale-[0.3]' : 'shadow-sm z-10'
       )}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(notification); }
+      }}
+      aria-label={`${notification.title}${!notification.isRead ? ' — unread' : ''}`}
       onClick={() => onClick?.(notification)}
     >
       <div className="flex items-start gap-4">
@@ -134,7 +144,7 @@ export const NotificationItem = ({
             {notification.message}
           </p>
 
-          <div className="flex items-center gap-4 mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="flex items-center gap-4 mt-4 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
             {!notification.isRead && (
               <button
                 onClick={(e) => {
@@ -146,7 +156,7 @@ export const NotificationItem = ({
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                 </svg>
-                Mark as read
+                {t('common.markAsRead')}
               </button>
             )}
 
@@ -160,7 +170,7 @@ export const NotificationItem = ({
               <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M6 18L18 6M6 6l12 12" />
               </svg>
-              Remove
+              {t('common.delete')}
             </button>
           </div>
         </div>

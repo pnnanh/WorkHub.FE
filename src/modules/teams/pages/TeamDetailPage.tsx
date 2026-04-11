@@ -15,6 +15,7 @@ import Button from '../../../shared/components/ui/Button';
 import Select from '../../../shared/components/ui/Select';
 import { useUsers } from '../../users/hooks';
 import { useAddTeamMember, useRemoveTeamMember, useTransferLead } from '../hooks/useTeamMutations';
+import { formatLocaleDate } from '@/core/utils/date.utils';
 
 const TeamDetailPage: React.FC = () => {
   const { t } = useTranslation('teams');
@@ -66,7 +67,7 @@ const TeamDetailPage: React.FC = () => {
               )}
             </div>
             <Badge variant={team.status === 'Active' ? 'success' : 'default'}>
-              {team.status}
+              {team.status === 'Active' ? t('pages.list.statusActive') : t('pages.list.statusArchived')}
             </Badge>
           </div>
         </CardHeader>
@@ -77,7 +78,7 @@ const TeamDetailPage: React.FC = () => {
               <span className="font-semibold">{t('pages.detail.members')}:</span> {team.memberCount || 0}
             </div>
             <div>
-              <span className="font-semibold">{t('pages.detail.created')}:</span> {new Date(team.createdAt).toLocaleDateString()}
+              <span className="font-semibold">{t('pages.detail.created')}:</span> {formatLocaleDate(team.createdAt)}
             </div>
           </div>
         </CardContent>

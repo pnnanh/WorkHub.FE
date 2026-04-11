@@ -48,7 +48,18 @@ export const Popover: React.FC<PopoverProps> = ({ trigger, content, open, onOpen
 
   return (
     <div className={clsx('relative inline-block', className)} ref={ref}>
-      <div onClick={toggle} className="inline-flex cursor-pointer">
+      <div
+        onClick={toggle}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+          if (e.key === 'Escape') close();
+        }}
+        role="button"
+        tabIndex={0}
+        aria-expanded={isOpen}
+        aria-haspopup="true"
+        className="inline-flex cursor-pointer"
+      >
         {trigger}
       </div>
       {isOpen && (

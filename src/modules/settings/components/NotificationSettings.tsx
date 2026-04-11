@@ -6,7 +6,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../core/hooks/useAuth';
-import { useNotificationSettings, useUpdateNotificationSettings } from '../../notifications/hooks/useNotificationSettings';
+import { useNotificationSettings, useUpdateNotificationSettings } from '../../notifications/hooks';
 
 const NotificationSettings: React.FC = () => {
   const { t } = useTranslation('settings');

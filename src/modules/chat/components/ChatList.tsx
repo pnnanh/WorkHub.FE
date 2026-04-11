@@ -2,14 +2,16 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '@/shared/components/ui/Badge';
 import type { ChatRoom } from '../types/chat.types';
 import { ChatRoomType } from '../types/chat.types';
+import { formatLocaleDate, formatLocaleTime } from '@/core/utils/date.utils';
 
 interface ChatListProps {
   rooms: ChatRoom[];
   selectedRoomId?: string;
   onSelectRoom: (roomId: string) => void;
+  className?: string;
 }
 
-export const ChatList = ({ rooms, selectedRoomId, onSelectRoom }: ChatListProps) => {
+export const ChatList = ({ rooms, selectedRoomId, onSelectRoom, className }: ChatListProps) => {
   const { t } = useTranslation('chat');
   const getRoomDisplayName = (room: ChatRoom) => {
     if (room.type === ChatRoomType.Direct) {
@@ -27,12 +29,12 @@ export const ChatList = ({ rooms, selectedRoomId, onSelectRoom }: ChatListProps)
     
     if (diff < 60000) return t('justNow');
     if (diff < 3600000) return t('minutesAgo', { count: Math.floor(diff / 60000) });
-    if (diff < 86400000) return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    if (diff < 86400000) return formatLocaleTime(dateStr);
+    return formatLocaleDate(dateStr, { month: 'short', day: 'numeric' });
   };
 
   return (
-    <div className="w-80 border-r bg-muted overflow-y-auto">
+    <div className={`w-80 border-r bg-muted overflow-y-auto ${className ?? ''}`}>
       <div className="p-4 border-b bg-card">
         <h2 className="text-lg font-semibold">{t('messages')}</h2>
       </div>

@@ -4,6 +4,7 @@
 
 import { unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
 import { getTaskStatistics } from '../api';
+import { taskKeys } from '../api/queryKeys';
 import type { ApiError } from '../../../core/types/api.types';
 import type { TaskStatistics } from '../types';
 
@@ -13,7 +14,7 @@ export const useTaskStatistics = (
   enabled: boolean = true
 ) => {
   return useApiQuery<TaskStatistics, ApiError>({
-    queryKey: ['task-statistics', organizationId, teamId],
+    queryKey: taskKeys.statistics(organizationId, teamId),
     enabled,
     queryFn: async () => {
       const response = await getTaskStatistics(organizationId, teamId);

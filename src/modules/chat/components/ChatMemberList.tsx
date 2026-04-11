@@ -6,6 +6,7 @@ interface ChatMemberListProps {
     currentUserId: string;
     onRemoveMember: (userId: string) => void;
     isRemoving?: boolean;
+    className?: string;
 }
 
 export const ChatMemberList = ({
@@ -13,13 +14,14 @@ export const ChatMemberList = ({
     currentUserId,
     onRemoveMember,
     isRemoving,
+    className,
 }: ChatMemberListProps) => {
     const { t } = useTranslation('chat');
     const currentUserMember = room.members.find((m) => m.userId === currentUserId);
     const isAdmin = currentUserMember?.role === RoomMemberRole.Creator || currentUserMember?.role === RoomMemberRole.Admin;
 
     return (
-        <div className="hidden w-64 flex-col border-l bg-muted lg:flex">
+        <div className={`flex w-64 flex-col border-l bg-muted ${className ?? ''}`}>
             <div className="p-4 border-b bg-card">
                 <h3 className="font-semibold text-foreground text-sm italic uppercase tracking-wider">
                     {t('roomInfo')}

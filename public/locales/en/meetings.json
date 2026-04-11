@@ -7,6 +7,10 @@
   "cancelMeeting": "Cancel Meeting",
   "confirmCancel": "Are you sure you want to cancel this meeting?",
   "upcoming": "Upcoming",
+  "upcomingSection": {
+    "empty": "No upcoming meetings scheduled.",
+    "viewAll": "View all"
+  },
   "noMeetings": "No meetings",
   "searchPlaceholder": "Search meetings...",
   "addAttendee": "Add Attendee",
@@ -24,6 +28,7 @@
   "agenda": {
     "title": "Agenda",
     "add": "Add Item",
+    "confirmRemove": "Are you sure you want to remove this agenda item?",
     "addAgendaItem": "Add Agenda Item",
     "newAgendaItem": "New Agenda Item",
     "editAgendaItem": "Edit Agenda Item",
@@ -50,7 +55,13 @@
   "actionItems": {
     "title": "Action Items",
     "addHint": "Add items to track following steps",
-    "noActionItems": "No action items yet"
+    "noActionItems": "No action items yet",
+    "due": "Due",
+    "status": {
+      "open": "Open",
+      "inProgress": "In Progress",
+      "completed": "Completed"
+    }
   },
   
   "attendees": {
@@ -78,6 +89,7 @@
   },
   "page": {
     "failedToLoad": "Failed to load meetings",
+    "retry": "Retry",
     "title": "Meetings",
     "scheduleMeeting": "Schedule Meeting",
     "filterByStatus": "Filter by Status",

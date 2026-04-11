@@ -4,6 +4,7 @@
 
 import { createClientApiError, unwrapApiResponse, useApiQuery } from '@/core/hooks/useApi';
 import { getInvitations } from '../api/organizations.api';
+import { organizationKeys } from '../api/queryKeys';
 import type { OrganizationInvitation, InvitationsQueryParams } from '../types/organization.types';
 import type { ApiError, PaginatedResponse } from '@/core/types/api.types';
 
@@ -12,7 +13,7 @@ export const useOrganizationInvitations = (
   params?: InvitationsQueryParams
 ) => {
   return useApiQuery<PaginatedResponse<OrganizationInvitation>, ApiError>({
-    queryKey: ['organization', organizationId, 'invitations', params],
+    queryKey: organizationKeys.invitations(organizationId, params),
     enabled: Boolean(organizationId),
     queryFn: async () => {
       if (!organizationId) throw createClientApiError('Organization ID is required', { code: 'General.BadRequest', statusCode: 400 });

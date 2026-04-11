@@ -1,6 +1,7 @@
 import { Badge } from '@/shared/components/ui/Badge';
 import { useTranslation } from 'react-i18next';
 import type { AuditLog, AuditAction, EntityType } from '../types/auditlog.types';
+import { formatLocaleDateTime } from '@/core/utils/date.utils';
 
 interface AuditLogTableProps {
   logs: AuditLog[];
@@ -54,17 +55,6 @@ export const AuditLogTable = ({ logs, onRowClick, isLoading }: AuditLogTableProp
     if (action === 2 || action === 11) return 'red'; // Deleted, File Deleted
     if (action === 4) return 'yellow'; // Archived
     return 'gray';
-  };
-
-  const formatDateTime = (dateStr: string): string => {
-    const date = new Date(dateStr);
-    return date.toLocaleString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
   };
 
   if (isLoading) {
@@ -127,7 +117,7 @@ export const AuditLogTable = ({ logs, onRowClick, isLoading }: AuditLogTableProp
                 aria-label={`Audit log entry: ${getActionLabel(log.action)} on ${getEntityTypeLabel(log.entityType)}`}
               >
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
-                  {formatDateTime(log.timestamp)}
+                  {formatLocaleDateTime(log.timestamp)}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
                   {log.userName || t('unknownUser')}

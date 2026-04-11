@@ -7,14 +7,15 @@ interface ChannelListProps {
   channels: ChatRoom[];
   selectedChannelId?: string;
   onSelectChannel: (channelId: string) => void;
+  className?: string;
 }
 
-export const ChannelList = ({ channels, selectedChannelId, onSelectChannel }: ChannelListProps) => {
+export const ChannelList = ({ channels, selectedChannelId, onSelectChannel, className }: ChannelListProps) => {
   const { t } = useTranslation('chat');
   const publicChannels = channels.filter((c) => c.type === ChatRoomType.Channel);
 
   return (
-    <div className="w-64 border-r bg-muted overflow-y-auto">
+    <div className={`w-64 border-r bg-muted overflow-y-auto ${className ?? ''}`}>
       <div className="p-4 border-b bg-card">
         <h3 className="text-sm font-semibold text-foreground">{t('channels')}</h3>
       </div>

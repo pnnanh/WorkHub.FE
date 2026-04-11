@@ -4,6 +4,7 @@
 
 import { unwrapApiResponse, useApiQuery } from '@/core/hooks/useApi';
 import { calendarApi } from '../api/calendar.api';
+import { calendarKeys } from '../api/queryKeys';
 import type { ApiError } from '@/core/types/api.types';
 
 export const useCalendarConflicts = (
@@ -11,7 +12,7 @@ export const useCalendarConflicts = (
   enabled: boolean = true
 ) => {
   return useApiQuery<boolean, ApiError>({
-    queryKey: ['calendar', 'conflicts', params],
+    queryKey: calendarKeys.conflicts(params),
     enabled: Boolean(params.startTime && params.endTime) && enabled,
     queryFn: async () => {
       const response = await calendarApi.checkConflicts(params);

@@ -3,13 +3,13 @@
  */
 
 import { unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
-import { getOverdueTasks } from '../api';
+import { getOverdueTasks, taskKeys } from '../api';
 import type { ApiError } from '../../../core/types/api.types';
 import type { Task } from '../types';
 
 export const useOverdueTasks = (enabled: boolean = true) => {
   return useApiQuery<Task[], ApiError>({
-    queryKey: ['tasks', 'overdue'],
+    queryKey: taskKeys.overdue(),
     enabled,
     queryFn: async () => {
       const response = await getOverdueTasks();

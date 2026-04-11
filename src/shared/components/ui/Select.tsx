@@ -79,6 +79,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       name,
       required,
       id,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
       ...props
     },
     ref
@@ -182,6 +184,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           )}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
         >
           <span className={clsx('truncate text-sm', selectedLabels.length === 0 && 'text-(--muted-foreground)')}>
             {displayText}

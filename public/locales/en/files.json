@@ -39,10 +39,20 @@
     "delete": "Delete",
     "rename": "Rename",
     "edit": "Edit",
+    "retry": "Retry",
     "cancel": "Cancel",
     "save": "Save",
     "close": "Close",
     "preview": "Preview"
+  },
+  "sizes": {
+    "bytes": "Bytes",
+    "kb": "KB",
+    "mb": "MB",
+    "gb": "GB"
+  },
+  "preview": {
+    "uploadedBy": "Uploaded by"
   },
   
   "fileTypes": {

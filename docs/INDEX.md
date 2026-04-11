@@ -28,6 +28,7 @@
 |-------|-------------|
 | **[Project Structure](PROJECT_STRUCTURE.md)** | ⭐ Complete source code structure, file organization, naming conventions |
 | **[Architecture](ARCHITECTURE.md)** | System architecture, folder structure, module design, state management, routing |
+| **[Guidelines](GUIDELINES.md)** | Internal engineering rules for folder boundaries, state placement, page design, and review |
 | **[Development Guide](DEVELOPMENT_GUIDE.md)** | Workflow, code style, components, forms, API integration, testing, error handling |
 | **[Component Library](COMPONENT_LIBRARY.md)** | Design system, form components, layout, navigation, data display components |
 | **[Deployment](DEPLOYMENT.md)** | Build process, environment config, deployment steps, performance optimization |
@@ -128,6 +129,7 @@ docs/
 ├── PROJECT_STRUCTURE.md          # ⭐ Complete source code structure reference
 ├── GETTING_STARTED.md            # 🆕 Onboarding guide (Quick Start, Setup, Tech Stack)
 ├── ARCHITECTURE.md               # 🏛️ System architecture, folder structure
+├── GUIDELINES.md # 📐 Internal frontend architecture rules
 ├── DEVELOPMENT_GUIDE.md          # 💻 Day-to-day development reference
 ├── COMPONENT_LIBRARY.md          # 🎨 UI component reference  
 ├── DEPLOYMENT.md                 # 🚀 Build and deployment guide

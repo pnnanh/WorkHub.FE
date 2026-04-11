@@ -33,6 +33,23 @@
       "membersSectionTitle": "Team Members"
     }
   },
+  "memberList": {
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "joined": "Joined",
+      "actions": "Actions"
+    },
+    "roles": {
+      "lead": "Lead",
+      "member": "Member"
+    },
+    "unknown": "Unknown",
+    "notAvailable": "N/A",
+    "remove": "Remove",
+    "empty": "No members found"
+  },
   "validation": {
     "requiredField": "{{field}} is required",
     "maxLength": "{{field}} must be at most {{max}} characters",

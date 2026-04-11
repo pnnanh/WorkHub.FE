@@ -9,20 +9,53 @@ import { useEffect, useRef, createElement, type RefObject } from 'react';
  */
 export function useFocusTrap(active: boolean = true): RefObject<HTMLDivElement | null> {
   const ref = useRef<HTMLDivElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!active || !ref.current) return;
 
     const element = ref.current;
-    const focusableElements = element.querySelectorAll<HTMLElement>(
-      'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    );
+    previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
-    const firstElement = focusableElements[0];
-    const lastElement = focusableElements[focusableElements.length - 1];
+    const getFocusableElements = () =>
+      element.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+
+    const focusFirstElement = () => {
+      const focusableElements = getFocusableElements();
+      const firstElement = focusableElements[0];
+
+      if (firstElement) {
+        firstElement.focus();
+        return;
+      }
+
+      // Allow focusing the container itself when no interactive elements exist.
+      if (element.tabIndex < 0) {
+        element.tabIndex = -1;
+      }
+      element.focus();
+    };
 
     const handleTabKey = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return;
+
+      const focusableElements = getFocusableElements();
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (!firstElement || !lastElement) {
+        e.preventDefault();
+        element.focus();
+        return;
+      }
+
+      if (!element.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? lastElement : firstElement).focus();
+        return;
+      }
 
       if (e.shiftKey) {
         if (document.activeElement === firstElement) {
@@ -37,11 +70,16 @@ export function useFocusTrap(active: boolean = true): RefObject<HTMLDivElement |
       }
     };
 
-    element.addEventListener('keydown', handleTabKey);
-    firstElement?.focus();
+    document.addEventListener('keydown', handleTabKey, true);
+    focusFirstElement();
 
     return () => {
-      element.removeEventListener('keydown', handleTabKey);
+      document.removeEventListener('keydown', handleTabKey, true);
+
+      const previousFocus = previousFocusRef.current;
+      if (previousFocus && previousFocus.isConnected) {
+        previousFocus.focus();
+      }
     };
   }, [active]);
 

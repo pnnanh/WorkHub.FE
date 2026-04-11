@@ -5,6 +5,7 @@
 import { createClientApiError, ensureApiResponseSuccess, useApiMutation } from '../../../core/hooks/useApi';
 import type { ApiError } from '../../../core/types/api.types';
 import { activateUser, deactivateUser } from '../api/users.api';
+import { userKeys } from '../api/queryKeys';
 import type { DeactivateUserRequest } from '../types';
 
 export const useActivateUser = (id?: string) => {
@@ -15,7 +16,7 @@ export const useActivateUser = (id?: string) => {
             ensureApiResponseSuccess(response, 'Failed to activate user');
         },
         meta: {
-            invalidateQueries: [['user', id], ['users']],
+            invalidateQueries: [userKeys.detail(id), userKeys.all()],
         },
     });
 };
@@ -28,7 +29,7 @@ export const useDeactivateUser = (id?: string) => {
             ensureApiResponseSuccess(response, 'Failed to deactivate user');
         },
         meta: {
-            invalidateQueries: [['user', id], ['users']],
+            invalidateQueries: [userKeys.detail(id), userKeys.all()],
         },
     });
 };

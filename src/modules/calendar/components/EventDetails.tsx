@@ -3,6 +3,7 @@ import { Badge, type BadgeColor } from '@/shared/components/ui/Badge';
 import { EventRSVP } from './EventRSVP';
 import type { CalendarEventDetails, AttendeeResponseStatus } from '../types/calendar.types';
 import { EventType } from '../types/calendar.types';
+import { formatLocaleDate, formatLocaleDateTime } from '@/core/utils/date.utils';
 
 interface EventDetailsProps {
   event: CalendarEventDetails;
@@ -46,14 +47,6 @@ export const EventDetails = ({
     3: t('responseStatus.tentative'),
   };
 
-  const formatDateTime = (dateStr: string) => {
-    const date = new Date(dateStr);
-    return date.toLocaleString('en-US', {
-      dateStyle: 'medium',
-      timeStyle: 'short',
-    });
-  };
-
   const currentUserAttendee = currentUserId
     ? event.attendees.find(a => a.userId === currentUserId)
     : null;
@@ -95,7 +88,9 @@ export const EventDetails = ({
             <div>
               <p className="text-muted-foreground font-medium uppercase tracking-tighter text-[10px]">{t('time')}</p>
               <p className="text-foreground font-semibold">
-                {event.isAllDay ? t('allDay') : `${formatDateTime(event.startTime)} - ${formatDateTime(event.endTime)}`}
+                {event.isAllDay
+                  ? t('allDay')
+                  : `${formatLocaleDateTime(event.startTime, { dateStyle: 'medium', timeStyle: 'short' })} - ${formatLocaleDateTime(event.endTime, { dateStyle: 'medium', timeStyle: 'short' })}`}
               </p>
             </div>
           </div>
@@ -144,7 +139,7 @@ export const EventDetails = ({
                   <div>
                     <div className="font-semibold text-foreground">{attendee.userName || attendee.userId}</div>
                     <div className="text-[10px] text-muted-foreground uppercase tracking-wider">
-                      {t('invited')}: {new Date(attendee.addedAt).toLocaleDateString()}
+                      {t('invited')}: {formatLocaleDate(attendee.addedAt)}
                     </div>
                   </div>
                 </div>

@@ -5,6 +5,7 @@
 import { createClientApiError, unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
 import type { ApiError } from '../../../core/types/api.types';
 import { getTeamStatistics } from '../api';
+import { teamKeys } from '../api/queryKeys';
 
 export interface TeamStatistics {
   memberCount?: number;
@@ -16,7 +17,7 @@ export interface TeamStatistics {
 
 export const useTeamStatistics = (teamId?: string) => {
   return useApiQuery<TeamStatistics, ApiError>({
-    queryKey: ['team', teamId, 'statistics'],
+    queryKey: teamKeys.statistics(teamId),
     enabled: Boolean(teamId),
     queryFn: async () => {
       if (!teamId) throw createClientApiError('Team ID is required', { code: 'General.BadRequest', statusCode: 400 });

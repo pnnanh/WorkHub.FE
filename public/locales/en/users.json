@@ -3,6 +3,20 @@
   "addUser": "Add User",
   "profile": "Profile",
   "noUsers": "No users",
+  "list": {
+    "searchPlaceholder": "Search name or email",
+    "allStatus": "All status",
+    "columns": {
+      "name": "Name",
+      "created": "Created"
+    },
+    "status": {
+      "active": "Active",
+      "pending": "Pending",
+      "inactive": "Inactive",
+      "suspended": "Suspended"
+    }
+  },
   "detail": {
     "confirmActivate": "Are you sure you want to activate this user?",
     "deactivateReasonPrompt": "Please enter a reason for deactivation:",
@@ -16,9 +30,12 @@
     "contactInformation": "Contact Information",
     "email": "Email",
     "phone": "Phone",
+    "bio": "Bio",
     "accountDetails": "Account Details",
     "status": "Status",
     "memberSince": "Member Since",
+    "created": "Created",
+    "updated": "Updated",
     "teams": "Teams",
     "teamsPlaceholder": "Team membership information will be displayed here.",
     "recentActivity": "Recent Activity",

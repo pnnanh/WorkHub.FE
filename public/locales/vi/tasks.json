@@ -7,6 +7,19 @@
   "noTasksFound": "Không tìm thấy nhiệm vụ",
   "refresh": "Làm mới",
   "searchPlaceholder": "Tìm kiếm nhiệm vụ...",
+  "views": {
+    "list": "Danh sách",
+    "board": "Bảng"
+  },
+  "table": {
+    "title": "Tiêu đề",
+    "status": "Trạng thái",
+    "priority": "Ưu tiên",
+    "assignee": "Người phụ trách",
+    "dueDate": "Hạn chót",
+    "actions": "Hành động",
+    "notAvailable": "Không có"
+  },
   
   "overview": {
     "title": "Tổng quan nhiệm vụ",
@@ -65,6 +78,29 @@
     "save": "Lưu",
     "cancel": "Hủy",
     "unknown": "Không rõ"
+  },
+  "history": {
+    "empty": "Không có lịch sử thay đổi cho nhiệm vụ này.",
+    "none": "không có",
+    "from": "từ",
+    "to": "sang",
+    "performedAction": "{{user}} {{action}}",
+    "changedTo": "{{user}} {{action}} sang",
+    "changedFromTo": "{{user}} {{action}} từ {{oldValue}} sang {{newValue}}"
+  },
+  "reminder": {
+    "title": "Nhắc nhở",
+    "set": "Đặt nhắc nhở",
+    "change": "Thay đổi",
+    "remove": "Xóa",
+    "none": "Chưa đặt nhắc nhở",
+    "cancel": "Hủy",
+    "customPrompt": "Hoặc chọn ngày giờ cụ thể:",
+    "quick": {
+      "oneHour": "Sau 1 giờ",
+      "tomorrow": "Ngày mai",
+      "twoDays": "Sau 2 ngày"
+    }
   },
   
   "attachments": {

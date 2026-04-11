@@ -10,6 +10,7 @@ import { AuthProvider } from './core/auth/auth.context';
 import { AccessibilityProvider } from './core/accessibility/AccessibilityProvider';
 import { PerformanceMonitor } from './core/utils/performance';
 import { preloadCommonRoutes } from './router/preload';
+import { Loading } from './shared/components/feedback';
 import './config/i18n.config';
 import './styles/global.css';
 
@@ -56,9 +57,11 @@ persistQueryClient({
 // Export for use in auth logout (cache clearing)
 export { queryClient };
 
+const RootSuspenseFallback: React.FC = () => <Loading fullScreen />;
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <Suspense fallback={<div className="flex items-center justify-center h-screen"><div className="text-center"><div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div><p className="mt-4 text-gray-600">Loading...</p></div></div>}>
+    <Suspense fallback={<RootSuspenseFallback />}>
       <QueryClientProvider client={queryClient}>
         <ApolloProvider client={graphqlClient}>
           <AccessibilityProvider>

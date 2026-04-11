@@ -1,12 +1,16 @@
+import { useTranslation } from 'react-i18next';
 import { Badge, type BadgeColor } from '@/shared/components/ui/Badge';
 import type { ActionItem } from '../types/meeting.types';
 import { ActionItemStatus } from '../types/meeting.types';
+import { formatLocaleDate } from '@/core/utils/date.utils';
 
 interface ActionItemsListProps {
   items: ActionItem[];
 }
 
 export const ActionItemsList = ({ items }: ActionItemsListProps) => {
+  const { t } = useTranslation('meetings');
+
   const statusColors: Record<ActionItemStatus, BadgeColor> = {
     [ActionItemStatus.Open]: 'blue',
     [ActionItemStatus.InProgress]: 'yellow',
@@ -14,15 +18,15 @@ export const ActionItemsList = ({ items }: ActionItemsListProps) => {
   };
 
   const statusLabels: Record<ActionItemStatus, string> = {
-    [ActionItemStatus.Open]: 'Open',
-    [ActionItemStatus.InProgress]: 'In Progress',
-    [ActionItemStatus.Completed]: 'Completed',
+    [ActionItemStatus.Open]: t('actionItems.status.open'),
+    [ActionItemStatus.InProgress]: t('actionItems.status.inProgress'),
+    [ActionItemStatus.Completed]: t('actionItems.status.completed'),
   };
 
   if (items.length === 0) {
     return (
       <div className="text-center py-6 text-muted-foreground">
-        No action items yet
+        {t('actionItems.noActionItems')}
       </div>
     );
   }
@@ -38,7 +42,7 @@ export const ActionItemsList = ({ items }: ActionItemsListProps) => {
                 <span>👤 {item.assignedToName}</span>
               )}
               {item.dueDate && (
-                <span>📅 Due: {new Date(item.dueDate).toLocaleDateString()}</span>
+                <span>📅 {t('actionItems.due')}: {formatLocaleDate(item.dueDate)}</span>
               )}
             </div>
           </div>

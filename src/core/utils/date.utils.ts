@@ -4,6 +4,18 @@
 
 import { format, formatDistance, formatRelative, parseISO, isValid } from 'date-fns';
 import { APP_CONFIG } from '../../config/app.config';
+import i18n from '../../config/i18n.config';
+
+const getLocale = (): string => i18n.resolvedLanguage || i18n.language || 'en';
+
+const toDate = (date: Date | string): Date | null => {
+  try {
+    const dateObj = typeof date === 'string' ? parseISO(date) : date;
+    return isValid(dateObj) ? dateObj : null;
+  } catch {
+    return null;
+  }
+};
 
 /**
  * Format date to string
@@ -15,6 +27,49 @@ export const formatDate = (date: Date | string, formatStr: string = APP_CONFIG.D
   } catch {
     return '';
   }
+};
+
+export const formatLocaleDate = (
+  date: Date | string,
+  options?: Intl.DateTimeFormatOptions
+): string => {
+  const dateObj = toDate(date);
+  if (!dateObj) return '';
+
+  return new Intl.DateTimeFormat(getLocale(), options ?? {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  }).format(dateObj);
+};
+
+export const formatLocaleTime = (
+  date: Date | string,
+  options?: Intl.DateTimeFormatOptions
+): string => {
+  const dateObj = toDate(date);
+  if (!dateObj) return '';
+
+  return new Intl.DateTimeFormat(getLocale(), options ?? {
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(dateObj);
+};
+
+export const formatLocaleDateTime = (
+  date: Date | string,
+  options?: Intl.DateTimeFormatOptions
+): string => {
+  const dateObj = toDate(date);
+  if (!dateObj) return '';
+
+  return new Intl.DateTimeFormat(getLocale(), options ?? {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(dateObj);
 };
 
 /**
@@ -59,12 +114,7 @@ export const formatRelativeDate = (date: Date | string): string => {
  * Parse ISO string to Date
  */
 export const parseDate = (dateString: string): Date | null => {
-  try {
-    const date = parseISO(dateString);
-    return isValid(date) ? date : null;
-  } catch {
-    return null;
-  }
+  return toDate(dateString);
 };
 
 /**
@@ -93,6 +143,9 @@ export default {
   formatDate,
   formatTime,
   formatDateTime,
+  formatLocaleDate,
+  formatLocaleTime,
+  formatLocaleDateTime,
   formatRelativeTime,
   formatRelativeDate,
   parseDate,

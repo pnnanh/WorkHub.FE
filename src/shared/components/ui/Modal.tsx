@@ -2,10 +2,11 @@
  * Modal component with smooth animations and theme colors
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useId } from 'react';
 import clsx from 'clsx';
 import { HiOutlineXMark } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
+import { useFocusTrap } from '@/core/hooks/useAccessibility';
 
 export interface ModalProps {
   open: boolean;
@@ -24,14 +25,16 @@ const sizeClasses: Record<NonNullable<ModalProps['size']>, string> = {
 
 export const Modal: React.FC<ModalProps> = ({ open, onClose, title, children, footer, size = 'md' }) => {
   const { t } = useTranslation('common');
+  const titleId = useId();
+  const dialogRef = useFocusTrap(open);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    document.addEventListener('keydown', onKey);
+    if (open) document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -44,6 +47,10 @@ export const Modal: React.FC<ModalProps> = ({ open, onClose, title, children, fo
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={title ? titleId : undefined}
         className={clsx(
           'w-full rounded-xl bg-card shadow-2xl transition-all duration-300 transform',
           'animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-4',
@@ -54,7 +61,7 @@ export const Modal: React.FC<ModalProps> = ({ open, onClose, title, children, fo
         <div className="flex items-start justify-between border-b border-border px-6 py-4">
           <div>
             {title && (
-              <h3 className="text-lg font-semibold text-foreground">
+              <h3 id={titleId} className="text-lg font-semibold text-foreground">
                 {title}
               </h3>
             )}

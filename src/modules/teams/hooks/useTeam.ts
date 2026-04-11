@@ -4,12 +4,13 @@
 
 import { createClientApiError, unwrapApiResponse, useApiQuery } from '../../../core/hooks/useApi';
 import { getTeam } from '../api';
+import { teamKeys } from '../api/queryKeys';
 import type { ApiError } from '../../../core/types/api.types';
 import type { TeamDetails } from '../types';
 
 export const useTeam = (id?: string) => {
   return useApiQuery<TeamDetails, ApiError>({
-    queryKey: ['team', id],
+    queryKey: teamKeys.detail(id),
     enabled: Boolean(id),
     queryFn: async () => {
       if (!id) throw createClientApiError('Team ID is required', { code: 'General.BadRequest', statusCode: 400 });

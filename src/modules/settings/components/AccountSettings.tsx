@@ -8,10 +8,11 @@ import { useTranslation } from 'react-i18next';
 import { User } from '../../../core/types/auth.types';
 import { useAuth } from '../../../core/hooks/useAuth';
 import { useUpdateProfile, useUserProfile } from '../../users/hooks';
-import { changePassword } from '../../auth/api/auth.api';
+import { changePassword } from '../../auth/api';
 import { createClientApiError, ensureApiResponseSuccess, useApiMutation } from '../../../core/hooks/useApi';
 import type { ApiError } from '../../../core/types/api.types';
-import { deactivateUser } from '../../users/api/users.api';
+import { deactivateUser } from '../../users/api';
+import { useDialog } from '@/shared/components/ui';
 
 interface AccountSettingsProps {
   user: User | null;
@@ -22,6 +23,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const { confirm } = useDialog();
 
   const { updateUser, logout } = useAuth();
   const { data: profile } = useUserProfile(user?.id);
@@ -123,7 +125,13 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
   };
 
   const handleDeactivateAccount = async () => {
-    if (!window.confirm(t('accountSettings.deactivateConfirm'))) return;
+    const isConfirmed = await confirm({
+      description: t('accountSettings.deactivateConfirm'),
+      confirmLabel: t('accountSettings.deactivateAccount'),
+      variant: 'destructive',
+    });
+
+    if (!isConfirmed) return;
     await deactivateMutation.mutateAsync();
     await logout();
   };

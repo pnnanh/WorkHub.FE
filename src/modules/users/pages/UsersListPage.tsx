@@ -3,8 +3,8 @@
  */
 
 import React, { useMemo, useState } from 'react';
-import Alert from '../../../shared/components/ui/Alert';
-import Spinner from '../../../shared/components/ui/Spinner';
+import { useTranslation } from 'react-i18next';
+import { DataState } from '../../../shared/components/feedback';
 import { UserList } from '../components';
 import { useUsers } from '../hooks';
 import type { UsersListFilterValues, UsersQueryParams } from '../types';
@@ -17,6 +17,7 @@ const defaultFilters: UsersListFilterValues = {
 };
 
 const UsersListPage: React.FC = () => {
+  const { t } = useTranslation(['users', 'common']);
   const [filters, setFilters] = useState<UsersListFilterValues>(defaultFilters);
 
   const queryParams: UsersQueryParams = useMemo(() => ({
@@ -28,18 +29,32 @@ const UsersListPage: React.FC = () => {
 
   const { data, isPending, error, refetch } = useUsers(queryParams);
 
-  if (isPending) return <div className="p-6"><Spinner /></div>;
-  if (error) return <Alert variant="error" description={error.message} />;
-
   return (
     <div className="p-6">
-      <UserList
-        items={data?.items || []}
+      <DataState
         isLoading={isPending}
-        filters={filters}
-        onFilterChange={setFilters}
-        onRefresh={() => refetch()}
-      />
+        error={error}
+        onRetry={() => refetch()}
+        isEmpty={(data?.items?.length || 0) === 0 && !filters.search && !filters.status}
+        emptyTitle={t('noUsers')}
+        emptyDescription={t('title')}
+        emptyActionLabel={t('common.retry')}
+        onEmptyAction={() => refetch()}
+        loadingFallback={
+          <div className="space-y-4">
+            <div className="h-12 animate-pulse rounded-xl bg-muted" />
+            <div className="h-80 animate-pulse rounded-2xl bg-muted/80" />
+          </div>
+        }
+      >
+        <UserList
+          items={data?.items || []}
+          isLoading={isPending}
+          filters={filters}
+          onFilterChange={setFilters}
+          onRefresh={() => refetch()}
+        />
+      </DataState>
     </div>
   );
 };

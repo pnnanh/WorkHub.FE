@@ -22,6 +22,8 @@
     "next": "Tiếp theo",
     "previous": "Trước",
     "submit": "Gửi",
+    "retry": "Thử lại",
+    "markAsRead": "Đánh dấu đã đọc",
     "close": "Đóng",
     "view": "Xem",
     "download": "Tải xuống",
@@ -34,6 +36,11 @@
     "logout": "Đăng xuất",
     "yes": "Có",
     "no": "Không"
+  },
+  "dialogs": {
+    "confirmTitle": "Xác nhận thao tác",
+    "promptTitle": "Nhập thông tin",
+    "inputLabel": "Giá trị"
   },
   "language": {
     "change": "Thay đổi ngôn ngữ",

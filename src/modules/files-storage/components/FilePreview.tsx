@@ -4,6 +4,7 @@ import { Button } from '@/shared/components/ui/Button';
 import { FileIcon } from './FileIcon';
 import { getFileUrl } from '../api/files.api';
 import type { FileMetadata } from '../types/file.types';
+import { formatLocaleDateTime } from '@/core/utils/date.utils';
 
 interface FilePreviewProps {
   file: FileMetadata;
@@ -23,9 +24,9 @@ export const FilePreview = ({ file, isOpen, onClose }: FilePreviewProps) => {
   const isAudio = file.fileType === 3 || file.mimeType?.startsWith('audio/');
 
   const formatFileSize = (bytes: number): string => {
-    if (bytes === 0) return '0 Bytes';
+    if (bytes === 0) return `0 ${t('sizes.bytes')}`;
     const k = 1024;
-    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const sizes = [t('sizes.bytes'), t('sizes.kb'), t('sizes.mb'), t('sizes.gb')];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return `${Math.round((bytes / Math.pow(k, i)) * 100) / 100} ${sizes[i]}`;
   };
@@ -116,11 +117,11 @@ export const FilePreview = ({ file, isOpen, onClose }: FilePreviewProps) => {
           <div className="text-sm text-muted-foreground">
             {file.uploadedByName && (
               <p>
-                Uploaded by <span className="font-medium">{file.uploadedByName}</span>
+                {t('preview.uploadedBy')} <span className="font-medium">{file.uploadedByName}</span>
               </p>
             )}
             <p className="text-muted-foreground">
-              {new Date(file.uploadedAt).toLocaleString()}
+              {formatLocaleDateTime(file.uploadedAt)}
             </p>
           </div>
 

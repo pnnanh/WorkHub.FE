@@ -7,6 +7,19 @@
   "noTasksFound": "No tasks found",
   "refresh": "Refresh",
   "searchPlaceholder": "Search tasks...",
+  "views": {
+    "list": "List",
+    "board": "Board"
+  },
+  "table": {
+    "title": "Title",
+    "status": "Status",
+    "priority": "Priority",
+    "assignee": "Assignee",
+    "dueDate": "Due Date",
+    "actions": "Actions",
+    "notAvailable": "N/A"
+  },
   
   "overview": {
     "title": "Task Overview",
@@ -65,6 +78,29 @@
     "save": "Save",
     "cancel": "Cancel",
     "unknown": "Unknown"
+  },
+  "history": {
+    "empty": "No history records found for this task.",
+    "none": "none",
+    "from": "from",
+    "to": "to",
+    "performedAction": "{{user}} {{action}}",
+    "changedTo": "{{user}} {{action}} to",
+    "changedFromTo": "{{user}} {{action}} from {{oldValue}} to {{newValue}}"
+  },
+  "reminder": {
+    "title": "Reminder",
+    "set": "Set Reminder",
+    "change": "Change",
+    "remove": "Remove",
+    "none": "No reminder set",
+    "cancel": "Cancel",
+    "customPrompt": "Or choose a specific date and time:",
+    "quick": {
+      "oneHour": "In 1 hour",
+      "tomorrow": "Tomorrow",
+      "twoDays": "In 2 days"
+    }
   },
   
   "attachments": {

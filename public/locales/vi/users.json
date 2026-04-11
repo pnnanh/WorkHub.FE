@@ -3,6 +3,20 @@
   "addUser": "Thêm người dùng",
   "profile": "Hồ sơ",
   "noUsers": "Không có người dùng",
+  "list": {
+    "searchPlaceholder": "Tìm theo tên hoặc email",
+    "allStatus": "Tất cả trạng thái",
+    "columns": {
+      "name": "Tên",
+      "created": "Ngày tạo"
+    },
+    "status": {
+      "active": "Đang hoạt động",
+      "pending": "Chờ kích hoạt",
+      "inactive": "Không hoạt động",
+      "suspended": "Tạm khóa"
+    }
+  },
   "detail": {
     "confirmActivate": "Bạn có chắc chắn muốn kích hoạt người dùng này không?",
     "deactivateReasonPrompt": "Vui lòng nhập lý do vô hiệu hóa:",
@@ -16,9 +30,12 @@
     "contactInformation": "Thông tin liên hệ",
     "email": "Email",
     "phone": "Điện thoại",
+    "bio": "Tiểu sử",
     "accountDetails": "Chi tiết tài khoản",
     "status": "Trạng thái",
     "memberSince": "Tham gia từ",
+    "created": "Ngày tạo",
+    "updated": "Cập nhật lần cuối",
     "teams": "Nhóm",
     "teamsPlaceholder": "Thông tin thành viên nhóm sẽ được hiển thị tại đây.",
     "recentActivity": "Hoạt động gần đây",
