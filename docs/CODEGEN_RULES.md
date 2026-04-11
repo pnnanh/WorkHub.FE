@@ -1,16 +1,19 @@
 # WorkHub Frontend Codegen Rules
 
 ## 1. Purpose
+
 - Provide deterministic guidance so any engineer or AI assistant can generate production-ready React + TypeScript code that matches the WorkHub architecture and backend contracts.
 - These rules complement the Frontend Development Plan and must be followed before submitting a PR or automated scaffold.
 - **AI Reference**: Use these rules as the primary source of truth for code generation. Every generated file must comply with sections 2-12 before being considered production-ready.
 
 ## 2. Baseline Stack Requirements
+
 1. React 18.3+, TypeScript 5.5+, Vite 5.4+.
 2. ESLint + Prettier must pass; prefer strict TypeScript options (`noImplicitAny`, `strictNullChecks`).
 3. Use existing project dependencies (react-router, axios, Zustand, React Query, react-hook-form, zod, Tailwind, shadcn/ui) unless an addition is documented.
 
 ## 3. Directory & Naming Conventions
+
 1. Feature code lives under `src/modules/<feature>/` with sub-folders:
    - `api/` - API services and client calls
    - `components/` - Feature-specific UI components (reusable within feature)
@@ -27,9 +30,10 @@
    - `src/core/auth/` - Authentication context and services
    - `src/core/hooks/` - Global hooks (useAuth, useApi, useAccessibility)
    - `src/shared/components/` - Reusable UI components across all features
-   - `src/store/` - Global Zustand stores (auth, UI, user)
 
-3. **Naming conventions**:
+- `src/store/` - Global Zustand stores (UI, user)
+
+1. **Naming conventions**:
    - Components/Pages: PascalCase (e.g., `TaskList.tsx`, `TaskDetailPage.tsx`)
    - Hooks: camelCase, prefix with `use` (e.g., `useTaskForm.ts`, `useChatMessages.ts`)
    - Utilities/Services: camelCase (e.g., `taskService.ts`, `dateFormatter.ts`)
@@ -37,14 +41,15 @@
    - Constants: UPPER_SNAKE_CASE in files (e.g., `TASK_STATUSES.ts`, `API_ENDPOINTS.ts`)
    - Plain assets: kebab-case (e.g., `avatar-placeholder.png`, `delete-icon.svg`)
 
-4. **API file patterns**:
+2. **API file patterns**:
    - Default export Avoid index files for APIs (use explicit imports)
    - Suffix with "Api" for service classes: `TaskApi.ts`, `ChatApi.ts`
    - Named exports for individual functions: `createTask()`, `fetchTasks()`, `updateTask()`
    - Example: `export const fetchTasks = (filter) => api.get('/tasks', { params: filter })`
 
-5. **File organization example**:
-   ```
+3. **File organization example**:
+
+   ```text
    src/modules/tasks/
    ├── api/
    │   ├── taskApi.ts           (main API service)
@@ -73,6 +78,7 @@
 ## 4. Component & Hook Standards
 
 ### 4.1 Component Structure
+
 ```tsx
 // Presentational Component Pattern
 import React from 'react';
@@ -113,6 +119,7 @@ export default TaskList;
 ```
 
 ### 4.2 Hook Pattern
+
 ```tsx
 // Custom Hook Pattern
 import { useQuery } from '@tanstack/react-query';
@@ -147,6 +154,7 @@ export const useDeleteTask = () => {
 ```
 
 **Rules**:
+
 1. Function components only, defined as `const ComponentName: React.FC<Props> = () => { ... }`.
 2. Always type Props interface explicitly; avoid implicit any.
 3. Never cause side effects on mount beyond data fetching/subscriptions—use `useEffect` only for queries/subscriptions.
@@ -158,6 +166,7 @@ export const useDeleteTask = () => {
 ## 5. State, Data Fetching & Caching
 
 ### 5.1 Local State
+
 ```tsx
 // Use useState for simple component state
 const [isOpen, setIsOpen] = useState(false);
@@ -168,6 +177,7 @@ const [state, dispatch] = useReducer(reducer, initialState);
 ```
 
 ### 5.2 Global State (Zustand)
+
 ```tsx
 // src/store/taskStore.ts
 import { create } from 'zustand';
@@ -192,6 +202,7 @@ const selectedId = useTaskStore((state) => state.selectedTaskId);
 ```
 
 ### 5.3 Server Data (React Query)
+
 ```tsx
 // Query Example
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -228,6 +239,7 @@ export const useCreateTask = () => {
 ```
 
 ### 5.4 API Service Pattern
+
 ```tsx
 // src/modules/tasks/api/taskApi.ts
 import { apiClient } from '../../../core/api/axios.config';
@@ -258,6 +270,7 @@ export const deleteTask = (id: string): Promise<void> => {
 ```
 
 **Rules**:
+
 1. Local component state via `useState`/`useReducer`; global client state via Zustand stores inside `src/store`.
 2. Server data must use React Query hooks; configure caches with keys formatted as `['feature', params]`.
 3. Always provide `staleTime` and `gcTime` for performance optimization.
@@ -269,6 +282,7 @@ export const deleteTask = (id: string): Promise<void> => {
 ## 6. Forms & Validation
 
 ### 6.1 Schema Pattern
+
 ```tsx
 // src/modules/tasks/validators/taskSchema.ts
 import { z } from 'zod';
@@ -292,6 +306,7 @@ export type CreateTaskDTO = z.infer<typeof createTaskSchema>;
 ```
 
 ### 6.2 Form Component Pattern
+
 ```tsx
 // src/modules/tasks/components/TaskForm.tsx
 import React from 'react';
@@ -387,6 +402,7 @@ export default TaskForm;
 ```
 
 **Rules**:
+
 1. All forms use `react-hook-form` with `zodResolver`; schemas belong in `modules/<feature>/validators`.
 2. Always define and export type from schema: `export type DTO = z.infer<typeof schema>`.
 3. Submit handlers must:
@@ -402,6 +418,7 @@ export default TaskForm;
 ## 7. Real-Time Features
 
 ### 7.1 SignalR Hook Pattern
+
 ```tsx
 // src/modules/chat/hooks/useChatHub.ts
 import { useEffect, useRef, useState } from 'react';
@@ -468,6 +485,7 @@ export const useChatHub = (roomId: string) => {
 ```
 
 ### 7.2 Component Usage
+
 ```tsx
 const ChatWindow: React.FC<{ roomId: string }> = ({ roomId }) => {
   const { messages, isConnected, sendMessage } = useChatHub(roomId);
@@ -495,6 +513,7 @@ const ChatWindow: React.FC<{ roomId: string }> = ({ roomId }) => {
 ```
 
 **Rules**:
+
 1. SignalR connections are configured inside `core/api/signalr.config.ts` and wrapped by feature-specific hooks (e.g., `useChatHub`).
 2. Real-time hooks must auto-reconnect, expose `isConnected` flags, and clean up subscriptions on unmount.
 3. Use immutable updates when appending incoming messages/notifications to local caches: `setMessages(prev => [...prev, newMsg])`.
@@ -505,6 +524,7 @@ const ChatWindow: React.FC<{ roomId: string }> = ({ roomId }) => {
 ## 8. Styling, Layout & Theming
 
 ### 8.1 Tailwind + shadcn/ui Pattern
+
 ```tsx
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -554,6 +574,7 @@ const TaskCard: React.FC<TaskCardProps> = ({
 ```
 
 ### 8.2 CSS Variables for Theming
+
 ```tsx
 // src/styles/themes/light.css
 :root {
@@ -581,6 +602,7 @@ const StyledDiv = styled.div`
 ```
 
 ### 8.3 Layout Structure
+
 ```tsx
 // src/shared/components/layout/AppLayout.tsx
 const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -615,6 +637,7 @@ const TaskPage: React.FC = () => {
 ```
 
 **Rules**:
+
 1. Tailwind + shadcn/ui are the default; use `clsx` for conditional classes and `twMerge` for safe overrides.
 2. Always use `twMerge()` when merging dynamically added Tailwind classes to avoid conflicts.
 3. Respect CSS variables defined under `src/styles/themes`; never hard-code colors or spacing.
@@ -626,6 +649,7 @@ const TaskPage: React.FC = () => {
 ## 9. Accessibility & Internationalization
 
 ### 9.1 Internationalization Pattern
+
 ```tsx
 // public/locales/en/tasks.json
 {
@@ -662,6 +686,7 @@ const TaskForm: React.FC = () => {
 ```
 
 ### 9.2 Accessibility Pattern
+
 ```tsx
 // ARIA and semantic HTML
 const TaskCard: React.FC<TaskCardProps> = ({ task, onDelete }) => {
@@ -735,6 +760,7 @@ const DeleteConfirmDialog: React.FC<{
 ```
 
 **Rules**:
+
 1. Every interactive element requires ARIA labels or semantic HTML equivalents; align with WCAG 2.1 AA.
 2. Strings belong in locale files under `public/locales/<lang>/<feature>.json`; components should grab translations via `react-i18next` hooks.
 3. Always use `useTranslation('namespace')` to scope translations to their module.
@@ -750,6 +776,7 @@ const DeleteConfirmDialog: React.FC<{
 ## 10. Testing & Quality Gates
 
 ### 10.1 Unit Test Pattern
+
 ```tsx
 // src/modules/tasks/hooks/__tests__/useFetchTasks.test.ts
 import { renderHook, waitFor } from '@testing-library/react';
@@ -787,6 +814,7 @@ describe('useFetchTasks', () => {
 ```
 
 ### 10.2 Component Test Pattern
+
 ```tsx
 // src/modules/tasks/components/__tests__/TaskForm.test.tsx
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
@@ -833,6 +861,7 @@ describe('TaskForm', () => {
 ```
 
 **Rules**:
+
 1. Add unit tests for hooks/utilities when logic branches exist; place them next to the source file using `*.test.ts(x)` naming.
 2. Use `vitest` for unit tests and `@testing-library/react` for component tests.
 3. Mock API calls and external dependencies; never make real network requests in tests.
@@ -840,16 +869,19 @@ describe('TaskForm', () => {
 5. Critical flows (auth, tasks CRUD, chat messaging) must include integration tests.
 6. Add test IDs to components that will be targeted by e2e tests: `data-testid="submit-btn"`.
 7. Before merging, run:
+
    ```bash
    npm run lint    # ESLint + Prettier
    npm run test    # Vitest
    npm run build   # Vite build (catch TypeScript errors)
    ```
+
 8. Document any deviations or skipped tests in the PR description with reasoning.
 
 ## 11. Error Handling & User Feedback
 
 ### 11.1 API Error Handling
+
 ```tsx
 // src/core/api/axios.config.ts - global interceptor
 apiClient.interceptors.response.use(
@@ -872,6 +904,7 @@ apiClient.interceptors.response.use(
 ```
 
 ### 11.2 Component Error Handling
+
 ```tsx
 // Error Boundary Pattern
 interface ErrorBoundaryState {
@@ -916,6 +949,7 @@ class TaskErrorBoundary extends React.Component<{ children: React.ReactNode }, E
 ```
 
 ### 11.3 Async Operation Error Handling
+
 ```tsx
 const handleTaskDelete = async (taskId: string) => {
   try {
@@ -942,6 +976,7 @@ const handleTaskDelete = async (taskId: string) => {
 ```
 
 **Rules**:
+
 1. Always wrap async operations in try-catch.
 2. Handle different error types (network, server, validation).
 3. Provide user-friendly error messages via toast notifications or error boundaries.
@@ -953,6 +988,7 @@ const handleTaskDelete = async (taskId: string) => {
 ## 12. Performance Optimization
 
 ### 12.1 Memoization Pattern
+
 ```tsx
 // useMemo for expensive computations
 const filteredTasks = useMemo(
@@ -975,6 +1011,7 @@ const TaskItem = React.memo<TaskItemProps>(
 ```
 
 ### 12.2 Code Splitting & Lazy Loading
+
 ```tsx
 // Lazy load feature modules
 const TasksModule = lazy(() => import('../modules/tasks/pages/TaskListPage'));
@@ -990,6 +1027,7 @@ const ChatModule = lazy(() => import('../modules/chat/pages/ChatPage'));
 ```
 
 ### 12.3 Query Optimization
+
 ```tsx
 const useFetchTasks = (filters?: TaskFilters) => {
   return useQuery({
@@ -1003,6 +1041,7 @@ const useFetchTasks = (filters?: TaskFilters) => {
 ```
 
 **Rules**:
+
 1. Use `React.memo()` for components that receive the same props frequently.
 2. Use `useMemo()` to prevent expensive recalculations; be cautious of memo dependencies.
 3. Lazy load route components with `React.lazy()` + `Suspense`.
@@ -1014,6 +1053,7 @@ const useFetchTasks = (filters?: TaskFilters) => {
 ## 13. TypeScript Best Practices
 
 ### 13.1 Type Patterns
+
 ```tsx
 // Strict typing for API responses
 interface TaskResponse {
@@ -1039,6 +1079,7 @@ const useFetch = <T,>(key: string, fn: () => Promise<T>) => {
 ```
 
 ### 13.2 Conditional Types
+
 ```tsx
 // Type-safe API parameters
 type APIMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
@@ -1058,6 +1099,7 @@ function apiCall<M extends APIMethod>(
 ```
 
 ### 13.3 Branded Types for Validation
+
 ```tsx
 // Create distinct types to prevent accidental mixing
 type TaskId = string & { readonly __brand: 'TaskId' };
@@ -1072,6 +1114,7 @@ createTask(createTaskId(regularString)); // ✅ OK
 ```
 
 **Rules**:
+
 1. Enable strict mode in `tsconfig.json`: `"strict": true`.
 2. Avoid `any`; use `unknown` with type guards instead.
 3. Use union types (`'low' | 'medium' | 'high'`) instead of enums for literal values.
@@ -1083,6 +1126,7 @@ createTask(createTaskId(regularString)); // ✅ OK
 ## 14. Environment Configuration & Constants
 
 ### 14.1 Environment Variables
+
 ```tsx
 // .env.local (never commit)
 VITE_API_BASE_URL=http://localhost:5000
@@ -1105,6 +1149,7 @@ const response = await fetch(`${appConfig.apiBaseUrl}/api/tasks`);
 ```
 
 ### 14.2 Feature Constants
+
 ```tsx
 // src/modules/tasks/constants.ts
 export const TASK_STATUSES = {
@@ -1130,6 +1175,7 @@ type TaskStatus = typeof TASK_STATUSES[keyof typeof TASK_STATUSES];
 ```
 
 **Rules**:
+
 1. Never commit `.env.local`; document `.env.example` with safe defaults.
 2. Prefix environment variables with `VITE_` to ensure they're bundled.
 3. Type-check environment variables at startup; fail fast if required vars are missing.
@@ -1140,6 +1186,7 @@ type TaskStatus = typeof TASK_STATUSES[keyof typeof TASK_STATUSES];
 ## 15. Common Patterns & Anti-Patterns
 
 ### 15.1 ✅ DO Pattern
+
 ```tsx
 // ✅ Proper React Query hook with error handling
 const useFetchTasks = () => {
@@ -1167,6 +1214,7 @@ const handleSubmit = async (data) => {
 ```
 
 ### 15.2 ❌ DON'T Pattern
+
 ```tsx
 // ❌ Fetching in useEffect with no dependency array
 useEffect(() => {
@@ -1196,6 +1244,7 @@ return <div>{t('tasks:success.created')}</div>; // ✅ Correct
 ```
 
 **Common Mistakes to Avoid**:
+
 1. Forgetting to clean up subscriptions/timers in `useEffect`.
 2. Creating new objects/arrays as default props (breaks React.memo).
 3. Not handling loading/error states in queries.
@@ -1205,6 +1254,7 @@ return <div>{t('tasks:success.created')}</div>; // ✅ Correct
 7. Ignoring accessibility requirements until the end.
 
 ## 16. Delivery Checklist for Generated Code
+
 - [ ] Files placed in the correct module folders with Pascal/camel naming conventions.
 - [ ] Types, validators, and API contracts align with the backend DTOs documented in `docs/modules/*`.
 - [ ] State managed through approved hooks/stores; no direct mutation of React Query caches.
@@ -1221,6 +1271,7 @@ return <div>{t('tasks:success.created')}</div>; // ✅ Correct
 - [ ] Default exports avoided for shared modules; named exports preferred for tree-shaking.
 
 **Pre-Merge Steps**:
+
 1. Run `npm run lint` - ESLint + Prettier validation
 2. Run `npm run test` - Vitest unit tests
 3. Run `npm run build` - Vite build and TypeScript strict check
@@ -1236,6 +1287,7 @@ Apply these rules whenever creating scaffolding, writing specs for AI code gener
 Use this checklist for every PR that touches UI files (`*.tsx`, `*.ts`, `*.css`).
 
 ### 17.1 Required Rules
+
 - [ ] Do not introduce hard-coded palette utilities for neutral/info colors: avoid `text-gray-*`, `text-slate-*`, `bg-white`, `bg-gray-*`, `bg-slate-*`, `border-gray-*`, `border-slate-*`, `ring-blue-*`, `ring-indigo-*`.
 - [ ] Prefer semantic theme tokens for base surfaces and text: `bg-background`, `bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `border-border`, `focus:ring-ring`.
 - [ ] Keep semantic distinction for business states (status, priority, severity): use `Badge` `variant` or `color` mapping instead of ad-hoc inline class maps when possible.
@@ -1243,6 +1295,7 @@ Use this checklist for every PR that touches UI files (`*.tsx`, `*.ts`, `*.css`)
 - [ ] If a special accent color is necessary, document the reason in the PR description.
 
 ### 17.2 Mandatory Pre-PR Scan
+
 Run this search before opening or updating a PR:
 
 ```bash
@@ -1250,10 +1303,12 @@ rg -n "(text|bg|border|divide|ring)-(gray|slate|blue|indigo)-(50|100|200|300|400
 ```
 
 Expected result:
+
 - No matches for newly changed code.
 - If matches are intentionally kept (rare), list file paths and rationale in the PR.
 
 ### 17.3 Review Notes Template
+
 Copy into PR description when UI is changed:
 
 ```md

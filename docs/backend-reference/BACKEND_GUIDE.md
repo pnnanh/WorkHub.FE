@@ -7,62 +7,67 @@
 ## 📋 Table of Contents
 
 ### Part 1: Configuration
-- [Configuration Files](#-configuration-files)
-- [Connection Strings](#-connection-strings)
-- [JWT Authentication](#-jwt-authentication)
-- [Redis Cache](#-redis-cache)
-- [Outbox Settings](#-outbox-settings)
-- [Email Settings](#-email-settings)
-- [Logging (Serilog)](#-logging-serilog)
-- [CORS Settings](#-cors-settings)
-- [Kestrel Server](#️-kestrel-server)
-- [Environment Variables](#-environment-variables)
+
+- Configuration Files
+- Connection Strings
+- JWT Authentication
+- Redis Cache
+- Outbox Settings
+- Email Settings
+- Logging (Serilog)
+- CORS Settings
+- Kestrel Server
+- Environment Variables
 
 ### Part 2: Advanced Features
-- [Outbox Pattern](#-outbox-pattern)
-- [Idempotency](#-idempotency)
-- [Scheduled Jobs Pattern](#-scheduled-jobs-pattern)
-- [Background Services](#-background-services)
-- [Distributed Rate Limiting](#-distributed-rate-limiting)
-- [RabbitMQ Messaging](#-rabbitmq-messaging)
-- [Read Replica Support](#️-read-replica-support)
-- [Tag-Based Cache Invalidation](#️-tag-based-cache-invalidation)
-- [Caching](#-caching)
-- [Validation Pipeline](#-validation-pipeline)
-- [Security Features](#-security-features)
-- [Error Handling](#-error-handling)
-- [Observability](#-observability)
+
+- Outbox Pattern
+- Idempotency
+- Scheduled Jobs Pattern
+- Background Services
+- Distributed Rate Limiting
+- RabbitMQ Messaging
+- Read Replica Support
+- Tag-Based Cache Invalidation
+- Caching
+- Validation Pipeline
+- Security Features
+- Error Handling
+- Observability
 
 ### Part 3: Database Optimization
-- [Index Strategy](#-index-strategy)
-- [Index Design Principles](#-index-design-principles)
-- [Query Optimization Patterns](#-query-optimization-patterns)
-- [EF Core Optimization](#-ef-core-optimization)
-- [Connection Pooling](#-connection-pooling)
-- [Monitoring Queries](#-monitoring-queries)
+
+- Index Strategy
+- Index Design Principles
+- Query Optimization Patterns
+- EF Core Optimization
+- Connection Pooling
+- Monitoring Queries
 
 ### Part 4: Implementation Status
-- [Modules Summary](#-modules-summary)
-- [Complete API Reference](#-complete-api-reference)
-- [Roles & Permissions](#-roles-&-permissions)
-- [SignalR Real-Time Hubs](#-signalr-real-time-hubs)
+
+- Modules Summary
+- Complete API Reference
+- Roles and Permissions
+- SignalR Real-Time Hubs
 
 ---
 
-# Part 1: Configuration Reference
+## Part 1: Configuration Reference
 
 Complete reference for all configuration options in WorkHub Backend.
 
 ## 📁 Configuration Files
 
 | File | Purpose | Environment |
-|------|---------|-------------|
+| ------ | --------- | ------------- |
 | `appsettings.json` | Base configuration | All |
 | `appsettings.Development.json` | Development overrides | Development |
 | `appsettings.Production.json` | Production settings | Production |
 | `appsettings.Staging.json` | Staging settings | Staging |
 
-**Loading Order:**
+### Loading Order
+
 1. `appsettings.json` (base)
 2. `appsettings.{Environment}.json` (overrides)
 3. Environment variables (highest priority)
@@ -82,10 +87,10 @@ Complete reference for all configuration options in WorkHub Backend.
 }
 ```
 
-**Parameters:**
+### Parameters
 
 | Parameter | Description | Default |
-|-----------|-------------|---------|
+| ----------- | ------------- | --------- |
 | `Server` | SQL Server instance | Required |
 | `Database` | Database name | Required |
 | `Trusted_Connection` | Use Windows Auth | `True` |
@@ -98,7 +103,7 @@ Complete reference for all configuration options in WorkHub Backend.
 | `Max Pool Size` | Max connection pool size | `100` |
 | `Min Pool Size` | Min connection pool size | `0` |
 
-**Examples:**
+### Examples
 
 ```json
 // Local development with Windows Auth
@@ -127,17 +132,18 @@ Complete reference for all configuration options in WorkHub Backend.
 }
 ```
 
-**Parameters:**
+### Parameters (2)
 
 | Parameter | Description | Default | Constraints |
-|-----------|-------------|---------|-------------|
+| ----------- | ------------- | --------- | ------------- |
 | `SecretKey` | Signing key for JWT | Required | Min 32 characters |
 | `Issuer` | Token issuer claim | Required | Must match validation |
 | `Audience` | Token audience claim | Required | Must match validation |
 | `AccessTokenExpirationMinutes` | Access token lifetime | `15` | Recommended: 5-60 |
 | `RefreshTokenExpirationDays` | Refresh token lifetime | `7` | Recommended: 1-30 |
 
-**Security Recommendations:**
+### Security Recommendations
+
 - Use at least 256-bit (32+ characters) secret key
 - Store secret key in environment variables or Key Vault
 - Keep access token expiration short (15-30 minutes)
@@ -160,10 +166,10 @@ Complete reference for all configuration options in WorkHub Backend.
 }
 ```
 
-**Parameters:**
+### Parameters (3)
 
 | Parameter | Description | Default |
-|-----------|-------------|---------|
+| ----------- | ------------- | --------- |
 | `ConnectionString` | Redis server address | `localhost:6379` |
 | `InstanceName` | Key prefix for all cache entries | `WorkHub:` |
 | `DefaultExpirationMinutes` | Default cache TTL | `30` |
@@ -171,7 +177,7 @@ Complete reference for all configuration options in WorkHub Backend.
 | `SyncTimeout` | Sync operation timeout (ms) | `5000` |
 | `AbortOnConnectFail` | Abort if can't connect | `false` |
 
-**Connection String Formats:**
+### Connection String Formats
 
 ```json
 // Local Redis
@@ -207,10 +213,10 @@ Complete reference for all configuration options in WorkHub Backend.
 }
 ```
 
-**Parameters:**
+### Parameters (4)
 
 | Parameter | Description | Default | Recommendation |
-|-----------|-------------|---------|----------------|
+| ----------- | ------------- | --------- | ---------------- |
 | `ProcessingIntervalSeconds` | Polling interval | `5` | 1-10 seconds |
 | `BatchSize` | Messages per batch | `100` | 50-500 |
 | `MaxRetryAttempts` | Max retries before poison | `5` | 3-10 |
@@ -243,17 +249,17 @@ Complete reference for all configuration options in WorkHub Backend.
 }
 ```
 
-**SMTP Parameters:**
+### SMTP Parameters
 
 | Parameter | Description | Default |
-|-----------|-------------|---------|
+| ----------- | ------------- | --------- |
 | `Host` | SMTP server hostname | Required |
 | `Port` | SMTP port | `587` |
 | `Username` | SMTP username | - |
 | `Password` | SMTP password | - |
 | `EnableSsl` | Use TLS/SSL | `true` |
 
-**Common SMTP Configurations:**
+### Common SMTP Configurations
 
 ```json
 // Gmail
@@ -328,10 +334,10 @@ Complete reference for all configuration options in WorkHub Backend.
 }
 ```
 
-**Log Levels:**
+### Log Levels
 
 | Level | Value | Usage |
-|-------|-------|-------|
+| ----- | ----- | ----- |
 | `Verbose` | 0 | Detailed debugging |
 | `Debug` | 1 | Development debugging |
 | `Information` | 2 | Normal operations |
@@ -339,7 +345,8 @@ Complete reference for all configuration options in WorkHub Backend.
 | `Error` | 4 | Errors and exceptions |
 | `Fatal` | 5 | Critical failures |
 
-**Enable SQL Query Logging:**
+### Enable SQL Query Logging
+
 ```json
 "Override": {
   "Microsoft.EntityFrameworkCore.Database.Command": "Information"
@@ -366,10 +373,10 @@ Complete reference for all configuration options in WorkHub Backend.
 }
 ```
 
-**Parameters:**
+### Parameters (5)
 
 | Parameter | Description | Default |
-|-----------|-------------|---------|
+| ----------- | ------------- | --------- |
 | `AllowedOrigins` | Allowed request origins | Required |
 | `AllowedMethods` | Allowed HTTP methods | All |
 | `AllowedHeaders` | Allowed request headers | All |
@@ -407,10 +414,10 @@ Complete reference for all configuration options in WorkHub Backend.
 }
 ```
 
-**Limit Parameters:**
+### Limit Parameters
 
 | Parameter | Description | Default |
-|-----------|-------------|---------|
+| ----------- | ------------- | --------- |
 | `MaxConcurrentConnections` | Max concurrent connections | Unlimited |
 | `MaxConcurrentUpgradedConnections` | Max WebSocket connections | Unlimited |
 | `MaxRequestBodySize` | Max request body (bytes) | 30 MB |
@@ -440,7 +447,8 @@ Serilog__MinimumLevel__Default="Debug"
 
 **Pattern:** `Section__Key=Value` (double underscore)
 
-**Docker Compose Example:**
+### Docker Compose Example
+
 ```yaml
 environment:
   - ConnectionStrings__DefaultConnection=Server=db;Database=WorkHub;...
@@ -450,6 +458,7 @@ environment:
 
 **Azure App Service:**
 Configure in Application Settings as:
+
 - Name: `ConnectionStrings__DefaultConnection`
 - Value: `Server=...`
 
@@ -508,7 +517,7 @@ Configure in Application Settings as:
 
 ---
 
-# Part 2: Advanced Features
+## Part 2: Advanced Features (2)
 
 This section covers advanced architectural patterns and features implemented in the WorkHub Backend.
 
@@ -516,14 +525,16 @@ This section covers advanced architectural patterns and features implemented in 
 
 The Outbox Pattern ensures reliable event publishing by persisting domain events atomically with business data before publishing them asynchronously.
 
-### Why Outbox Pattern?
+### Why Outbox Pattern
 
-**Problem:**
+### Problem
+
 - Publishing events after database commit can fail (network issues, service down)
 - Database changes succeed but events are lost
 - Inconsistent state between services
 
-**Solution:**
+### Solution
+
 - Store events in the same database transaction as business data
 - Background process publishes events asynchronously
 - Retry mechanism for failed deliveries
@@ -532,6 +543,7 @@ The Outbox Pattern ensures reliable event publishing by persisting domain events
 ### Key Components
 
 #### 1. OutboxInterceptor
+
 Intercepts EF Core SaveChanges to capture domain events:
 
 ```csharp
@@ -557,6 +569,7 @@ public sealed class OutboxInterceptor : SaveChangesInterceptor
 ```
 
 #### 2. OutboxMessage
+
 The persisted event record:
 
 ```csharp
@@ -577,6 +590,7 @@ public sealed class OutboxMessage
 ```
 
 #### 3. OutboxProcessor
+
 Processes messages in batches:
 
 ```csharp
@@ -659,7 +673,7 @@ public class TaskAssignedNotificationHandler : INotificationHandler<TaskAssigned
 
 The Scheduled Jobs pattern provides runtime job scheduling, following the same architecture as the Outbox pattern.
 
-### Key Components
+### Key Components (2)
 
 #### 1. ScheduledJob Entity
 
@@ -747,7 +761,7 @@ public async Task CreateMeetingAsync(Meeting meeting)
 ### Comparison: Outbox vs Scheduled Jobs
 
 | Aspect | Outbox Pattern | Scheduled Jobs |
-|--------|---------------|----------------|
+| -------- | --------------- | ---------------- |
 | **Purpose** | Reliable event publishing | Delayed/scheduled execution |
 | **Trigger** | After domain event raised | At specific DateTime |
 | **Processing** | ASAP after creation | At ScheduledAt time |
@@ -762,7 +776,7 @@ The `WorkHub.OutboxWorker` project contains background services for various task
 ### Service Overview
 
 | Service | Purpose | Schedule |
-|---------|---------|----------|
+| --------- | --------- | ---------- |
 | `OutboxBackgroundService` | Process domain events | Every 5 seconds |
 | `ScheduledJobBackgroundService` | Process scheduled jobs | Every 30 seconds |
 | `CleanupBackgroundService` | Clean old data | Every hour |
@@ -840,7 +854,7 @@ public interface IMessageConsumer<TMessage> where TMessage : class
 }
 ```
 
-### Configuration
+### Configuration (2)
 
 ```json
 {
@@ -873,7 +887,7 @@ public interface IConnectionRouter
 }
 ```
 
-### Configuration
+### Configuration (3)
 
 ```json
 {
@@ -1000,7 +1014,7 @@ public static class Permissions
 
 ---
 
-## ⚠️ Error Handling
+## Error Handling
 
 ### Result Pattern
 
@@ -1067,7 +1081,7 @@ app.MapHealthChecks("/health", new HealthCheckOptions
 ## ✅ Feature Implementation Status
 
 | Feature | Status |
-|---------|--------|
+| --------- | -------- |
 | **Outbox Pattern** | ✅ Implemented |
 | **Scheduled Jobs** | ✅ Implemented |
 | **Redis Session Store** | ✅ Implemented (Optional) |
@@ -1081,96 +1095,116 @@ app.MapHealthChecks("/health", new HealthCheckOptions
 
 ---
 
-# Part 3: Database Optimization
+## Part 3: Database Optimization (2)
 
 ## 📊 Index Strategy
 
 ### Created Indexes (30 total)
 
 #### Tasks Module (4 indexes)
+
 1. **IX_Tasks_Status_DueDate** - Task filtering by status and due date
 2. **IX_Tasks_AssigneeId_Status** - User's tasks query
 3. **IX_Tasks_ProjectId_Status** - Project tasks
 4. **IX_Tasks_DueDate_Status** - Overdue tasks query
 
 #### Meetings Module (4 indexes)
-5. **IX_Meetings_StartTime_Status** - Upcoming meetings
-6. **IX_Meetings_OrganizerUserId_StartTime** - User's organized meetings
-7. **IX_MeetingAttendees_MeetingId** - Meeting attendees lookup
-8. **IX_MeetingAttendees_UserId_ResponseStatus** - User's attended meetings
+
+1. **IX_Meetings_StartTime_Status** - Upcoming meetings
+2. **IX_Meetings_OrganizerUserId_StartTime** - User's organized meetings
+3. **IX_MeetingAttendees_MeetingId** - Meeting attendees lookup
+4. **IX_MeetingAttendees_UserId_ResponseStatus** - User's attended meetings
 
 #### Notifications Module (2 indexes)
-9. **IX_Notifications_UserId_IsRead_CreatedAt** - Unread notifications (filtered)
-10. **IX_Notifications_UserId_Type** - Notification type filtering
+
+1. **IX_Notifications_UserId_IsRead_CreatedAt** - Unread notifications (filtered)
+2. **IX_Notifications_UserId_Type** - Notification type filtering
 
 #### Teams Module (2 indexes)
-11. **IX_TeamMembers_TeamId_Role** - Team members lookup
-12. **IX_TeamMembers_UserId** - User's teams
+
+1. **IX_TeamMembers_TeamId_Role** - Team members lookup
+2. **IX_TeamMembers_UserId** - User's teams
 
 #### Organization Module (2 indexes)
-13. **IX_OrganizationMembers_OrganizationId_Role** - Organization members
-14. **IX_OrganizationMembers_UserId** - User's organizations
+
+1. **IX_OrganizationMembers_OrganizationId_Role** - Organization members
+2. **IX_OrganizationMembers_UserId** - User's organizations
 
 #### Chat Module (2 indexes)
-15. **IX_Messages_RoomId_SentAt** - Room messages chronological
-16. **IX_MessageReadStatus_UserId_IsRead** - Unread messages (filtered)
+
+1. **IX_Messages_RoomId_SentAt** - Room messages chronological
+2. **IX_MessageReadStatus_UserId_IsRead** - Unread messages (filtered)
 
 #### Calendar Module (2 indexes)
-17. **IX_CalendarEvents_UserId_StartTime** - User's calendar events
-18. **IX_CalendarEvents_RecurrenceId** - Recurring event instances (filtered)
+
+1. **IX_CalendarEvents_UserId_StartTime** - User's calendar events
+2. **IX_CalendarEvents_RecurrenceId** - Recurring event instances (filtered)
 
 #### File Storage Module (2 indexes)
-19. **IX_Files_UploadedBy_UploadedAt** - User's files (filtered)
-20. **IX_Files_IsDeleted_DeletedAt** - Soft-deleted files (filtered)
+
+1. **IX_Files_UploadedBy_UploadedAt** - User's files (filtered)
+2. **IX_Files_IsDeleted_DeletedAt** - Soft-deleted files (filtered)
 
 #### Outbox Module (2 indexes)
-21. **IX_OutboxMessages_ProcessedOnUtc** - Unprocessed messages (filtered)
-22. **IX_OutboxMessages_ProcessedOnUtc_Cleanup** - Processed messages cleanup
+
+1. **IX_OutboxMessages_ProcessedOnUtc** - Unprocessed messages (filtered)
+2. **IX_OutboxMessages_ProcessedOnUtc_Cleanup** - Processed messages cleanup
 
 #### Auth Module (2 indexes)
-23. **IX_RefreshTokens_Token** - Refresh token lookup (filtered)
-24. **IX_RefreshTokens_ExpiresAt** - Expired token cleanup (filtered)
+
+1. **IX_RefreshTokens_Token** - Refresh token lookup (filtered)
+2. **IX_RefreshTokens_ExpiresAt** - Expired token cleanup (filtered)
 
 #### Audit Log Module (2 indexes)
-25. **IX_AuditLogs_UserId_Timestamp** - User activity logs
-26. **IX_AuditLogs_EntityType_EntityId_Timestamp** - Entity audit trail
+
+1. **IX_AuditLogs_UserId_Timestamp** - User activity logs
+2. **IX_AuditLogs_EntityType_EntityId_Timestamp** - Entity audit trail
 
 ---
 
 ## 🎯 Index Design Principles
 
 ### Filtered Indexes
+
 Used when querying subsets of data:
+
 - `WHERE IsDeleted = 0`
 - `WHERE IsRead = 0`
 - `WHERE ProcessedOnUtc IS NULL`
 
-**Benefits:**
+### Benefits
+
 - Smaller index size
 - Faster queries
 - Lower maintenance cost
 
 ### Covering Indexes
+
 Include frequently accessed columns:
+
 ```sql
 CREATE INDEX IX_Example
 ON table (KeyColumn)
 INCLUDE (Column1, Column2, Column3);
 ```
 
-**Benefits:**
+### Benefits (2)
+
 - Avoids key lookups
 - Faster query execution
 - Reduced I/O
 
 ### Composite Indexes
+
 Multiple columns in index key:
+
 ```sql
 CREATE INDEX IX_Example
 ON table (Column1, Column2, Column3);
 ```
 
-**Order matters:**
+### Order matters
+
 1. Equality columns first
 2. Inequality columns next
 3. Sort columns last
@@ -1180,7 +1214,9 @@ ON table (Column1, Column2, Column3);
 ## 🔍 Query Optimization Patterns
 
 ### Pattern 1: User's Unread Notifications
-**Query:**
+
+### Query
+
 ```csharp
 var notifications = await _context.Notifications
     .Where(n => n.UserId == userId && !n.IsRead)
@@ -1190,13 +1226,16 @@ var notifications = await _context.Notifications
 
 **Index Used:** `IX_Notifications_UserId_IsRead_CreatedAt` (filtered)
 
-**Performance:**
+### Performance
+
 - ✅ Index seek (fast)
 - ✅ No table scan
 - ✅ No lookups needed
 
 ### Pattern 2: User's Overdue Tasks
-**Query:**
+
+### Query (2)
+
 ```csharp
 var tasks = await _context.Tasks
     .Where(t => t.AssigneeId == userId 
@@ -1207,13 +1246,16 @@ var tasks = await _context.Tasks
 
 **Index Used:** `IX_Tasks_AssigneeId_Status` (composite)
 
-**Performance:**
+### Performance (2)
+
 - ✅ Index seek on AssigneeId
 - ✅ Filter on Status
 - ✅ Covering index (no lookups)
 
 ### Pattern 3: Upcoming Meetings
-**Query:**
+
+### Query (3)
+
 ```csharp
 var meetings = await _context.Meetings
     .Where(m => m.StartTime >= DateTime.UtcNow 
@@ -1224,7 +1266,8 @@ var meetings = await _context.Meetings
 
 **Index Used:** `IX_Meetings_StartTime_Status`
 
-**Performance:**
+### Performance (3)
+
 - ✅ Index scan (ordered)
 - ✅ Filter on Status
 - ✅ No sorting needed
@@ -1234,6 +1277,7 @@ var meetings = await _context.Meetings
 ## ⚡ EF Core Optimization
 
 ### Use AsNoTracking for Read-Only Queries
+
 ```csharp
 var tasks = await _context.Tasks
     .AsNoTracking() // 20-30% faster
@@ -1242,6 +1286,7 @@ var tasks = await _context.Tasks
 ```
 
 ### Use Projection to Select Only Needed Columns
+
 ```csharp
 // ❌ Bad - loads entire entity
 var tasks = await _context.Tasks.ToListAsync();
@@ -1258,6 +1303,7 @@ var taskDtos = await _context.Tasks
 ```
 
 ### Use Include Wisely
+
 ```csharp
 // ❌ Bad - N+1 query problem
 var tasks = await _context.Tasks.ToListAsync();
@@ -1274,6 +1320,7 @@ var tasks = await _context.Tasks
 ```
 
 ### Use Compiled Queries for Frequent Queries
+
 ```csharp
 private static readonly Func<AppDbContext, Guid, Task<User?>> GetUserById =
     EF.CompileAsyncQuery((AppDbContext context, Guid id) =>
@@ -1287,7 +1334,8 @@ var user = await GetUserById(_context, userId);
 
 ## 🔗 Connection Pooling
 
-### Configuration
+### Configuration (4)
+
 ```json
 {
   "ConnectionStrings": {
@@ -1297,6 +1345,7 @@ var user = await GetUserById(_context, userId);
 ```
 
 ### Best Practices
+
 - **Min Pool Size**: 10 (warm connections ready)
 - **Max Pool Size**: 100 (adjust based on load)
 - **Connection Lifetime**: 300 seconds (5 min rotation)
@@ -1307,6 +1356,7 @@ var user = await GetUserById(_context, userId);
 ## 📈 Monitoring Queries
 
 ### Check Index Usage
+
 ```sql
 SELECT 
     TableName = OBJECT_SCHEMA_NAME(i.object_id) + '.' + OBJECT_NAME(i.object_id),
@@ -1323,6 +1373,7 @@ ORDER BY (ius.user_seeks + ius.user_scans + ius.user_lookups) DESC;
 ```
 
 ### Find Missing Indexes
+
 ```sql
 SELECT 
     DatabaseName = DB_NAME(mid.database_id),
@@ -1344,7 +1395,7 @@ ORDER BY migs.avg_user_impact DESC;
 ## 🎯 Performance Targets
 
 | Metric | Target | Status |
-|--------|--------|--------|
+| -------- | -------- | -------- |
 | Average query time | <50ms | 🟡 |
 | 95th percentile | <200ms | 🟡 |
 | Index hit ratio | >95% | 🟡 |
@@ -1353,12 +1404,12 @@ ORDER BY migs.avg_user_impact DESC;
 
 ---
 
-# Part 4: Implementation Status
+## Part 4: Implementation Status (2)
 
 ## 📋 Modules Summary
 
 | # | Module | Schema | Aggregate Roots | Endpoints | Status |
-|---|--------|--------|-----------------|-----------|--------|
+| --- | -------- | -------- | ----------------- | ----------- | -------- |
 | 1 | **Auth** | `auth` | RefreshToken | 8 | ✅ Complete |
 | 2 | **Users** | `users` | User | 10 | ✅ Complete |
 | 3 | **Organization** | `organization` | Organization | 15 | ✅ Complete |
@@ -1377,10 +1428,11 @@ ORDER BY migs.avg_user_impact DESC;
 ## 🌐 Complete API Reference
 
 ### Auth Module
+
 **Base Route:** `/api/v1/auth`
 
 | Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
+| -------- | ---------- | ------------- | ------ |
 | POST | `/register` | Register new user | ❌ |
 | POST | `/login` | User login | ❌ |
 | POST | `/verify-email` | Verify email | ❌ |
@@ -1390,11 +1442,12 @@ ORDER BY migs.avg_user_impact DESC;
 | POST | `/forgot-password` | Request reset | ❌ |
 | POST | `/reset-password` | Reset password | ❌ |
 
-### Users Module  
+### Users Module
+
 **Base Route:** `/api/v1/users`
 
 | Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
+| -------- | ---------- | ------------- | ------ |
 | GET | `/me` | Get current user profile | ✅ |
 | GET | `/{id}` | Get user by ID | ✅ |
 | PUT | `/{id}/profile` | Update profile | ✅ |
@@ -1407,58 +1460,67 @@ ORDER BY migs.avg_user_impact DESC;
 | GET | `/` | List users (paginated) | ✅ |
 
 ### Organization Module
+
 **Base Route:** `/api/v1/organizations`
 
 **15 endpoints** - Create, manage, invite members, transfer ownership, get statistics
 
 ### Teams Module
+
 **Base Route:** `/api/v1/teams`
 
 **12 endpoints** - Create, manage, add/remove members, get statistics
 
 ### Tasks Module
+
 **Base Route:** `/api/v1/tasks`
 
 **26 endpoints** - CRUD, assign, status updates, comments, checklist, reminders, attachments
 
 ### Calendar Module
+
 **Base Route:** `/api/v1/calendar`
 
 **13 endpoints** - Events CRUD, attendees, RSVP, conflict check, availability, leave
 
 ### Meetings Module
+
 **Base Route:** `/api/v1/meetings`
 
 **20 endpoints** - CRUD, reschedule, attendees, agenda, minutes, notes
 
 ### Chat Module
+
 **Base Route:** `/api/v1/chat`
 
 **18 endpoints** - Rooms, messages, reactions, search, read status, user presence
 
 ### Notifications Module
+
 **Base Route:** `/api/v1/notifications`
 
 **11 endpoints** - List, send, read, delete, settings, stream (SSE)
 
 ### FileStorage Module
+
 **Base Route:** `/api/v1/files`
 
 **11 endpoints** - Upload (50MB max), download, metadata, delete, share, statistics
 
 ### AuditLog Module
+
 **Base Route:** `/api/v1/audit`
 
 **5 endpoints** - Log actions, entity history, user activity, search, export
 
 ---
 
-## 👥 Roles & Permissions
+## Roles and Permissions
 
 ### System Roles
 
 | Role | Scope |
-|------|-------|
+| ------ | ------- |
 | Guest | Auth endpoints only |
 | Authenticated User | Personal + joined orgs |
 | Org Owner | Full org control |
@@ -1471,7 +1533,7 @@ ORDER BY migs.avg_user_impact DESC;
 ### Operations by Role
 
 | Operation | Guest | User | Org Member | Org Admin | Org Owner |
-|-----------|-------|------|------------|-----------|-----------|
+| ----------- | ------- | ------ | ------------ | ----------- | ----------- |
 | Register/Login | ✓ | - | - | - | - |
 | View Profile | - | ✓ | ✓ | ✓ | ✓ |
 | Create Org | - | ✓ | - | - | - |
@@ -1485,7 +1547,7 @@ ORDER BY migs.avg_user_impact DESC;
 ## 🔄 SignalR Real-Time Hubs
 
 | Hub | Route | Purpose |
-|-----|-------|---------|
+| ----- | ------- | --------- |
 | ChatHub | `/hubs/chat` | Real-time messaging |
 | NotificationHub | `/hubs/notifications` | Push notifications |
 
@@ -1494,7 +1556,7 @@ ORDER BY migs.avg_user_impact DESC;
 ## 📊 Statistics
 
 | Category | Count |
-|----------|-------|
+| ---------- | ------- |
 | Total Modules | 11 |
 | Implemented Endpoints | 149 |
 | SignalR Hubs | 2 |

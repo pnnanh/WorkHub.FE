@@ -7,6 +7,7 @@ import { APP_CONFIG } from '../../config/app.config';
 import { API_ENDPOINTS } from '../../config/api.config';
 import { storage } from '../utils/storage.utils';
 import { request } from '../api/axios.config';
+import { tokenStore } from './token.store';
 import type {
   User,
   AuthTokens,
@@ -175,32 +176,42 @@ export class AuthService {
   }
 
   /**
-   * Save authentication tokens
+   * Save authentication tokens.
+   * Access token is kept in memory only (XSS mitigation).
+   * Refresh token is persisted in localStorage for session restore across reloads.
    */
   static saveTokens(tokens: AuthTokens): void {
-    storage.local.set(APP_CONFIG.TOKEN_STORAGE_KEY, tokens.accessToken);
+    tokenStore.setAccessToken(tokens.accessToken);
     storage.local.set(APP_CONFIG.REFRESH_TOKEN_STORAGE_KEY, tokens.refreshToken);
   }
 
   /**
-   * Get access token
+   * Get access token from memory.
    */
   static getAccessToken(): string | null {
-    return storage.local.get<string>(APP_CONFIG.TOKEN_STORAGE_KEY);
+    return tokenStore.getAccessToken();
   }
 
   /**
-   * Get refresh token
+   * Get refresh token from localStorage.
    */
   static getRefreshToken(): string | null {
     return storage.local.get<string>(APP_CONFIG.REFRESH_TOKEN_STORAGE_KEY);
   }
 
   /**
-   * Clear tokens
+   * Returns true if this device has a stored refresh token that might be
+   * used to restore a session (access token may not be in memory yet).
+   */
+  static hasStoredSession(): boolean {
+    return !!this.getRefreshToken();
+  }
+
+  /**
+   * Clear tokens (memory + localStorage).
    */
   static clearTokens(): void {
-    storage.local.remove(APP_CONFIG.TOKEN_STORAGE_KEY);
+    tokenStore.clear();
     storage.local.remove(APP_CONFIG.REFRESH_TOKEN_STORAGE_KEY);
   }
 
@@ -226,12 +237,11 @@ export class AuthService {
   }
 
   /**
-   * Check if user is authenticated
+   * Check if user is actively authenticated (in-memory access token present).
+   * Returns false on page reload until session is restored by AuthProvider.
    */
   static isAuthenticated(): boolean {
-    const token = this.getAccessToken();
-    const user = this.getUser();
-    return !!token && !!user;
+    return !!tokenStore.getAccessToken() && !!this.getUser();
   }
 
   /**

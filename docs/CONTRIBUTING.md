@@ -8,11 +8,11 @@ Guidelines for contributing to the WorkHub Frontend project.
 
 ## 📋 Table of Contents
 
-1. [Getting Started](#getting-started)
-2. [Git Workflow](#git-workflow)
-3. [Pull Request Process](#pull-request-process)
-4. [Code Review Guidelines](#code-review-guidelines)
-5. [Coding Standards](#coding-standards)
+1. Getting Started
+2. Git Workflow
+3. Pull Request Process
+4. Code Review Guidelines
+5. Coding Standards
 
 ---
 
@@ -28,6 +28,7 @@ Before contributing:
    - [Development Guide](DEVELOPMENT_GUIDE.md)
 
 2. **Set up your environment:**
+
    ```bash
    # Clone repository
    git clone https://github.com/workhub-org/workhub-fe.git
@@ -62,7 +63,7 @@ Before contributing:
 
 We use **Git Flow** with the following branches:
 
-```
+```text
 main          - Production-ready code
 develop       - Integration branch for features
 feature/*     - New features
@@ -90,7 +91,8 @@ docs/description       # Documentation
 test/description       # Tests
 ```
 
-**Branch naming best practices:**
+### Branch naming best practices
+
 - Use lowercase with hyphens
 - Be descriptive but concise
 - Include ticket/issue number if applicable
@@ -98,8 +100,9 @@ test/description       # Tests
 
 ### Committing Changes
 
-**Commit message format:**
-```
+### Commit message format
+
+```text
 type(scope): brief description
 
 Optional longer description explaining the change.
@@ -107,7 +110,8 @@ Optional longer description explaining the change.
 Refs: #issue-number
 ```
 
-**Types:**
+### Types
+
 - `feat` - New feature
 - `fix` - Bug fix
 - `docs` - Documentation changes
@@ -116,7 +120,8 @@ Refs: #issue-number
 - `test` - Adding or updating tests
 - `chore` - Maintenance tasks
 
-**Examples:**
+### Examples
+
 ```bash
 git commit -m "feat(tasks): add priority filter to task list"
 git commit -m "fix(auth): resolve token refresh loop issue"
@@ -124,7 +129,8 @@ git commit -m "docs(readme): update installation instructions"
 git commit -m "refactor(api): extract common error handling logic"
 ```
 
-**Commit best practices:**
+### Commit best practices
+
 - Make small, focused commits
 - Write clear, descriptive messages
 - Use present tense ("add" not "added")
@@ -151,7 +157,8 @@ git push origin feature/your-branch --force-with-lease
 
 ### Before Creating PR
 
-**Checklist:**
+### Checklist
+
 - [ ] Code follows style guide
 - [ ] All tests pass: `npm test`
 - [ ] No type errors: `npm run type-check`
@@ -165,6 +172,7 @@ git push origin feature/your-branch --force-with-lease
 ### Creating Pull Request
 
 1. **Push your branch:**
+
    ```bash
    git push origin feature/your-branch
    ```
@@ -208,12 +216,13 @@ Fixes #123
 
 ### PR Title Format
 
-```
+```text
 type(scope): Brief description (#issue-number)
 ```
 
 Examples:
-```
+
+```text
 feat(tasks): Add priority filter (#123)
 fix(auth): Resolve token refresh issue (#456)
 docs(readme): Update setup instructions (#789)
@@ -222,6 +231,7 @@ docs(readme): Update setup instructions (#789)
 ### Draft PRs
 
 Use draft PRs for:
+
 - Work in progress
 - Getting early feedback
 - Design discussions
@@ -233,12 +243,14 @@ gh pr create --draft --title "WIP: Add task filters"
 
 ### PR Size Guidelines
 
-**Ideal PR:**
+### Ideal PR
+
 - < 400 lines changed
 - Single concern/feature
 - Easy to review
 
-**Large PRs:**
+### Large PRs
+
 - Break into smaller PRs if possible
 - Provide detailed description
 - May take longer to review
@@ -249,14 +261,16 @@ gh pr create --draft --title "WIP: Add task filters"
 
 ### For Authors
 
-**When submitting PR:**
+### When submitting PR
+
 - Provide context and reasoning
 - Link related issues/PRs
 - Highlight areas needing attention
 - Add screenshots for UI changes
 - Be responsive to feedback
 
-**Responding to feedback:**
+### Responding to feedback
+
 - Don't take it personally
 - Ask questions if unclear
 - Make requested changes promptly
@@ -265,40 +279,47 @@ gh pr create --draft --title "WIP: Add task filters"
 
 ### For Reviewers
 
-**What to look for:**
+### What to look for
 
-**1. Functionality**
+### 1. Functionality
+
 - Does it work as intended?
 - Are edge cases handled?
 - Are there any bugs?
 
-**2. Code Quality**
+### 2. Code Quality
+
 - Is code readable and maintainable?
 - Are naming conventions followed?
 - Is code DRY (Don't Repeat Yourself)?
 - Are there any code smells?
 
-**3. Tests**
+### 3. Tests
+
 - Are there adequate tests?
 - Do tests cover edge cases?
 - Are tests meaningful?
 
-**4. Performance**
+### 4. Performance
+
 - Are there performance concerns?
 - Unnecessary re-renders?
 - Heavy computations?
 
-**5. Security**
+### 5. Security
+
 - Any security vulnerabilities?
 - Sensitive data exposed?
 - XSS risks?
 
-**6. Accessibility**
+### 6. Accessibility
+
 - Proper ARIA attributes?
 - Keyboard navigation?
 - Screen reader friendly?
 
-**Review checklist:**
+### Review checklist
+
 ```markdown
 - [ ] Code follows style guide
 - [ ] Logic is sound
@@ -309,10 +330,11 @@ gh pr create --draft --title "WIP: Add task filters"
 - [ ] No security issues
 ```
 
-**Providing feedback:**
+### Providing feedback
 
 ✅ **Good feedback:**
-```
+
+```text
 Suggestion: Consider extracting this logic into a custom hook 
 for reusability.
 
@@ -323,17 +345,20 @@ const useTaskFilters = (tasks) => {
 ```
 
 ❌ **Bad feedback:**
-```
+
+```text
 This is wrong. Fix it.
 ```
 
-**Types of comments:**
+### Types of comments
+
 - **Blocking:** Must be fixed before merge
 - **Non-blocking:** Suggestions for improvement
 - **Question:** Asking for clarity
 
-**Example:**
-```
+### Example
+
+```text
 [BLOCKING] This will cause a memory leak. Please clean up 
 the event listener in useEffect cleanup.
 
@@ -344,7 +369,8 @@ the event listener in useEffect cleanup.
 
 ### Approval Process
 
-**Requirements for merge:**
+### Requirements for merge
+
 - ✅ At least 1 approval (2 for major changes)
 - ✅ All CI checks passing
 - ✅ No unresolved blocking comments
@@ -400,7 +426,7 @@ export function TaskCard({ task }: Props) {
 
 ### File Organization
 
-```
+```text
 src/modules/tasks/
 ├── api/
 │   └── tasks.api.ts
@@ -444,7 +470,8 @@ describe('TaskCard', () => {
 
 ### Documentation
 
-**Document complex logic:**
+### Document complex logic
+
 ```typescript
 /**
  * Filters tasks based on multiple criteria and sorts by priority.
@@ -462,28 +489,33 @@ function filterTasks(tasks: Task[], filters: TaskFilters): Task[] {
 
 ## ❌ Common Mistakes to Avoid
 
-**1. Not updating dependencies:**
+### 1. Not updating dependencies
+
 ```bash
 # Always keep branch updated
 git pull origin develop
 git rebase develop
 ```
 
-**2. Large, unfocused PRs:**
+### 2. Large, unfocused PRs
+
 - Break into smaller, focused PRs
 - Each PR should have single purpose
 
-**3. Skipping tests:**
+### 3. Skipping tests
+
 - Always add tests for new features
 - Update tests when fixing bugs
 
-**4. Ignoring linter:**
+### 4. Ignoring linter
+
 ```bash
 # Fix before committing
 npm run lint:fix
 ```
 
-**5. Not asking for help:**
+### 5. Not asking for help
+
 - Ask questions if stuck
 - Request early feedback
 - Use draft PRs for discussions
@@ -492,7 +524,8 @@ npm run lint:fix
 
 ## 🎯 Quick Reference
 
-**Before committing:**
+### Before committing
+
 ```bash
 npm run lint          # Check code quality
 npm run type-check    # Check TypeScript
@@ -500,7 +533,8 @@ npm run test          # Run tests
 npm run format        # Format code
 ```
 
-**Creating PR:**
+### Creating PR
+
 ```bash
 git checkout -b feature/my-feature
 # Make changes
@@ -510,7 +544,8 @@ git push origin feature/my-feature
 # Create PR on GitHub
 ```
 
-**Resources:**
+### Resources
+
 - [Development Guide](DEVELOPMENT_GUIDE.md)
 - [Architecture](ARCHITECTURE.md)
 - [Component Library](COMPONENT_LIBRARY.md)
@@ -519,9 +554,10 @@ git push origin feature/my-feature
 
 ## 📞 Getting Help
 
-**Questions?**
+### Questions
+
 - 💬 Team chat channel
-- 📧 Email: dev@workhub.com
+- 📧 Email: <dev@workhub.com>
 - 📖 Documentation: `/docs`
 
-**Thank you for contributing! 🎉**
+### Thank you for contributing! 🎉

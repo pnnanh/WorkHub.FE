@@ -38,7 +38,8 @@ Visual entity-relationship diagrams showing table structures and relationships.
 **[BACKEND_GUIDE.md](BACKEND_GUIDE.md)** — Technical Implementation (62KB)  
 **Consolidated technical reference** covering configuration, advanced features, database optimization, and implementation status.  
 
-**Contents:**
+### Contents
+
 - **Part 1:** Configuration Reference (Connection strings, JWT, Redis, SMTP, Logging)
 - **Part 2:** Advanced Features (Outbox Pattern, Idempotency, Background Jobs, Rate Limiting, Caching)
 - **Part 3:** Database Optimization (30 indexes, EF Core optimization, query patterns)
@@ -49,7 +50,8 @@ Visual entity-relationship diagrams showing table structures and relationships.
 **[BUSINESS_RULES.md](BUSINESS_RULES.md)** — Business Logic (98KB)  
 **Consolidated business rules reference** for all 11 modules with domain models, validation logic, and workflows.
 
-**Modules Covered:**
+### Modules Covered
+
 1. Auth - Authentication & token management
 2. Users - Profile management
 3. Organization - Company structure
@@ -68,10 +70,10 @@ Visual entity-relationship diagrams showing table structures and relationships.
 
 ## 🤔 Quick Navigation Guide
 
-### What Do You Need?
+### What Do You Need
 
 | I Need To... | Use This Document |
-|--------------|-------------------|
+| -------------- | ------------------- |
 | Find an API endpoint | [API_REFERENCE.md](API_REFERENCE.md) |
 | Understand business rules for Tasks | [BUSINESS_RULES.md](BUSINESS_RULES.md) → Tasks Module |
 | Learn validation rules for Users | [BUSINESS_RULES.md](BUSINESS_RULES.md) → Users Module |
@@ -88,9 +90,9 @@ Visual entity-relationship diagrams showing table structures and relationships.
 
 ### Workflow 1: Implementing a New API Integration
 
-**Example: Adding Task Creation Feature**
+### Example: Adding Task Creation Feature
 
-```
+```  ext
 Step 1: Find the endpoint
   → Read: API_REFERENCE.md
   → Find: POST /api/v1/tasks
@@ -114,9 +116,9 @@ Step 4: Test integration
 
 ### Workflow 2: Understanding a Domain Feature
 
-**Example: Learning How Meetings Work**
+### Example: Learning How Meetings Work
 
-```
+```  ext
 Step 1: Read domain model
   → BUSINESS_RULES.md → Meetings Module
   → Understand: Meeting aggregate, attendees, agenda, status workflow
@@ -135,9 +137,9 @@ Step 4: Check real-time features
 
 ### Workflow 3: Debugging API Issues
 
-**Example: Task Assignment Fails**
+### Example: Task Assignment Fails
 
-```
+```  ext
 Step 1: Check API contract
   → API_REFERENCE.md → PUT /api/v1/tasks/{id}/assign
   → Verify request format
@@ -160,34 +162,39 @@ Step 4: Check error response
 
 ## 🎯 When to Use Each Document
 
-### Use API_REFERENCE.md When:
+### Use API_REFERENCE.md When
+
 - Need endpoint URL and HTTP method
 - Integrating with a backend API endpoint
 - Checking request/response format
 - Verifying status codes
 - Looking up authentication requirements
 
-### Use BUSINESS_RULES.md When:
+### Use BUSINESS_RULES.md When
+
 - Understanding domain logic for a module
 - Learning validation rules and constraints
 - Checking status workflows and transitions
 - Understanding access control policies
 - Finding out what domain events are raised
 
-### Use BACKEND_GUIDE.md When:
+### Use BACKEND_GUIDE.md When
+
 - Need configuration settings (JWT, Redis, Database)
 - Learning backend architectural patterns
 - Understanding performance optimization
 - Checking database indexes and query patterns
 - Reviewing implementation completeness
 
-### Use DATABASE_ER_DIAGRAM.md When:
+### Use DATABASE_ER_DIAGRAM.md When
+
 - Need visual schema representation
 - Understanding table relationships
 - Checking foreign key constraints
 - Learning entity structure
 
-### Use GRAPHQL.md When:
+### Use GRAPHQL.md When
+
 - Using GraphQL queries or mutations
 - Working with real-time SignalR
 - Need subscription event documentation
@@ -197,28 +204,36 @@ Step 4: Check error response
 ## 💡 Tips for Frontend Developers
 
 ### 1. Start with Business Rules
+
 Before implementing a feature, **read the relevant module in BUSINESS_RULES.md** to understand:
+
 - ✅ What the domain model looks like
 - ✅ What validation rules exist
 - ✅ What state transitions are valid
 - ✅ What permissions are required
 
 ### 2. Cross-Reference Documents
+
 Typical workflow:
+
 1. **BUSINESS_RULES.md** — Understand domain logic
 2. **API_REFERENCE.md** — Find specific endpoint
 3. **Frontend implementation** — Build TypeScript types, API service, React Query hook
 4. **Testing** — Verify against documented behavior
 
 ### 3. Bookmark Key Sections
+
 For frequently-used modules:
+
 - Tasks: BUSINESS_RULES.md → Section 5
 - Auth: BUSINESS_RULES.md → Section 1
 - Users: BUSINESS_RULES.md → Section 2
 - Organizations: BUSINESS_RULES.md → Section 3
 
 ### 4. Understand Error Responses
+
 **All modules use standard error format** (see BUSINESS_RULES.md → Global Error Codes):
+
 ```typescript
 {
   "type": "https://example.com/errors/validation",
@@ -229,6 +244,7 @@ For frequently-used modules:
 ```
 
 ### 5. Check Implementation Status
+
 **Before relying on a feature**, verify it's implemented:
 → BACKEND_GUIDE.md → Part 4: Implementation Status
 
@@ -237,7 +253,7 @@ For frequently-used modules:
 ## 📊 Documentation Statistics
 
 | Metric | Value |
-|--------|-------|
+| -------- | ------- |
 | **Total Files** | 6 (reduced from 19) |
 | **Reduction** | 68% fewer files |
 | **Total Modules** | 11 |
@@ -251,13 +267,16 @@ For frequently-used modules:
 ## 🔗 Related Documentation
 
 ### Frontend Documentation
+
 For frontend-specific guides, see:
+
 - [Documentation Index](../INDEX.md) - Main documentation hub
 - [Module Guides](../modules/) - Frontend module documentation
 - [Development Workflow](../development/01_WORKFLOW.md) - Dev process
 - [API Integration Guide](../development/05_API_INTEGRATION.md) - How to call APIs from React
 
 ### Architecture
+
 - [Project Structure](../PROJECT_STRUCTURE.md) - Overall project organization
 - [Component Guidelines](../code-component.md) - Frontend component patterns
 
@@ -290,15 +309,18 @@ A: Merged into BUSINESS_RULES.md → Section 5: Tasks Module
 If you encounter discrepancies:
 
 ### Step 1: Verify with Backend Team
+
 - Check if backend implementation recently changed
 - Confirm expected behavior
 
 ### Step 2: Test the Actual API
+
 - Use Postman, curl, or frontend dev tools
 - Check Swagger/OpenAPI docs (if available)
 - Validate actual response format
 
 ### Step 3: Report Issues
+
 - Document the discrepancy clearly
 - Provide examples of expected vs actual behavior
 - Submit to backend team for documentation update

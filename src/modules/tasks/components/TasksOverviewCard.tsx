@@ -16,8 +16,7 @@ interface TasksOverviewCardProps {
 
 const TasksOverviewCard: React.FC<TasksOverviewCardProps> = ({ stats, isLoading, error, onRetry }) => {
   const { t } = useTranslation('tasks');
-  const typedStats = stats as any;
-  const typedError = error as any;
+  const hasError = Boolean(error);
 
   return (
     <Card>
@@ -25,9 +24,9 @@ const TasksOverviewCard: React.FC<TasksOverviewCardProps> = ({ stats, isLoading,
         <CardTitle>{t('overview.title')}</CardTitle>
       </CardHeader>
       <CardContent>
-        {typedError && (
+        {hasError && (
           <div className="space-y-2">
-            <Alert variant="error" description={getApiErrorMessage(typedError)} />
+            <Alert variant="error" description={getApiErrorMessage(error)} />
             <Button variant="outline" size="sm" onClick={onRetry}>
               {t('refresh')}
             </Button>
@@ -38,43 +37,43 @@ const TasksOverviewCard: React.FC<TasksOverviewCardProps> = ({ stats, isLoading,
             <Spinner />
           </div>
         )}
-        {typedStats && !isLoading && (
+        {stats && !isLoading && (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             <div className="rounded-lg border border-border bg-muted p-4">
               <div className="text-sm text-muted-foreground">{t('overview.total')}</div>
-              <div className="text-2xl font-semibold text-foreground">{(stats as any).totalTasks}</div>
+              <div className="text-2xl font-semibold text-foreground">{stats.totalTasks}</div>
             </div>
             <div className="rounded-lg border border-border bg-muted p-4">
               <div className="text-sm text-muted-foreground">{t('overview.toDo')}</div>
-              <div className="text-2xl font-semibold text-foreground">{(stats as any).todoCount}</div>
+              <div className="text-2xl font-semibold text-foreground">{stats.todoCount}</div>
             </div>
             <div className="rounded-lg border border-border bg-muted p-4">
               <div className="text-sm text-muted-foreground">{t('overview.inProgress')}</div>
-              <div className="text-2xl font-semibold text-foreground">{(stats as any).inProgressCount}</div>
+              <div className="text-2xl font-semibold text-foreground">{stats.inProgressCount}</div>
             </div>
             <div className="rounded-lg border border-border bg-muted p-4">
               <div className="text-sm text-muted-foreground">{t('overview.inReview')}</div>
-              <div className="text-2xl font-semibold text-foreground">{(stats as any).inReviewCount}</div>
+              <div className="text-2xl font-semibold text-foreground">{stats.inReviewCount}</div>
             </div>
             <div className="rounded-lg border border-border bg-muted p-4">
               <div className="text-sm text-muted-foreground">{t('overview.done')}</div>
-              <div className="text-2xl font-semibold text-foreground">{(stats as any).doneCount}</div>
+              <div className="text-2xl font-semibold text-foreground">{stats.doneCount}</div>
             </div>
             <div className="rounded-lg border border-border bg-muted p-4">
               <div className="text-sm text-muted-foreground">{t('overview.cancelled')}</div>
-              <div className="text-2xl font-semibold text-foreground">{(stats as any).cancelledCount}</div>
+              <div className="text-2xl font-semibold text-foreground">{stats.cancelledCount}</div>
             </div>
             <div className="rounded-lg border border-border bg-rose-50 p-4">
               <div className="text-sm text-rose-600">{t('overview.overdue')}</div>
-              <div className="text-2xl font-semibold text-rose-700">{(stats as any).overdueCount}</div>
+              <div className="text-2xl font-semibold text-rose-700">{stats.overdueCount}</div>
             </div>
             <div className="rounded-lg border border-border bg-amber-50 p-4">
               <div className="text-sm text-amber-600">{t('overview.dueToday')}</div>
-              <div className="text-2xl font-semibold text-amber-700">{(stats as any).dueTodayCount}</div>
+              <div className="text-2xl font-semibold text-amber-700">{stats.dueTodayCount}</div>
             </div>
             <div className="rounded-lg border border-border bg-primary/10 p-4">
               <div className="text-sm text-primary">{t('overview.dueThisWeek')}</div>
-              <div className="text-2xl font-semibold text-primary">{(stats as any).dueThisWeekCount}</div>
+              <div className="text-2xl font-semibold text-primary">{stats.dueThisWeekCount}</div>
             </div>
           </div>
         )}

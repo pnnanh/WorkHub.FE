@@ -120,7 +120,7 @@ describe('Auth Validators - i18n Integration', () => {
       // Start with English
       await i18n.changeLanguage('en');
       let t = i18n.t.bind(i18n) as TFunction<'auth'>;
-      let { loginSchema: enSchema } = createAuthSchemas(t);
+      const { loginSchema: enSchema } = createAuthSchemas(t);
 
       const enError = enSchema.safeParse({ email: 'not-email', password: 'weak', rememberMe: false });
       const enMessage = !enError.success ? enError.error.issues[0].message : '';
@@ -128,7 +128,7 @@ describe('Auth Validators - i18n Integration', () => {
       // Switch to Vietnamese
       await i18n.changeLanguage('vi');
       t = i18n.t.bind(i18n) as TFunction<'auth'>;
-      let { loginSchema: viSchema } = createAuthSchemas(t);
+      const { loginSchema: viSchema } = createAuthSchemas(t);
 
       const viError = viSchema.safeParse({ email: 'not-email', password: 'weak', rememberMe: false });
       const viMessage = !viError.success ? viError.error.issues[0].message : '';
@@ -142,7 +142,7 @@ describe('Auth Validators - i18n Integration', () => {
       // Start with Vietnamese
       await i18n.changeLanguage('vi');
       let t = i18n.t.bind(i18n) as TFunction<'auth'>;
-      let { forgotPasswordSchema: viSchema } = createAuthSchemas(t);
+      const { forgotPasswordSchema: viSchema } = createAuthSchemas(t);
 
       const viError = viSchema.safeParse({
         email: 'not-an-email',
@@ -152,7 +152,7 @@ describe('Auth Validators - i18n Integration', () => {
       // Switch to English
       await i18n.changeLanguage('en');
       t = i18n.t.bind(i18n) as TFunction<'auth'>;
-      let { forgotPasswordSchema: enSchema } = createAuthSchemas(t);
+      const { forgotPasswordSchema: enSchema } = createAuthSchemas(t);
 
       const enError = enSchema.safeParse({
         email: 'not-an-email',

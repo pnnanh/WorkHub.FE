@@ -16,6 +16,7 @@ import { useActivateUser, useDeactivateUser } from '../hooks';
 import Button from '../../../shared/components/ui/Button';
 import { formatLocaleDate } from '@/core/utils/date.utils';
 import { useDialog } from '@/shared/components/ui';
+import { DataState } from '@/shared/components/feedback';
 
 const UserDetailPage: React.FC = () => {
   const { t } = useTranslation('users');
@@ -60,32 +61,18 @@ const UserDetailPage: React.FC = () => {
     }
   };
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-          <p className="mt-4 text-muted-foreground">{t('detail.loading')}</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (error || !user) {
+  if (isLoading || error || !user) {
     return (
       <div className="p-6">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <h3 className="text-red-800 font-semibold mb-2">{t('detail.errorLoading')}</h3>
-          <p className="text-red-600">
-            {error ? t('detail.failedToLoad') : t('detail.userNotFound')}
-          </p>
-          <button
-            onClick={() => navigate(ROUTES.USERS)}
-            className="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
-          >
-            {t('detail.backToUsers')}
-          </button>
-        </div>
+        <DataState
+          isLoading={isLoading}
+          error={error ?? (!user ? new Error(t('detail.userNotFound')) : undefined)}
+          loadingText={t('detail.loading')}
+          onRetry={() => navigate(ROUTES.USERS)}
+          retryLabel={t('detail.backToUsers')}
+        >
+          <></>
+        </DataState>
       </div>
     );
   }

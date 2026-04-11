@@ -12,30 +12,28 @@ This document provides a comprehensive reference for all API endpoints in the Wo
 ### Module Summary
 
 | Module | Schema | Aggregate Roots | Endpoints | Status |
-|--------|--------|-----------------|-----------|--------|
-| **Auth** | `auth` | RefreshToken | 8 | ? Complete |
-| **Users** | `users` | User | 10 | ? Complete |
-| **Organization** | `organization` | Organization | 15 | ? Complete |
-| **Teams** | `teams` | Team | 12 | ? Complete |
-| **Tasks** | `tasks` | Task | 26 | ? Complete |
-| **Calendar** | `calendar` | CalendarEvent | 13 | ? Complete |
-| **Meetings** | `meetings` | Meeting | 20 | ? Complete |
-| **Chat** | `chat` | ChatRoom, Message | 16 | ? Complete |
-| **Notifications** | `notifications` | Notification | 10 | ? Complete |
-| **FileStorage** | `files` | FileMetadata | 11 | ? Complete |
-| **AuditLog** | `audit` | AuditLogEntry | 5 | ? Complete |
-| **TOTAL** | | | **146** | **? 100% Complete** |
+| ------ | ------ | --------------- | --------- | ------ |
+| **Auth** | `auth` | RefreshToken | 8 | ✅ Complete |
+| **Users** | `users` | User | 10 | ✅ Complete |
+| **Organization** | `organization` | Organization | 15 | ✅ Complete |
+| **Teams** | `teams` | Team | 12 | ✅ Complete |
+| **Tasks** | `tasks` | Task | 26 | ✅ Complete |
+| **Calendar** | `calendar` | CalendarEvent | 13 | ✅ Complete |
+| **Meetings** | `meetings` | Meeting | 20 | ✅ Complete |
+| **Chat** | `chat` | ChatRoom, Message | 16 | ✅ Complete |
+| **Notifications** | `notifications` | Notification | 10 | ✅ Complete |
+| **FileStorage** | `files` | FileMetadata | 11 | ✅ Complete |
+| **AuditLog** | `audit` | AuditLogEntry | 5 | ✅ Complete |
+| **TOTAL** | | | **146** | **✅ 100% Complete** |
 
 ---
-
-
 
 ## ?? Roles & Permissions
 
 ### System Roles
 
 | Role | Scope | Description |
-|------|-------|-------------|
+| ---- | ----- | ----------- |
 | **Guest** | Public | Auth endpoints only |
 | **Authenticated User** | Personal | Access to joined organizations |
 | **Organization Owner** | Organization | Full control over organization |
@@ -48,33 +46,34 @@ This document provides a comprehensive reference for all API endpoints in the Wo
 ### Permission Matrix
 
 | Operation | Guest | User | Org Member | Org Admin | Org Owner | Team Lead |
-|-----------|:-----:|:----:|:----------:|:---------:|:---------:|:---------:|
-| Register/Login | ? | ? | ? | ? | ? | ? |
-| View Profile | ? | ? | ? | ? | ? | ? |
-| Create Organization | ? | ? | ? | ? | ? | ? |
-| Add Org Member | ? | ? | ? | ? | ? | ? |
-| Archive Organization | ? | ? | ? | ? | ? | ? |
-| Create Team | ? | ? | ? | ? | ? | ? |
-| Add Team Member | ? | ? | ? | ? | ? | ? |
-| Create Task | ? | ? | ? | ? | ? | ? |
-| Assign Task | ? | ? | ? | ? | ? | ? |
-| View Tasks | ? | ? | ? | ? | ? | ? |
-| Create Meeting | ? | ? | ? | ? | ? | ? |
-| Cancel Meeting | ? | ? | ? | ? | ? | ? (own) |
+| :---------: | :---: | :---: | :---------: | :---------: | :---------: | :---------: |
+| Register/Login | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| View Profile | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Create Organization | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Add Org Member | ✗ | ✗ | ✗ | ✓ | ✓ | ✗ |
+| Archive Organization | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ |
+| Create Team | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ |
+| Add Team Member | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ |
+| Create Task | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Assign Task | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| View Tasks | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Create Meeting | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Cancel Meeting | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ (own) |
 
 ---
 
 ## ?? Overview
 
 | Base URL | `https://localhost:7117/api/v1` |
-|----------|--------------------------------|
+| ---------- | -------------------------------- |
 | Authentication | JWT Bearer Token |
 | Content-Type | `application/json` |
 | API Versioning | URL path (`/api/v1/`) |
 
 ### Response Format
 
-**Success Response:**
+### Success Response
+
 ```json
 {
   "data": { ... },
@@ -82,7 +81,8 @@ This document provides a comprehensive reference for all API endpoints in the Wo
 }
 ```
 
-**Error Response (ProblemDetails):**
+### Error Response (ProblemDetails)
+
 ```json
 {
   "type": "https://tools.ietf.org/html/rfc7231#section-6.5.1",
@@ -101,10 +101,10 @@ This document provides a comprehensive reference for all API endpoints in the Wo
 
 Base path: `/api/v1/auth`
 
-### Endpoints
+### Auth Endpoints
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | POST | `/register` | Register new user | No |
 | POST | `/login` | User login | No |
 | POST | `/verify-email` | Verify email address | No |
@@ -115,6 +115,7 @@ Base path: `/api/v1/auth`
 | POST | `/reset-password` | Reset password with token | No |
 
 ### Register User
+
 ```http
 POST /api/v1/auth/register
 Content-Type: application/json
@@ -127,7 +128,8 @@ Content-Type: application/json
 }
 ```
 
-**Response (200 OK):**
+### Response (200 OK)
+
 ```json
 {
   "userId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
@@ -135,6 +137,7 @@ Content-Type: application/json
 ```
 
 ### Login
+
 ```http
 POST /api/v1/auth/login
 Content-Type: application/json
@@ -145,7 +148,8 @@ Content-Type: application/json
 }
 ```
 
-**Response (200 OK):**
+### Response (200 OK) (2)
+
 ```json
 {
   "accessToken": "eyJhbGciOiJIUzI1NiIs...",
@@ -155,6 +159,7 @@ Content-Type: application/json
 ```
 
 ### Refresh Token
+
 ```http
 POST /api/v1/auth/refresh
 Content-Type: application/json
@@ -171,12 +176,13 @@ Content-Type: application/json
 ### Health Checks
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | GET | `/health` | Aggregated health status | No |
 | GET | `/health/live` | Liveness probe | No |
 | GET | `/health/ready` | Readiness probe | No |
 
-**Example:**
+### Example
+
 ```http
 GET /health
 ```
@@ -186,10 +192,11 @@ GET /health
 Base path: `/api/v1/metrics`
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | GET | `/` | Metrics summary | Yes |
 
-**Example:**
+### Example (2)
+
 ```http
 GET /api/v1/metrics
 Authorization: Bearer {accessToken}
@@ -201,10 +208,10 @@ Authorization: Bearer {accessToken}
 
 Base path: `/api/v1/users`
 
-### Endpoints
+### Users Endpoints
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | GET | `/me` | Get current user profile | Yes |
 | GET | `/{id}` | Get user by ID | Yes |
 | PUT | `/{id}/profile` | Update user profile | Yes |
@@ -217,12 +224,14 @@ Base path: `/api/v1/users`
 | GET | `/` | List users (paginated) | Yes |
 
 ### Get Current User
+
 ```http
 GET /api/v1/users/me
 Authorization: Bearer {accessToken}
 ```
 
-**Response (200 OK):**
+### Response (200 OK) (3)
+
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -238,6 +247,7 @@ Authorization: Bearer {accessToken}
 ```
 
 ### Update Profile
+
 ```http
 PUT /api/v1/users/{id}/profile
 Authorization: Bearer {accessToken}
@@ -258,10 +268,10 @@ Content-Type: application/json
 
 Base path: `/api/v1/organizations`
 
-### Endpoints
+### Organization Endpoints
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | POST | `/` | Create organization | Yes |
 | GET | `/{id}` | Get organization details | Yes |
 | PUT | `/{id}` | Update organization | Yes |
@@ -279,6 +289,7 @@ Base path: `/api/v1/organizations`
 | POST | `/{id}/invitations/{inviteId}/resend` | Resend invitation | Yes |
 
 ### Create Organization
+
 ```http
 POST /api/v1/organizations
 Authorization: Bearer {accessToken}
@@ -292,7 +303,8 @@ Content-Type: application/json
 }
 ```
 
-**Response (201 Created):**
+### Response (201 Created)
+
 ```json
 {
   "organizationId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
@@ -300,6 +312,7 @@ Content-Type: application/json
 ```
 
 ### Add Member
+
 ```http
 POST /api/v1/organizations/{id}/members
 Authorization: Bearer {accessToken}
@@ -317,10 +330,10 @@ Content-Type: application/json
 
 Base path: `/api/v1/teams`
 
-### Endpoints
+### Teams Endpoints
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | POST | `/` | Create team | Yes |
 | GET | `/{id}` | Get team details | Yes |
 | PUT | `/{id}` | Update team | Yes |
@@ -335,6 +348,7 @@ Base path: `/api/v1/teams`
 | PUT | `/{id}/unarchive` | Unarchive team | Yes |
 
 ### Create Team
+
 ```http
 POST /api/v1/teams
 Authorization: Bearer {accessToken}
@@ -354,10 +368,10 @@ Content-Type: application/json
 
 Base path: `/api/v1/tasks`
 
-### Endpoints
+### Tasks Endpoints
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | POST | `/` | Create task | Yes |
 | GET | `/{id}` | Get task details | Yes |
 | PUT | `/{id}` | Update task | Yes |
@@ -385,6 +399,7 @@ Base path: `/api/v1/tasks`
 | POST | `/{id}/attachments` | Add attachment | Yes |
 
 ### Create Task
+
 ```http
 POST /api/v1/tasks
 Authorization: Bearer {accessToken}
@@ -400,7 +415,8 @@ Content-Type: application/json
 }
 ```
 
-**Response (201 Created):**
+### Response (201 Created) (2)
+
 ```json
 {
   "taskId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
@@ -408,12 +424,14 @@ Content-Type: application/json
 ```
 
 ### List Tasks with Filters
+
 ```http
 GET /api/v1/tasks?organizationId={orgId}&teamId={teamId}&status=InProgress&priority=High&pageNumber=1&pageSize=20
 Authorization: Bearer {accessToken}
 ```
 
-**Response (200 OK):**
+### Response (200 OK) (4)
+
 ```json
 {
   "items": [
@@ -434,6 +452,7 @@ Authorization: Bearer {accessToken}
 ```
 
 ### Change Task Status
+
 ```http
 PUT /api/v1/tasks/{id}/status
 Authorization: Bearer {accessToken}
@@ -452,10 +471,10 @@ Content-Type: application/json
 
 Base path: `/api/v1/calendar`
 
-### Endpoints
+### Calendar Endpoints
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | POST | `/events` | Create event | Yes |
 | GET | `/events/{id}` | Get event details | Yes |
 | PUT | `/events/{id}` | Update event | Yes |
@@ -471,6 +490,7 @@ Base path: `/api/v1/calendar`
 | POST | `/leave` | Mark leave/vacation | Yes |
 
 ### Create Event
+
 ```http
 POST /api/v1/calendar/events
 Authorization: Bearer {accessToken}
@@ -488,6 +508,7 @@ Content-Type: application/json
 ```
 
 ### Check Conflicts
+
 ```http
 GET /api/v1/calendar/conflict-check?startTime=2025-03-18T09:00:00Z&endTime=2025-03-18T10:00:00Z
 Authorization: Bearer {accessToken}
@@ -499,10 +520,10 @@ Authorization: Bearer {accessToken}
 
 Base path: `/api/v1/meetings`
 
-### Endpoints
+### Meetings Endpoints
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | POST | `/` | Create meeting | Yes |
 | GET | `/{id}` | Get meeting details | Yes |
 | PUT | `/{id}` | Update meeting | Yes |
@@ -526,6 +547,7 @@ Base path: `/api/v1/meetings`
 | PUT | `/{id}/reschedule` | Reschedule meeting | Yes |
 
 ### Create Meeting
+
 ```http
 POST /api/v1/meetings
 Authorization: Bearer {accessToken}
@@ -548,10 +570,10 @@ Content-Type: application/json
 
 Base path: `/api/v1/chat`
 
-### Endpoints
+### Chat Endpoints
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | POST | `/rooms` | Create room | Yes |
 | GET | `/rooms` | List user's rooms | Yes |
 | PUT | `/rooms/{id}` | Update room | Yes |
@@ -575,11 +597,12 @@ Base path: `/api/v1/chat`
 Base path: `/api/users/presence`
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | **GET** | **`/{userId}`** | **Get user online status** | **Yes** |
 | **POST** | **`/bulk`** | **Get multiple users status** | **Yes** |
 
 ### Send Message
+
 ```http
 POST /api/v1/chat/rooms/{roomId}/messages
 Authorization: Bearer {accessToken}
@@ -592,12 +615,14 @@ Content-Type: application/json
 ```
 
 ### Get User Presence
+
 ```http
 GET /api/users/presence/{userId}
 Authorization: Bearer {accessToken}
 ```
 
-**Response:**
+### Response
+
 ```json
 {
   "userId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -608,6 +633,7 @@ Authorization: Bearer {accessToken}
 ```
 
 ### Bulk Presence Check
+
 ```http
 POST /api/users/presence/bulk
 Authorization: Bearer {accessToken}
@@ -622,10 +648,10 @@ Content-Type: application/json
 
 Base path: `/api/v1/notifications`
 
-### Endpoints
+### Notifications Endpoints
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | GET | `/` | List notifications | Yes |
 | POST | `/send` | Send notification | Yes |
 | PUT | `/{id}/read` | Mark as read | Yes |
@@ -639,19 +665,22 @@ Base path: `/api/v1/notifications`
 | **GET** | **/stream** | **SSE notification stream (NEW)** | **Yes** |
 
 ### List Notifications
+
 ```http
 GET /api/v1/notifications?pageNumber=1&pageSize=20&unreadOnly=true
 Authorization: Bearer {accessToken}
 ```
 
 ### Real-Time Notification Stream (Server-Sent Events)
+
 ```http
 GET /api/notifications/stream
 Authorization: Bearer {accessToken}
 ```
 
-**Response (SSE Stream):**
-```
+### Response (SSE Stream)
+
+```json
 event: notification
 data: {"id":"3fa85f64-...","type":"TaskAssigned","title":"New Task Assigned",...}
 
@@ -662,7 +691,8 @@ event: heartbeat
 data: {"timestamp":"2025-03-15T12:30:00Z"}
 ```
 
-**Features:**
+### Features
+
 - Real-time notification delivery via Server-Sent Events (SSE)
 - Automatic reconnection on connection loss
 - Heartbeat events every 30 seconds
@@ -674,10 +704,10 @@ data: {"timestamp":"2025-03-15T12:30:00Z"}
 
 Base path: `/api/v1/files`
 
-### Endpoints
+### File Storage Endpoints
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | POST | `/upload` | Upload file | Yes |
 | GET | `/{id}` | Get file metadata | Yes |
 | GET | `/{id}/download` | Download file | Yes |
@@ -691,6 +721,7 @@ Base path: `/api/v1/files`
 | GET | `/statistics` | Storage statistics | Yes |
 
 ### Upload File
+
 ```http
 POST /api/v1/files/upload
 Authorization: Bearer {accessToken}
@@ -707,10 +738,10 @@ accessControl: Private
 
 Base path: `/api/v1/audit`
 
-### Endpoints
+### Audit Log Endpoints
 
 | Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
+| -------- | ---------- | ------------- | --------------- |
 | POST | `/` | Log action | Yes |
 | GET | `/entities/{type}/{id}` | Get entity history | Yes |
 | GET | `/users/{userId}/activity` | Get user activity | Yes (Admin) |
@@ -718,6 +749,7 @@ Base path: `/api/v1/audit`
 | GET | `/export` | Export logs (CSV/JSON) | Yes (Admin) |
 
 ### Query Audit Logs
+
 ```http
 GET /api/v1/audit?entityType=Task&action=Created&startDate=2025-03-01&endDate=2025-03-31&pageNumber=1&pageSize=50
 Authorization: Bearer {accessToken}
@@ -728,6 +760,7 @@ Authorization: Bearer {accessToken}
 ## ?? SignalR Hubs
 
 ### Chat Hub
+
 - **URL:** `/hubs/chat`
 - **Events:**
   - `ReceiveMessage` - New message received
@@ -738,12 +771,14 @@ Authorization: Bearer {accessToken}
   - `UserLeft` - User left room
 
 ### Notifications Hub
+
 - **URL:** `/hubs/notifications`
 - **Events:**
   - `ReceiveNotification` - New notification
   - `NotificationRead` - Notification marked as read
 
 ### Connection
+
 ```javascript
 const connection = new signalR.HubConnectionBuilder()
     .withUrl("/hubs/chat?access_token=" + accessToken)
@@ -763,11 +798,13 @@ await connection.start();
 WorkHub provides a comprehensive GraphQL API alongside REST APIs for flexible data querying.
 
 ### Endpoint
+
 - **URL:** `/graphql`
 - **Playground:** `/graphql/playground` (Development only)
 - **Schema:** `/graphql/schema` (GraphQL schema SDL)
 
 ### Authentication
+
 ```http
 POST /graphql
 Authorization: Bearer {accessToken}
@@ -781,6 +818,7 @@ Content-Type: application/json
 ### Queries
 
 #### Tasks
+
 ```graphql
 query GetTasks($input: GetTasksInput) {
   getTasks(input: $input) {
@@ -822,6 +860,7 @@ query SearchTasks($input: SearchTasksInput!) {
 ```
 
 #### Users
+
 ```graphql
 query GetUser($id: ID!) {
   getUser(id: $id) {
@@ -845,6 +884,7 @@ query GetMe {
 ```
 
 #### Teams
+
 ```graphql
 query GetTeam($id: ID!) {
   getTeam(id: $id) {
@@ -858,6 +898,7 @@ query GetTeam($id: ID!) {
 ```
 
 #### Meetings
+
 ```graphql
 query GetMeeting($id: ID!) {
   getMeeting(id: $id) {
@@ -886,7 +927,8 @@ query GetUpcomingMeetings($organizationId: ID!, $days: Int) {
 
 ### Mutations
 
-#### Tasks
+#### Tasks (2)
+
 ```graphql
 mutation CreateTask($input: CreateTaskInput!) {
   createTask(input: $input) {
@@ -897,7 +939,8 @@ mutation CreateTask($input: CreateTaskInput!) {
 }
 ```
 
-#### Users
+#### Users (2)
+
 ```graphql
 mutation UpdateProfile($input: UpdateProfileInput!) {
   updateProfile(input: $input) {
@@ -908,7 +951,8 @@ mutation UpdateProfile($input: UpdateProfileInput!) {
 }
 ```
 
-#### Teams
+#### Teams (2)
+
 ```graphql
 mutation CreateTeam($input: CreateTeamInput!) {
   createTeam(input: $input) {
@@ -919,7 +963,8 @@ mutation CreateTeam($input: CreateTeamInput!) {
 }
 ```
 
-#### Meetings
+#### Meetings (2)
+
 ```graphql
 mutation CreateMeeting($input: CreateMeetingInput!) {
   createMeeting(input: $input) {
@@ -1032,7 +1077,8 @@ WorkHub GraphQL uses DataLoaders to efficiently batch and cache database queries
 
 ### Example GraphQL Client Usage
 
-**JavaScript (Apollo Client):**
+### JavaScript (Apollo Client)
+
 ```javascript
 import { ApolloClient, InMemoryCache, gql } from '@apollo/client';
 
@@ -1099,7 +1145,7 @@ client.subscribe({
 ## ?? Error Codes
 
 | Code | Description |
-|------|-------------|
+| ------ | ------------- |
 | `Auth.InvalidCredentials` | Invalid email or password |
 | `Auth.UserNotFound` | User does not exist |
 | `Auth.UserSuspended` | User account is suspended |
@@ -1112,4 +1158,4 @@ client.subscribe({
 
 ---
 
-*Last Updated: February 2026 | Version 3.2.0*
+### Last Updated: February 2026 | Version 3.2.0

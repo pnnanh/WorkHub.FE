@@ -52,12 +52,8 @@ export class ChatHub {
   }
 
   async start() {
-    try {
-      if (this.connection.state === signalR.HubConnectionState.Disconnected) {
-        await this.connection.start();
-      }
-    } catch (error) {
-      throw error;
+    if (this.connection.state === signalR.HubConnectionState.Disconnected) {
+      await this.connection.start();
     }
   }
 
@@ -88,11 +84,7 @@ export class ChatHub {
   }
 
   async sendMessage(roomId: string, content: string) {
-    try {
-      await this.connection.invoke('SendMessage', roomId, content);
-    } catch (error) {
-      throw error;
-    }
+    await this.connection.invoke('SendMessage', roomId, content);
   }
 
   async sendTypingIndicator(roomId: string, isTyping: boolean) {

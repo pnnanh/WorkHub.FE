@@ -8,13 +8,13 @@ Complete architectural documentation for WorkHub Frontend application.
 
 ## 📋 Table of Contents
 
-1. [Architecture Overview](#architecture-overview)
-2. [Folder Structure](#folder-structure)
-3. [Module Architecture](#module-architecture)
-4. [State Management](#state-management)
-5. [Routing Strategy](#routing-strategy)
-6. [Design Patterns](#design-patterns)
-7. [Data Flow](#data-flow)
+1. Architecture Overview
+2. Folder Structure
+3. Module Architecture
+4. State Management
+5. Routing Strategy
+6. Design Patterns
+7. Data Flow
 
 ---
 
@@ -22,7 +22,7 @@ Complete architectural documentation for WorkHub Frontend application.
 
 WorkHub frontend follows a **modular, layered architecture** with clear separation of concerns:
 
-```
+```text
 ┌───────────────────────────────────────────────────────────────┐
 │                        Presentation Layer                      │
 │  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌───────────┐ │
@@ -56,27 +56,32 @@ WorkHub frontend follows a **modular, layered architecture** with clear separati
 
 ### Core Principles
 
-**1. Modularity**
+### 1. Modularity
+
 - Features organized into self-contained modules
 - Clear boundaries between modules
 - Minimal cross-module dependencies
 
-**2. Separation of Concerns**
+### 2. Separation of Concerns
+
 - **Presentation:** Components render UI
 - **Logic:** Hooks contain business logic
 - **Data:** API layer handles data fetching
 
-**3. Type Safety**
+### 3. Type Safety
+
 - TypeScript strict mode enabled
 - All data structures typed
 - No `any` types in production code
 
-**4. Performance**
+### 4. Performance
+
 - Code splitting with lazy loading
 - Optimized bundle sizes
 - Efficient re-renders with React Query
 
-**5. Maintainability**
+### 5. Maintainability
+
 - Consistent patterns across codebase
 - Clear folder structure
 - Comprehensive documentation
@@ -87,7 +92,7 @@ WorkHub frontend follows a **modular, layered architecture** with clear separati
 
 ### Top-Level Structure
 
-```
+```text
 WorkHub.FE/
 ├── src/                    # Source code
 │   ├── modules/           # Feature modules (11 modules)
@@ -111,22 +116,21 @@ WorkHub.FE/
 
 Contains cross-cutting infrastructure:
 
-```
+```text
 src/core/
 ├── api/                   # API clients
 │   ├── api-client.ts     # Base Axios instance
 │   ├── axios.config.ts   # Axios configuration & interceptors
 │   ├── graphql.config.ts # Apollo Client setup
-│   └── signalr-connection.ts # SignalR connection
+│   └── signalr.config.ts # SignalR connection
 ├── auth/                  # Authentication
-│   ├── AuthContext.tsx   # Auth context provider
-│   ├── AuthProvider.tsx  # Auth state management
-│   ├── ProtectedRoute.tsx # Route guard
-│   └── useAuth.ts        # Auth hook
+│   ├── auth.context.tsx  # Auth context provider/state
+│   ├── auth.service.ts   # Auth API orchestration + persistence
+│   └── token.store.ts    # In-memory access token store
 ├── hooks/                 # Global custom hooks
 │   ├── useApi.ts         # Generic API hook
 │   ├── useDebounce.ts    # Debounce hook
-│   ├── useLocalStorage.ts # Local storage hook
+│   ├── useAuth.ts        # Auth consumer hook
 │   └── ...
 ├── types/                 # Global TypeScript types
 │   ├── api.types.ts      # API-related types
@@ -144,7 +148,7 @@ src/core/
 
 Reusable components and constants:
 
-```
+```text
 src/shared/
 ├── components/            # Reusable UI components
 │   ├── Button/           # Button component
@@ -161,7 +165,7 @@ src/shared/
 
 Feature modules (11 total):
 
-```
+```text
 src/modules/
 ├── auth/                 # Authentication & authorization
 ├── users/                # User management
@@ -181,7 +185,7 @@ src/modules/
 
 ### Configuration Directory (`src/config/`)
 
-```
+```text
 src/config/
 ├── api.config.ts         # API endpoints & configuration
 ├── app.config.ts         # App-level settings
@@ -197,7 +201,7 @@ Each feature module follows a **consistent structure** for predictability:
 
 ### Standard Module Structure
 
-```
+```text
 src/modules/[module-name]/
 ├── api/                          # API layer
 │   ├── [module].api.ts          # REST API functions
@@ -225,13 +229,15 @@ src/modules/[module-name]/
 
 ### Module Responsibilities
 
-**1. API Layer (`api/`)**
+### 1. API Layer (`api/`)
+
 - REST API calls using Axios
 - GraphQL queries/mutations using Apollo
 - Type-safe API functions
 - Error handling at API level
 
 Example:
+
 ```typescript
 // modules/tasks/api/tasks.api.ts
 export const getTasks = (params?: GetTasksParams) => 
@@ -244,13 +250,15 @@ export const createTask = (data: CreateTaskRequest) =>
   api.post<ApiResponse<Task>>('/api/v1/tasks', data);
 ```
 
-**2. Hooks Layer (`hooks/`)**
+### 2. Hooks Layer (`hooks/`)
+
 - React Query hooks for queries and mutations
 - Business logic encapsulation
 - Cache management
 - Optimistic updates
 
 Example:
+
 ```typescript
 // modules/tasks/hooks/useTasks.ts
 export const useTasks = (params?: GetTasksParams) => {
@@ -275,30 +283,35 @@ export const useTaskMutations = () => {
 };
 ```
 
-**3. Components Layer (`components/`)**
+### 3. Components Layer (`components/`)
+
 - Presentational components
 - Module-specific UI logic
 - Composed from shared components
 - Minimal business logic
 
-**4. Pages Layer (`pages/`)**
+### 4. Pages Layer (`pages/`)
+
 - Route components
 - Layout composition
 - Data fetching orchestration
 - Container components
 
-**5. Types Layer (`types/`)**
+### 5. Types Layer (`types/`)
+
 - TypeScript interfaces and types
 - DTOs (Data Transfer Objects)
 - Props interfaces
 - Domain models
 
-**6. Validators Layer (`validators/`)**
+### 6. Validators Layer (`validators/`)
+
 - Zod schemas for form validation
 - API payload validation
 - Type inference from schemas
 
 Example:
+
 ```typescript
 // modules/tasks/validators/task.validators.ts
 export const createTaskSchema = z.object({
@@ -313,8 +326,9 @@ export type CreateTaskFormData = z.infer<typeof createTaskSchema>;
 
 ### Module Integration Pattern
 
-**Data Flow:**
-```
+### Data Flow
+
+```text
 Page Component
     ↓ (uses hook)
 Custom Hook (React Query)
@@ -326,7 +340,8 @@ Axios Instance
 Backend API
 ```
 
-**Example Integration:**
+### Example Integration
+
 ```typescript
 // 1. API Function
 export const getTask = (id: string) => 
@@ -359,14 +374,16 @@ WorkHub uses a **hybrid state management** approach:
 
 **Used for:** Data from backend API
 
-**Benefits:**
+### Benefits
+
 - Automatic caching
 - Background refetching
 - Request deduplication
 - Optimistic updates
 - Pagination support
 
-**Patterns:**
+### Patterns
+
 ```typescript
 // Query
 const { data, isLoading, error } = useQuery({
@@ -386,30 +403,25 @@ const mutation = useMutation({
 
 ### 2. Client State (Zustand)
 
-**Used for:** UI state, user preferences, global app state
+**Used for:** UI state and user preferences
 
-**Stores:**
+### Stores
+
 ```typescript
-// src/store/authStore.ts
-interface AuthState {
-  user: User | null;
-  token: string | null;
-  setUser: (user: User) => void;
-  setToken: (token: string) => void;
-  logout: () => void;
+// src/store/uiStore.ts
+interface UiState {
+  sidebarOpen: boolean;
+  setSidebarOpen: (value: boolean) => void;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
-  user: null,
-  token: null,
-  setUser: (user) => set({ user }),
-  setToken: (token) => set({ token }),
-  logout: () => set({ user: null, token: null }),
+export const useUiStore = create<UiState>((set) => ({
+  sidebarOpen: true,
+  setSidebarOpen: (sidebarOpen) => set({ sidebarOpen }),
 }));
 ```
 
-**Available Stores:**
-- `authStore.ts` - Authentication state
+### Available Stores
+
 - `uiStore.ts` - UI preferences (theme, sidebar)
 - `userStore.ts` - Current user data
 
@@ -417,7 +429,8 @@ export const useAuthStore = create<AuthState>((set) => ({
 
 **Used for:** Cross-cutting concerns that need to wrap app
 
-**Contexts:**
+### Contexts
+
 - `AuthContext` - Authentication provider
 - `AccessibilityProvider` - Accessibility features
 
@@ -452,7 +465,7 @@ const router = createBrowserRouter([
       
       // Admin routes
       {
-        element: <PrivateRoute requiredRole="Admin" />,
+        element: <PrivateRoute requiredRoles={[UserRole.Admin]} />,
         children: [
           { path: '/admin', element: <AdminPage /> },
           // ... admin routes
@@ -484,18 +497,23 @@ export const ROUTES = {
 
 ### Route Guards
 
-**PrivateRoute Component:**
+### PrivateRoute Component
+
 ```typescript
-function PrivateRoute({ requiredRole }: Props) {
-  const { isAuthenticated, user } = useAuth();
+function PrivateRoute({ requiredRoles }: Props) {
+  const { isAuthenticated, isLoading, user } = useAuth();
   const location = useLocation();
+
+  if (isLoading) {
+    return <Loading fullScreen />;
+  }
   
   if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location }} />;
   }
   
-  if (requiredRole && user.role !== requiredRole) {
-    return <Navigate to="/dashboard" />;
+  if (requiredRoles && user && !user.roles.some((role) => requiredRoles.includes(role))) {
+    return <Navigate to="/403" replace />;
   }
   
   return <Outlet />;
@@ -527,16 +545,19 @@ const TasksPage = lazy(() => import('./modules/tasks/pages/TasksPage'));
 ### 1. Container/Presenter Pattern
 
 **Container Component** (Smart):
+
 - Fetches data
 - Handles business logic
 - Manages state
 
 **Presenter Component** (Dumb):
+
 - Receives data via props
 - Renders UI
 - Emits events
 
 Example:
+
 ```typescript
 // Container
 function TaskListContainer() {
@@ -648,7 +669,7 @@ function DataFetcher<T>({
 
 ### Request Flow
 
-```
+```text
 User Action (Click)
     ↓
 Event Handler
@@ -674,7 +695,7 @@ UI Update
 
 ### Cache Invalidation Flow
 
-```
+```text
 Mutation Success
     ↓
 onSuccess Callback
@@ -688,7 +709,7 @@ Components using those queries re-render
 
 ### Real-time Flow (SignalR)
 
-```
+```text
 SignalR Connection Established
     ↓
 Backend sends event
@@ -708,11 +729,11 @@ Components re-render with new data
 
 ### Authentication Flow
 
-```
+```text
 1. User submits credentials
 2. POST /api/auth/login
 3. Backend validates and returns JWT token
-4. Store token in AuthContext + localStorage
+4. Store access token in-memory (`tokenStore`) and refresh token in localStorage
 5. Add token to Axios headers via interceptor
 6. All API requests include Authorization header
 7. Token refresh on 401 response
@@ -720,7 +741,8 @@ Components re-render with new data
 
 ### Authorization
 
-**Role-based access control (RBAC):**
+### Role-based access control (RBAC)
+
 - User roles: Admin, Member, Guest
 - Role checks in route guards
 - Backend enforces final authorization
@@ -729,21 +751,25 @@ Components re-render with new data
 
 ## 📈 Performance Optimizations
 
-**1. Code Splitting**
+### 1. Code Splitting
+
 - Lazy load routes
 - Lazy load heavy components
 
-**2. Memoization**
+### 2. Memoization
+
 - `useMemo` for expensive calculations
 - `useCallback` for stable function references
 - `React.memo` for pure components
 
-**3. React Query Optimizations**
+### 3. React Query Optimizations
+
 - Stale time configuration
 - Cache time tuning
 - Request deduplication
 
-**4. Bundle Optimization**
+### 4. Bundle Optimization
+
 - Tree shaking with ESM
 - Dynamic imports
 - Vendor chunk splitting

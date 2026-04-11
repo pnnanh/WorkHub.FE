@@ -6,5 +6,7 @@ export const useChatRooms = () => {
   return useApiQuery({
     queryKey: chatKeys.rooms(),
     queryFn: () => chatApi.getRooms(),
+    // Room list changes when new rooms are created/left via real-time events.
+    staleTime: 0,
   });
 };

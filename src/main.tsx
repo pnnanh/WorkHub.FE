@@ -48,20 +48,24 @@ persistQueryClient({
   maxAge: 1000 * 60 * 60 * 24, // 24 hours
   dehydrateOptions: {
     shouldDehydrateQuery: (query) => {
-      // Only persist successful queries
-      return query.state.status === 'success';
+      // Only persist non-sensitive, safe-to-cache query results.
+      // Sensitive feature data (tasks, chat, users, org, files, audit) must
+      // never be written to localStorage — a subsequent user on the same
+      // machine could access it without authenticating.
+      const SAFE_KEYS = new Set(['preferences', 'theme', 'ui']);
+      const rootKey = query.queryKey[0];
+      return (
+        query.state.status === 'success' &&
+        typeof rootKey === 'string' &&
+        SAFE_KEYS.has(rootKey)
+      );
     },
   },
 });
 
-// Export for use in auth logout (cache clearing)
-export { queryClient };
-
-const RootSuspenseFallback: React.FC = () => <Loading fullScreen />;
-
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <Suspense fallback={<RootSuspenseFallback />}>
+    <Suspense fallback={<Loading fullScreen />}>
       <QueryClientProvider client={queryClient}>
         <ApolloProvider client={graphqlClient}>
           <AccessibilityProvider>

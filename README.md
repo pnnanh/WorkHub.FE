@@ -4,12 +4,12 @@ Modern web application for WorkHub company management system.
 
 ## Tech Stack
 
-- **Framework:** React 18
-- **Language:** TypeScript 5
-- **Build Tool:** Vite 5
-- **Styling:** Tailwind CSS 3
-- **State Management:** Zustand + TanStack Query
-- **Routing:** React Router v6
+- **Framework:** React 19
+- **Language:** TypeScript 6
+- **Build Tool:** Vite 8
+- **Styling:** Tailwind CSS 4
+- **State Management:** Auth Context + Zustand + TanStack Query
+- **Routing:** React Router v7
 - **API Client:** Axios
 - **Real-time:** SignalR
 - **Forms:** React Hook Form + Zod
@@ -21,7 +21,7 @@ Modern web application for WorkHub company management system.
 
 ## Quick Start
 
-``bash
+```bash
 # Install dependencies
 npm install  # or pnpm install
 
@@ -33,18 +33,18 @@ npm run build
 
 # Preview production build
 npm run preview
-``
+```
 
 ## Environment Variables
 
 Copy `.env.example` to `.env.development`:
 
-``bash
+```bash
 VITE_API_BASE_URL=http://localhost:5188
 VITE_SIGNALR_HUB_URL=http://localhost:5188
 VITE_APP_NAME=WorkHub
 VITE_TELEMETRY_URL=
-``
+```
 
 ## 📚 Documentation
 
@@ -64,7 +64,7 @@ Complete documentation is available in the `/docs` folder.
 
 ### Documentation Structure
 
-```
+```text
 docs/
 ├── INDEX.md                  # 📖 Main documentation navigation hub
 ├── PROJECT_STRUCTURE.md      # ⭐ Complete source code structure (ESSENTIAL!)
@@ -86,7 +86,7 @@ docs/
 
 **Quick overview:**
 
-```
+```text
 src/
 ├── assets/          # Static assets (fonts, icons, images)
 ├── config/          # Configuration files (API, app, i18n, routes)
@@ -115,12 +115,13 @@ src/
 │   ├── components/  # Reusable UI components
 │   └── constants/   # Shared constants
 ├── router/          # Routing configuration
-├── store/           # Global state management (Zustand)
+├── store/           # Global UI/user state (Zustand)
 └── styles/          # Global styles & themes
 ```
 
 **Each module follows this structure:**
-```
+
+```text
 [module]/
 ├── api/             # API integration
 ├── components/      # UI components
@@ -131,29 +132,30 @@ src/
 ```
 
 **💡 See [PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) for complete details:**
+
 - Purpose of every file and folder
 - Naming conventions and best practices
 - Step-by-step guide for adding new features
 - When to create new modules vs. extend existing ones
+
 ## Available Scripts
 
 - `npm run dev` - Start development server
-- `npm run build` - Build for production
+- `npm run build` - Type-check app sources (`tsconfig.build.json`) and build for production
 - `npm run preview` - Preview production build
 - `npm run lint` - Run ESLint
-- `npm run format` - Format code with Prettier
 
 ## Development Workflow
 
-1. Start backend API (http://localhost:5188)
+1. Start backend API (<http://localhost:5188>)
 2. Start frontend dev server (`npm run dev`)
-3. Open http://localhost:3000
+3. Open <http://localhost:5173>
 4. Start coding!
 
 ## Backend API
 
-- **Base URL:** http://localhost:5188
-- **Swagger:** http://localhost:5188/swagger
+- **Base URL:** <http://localhost:5188>
+- **Swagger:** <http://localhost:5188/swagger>
 - **Modules:** 11 modules, 84 endpoints
 - **Real-time:** 2 SignalR hubs (Chat + Notifications)
 
@@ -175,6 +177,7 @@ src/
 See [Contributing Guide](docs/CONTRIBUTING.md) for development guidelines and workflow.
 
 **Quick Links:**
+
 - [Project Structure](docs/PROJECT_STRUCTURE.md) - Source code organization
 - [Development Guide](docs/DEVELOPMENT_GUIDE.md) - Development workflow and patterns
 - [Code Style Guide](docs/CODEGEN_RULES.md) - Code generation rules
@@ -183,4 +186,3 @@ See [Contributing Guide](docs/CONTRIBUTING.md) for development guidelines and wo
 ## License
 
 Private - All rights reserved
-

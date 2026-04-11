@@ -9,13 +9,13 @@ Complete guide to get up and running with WorkHub Frontend development.
 
 ## 📋 Table of Contents
 
-1. [Prerequisites](#prerequisites)
-2. [Quick Start](#quick-start)
-3. [Project Overview](#project-overview)
-4. [Technology Stack](#technology-stack)
-5. [Development Setup](#development-setup)
-6. [First Steps](#first-steps)
-7. [Troubleshooting](#troubleshooting)
+1. Prerequisites
+2. Quick Start
+3. Project Overview
+4. Technology Stack
+5. Development Setup
+6. First Steps
+7. Troubleshooting
 
 ---
 
@@ -29,14 +29,16 @@ Before you begin, ensure you have:
 - ✅ **Code Editor** (VS Code recommended)
 - ✅ **Backend API running** (or access to staging environment)
 
-**Check your versions:**
+### Check your versions
+
 ```bash
 node --version    # Should be v18+ or v20+
 npm --version     # Should be 9+ or 10+
 git --version     # Any recent version
 ```
 
-**Recommended VS Code Extensions:**
+### Recommended VS Code Extensions
+
 - ESLint
 - Prettier
 - TypeScript and JavaScript Language Features
@@ -71,7 +73,8 @@ Create `.env.development` file in the root:
 cp .env.example .env.development
 ```
 
-**Edit `.env.development`:**
+### Edit `.env.development`
+
 ```env
 # API Configuration
 VITE_API_BASE_URL=http://localhost:5188
@@ -98,8 +101,9 @@ VITE_TELEMETRY_URL=
 npm run dev
 ```
 
-**Expected output:**
-```
+### Expected output
+
+```  ext
   VITE v5.4.0  ready in 1234 ms
 
   ➜  Local:   http://localhost:3000/
@@ -112,17 +116,20 @@ npm run dev
 ### Step 4: Verify Setup
 
 ✅ **Test 1: Frontend Loads**
+
 - Navigate to `http://localhost:3000`
 - You should see the login page
 - No console errors
 
 ✅ **Test 2: API Connection**
+
 - Open browser DevTools (F12)
 - Check Network tab
 - Refresh page
 - You should see API requests to `http://localhost:5188`
 
 ✅ **Test 3: Hot Module Replacement**
+
 - Edit `src/App.tsx`
 - Change some text
 - Save file
@@ -130,13 +137,15 @@ npm run dev
 
 ### Step 5: First Login
 
-**Default Test Credentials:**
-```
+### Default Test Credentials
+
+```  ext
 Email:    admin@workhub.com
 Password: Admin123!
 ```
 
-**After login, you should see:**
+### After login, you should see
+
 - Dashboard page
 - Navigation sidebar
 - User profile in header
@@ -146,7 +155,7 @@ Password: Admin123!
 
 ## 📖 Project Overview
 
-### What is WorkHub?
+### What is WorkHub
 
 WorkHub is a **modern, enterprise-grade collaboration platform** for organizations to manage:
 
@@ -163,7 +172,7 @@ WorkHub is a **modern, enterprise-grade collaboration platform** for organizatio
 
 ### Architecture at a Glance
 
-```
+```  ext
 ┌─────────────────────────────────────────────────────────────┐
 │                     WorkHub Frontend                         │
 ├─────────────────────────────────────────────────────────────┤
@@ -196,7 +205,7 @@ WorkHub is a **modern, enterprise-grade collaboration platform** for organizatio
 ### System Modules (11)
 
 | Module | Description | Key Features |
-|--------|-------------|--------------|
+| -------- | ------------- | -------------- |
 | **Auth** | Authentication & Authorization | Login, Register, Password Reset, JWT |
 | **Users** | User Management | Profiles, Preferences, User Search |
 | **Organizations** | Multi-tenant Organizations | Org Management, Members, Roles |
@@ -216,11 +225,11 @@ WorkHub is a **modern, enterprise-grade collaboration platform** for organizatio
 ### Core Technologies
 
 | Category | Technology | Version | Purpose |
-|----------|-----------|---------|---------|
-| **Framework** | React | 18.3 | UI Framework |
-| **Language** | TypeScript | 5.5 | Type Safety |
-| **Build Tool** | Vite | 5.4 | Fast Build & HMR |
-| **Styling** | Tailwind CSS | 3.x | Utility-first CSS |
+| ---------- | ----------- | --------- | --------- |
+| **Framework** | React | 19.x | UI Framework |
+| **Language** | TypeScript | 6.x | Type Safety |
+| **Build Tool** | Vite | 8.x | Fast Build & HMR |
+| **Styling** | Tailwind CSS | 4.x | Utility-first CSS |
 | **State (Client)** | Zustand | 5.x | Global State |
 | **State (Server)** | TanStack Query | 5.x | Server State & Caching |
 | **Routing** | React Router | 7.x | Client-side Routing |
@@ -233,45 +242,52 @@ WorkHub is a **modern, enterprise-grade collaboration platform** for organizatio
 | **Linting** | ESLint | Latest | Code Quality |
 | **Formatting** | Prettier | Latest | Code Formatting |
 
-### Why These Technologies?
+### Why These Technologies
 
-**React 18**
+### React 18
+
 - Industry standard with huge ecosystem
 - Excellent TypeScript support
 - Concurrent features for better UX
 - Strong community and resources
 
-**TypeScript**
+### TypeScript
+
 - Type safety catches bugs early
 - Better IDE support and autocomplete
 - Easier refactoring
 - Self-documenting code
 
-**Vite**
+### Vite
+
 - Lightning-fast development server
 - Instant Hot Module Replacement (HMR)
 - Optimized production builds
 - Modern ESM-based architecture
 
-**Tailwind CSS**
+### Tailwind CSS
+
 - Utility-first approach speeds development
 - Consistent design system
 - Small production bundle
 - Easy to customize
 
-**Zustand**
+### Zustand
+
 - Simple and lightweight
 - No boilerplate
 - TypeScript-friendly
 - DevTools support
 
-**TanStack Query (React Query)**
+### TanStack Query (React Query)
+
 - Powerful server state management
 - Automatic caching and revalidation
 - Request deduplication
 - Pagination and infinite scroll support
 
-**React Hook Form + Zod**
+### React Hook Form + Zod
+
 - Performant form handling
 - Type-safe validation
 - Great DX with minimal re-renders
@@ -283,7 +299,7 @@ WorkHub is a **modern, enterprise-grade collaboration platform** for organizatio
 
 ### Folder Structure Overview
 
-```
+```  ext
 WorkHub.FE/
 ├── src/
 │   ├── modules/              # Feature modules (11 modules)
@@ -320,7 +336,7 @@ WorkHub.FE/
 
 Each feature module follows this structure:
 
-```
+```  ext
 src/modules/[module-name]/
 ├── api/                    # API layer
 │   ├── [module].api.ts    # REST API functions
@@ -346,14 +362,10 @@ npm run preview         # Preview production build
 
 # Code Quality
 npm run lint            # Run ESLint
-npm run lint:fix        # Fix ESLint issues
-npm run format          # Format with Prettier
-npm run type-check      # TypeScript type checking
 
 # Testing
 npm run test            # Run tests
 npm run test:ui         # Run tests with UI
-npm run test:coverage   # Generate coverage report
 
 # Utilities
 npm run clean           # Clean node_modules and dist
@@ -366,7 +378,7 @@ npm run check-deps      # Check for outdated dependencies
 
 ### 1. Explore the Codebase
 
-**Start with these key files:**
+### Start with these key files
 
 ```bash
 # 1. Understand routing
@@ -387,7 +399,7 @@ src/modules/tasks/api/            # Task API
 
 ### 2. Make Your First Change
 
-**Exercise: Add a welcome message to Dashboard**
+### Exercise: Add a welcome message to Dashboard
 
 ```typescript
 // src/modules/dashboard/pages/DashboardPage.tsx
@@ -406,6 +418,7 @@ Save and watch the browser update instantly with HMR!
 ### 3. Read Module Documentation
 
 Each module has detailed documentation:
+
 - [Auth Module](modules/01_AUTH.md) - Authentication flows
 - [Tasks Module](modules/05_TASKS.md) - Most comprehensive example
 - [Chat Module](modules/08_CHAT.md) - Real-time patterns
@@ -413,7 +426,8 @@ Each module has detailed documentation:
 
 ### 4. Learn Key Patterns
 
-**API Integration:**
+### API Integration
+
 ```typescript
 // 1. Define API function
 export const getTask = (id: string) => 
@@ -435,7 +449,8 @@ function TaskDetail({ id }: Props) {
 }
 ```
 
-**Form Handling:**
+### Form Handling
+
 ```typescript
 const schema = z.object({
   title: z.string().min(1, 'Title required'),
@@ -490,7 +505,8 @@ git push origin feature/add-task-filters
 
 **Problem:** Port 3000 is already in use
 
-**Solution:**
+### Solution
+
 ```bash
 # Windows PowerShell - Kill process on port
 Get-Process -Id (Get-NetTCPConnection -LocalPort 3000).OwningProcess | Stop-Process
@@ -503,7 +519,8 @@ npm run dev -- --port 3001
 
 **Problem:** "Network Error" or "API unreachable"
 
-**Checklist:**
+### Checklist
+
 - ✅ Backend is running on correct port (default: 5188)
 - ✅ `.env.development` has correct `VITE_API_BASE_URL`
 - ✅ No firewall blocking localhost
@@ -513,7 +530,8 @@ npm run dev -- --port 3001
 
 **Problem:** TypeScript import errors
 
-**Solution:**
+### Solution (2)
+
 ```bash
 # Clear and reinstall
 npm run clean
@@ -527,7 +545,8 @@ npm install
 
 **Problem:** Changes don't reflect in browser
 
-**Solution:**
+### Solution (3)
+
 - Hard refresh: Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac)
 - Clear Vite cache: Delete `node_modules/.vite`
 - Restart dev server
@@ -536,7 +555,8 @@ npm install
 
 **Problem:** Production build fails
 
-**Common causes:**
+### Common causes
+
 ```bash
 # Type errors
 npm run type-check
@@ -552,7 +572,8 @@ npm run lint:fix
 
 **Problem:** Tests fail locally
 
-**Solution:**
+### Solution (4)
+
 ```bash
 # Clear test cache
 npm run test -- --clearCache
@@ -577,14 +598,16 @@ cat src/test/setupTests.ts
 
 ### Learning Resources
 
-**Official Documentation:**
+### Official Documentation
+
 - [React Docs](https://react.dev)
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/)
 - [Vite Guide](https://vitejs.dev/guide/)
 - [TanStack Query](https://tanstack.com/query/latest)
 - [React Router](https://reactrouter.com/)
 
-**Internal Resources:**
+### Internal Resources
+
 - Backend API Documentation: `docs/backend-reference/`
 - Code Generation Rules: `docs/CODEGEN_RULES.md`
 - Reference: `docs/REFERENCE.md`
@@ -614,4 +637,4 @@ Before starting development, ensure:
 - [ ] Know how to run tests and linter
 - [ ] Understand Git workflow
 
-**Ready to code? Let's build something amazing! 🚀**
+### Ready to code? Let's build something amazing! 🚀

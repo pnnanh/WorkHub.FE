@@ -7,6 +7,8 @@ export const useNotifications = (params?: GetNotificationsParams) => {
   return useApiQuery({
     queryKey: notificationKeys.list(params),
     queryFn: () => getNotifications(params),
+    // Notifications are pushed in real-time; treat cached list as always stale.
+    staleTime: 0,
   });
 };
 
@@ -15,5 +17,6 @@ export const useUnreadCount = () => {
     queryKey: notificationKeys.unreadCount(),
     queryFn: () => getUnreadCount(),
     refetchInterval: 30000, // Refresh every 30 seconds
+    staleTime: 0,
   });
 };

@@ -54,7 +54,10 @@ export const useApiMutation = <TData = unknown, TError = unknown, TVariables = v
   const queryClient = useQueryClient();
 
   return useMutation<TData, TError, TVariables, TContext>({
-    retry: 1,
+    // Mutations must NOT retry automatically. POST/PUT/DELETE are not idempotent
+    // — a retry on a failed-but-committed request would create duplicate records
+    // or cause unintended side effects (e.g. double task creation).
+    retry: 0,
     ...options,
     onError: (error, variables, context, mutationContext) => {
       logError(error, 'useApiMutation');

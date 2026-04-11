@@ -8,11 +8,11 @@ Complete guide for building and deploying WorkHub Frontend to production.
 
 ## 📋 Table of Contents
 
-1. [Build Process](#build-process)
-2. [Environment Configuration](#environment-configuration)
-3. [Deployment Steps](#deployment-steps)
-4. [Performance Optimization](#performance-optimization)
-5. [Monitoring](#monitoring)
+1. Build Process
+2. Environment Configuration
+3. Deployment Steps
+4. Performance Optimization
+5. Monitoring
 
 ---
 
@@ -41,8 +41,9 @@ npm run build
 # Build time: ~30-60 seconds
 ```
 
-**Build output:**
-```
+### Build output
+
+```text
 dist/
 ├── index.html
 ├── assets/
@@ -63,18 +64,22 @@ npm run preview
 
 ### Build Scripts
 
-**package.json scripts:**
+### package.json scripts
+
 ```json
 {
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
-    "build:staging": "vite build --mode staging",
-    "build:production": "vite build --mode production"
+    "build": "tsc -p tsconfig.build.json && vite build",
+    "preview": "vite preview"
   }
 }
 ```
+
+Notes:
+
+- `tsconfig.build.json` excludes test files from production type checking.
+- Editor/test type-checking still uses `tsconfig.json`.
 
 ---
 
@@ -84,7 +89,7 @@ npm run preview
 
 Create environment-specific files:
 
-```
+```text
 .env.development    # Development (local)
 .env.staging        # Staging environment
 .env.production     # Production environment
@@ -92,7 +97,8 @@ Create environment-specific files:
 
 ### Development Environment
 
-**.env.development:**
+### .env.development
+
 ```env
 # API Configuration
 VITE_API_BASE_URL=http://localhost:5188
@@ -115,7 +121,8 @@ VITE_TELEMETRY_ENABLED=false
 
 ### Staging Environment
 
-**.env.staging:**
+### .env.staging
+
 ```env
 # API Configuration
 VITE_API_BASE_URL=https://api-staging.workhub.com
@@ -138,7 +145,8 @@ VITE_TELEMETRY_ENABLED=true
 
 ### Production Environment
 
-**.env.production:**
+### .env.production
+
 ```env
 # API Configuration
 VITE_API_BASE_URL=https://api.workhub.com
@@ -161,7 +169,8 @@ VITE_TELEMETRY_ENABLED=true
 
 ### Environment Variables in Code
 
-**Accessing environment variables:**
+### Accessing environment variables
+
 ```typescript
 // src/config/app.config.ts
 export const APP_CONFIG = {
@@ -195,7 +204,8 @@ export const APP_CONFIG = {
 
 Deploy as static files to any static hosting service:
 
-**Supported platforms:**
+### Supported platforms
+
 - Vercel
 - Netlify
 - AWS S3 + CloudFront
@@ -216,7 +226,8 @@ vercel
 vercel --prod
 ```
 
-**vercel.json:**
+### vercel.json
+
 ```json
 {
   "buildCommand": "npm run build",
@@ -241,7 +252,8 @@ netlify deploy
 netlify deploy --prod
 ```
 
-**netlify.toml:**
+### netlify.toml
+
 ```toml
 [build]
   command = "npm run build"
@@ -270,7 +282,8 @@ aws cloudfront create-invalidation \
 
 ### Option 2: Docker Container
 
-**Dockerfile:**
+### Dockerfile
+
 ```dockerfile
 # Build stage
 FROM node:18-alpine AS builder
@@ -288,7 +301,8 @@ EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
 ```
 
-**nginx.conf:**
+### nginx.conf
+
 ```nginx
 server {
   listen 80;
@@ -311,7 +325,8 @@ server {
 }
 ```
 
-**Build and run:**
+### Build and run
+
 ```bash
 # Build image
 docker build -t workhub-frontend .
@@ -322,7 +337,8 @@ docker run -p 80:80 workhub-frontend
 
 ### Option 3: Traditional Web Server
 
-**Build and deploy:**
+### Build and deploy
+
 ```bash
 # 1. Build
 npm run build
@@ -360,7 +376,8 @@ export default defineConfig({
 
 ### 2. Lazy Loading
 
-**Use dynamic imports for routes:**
+### Use dynamic imports for routes
+
 ```typescript
 const TasksPage = lazy(() => import('./modules/tasks/pages/TasksPage'));
 
@@ -377,7 +394,8 @@ const TasksPage = lazy(() => import('./modules/tasks/pages/TasksPage'));
 
 ### 3. Image Optimization
 
-**Best practices:**
+### Best practices
+
 - Use WebP format when possible
 - Implement lazy loading for images
 - Use responsive images with `srcset`
@@ -409,7 +427,8 @@ npm run build -- --report
 # Opens rollup visualizer
 ```
 
-**Add to vite.config.ts:**
+### Add to vite.config.ts
+
 ```typescript
 import { visualizer } from 'rollup-plugin-visualizer';
 
@@ -427,7 +446,8 @@ export default defineConfig({
 
 ### 5. Caching Strategy
 
-**HTTP caching headers:**
+### HTTP caching headers
+
 ```nginx
 location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$ {
   expires 1y;
@@ -442,12 +462,14 @@ location ~* \.html$ {
 
 ### 6. CDN Configuration
 
-**Use CDN for static assets:**
+### Use CDN for static assets
+
 - Distribute geographically
 - Reduce latency
 - Improve load times
 
-**Popular CDNs:**
+### Popular CDNs
+
 - CloudFlare
 - AWS CloudFront
 - Fastly
@@ -455,7 +477,7 @@ location ~* \.html$ {
 
 ### 7. Compression
 
-**Enable Gzip/Brotli compression:**
+### Enable Gzip/Brotli compression
 
 ```nginx
 gzip on;
@@ -477,7 +499,8 @@ brotli_types text/plain text/css application/javascript;
 
 ### 8. React Query Configuration
 
-**Optimize cache settings:**
+### Optimize cache settings
+
 ```typescript
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -497,21 +520,24 @@ const queryClient = new QueryClient({
 
 ### Performance Monitoring
 
-**Metrics to track:**
+### Metrics to track
+
 - First Contentful Paint (FCP)
 - Largest Contentful Paint (LCP)
 - Time to Interactive (TTI)
 - Total Blocking Time (TBT)
 - Cumulative Layout Shift (CLS)
 
-**Tools:**
+### Tools
+
 - Google Lighthouse
 - WebPageTest
 - Chrome DevTools Performance tab
 
 ### Error Monitoring
 
-**Implement error tracking:**
+### Implement error tracking
+
 ```typescript
 // src/core/utils/telemetry.ts
 export const trackError = (error: Error, context?: string) => {
@@ -525,13 +551,15 @@ export const trackError = (error: Error, context?: string) => {
 
 ### Analytics
 
-**Track user behavior:**
+### Track user behavior
+
 - Page views
 - User actions
 - Conversion rates
 - User flows
 
-**Popular tools:**
+### Popular tools
+
 - Google Analytics
 - Mixpanel
 - Amplitude
@@ -565,7 +593,8 @@ Before deploying to production:
 
 ### GitHub Actions Example
 
-**.github/workflows/deploy.yml:**
+### .github/workflows/deploy.yml
+
 ```yaml
 name: Deploy to Production
 
@@ -610,12 +639,14 @@ jobs:
 
 ### Build Fails
 
-**Common causes:**
+### Common causes
+
 - TypeScript errors
 - Missing dependencies
 - Out of memory
 
-**Solutions:**
+### Solutions
+
 ```bash
 # Clear cache
 rm -rf node_modules dist .vite
@@ -627,24 +658,28 @@ NODE_OPTIONS=--max_old_space_size=4096 npm run build
 
 ### White Screen After Deployment
 
-**Causes:**
+### Causes
+
 - Incorrect base path
 - Missing assets
 - JavaScript errors
 
-**Solutions:**
+### Solutions (2)
+
 - Check browser console for errors
 - Verify API endpoint configuration
 - Check network tab for 404s
 
 ### API Connection Issues
 
-**Causes:**
+### Causes (2)
+
 - Incorrect API URL
 - CORS issues
 - SSL certificate problems
 
-**Solutions:**
+### Solutions (3)
+
 - Verify `VITE_API_BASE_URL`
 - Check CORS configuration on backend
 - Ensure API is accessible from client

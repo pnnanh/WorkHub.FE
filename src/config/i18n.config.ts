@@ -17,7 +17,7 @@ i18n.use(initReactI18next).init({
     default: ['en'],
     vi: ['vi'],
   },
-  debug: import.meta.env.DEV,
+  debug: import.meta.env.DEV && !isTest,
 
   supportedLngs: ['en', 'vi'],
   load: 'languageOnly',

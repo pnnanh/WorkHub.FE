@@ -8,7 +8,7 @@ Internal engineering guideline for maintaining and extending the WorkHub fronten
 
 ---
 
-# 📋 Table of Contents
+## 📋 Table of Contents
 
 1. Purpose
 2. Core Architecture Decisions
@@ -32,7 +32,7 @@ Internal engineering guideline for maintaining and extending the WorkHub fronten
 
 ---
 
-# 🎯 Purpose
+## 🎯 Purpose
 
 These guidelines are intended to:
 
@@ -46,7 +46,7 @@ This document is a working standard. When the team learns a better pattern, upda
 
 ---
 
-# 🧭 Core Architecture Decisions
+## 🧭 Core Architecture Decisions
 
 The frontend uses a **modular layered architecture** with **feature-based organization**.
 
@@ -68,7 +68,7 @@ The frontend uses a **modular layered architecture** with **feature-based organi
 
 ---
 
-# 📁 Folder Responsibilities
+## 📁 Folder Responsibilities
 
 ## `src/modules/<feature>/pages`
 
@@ -180,11 +180,11 @@ Do not move something into `shared` until it is genuinely reusable and stable.
 
 ---
 
-# 🔄 Dependency Rules
+## 🔄 Dependency Rules
 
 Default dependency direction:
 
-```
+```  ext
 pages -> hooks -> api
 pages -> components
 components -> shared
@@ -210,23 +210,23 @@ If a module needs another module's internals frequently, re-evaluate the boundar
 
 ---
 
-# 🧱 Feature Isolation Rule
+## 🧱 Feature Isolation Rule
 
 Feature modules should remain internally cohesive and externally minimal.
 
 Modules should **not import internal implementation details from other modules**.
 
-## Allowed
+## Allowed (2)
 
-```
+```  ext
 modules/tasks/pages -> modules/tasks/hooks
 modules/tasks/hooks -> modules/tasks/api
 modules/tasks/components -> modules/tasks/hooks
 ```
 
-## Avoid
+## Avoid (2)
 
-```
+```  ext
 modules/tasks/hooks -> modules/chat/api
 modules/chat/components -> modules/organizations/hooks
 modules/tasks/api -> modules/users/components
@@ -244,7 +244,7 @@ Avoid tightly coupling feature modules together.
 
 ---
 
-# 🧠 State Management Rules
+## 🧠 State Management Rules
 
 Use the smallest valid scope for state.
 
@@ -313,7 +313,7 @@ Examples:
 
 ---
 
-# 🧩 Page and Component Guidelines
+## 🧩 Page and Component Guidelines
 
 ## Page Design Rule
 
@@ -348,7 +348,7 @@ Refactor when a page has several of these signals:
 
 ---
 
-# 🪝 Hook Guidelines
+## 🪝 Hook Guidelines
 
 ## Prefer hooks for orchestration logic
 
@@ -360,7 +360,7 @@ Extract a hook when logic is:
 
 Examples:
 
-```
+```  ext
 useTaskFilters
 useTaskActions
 useChatRoomSelection
@@ -378,7 +378,7 @@ useChatMessageEditor
 
 ---
 
-# 🔌 API and Data Access Guidelines
+## 🔌 API and Data Access Guidelines
 
 ## API Layer Rules
 
@@ -389,11 +389,11 @@ useChatMessageEditor
 
 ---
 
-# 🔑 React Query Key Convention
+## 🔑 React Query Key Convention
 
 Query keys must follow this structure:
 
-```
+```  ext
 ['feature', 'resource']
 ['feature', 'resource', id]
 ['feature', 'resource', params]
@@ -401,7 +401,7 @@ Query keys must follow this structure:
 
 Examples:
 
-```
+```  ext
 ['tasks', 'list']
 ['tasks', 'detail', taskId]
 ['chat', 'messages', roomId]
@@ -410,7 +410,7 @@ Examples:
 
 Avoid vague keys:
 
-```
+```  ext
 ['data']
 ['list']
 ['items']
@@ -424,20 +424,19 @@ Additional guidance:
 
 ---
 
-
-# 🏷 Naming Conventions
+## 🏷 Naming Conventions
 
 ## Hooks
 
 Pattern:
 
-```
+```  ext
 use<Feature><Concern>
 ```
 
 Examples:
 
-```
+```  ext
 useTaskFilters
 useChatRoomSelection
 useOrganizationMembers
@@ -449,13 +448,13 @@ useOrganizationMembers
 
 Pattern:
 
-```
+```  ext
 verb + resource
 ```
 
 Examples:
 
-```
+```  ext
 getTasks
 createTask
 updateTask
@@ -469,7 +468,7 @@ getOrganizationMembers
 
 Examples:
 
-```
+```  ext
 TaskList
 ChatComposer
 OrganizationMemberRow
@@ -478,7 +477,7 @@ StatisticsPanel
 
 Avoid generic names like:
 
-```
+```  ext
 Component
 Thing
 HelperComponent
@@ -486,7 +485,7 @@ HelperComponent
 
 ---
 
-# ⚡ Side Effect Rules
+## ⚡ Side Effect Rules
 
 Side effects must never run during render.
 
@@ -498,19 +497,19 @@ Allowed locations:
 
 Avoid:
 
-```
+```  ext
 const data = fetchTasks()
 ```
 
 Prefer:
 
-```
+```  ext
 useQuery(...)
 ```
 
 ---
 
-# ⚠️ Error Handling Guidelines
+## ⚠️ Error Handling Guidelines
 
 Core rules:
 
@@ -530,7 +529,7 @@ Mutation errors should:
 
 ---
 
-# 🧪 Testing Expectations
+## 🧪 Testing Expectations
 
 Minimum expectations:
 
@@ -548,7 +547,7 @@ Testing priorities:
 
 ---
 
-# ✅ Review Checklist
+## ✅ Review Checklist
 
 ### Architecture
 
@@ -580,7 +579,7 @@ Testing priorities:
 
 ---
 
-# 🚫 Anti-Patterns to Avoid
+## 🚫 Anti-Patterns to Avoid
 
 * bloated page components
 * storing backend cache in Zustand
@@ -592,7 +591,7 @@ Testing priorities:
 
 ---
 
-# 🤖 AI Coding Instructions
+## 🤖 AI Coding Instructions
 
 AI assistants should:
 
@@ -608,7 +607,7 @@ If unsure, prefer **local scope first**.
 
 ---
 
-# 🔄 Architecture Principle
+## 🔄 Architecture Principle
 
 Prefer **local solutions before global abstractions**.
 
@@ -618,7 +617,7 @@ Premature abstraction increases coupling.
 
 ---
 
-# 📌 Final Rule
+## 📌 Final Rule
 
 The goal is not perfect abstraction.
 
