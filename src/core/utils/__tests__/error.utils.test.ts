@@ -104,17 +104,17 @@ describe('error.utils', () => {
 
     it('returns network-friendly message for ERR_NETWORK without response', () => {
       const err = new AxiosError('Network Error', 'ERR_NETWORK');
-      expect(getErrorMessage(err)).toContain('Network');
+      expect(getErrorMessage(err)).toContain('internet connection');
     });
 
     it('handles timeout errors', () => {
       const err = new AxiosError('timeout exceeded', 'ECONNABORTED');
-      expect(getErrorMessage(err)).toBe('Request timeout. Please try again.');
+      expect(getErrorMessage(err)).toBe('The request took too long. Please try again.');
     });
 
     it('returns network-friendly message for ERR_NETWORK', () => {
       const msg = getErrorMessage(new AxiosError('Network Error', 'ERR_NETWORK'));
-      expect(msg).toContain('Network');
+      expect(msg).toContain('internet connection');
     });
 
     it('returns Error.message for standard errors', () => {
@@ -126,8 +126,8 @@ describe('error.utils', () => {
     });
 
     it('returns fallback for unknown error types', () => {
-      expect(getErrorMessage(42)).toBe('An unexpected error occurred');
-      expect(getErrorMessage({})).toBe('An unexpected error occurred');
+      expect(getErrorMessage(42)).toBe('An unexpected error occurred.');
+      expect(getErrorMessage({})).toBe('An unexpected error occurred.');
     });
   });
 

@@ -20,6 +20,7 @@ import {
   duplicateTask,
   deleteTask,
 } from '../api';
+import { taskKeys } from '../api/queryKeys';
 import type {
   CreateTaskRequest,
   UpdateTaskRequest,
@@ -42,7 +43,7 @@ export const useCreateTask = () => {
       return unwrapApiResponse(response, 'Failed to create task');
     },
     meta: {
-      invalidateQueries: [['tasks']],
+      invalidateQueries: [taskKeys.all()],
     },
   });
 };
@@ -55,7 +56,7 @@ export const useUpdateTask = (id?: string) => {
       ensureApiResponseSuccess(response, 'Failed to update task');
     },
     meta: {
-      invalidateQueries: [['task', id], ['tasks']],
+      invalidateQueries: [taskKeys.detail(id), taskKeys.all()],
     },
   });
 };
@@ -68,7 +69,7 @@ export const useAssignTask = (id?: string) => {
       ensureApiResponseSuccess(response, 'Failed to assign task');
     },
     meta: {
-      invalidateQueries: [['task', id], ['tasks']],
+      invalidateQueries: [taskKeys.detail(id), taskKeys.all()],
     },
   });
 };
@@ -81,7 +82,7 @@ export const useChangeTaskStatus = (id?: string) => {
       ensureApiResponseSuccess(response, 'Failed to change status');
     },
     meta: {
-      invalidateQueries: [['task', id], ['tasks']],
+      invalidateQueries: [taskKeys.detail(id), taskKeys.all()],
     },
   });
 };
@@ -94,7 +95,7 @@ export const useAddComment = (taskId?: string) => {
       return unwrapApiResponse(response, 'Failed to add comment');
     },
     meta: {
-      invalidateQueries: [['task', taskId]],
+      invalidateQueries: [taskKeys.detail(taskId)],
     },
   });
 };
@@ -107,7 +108,7 @@ export const useUpdateComment = (taskId?: string) => {
       ensureApiResponseSuccess(response, 'Failed to update comment');
     },
     meta: {
-      invalidateQueries: [['task', taskId]],
+      invalidateQueries: [taskKeys.detail(taskId)],
     },
   });
 };
@@ -120,7 +121,7 @@ export const useDeleteComment = (taskId?: string) => {
       ensureApiResponseSuccess(response, 'Failed to delete comment');
     },
     meta: {
-      invalidateQueries: [['task', taskId]],
+      invalidateQueries: [taskKeys.detail(taskId)],
     },
   });
 };
@@ -133,7 +134,7 @@ export const useAddChecklistItem = (taskId?: string) => {
       ensureApiResponseSuccess(response, 'Failed to add checklist item');
     },
     meta: {
-      invalidateQueries: [['task', taskId]],
+      invalidateQueries: [taskKeys.detail(taskId)],
     },
   });
 };
@@ -146,7 +147,7 @@ export const useToggleChecklistItem = (taskId?: string) => {
       ensureApiResponseSuccess(response, 'Failed to toggle checklist item');
     },
     meta: {
-      invalidateQueries: [['task', taskId]],
+      invalidateQueries: [taskKeys.detail(taskId)],
     },
   });
 };
@@ -159,7 +160,7 @@ export const useAddReminder = (taskId?: string) => {
       ensureApiResponseSuccess(response, 'Failed to add reminder');
     },
     meta: {
-      invalidateQueries: [['task', taskId]],
+      invalidateQueries: [taskKeys.detail(taskId)],
     },
   });
 };
@@ -185,7 +186,7 @@ export const useAddTaskAttachment = (taskId?: string) => {
       return unwrapApiResponse(response, 'Failed to add attachment');
     },
     meta: {
-      invalidateQueries: [['task', taskId], ['task-attachments', taskId]],
+      invalidateQueries: [taskKeys.detail(taskId), taskKeys.attachments(taskId)],
     },
   });
 };
@@ -197,7 +198,7 @@ export const useDuplicateTask = () => {
       return unwrapApiResponse(response, 'Failed to duplicate task');
     },
     meta: {
-      invalidateQueries: [['tasks']],
+      invalidateQueries: [taskKeys.all()],
     },
   });
 };
@@ -209,7 +210,7 @@ export const useDeleteTask = () => {
       ensureApiResponseSuccess(response, 'Failed to delete task');
     },
     meta: {
-      invalidateQueries: [['tasks']],
+      invalidateQueries: [taskKeys.all()],
     },
   });
 };

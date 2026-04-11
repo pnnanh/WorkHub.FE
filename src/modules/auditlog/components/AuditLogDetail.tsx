@@ -2,6 +2,7 @@ import { Button } from '@/shared/components/ui/Button';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/shared/components/ui/Badge';
 import type { AuditLog, AuditAction, EntityType } from '../types/auditlog.types';
+import { formatLocaleDateTime } from '@/core/utils/date.utils';
 
 interface AuditLogDetailProps {
   log: AuditLog;
@@ -59,19 +60,6 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
     return 'gray';
   };
 
-  const formatDateTime = (dateStr: string): string => {
-    const date = new Date(dateStr);
-    return date.toLocaleString('en-US', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-    });
-  };
-
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
@@ -113,7 +101,17 @@ export const AuditLogDetail = ({ log, isOpen, onClose }: AuditLogDetailProps) =>
           {/* Timestamp */}
           <div>
             <p className="text-sm text-muted-foreground mb-1">{t('detail.timestamp')}</p>
-            <p className="text-base text-foreground">{formatDateTime(log.timestamp)}</p>
+            <p className="text-base text-foreground">
+              {formatLocaleDateTime(log.timestamp, {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+              })}
+            </p>
           </div>
 
           {/* User */}

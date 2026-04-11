@@ -13,6 +13,7 @@ import {
   removeTeamMember,
   transferLead,
 } from '../api';
+import { teamKeys } from '../api/queryKeys';
 import type {
   CreateTeamRequest,
   UpdateTeamRequest,
@@ -28,7 +29,7 @@ export const useCreateTeam = () => {
       return unwrapApiResponse(response, 'Failed to create team');
     },
     meta: {
-      invalidateQueries: [['teams']],
+      invalidateQueries: [teamKeys.all()],
     },
   });
 };
@@ -41,7 +42,7 @@ export const useUpdateTeam = (id?: string) => {
       ensureApiResponseSuccess(response, 'Failed to update team');
     },
     meta: {
-      invalidateQueries: [['team', id], ['teams']],
+      invalidateQueries: [teamKeys.detail(id), teamKeys.all()],
     },
   });
 };
@@ -54,7 +55,7 @@ export const useArchiveTeam = (id?: string) => {
       ensureApiResponseSuccess(response, 'Failed to archive team');
     },
     meta: {
-      invalidateQueries: [['team', id], ['teams']],
+      invalidateQueries: [teamKeys.detail(id), teamKeys.all()],
     },
   });
 };
@@ -67,7 +68,7 @@ export const useUnarchiveTeam = () => {
       ensureApiResponseSuccess(response, 'Failed to unarchive team');
     },
     meta: {
-      invalidateQueries: [['teams']],
+      invalidateQueries: [teamKeys.all()],
     },
   });
 };
@@ -80,7 +81,7 @@ export const useAddTeamMember = (teamId?: string) => {
       ensureApiResponseSuccess(response, 'Failed to add member');
     },
     meta: {
-      invalidateQueries: [['team', teamId, 'members']],
+      invalidateQueries: [teamKeys.members(teamId)],
     },
   });
 };
@@ -93,7 +94,7 @@ export const useRemoveTeamMember = (teamId?: string) => {
       ensureApiResponseSuccess(response, 'Failed to remove member');
     },
     meta: {
-      invalidateQueries: [['team', teamId, 'members']],
+      invalidateQueries: [teamKeys.members(teamId)],
     },
   });
 };
@@ -106,7 +107,7 @@ export const useTransferLead = (teamId?: string) => {
       ensureApiResponseSuccess(response, 'Failed to transfer lead');
     },
     meta: {
-      invalidateQueries: [['team', teamId], ['team', teamId, 'members']],
+      invalidateQueries: [teamKeys.detail(teamId), teamKeys.members(teamId)],
     },
   });
 };

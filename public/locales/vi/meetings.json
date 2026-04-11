@@ -7,6 +7,10 @@
   "cancelMeeting": "Hủy cuộc họp",
   "confirmCancel": "Bạn có chắc chắn muốn hủy cuộc họp này?",
   "upcoming": "Sắp tới",
+  "upcomingSection": {
+    "empty": "Chưa có cuộc họp sắp tới nào được lên lịch.",
+    "viewAll": "Xem tất cả"
+  },
   "noMeetings": "Không có cuộc họp",
   "searchPlaceholder": "Tìm kiếm cuộc họp...",
   "addAttendee": "Thêm người tham dự",
@@ -22,6 +26,7 @@
   "agenda": {
     "title": "Chương trình",
     "add": "Thêm mục",
+    "confirmRemove": "Bạn có chắc chắn muốn xóa mục chương trình này không?",
     "addAgendaItem": "Thêm mục chương trình",
     "newAgendaItem": "Mục chương trình mới",
     "editAgendaItem": "Sửa mục chương trình",
@@ -46,7 +51,13 @@
   "actionItems": {
     "title": "Mục hành động",
     "addHint": "Thêm các mục để theo dõi các bước tiếp theo",
-    "noActionItems": "Chưa có mục hành động"
+    "noActionItems": "Chưa có mục hành động",
+    "due": "Hạn",
+    "status": {
+      "open": "Mở",
+      "inProgress": "Đang thực hiện",
+      "completed": "Hoàn thành"
+    }
   },
   "attendees": {
     "title": "Người tham dự",
@@ -70,6 +81,7 @@
   },
   "page": {
     "failedToLoad": "Không thể tải danh sách cuộc họp",
+    "retry": "Thử lại",
     "title": "Cuộc họp",
     "scheduleMeeting": "Lên lịch họp",
     "filterByStatus": "Lọc theo trạng thái",

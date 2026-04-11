@@ -6,3 +6,5 @@ export * from './useTaskStatistics';
 export * from './useOverdueTasks';
 export * from './useTaskHistory';
 export * from './useTaskAttachments';
+export * from './useTasksPageState';
+export * from './useTaskDetailPageActions';

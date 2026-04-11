@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { systemApi, HealthStatus } from '@/core/api/system.api';
 import { Button } from '@/shared/components/ui/Button';
+import { formatLocaleTime } from '@/core/utils/date.utils';
 
 interface SystemMetrics {
     process?: {
@@ -92,7 +93,7 @@ export const SystemHealthPage = () => {
                     <div className="flex items-center gap-4">
                         {lastUpdated && (
                             <span className="text-sm text-muted-foreground">
-                                {t('systemHealth.lastUpdated', { time: lastUpdated.toLocaleTimeString() })}
+                                {t('systemHealth.lastUpdated', { time: formatLocaleTime(lastUpdated) })}
                             </span>
                         )}
                         <Button onClick={fetchData} isLoading={isLoading} variant="outline">

@@ -3,6 +3,7 @@ import AppRouter from './router';
 import PreferencesSync from './core/preferences/PreferencesSync';
 import { useUiStore } from './store/uiStore';
 import { useSessionTimeout } from './core/hooks/useSessionTimeout';
+import { DialogProvider } from './shared/components/ui';
 
 const App: React.FC = () => {
   const theme = useUiStore((state) => state.theme);
@@ -19,10 +20,10 @@ const App: React.FC = () => {
   }, [theme]);
 
   return (
-    <>
+    <DialogProvider>
       <PreferencesSync />
       <AppRouter />
-    </>
+    </DialogProvider>
   );
 };
 

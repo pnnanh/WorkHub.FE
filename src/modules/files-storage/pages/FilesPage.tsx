@@ -3,13 +3,15 @@ import { useTranslation } from 'react-i18next';
 import { FileBrowser } from '../components/FileBrowser';
 import { FileSidebar } from '../components/FileSidebar';
 import { FileType } from '../types/file.types';
+import { Button } from '@/shared/components/ui/Button';
+import Alert from '@/shared/components/ui/Alert';
 import Card, { CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
 import { useFileStatistics } from '../hooks/useFileStatistics';
 
 export const FilesPage = () => {
   const { t } = useTranslation('files');
   const [selectedType, setSelectedType] = useState<FileType | undefined>();
-  const { data: stats, isLoading: statsLoading, error: statsError } = useFileStatistics();
+  const { data: stats, isLoading: statsLoading, error: statsError, refetch } = useFileStatistics();
 
   return (
     <div className="relative min-h-screen bg-background">
@@ -37,8 +39,24 @@ export const FilesPage = () => {
             <CardTitle>{t('storageOverview')}</CardTitle>
           </CardHeader>
           <CardContent>
-            {statsError && <div className="text-sm text-destructive">{statsError.message}</div>}
-            {statsLoading && <div className="text-sm text-muted-foreground">{t('loadingStats')}</div>}
+            {statsError && (
+              <div className="space-y-2">
+                <Alert variant="error" description={statsError.message} />
+                <Button variant="outline" size="sm" onClick={() => refetch()}>
+                  {t('actions.retry')}
+                </Button>
+              </div>
+            )}
+            {statsLoading && (
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+                <div className="h-16 animate-pulse rounded-lg bg-muted" />
+                <div className="h-16 animate-pulse rounded-lg bg-muted" />
+                <div className="h-16 animate-pulse rounded-lg bg-muted" />
+                <div className="h-16 animate-pulse rounded-lg bg-muted" />
+                <div className="h-16 animate-pulse rounded-lg bg-muted" />
+                <div className="h-16 animate-pulse rounded-lg bg-muted" />
+              </div>
+            )}
             {stats && (
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
                 <div>

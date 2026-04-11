@@ -5,6 +5,9 @@ import { Button } from '@/shared/components/ui/Button';
 import { useFileMutations } from '../hooks/useFileUpload';
 import { downloadFile } from '../api/files.api';
 import type { FileMetadata } from '../types/file.types';
+import { formatLocaleDate } from '@/core/utils/date.utils';
+import { useDialog } from '@/shared/components/ui';
+import type { KeyboardEvent } from 'react';
 
 interface FileListProps {
   files: FileMetadata[];
@@ -16,6 +19,7 @@ interface FileListProps {
 
 export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEditMetadata }: FileListProps) => {
     const { t } = useTranslation('files');
+  const { confirm } = useDialog();
   const { deleteFile, isDeleting } = useFileMutations();
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
@@ -25,15 +29,6 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
     const sizes = ['Bytes', 'KB', 'MB', 'GB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return `${Math.round((bytes / Math.pow(k, i)) * 100) / 100} ${sizes[i]}`;
-  };
-
-  const formatDate = (dateStr: string): string => {
-    const date = new Date(dateStr);
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    });
   };
 
   const handleDownload = async (file: FileMetadata, e: React.MouseEvent) => {
@@ -54,12 +49,26 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
     }
   };
 
-  const handleDelete = (fileId: string, e: React.MouseEvent) => {
+  const handleDelete = async (fileId: string, e: React.MouseEvent) => {
     e.stopPropagation();
 
-    if (window.confirm(t('confirmations.delete'))) {
+    const isConfirmed = await confirm({
+      description: t('confirmations.delete'),
+      confirmLabel: t('actions.delete'),
+      variant: 'destructive',
+    });
+
+    if (isConfirmed) {
       setDeletingId(fileId);
       deleteFile(fileId);
+    }
+  };
+
+  const handleCardKeyDown = (event: KeyboardEvent<HTMLDivElement>, file: FileMetadata) => {
+    if (!onFileClick) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onFileClick(file);
     }
   };
 
@@ -79,7 +88,11 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
           <div
             key={file.id}
             onClick={() => onFileClick?.(file)}
-            className="bg-card border border-border rounded-lg p-4 hover:shadow-lg transition-shadow cursor-pointer"
+            onKeyDown={(e) => handleCardKeyDown(e, file)}
+            role={onFileClick ? 'button' : undefined}
+            tabIndex={onFileClick ? 0 : undefined}
+            aria-label={file.originalFileName}
+            className={`bg-card border border-border rounded-lg p-4 hover:shadow-lg transition-shadow ${onFileClick ? 'cursor-pointer' : ''}`}
           >
             <div className="flex flex-col items-center">
               <FileIcon fileType={file.fileType} mimeType={file.mimeType} size="lg" />
@@ -93,7 +106,7 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
               </p>
               
               <p className="text-xs text-muted-foreground mt-1">
-                {formatDate(file.uploadedAt)}
+                {formatLocaleDate(file.uploadedAt)}
               </p>
 
               <div className="flex gap-2 mt-3 w-full">
@@ -151,7 +164,11 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
         <div
           key={file.id}
           onClick={() => onFileClick?.(file)}
-          className="flex items-center gap-4 p-4 hover:bg-muted cursor-pointer"
+          onKeyDown={(e) => handleCardKeyDown(e, file)}
+          role={onFileClick ? 'button' : undefined}
+          tabIndex={onFileClick ? 0 : undefined}
+          aria-label={file.originalFileName}
+          className={`flex items-center gap-4 p-4 hover:bg-muted ${onFileClick ? 'cursor-pointer' : ''}`}
         >
           <FileIcon fileType={file.fileType} mimeType={file.mimeType} size="md" />
           
@@ -160,7 +177,7 @@ export const FileList = ({ files, onFileClick, viewMode = 'grid', onShare, onEdi
               {file.originalFileName}
             </p>
             <p className="text-xs text-muted-foreground mt-1">
-              {formatFileSize(file.fileSize)} • {formatDate(file.uploadedAt)}
+              {formatFileSize(file.fileSize)} • {formatLocaleDate(file.uploadedAt)}
               {file.uploadedByName && ` • ${file.uploadedByName}`}
             </p>
           </div>

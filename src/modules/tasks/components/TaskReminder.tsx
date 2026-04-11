@@ -4,8 +4,10 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Button from '../../../shared/components/ui/Button';
 import Input from '../../../shared/components/ui/Input';
+import { formatLocaleDateTime } from '@/core/utils/date.utils';
 
 interface TaskReminderProps {
     currentReminder?: string;
@@ -24,6 +26,7 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
     isLoading,
     disabled,
 }) => {
+    const { t } = useTranslation('tasks');
     const [isEditing, setIsEditing] = useState(false);
     const [reminderDate, setReminderDate] = useState('');
     const [reminderTime, setReminderTime] = useState('09:00');
@@ -42,14 +45,6 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
     const handleRemove = () => {
         onRemoveReminder();
         setIsEditing(false);
-    };
-
-    const formatDateTime = (isoString: string) => {
-        const date = new Date(isoString);
-        return date.toLocaleString(undefined, {
-            dateStyle: 'medium',
-            timeStyle: 'short',
-        });
     };
 
     // Quick presets
@@ -81,7 +76,7 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
                             d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
                         />
                     </svg>
-                    Reminder
+                    {t('reminder.title')}
                 </h4>
                 {!isEditing && !disabled && (
                     <Button
@@ -89,7 +84,7 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
                         size="sm"
                         onClick={() => setIsEditing(true)}
                     >
-                        {currentReminder ? 'Change' : 'Set'}
+                        {currentReminder ? t('reminder.change') : t('reminder.set')}
                     </Button>
                 )}
             </div>
@@ -112,7 +107,7 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
                             />
                         </svg>
                         <span className="text-sm text-amber-800">
-                            {formatDateTime(currentReminder)}
+                            {formatLocaleDateTime(currentReminder, { dateStyle: 'medium', timeStyle: 'short' })}
                         </span>
                     </div>
                     {!disabled && (
@@ -123,14 +118,14 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
                             isLoading={isLoading}
                             className="text-amber-600 hover:text-red-600"
                         >
-                            Remove
+                            {t('reminder.remove')}
                         </Button>
                     )}
                 </div>
             )}
 
             {!currentReminder && !isEditing && (
-                <p className="text-sm text-muted-foreground">No reminder set</p>
+                <p className="text-sm text-muted-foreground">{t('reminder.none')}</p>
             )}
 
             {isEditing && (
@@ -143,7 +138,7 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
                             onClick={() => setQuickReminder(1)}
                             disabled={isLoading}
                         >
-                            In 1 hour
+                            {t('reminder.quick.oneHour')}
                         </Button>
                         <Button
                             variant="secondary"
@@ -151,7 +146,7 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
                             onClick={() => setQuickReminder(24)}
                             disabled={isLoading}
                         >
-                            Tomorrow
+                            {t('reminder.quick.tomorrow')}
                         </Button>
                         <Button
                             variant="secondary"
@@ -159,12 +154,12 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
                             onClick={() => setQuickReminder(48)}
                             disabled={isLoading}
                         >
-                            In 2 days
+                            {t('reminder.quick.twoDays')}
                         </Button>
                     </div>
 
                     <div className="border-t border-border pt-3">
-                        <p className="text-xs text-muted-foreground mb-2">Or choose a specific date and time:</p>
+                        <p className="text-xs text-muted-foreground mb-2">{t('reminder.customPrompt')}</p>
                         <form onSubmit={handleSubmit} className="space-y-2">
                             <div className="flex gap-2">
                                 <Input
@@ -189,7 +184,7 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
                                     isLoading={isLoading}
                                     disabled={!reminderDate || !reminderTime || isLoading}
                                 >
-                                    Set Reminder
+                                    {t('reminder.set')}
                                 </Button>
                                 <Button
                                     type="button"
@@ -197,7 +192,7 @@ const TaskReminder: React.FC<TaskReminderProps> = ({
                                     size="sm"
                                     onClick={() => setIsEditing(false)}
                                 >
-                                    Cancel
+                                    {t('reminder.cancel')}
                                 </Button>
                             </div>
                         </form>

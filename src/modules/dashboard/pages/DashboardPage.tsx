@@ -8,6 +8,7 @@ import { useUpcomingMeetings } from '@/modules/meetings/hooks';
 import { useNotifications, useUnreadCount } from '@/modules/notifications/hooks';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/core/hooks/useAuth';
+import { formatLocaleDate } from '@/core/utils/date.utils';
 
 const DashboardPage: React.FC = () => {
   const { t } = useTranslation('common');
@@ -130,7 +131,7 @@ const DashboardPage: React.FC = () => {
                   <div key={meeting.id} className="flex items-center justify-between">
                     <span className="truncate">{meeting.title}</span>
                     <span className="text-muted-foreground">
-                      {new Date(meeting.startTime).toLocaleDateString()}
+                      {formatLocaleDate(meeting.startTime)}
                     </span>
                   </div>
                 ))}
@@ -185,7 +186,7 @@ const DashboardPage: React.FC = () => {
                     <span className="truncate flex-1">{task.title}</span>
                     {task.dueDate && (
                       <span className="text-xs text-muted-foreground ml-2 shrink-0">
-                        {t('dashboard.dueDate', { date: new Date(task.dueDate).toLocaleDateString() })}
+                        {t('dashboard.dueDate', { date: formatLocaleDate(task.dueDate) })}
                       </span>
                     )}
                   </div>

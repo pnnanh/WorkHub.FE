@@ -44,7 +44,7 @@ const DEFAULT_ERROR_MESSAGES: Record<string, string> = {
   'Validation.Failed': 'Please review the highlighted fields and try again.',
 };
 
-const translateErrorCode = (
+export const resolveErrorCodeMessage = (
   errorCode: string,
   metadata?: Record<string, unknown>
 ): string | null => {
@@ -63,7 +63,7 @@ export const getStatusFallbackErrorCode = (statusCode: number): string | undefin
 
 export const resolveApiErrorMessage = (error: ApiError): string => {
   if (error.code) {
-    const translatedByCode = translateErrorCode(error.code, error.metadata);
+    const translatedByCode = resolveErrorCodeMessage(error.code, error.metadata);
     if (translatedByCode) {
       return translatedByCode;
     }
@@ -75,7 +75,7 @@ export const resolveApiErrorMessage = (error: ApiError): string => {
 
   const fallbackErrorCode = getStatusFallbackErrorCode(error.statusCode);
   if (fallbackErrorCode) {
-    const translatedByStatus = translateErrorCode(fallbackErrorCode, error.metadata);
+    const translatedByStatus = resolveErrorCodeMessage(fallbackErrorCode, error.metadata);
     if (translatedByStatus) {
       return translatedByStatus;
     }

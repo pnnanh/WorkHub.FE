@@ -4,8 +4,10 @@
  */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Button from '../../../shared/components/ui/Button';
 import type { OrganizationInvitation } from '../types';
+import { formatLocaleDate } from '@/core/utils/date.utils';
 
 interface InvitationsManagerProps {
     invitations: OrganizationInvitation[];
@@ -20,10 +22,12 @@ const InvitationsManager: React.FC<InvitationsManagerProps> = ({
     onResend,
     isLoading,
 }) => {
+    const { t } = useTranslation('organizations');
+
     if (invitations.length === 0) {
         return (
             <div className="text-center py-12 bg-muted rounded-xl border-2 border-dashed border-border">
-                <p className="text-muted-foreground">No pending invitations found.</p>
+                <p className="text-muted-foreground">{t('invitations.empty')}</p>
             </div>
         );
     }
@@ -49,19 +53,19 @@ const InvitationsManager: React.FC<InvitationsManagerProps> = ({
                 <thead className="bg-muted">
                     <tr>
                         <th className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-foreground sm:pl-6">
-                            Email
+                            {t('invitations.columns.email')}
                         </th>
                         <th className="px-3 py-3.5 text-left text-sm font-semibold text-foreground">
-                            Role
+                            {t('invitations.columns.role')}
                         </th>
                         <th className="px-3 py-3.5 text-left text-sm font-semibold text-foreground">
-                            Status
+                            {t('invitations.columns.status')}
                         </th>
                         <th className="px-3 py-3.5 text-left text-sm font-semibold text-foreground">
-                            Expires
+                            {t('invitations.columns.expires')}
                         </th>
                         <th className="relative py-3.5 pl-3 pr-4 sm:pr-6">
-                            <span className="sr-only">Actions</span>
+                            <span className="sr-only">{t('invitations.columns.actions')}</span>
                         </th>
                     </tr>
                 </thead>
@@ -72,15 +76,15 @@ const InvitationsManager: React.FC<InvitationsManagerProps> = ({
                                 {invite.email}
                             </td>
                             <td className="whitespace-nowrap px-3 py-4 text-sm text-muted-foreground">
-                                {invite.role}
+                                {t(`invitations.roles.${invite.role.toLowerCase()}`)}
                             </td>
                             <td className="whitespace-nowrap px-3 py-4 text-sm text-muted-foreground">
                                 <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${getStatusColor(invite.status)}`}>
-                                    {invite.status}
+                                    {t(`invitations.status.${invite.status.toLowerCase()}`)}
                                 </span>
                             </td>
                             <td className="whitespace-nowrap px-3 py-4 text-sm text-muted-foreground">
-                                {new Date(invite.expiresAt).toLocaleDateString()}
+                                {formatLocaleDate(invite.expiresAt)}
                             </td>
                             <td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
                                 <div className="flex justify-end gap-2">
@@ -92,7 +96,7 @@ const InvitationsManager: React.FC<InvitationsManagerProps> = ({
                                                 onClick={() => onResend(invite.id)}
                                                 disabled={isLoading}
                                             >
-                                                Resend
+                                                {t('invitations.resend')}
                                             </Button>
                                             <Button
                                                 variant="ghost"
@@ -101,7 +105,7 @@ const InvitationsManager: React.FC<InvitationsManagerProps> = ({
                                                 disabled={isLoading}
                                                 className="text-red-600 hover:text-red-700"
                                             >
-                                                Cancel
+                                                {t('invitations.cancel')}
                                             </Button>
                                         </>
                                     )}

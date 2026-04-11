@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { notificationHub } from '../signalr/notification.hub';
 import type { Notification } from '../types/notification.types';
 import { useQueryClient } from '@tanstack/react-query';
+import { notificationKeys } from '../api/queryKeys';
 
 export const useNotificationHub = () => {
   const [isConnected, setIsConnected] = useState(false);
@@ -15,11 +16,11 @@ export const useNotificationHub = () => {
           onReceiveNotification: (notification) => {
             setLatestNotification(notification);
             // Invalidate queries to refetch notifications
-            queryClient.invalidateQueries({ queryKey: ['notifications'] });
+            queryClient.invalidateQueries({ queryKey: notificationKeys.all() });
           },
           onNotificationRead: () => {
             // Invalidate queries to refetch
-            queryClient.invalidateQueries({ queryKey: ['notifications'] });
+            queryClient.invalidateQueries({ queryKey: notificationKeys.all() });
           },
         });
 

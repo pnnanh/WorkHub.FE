@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import Button from '../../../shared/components/ui/Button';
 import Textarea from '../../../shared/components/ui/Textarea';
 import type { TaskComment } from '../types';
+import { formatLocaleDateTime } from '@/core/utils/date.utils';
 
 interface TaskCommentsProps {
   comments: TaskComment[];
@@ -71,7 +72,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
                         : comment.userEmail || t('comments.unknown')}
                     </span>
                     <span className="text-muted-foreground">
-                      {new Date(comment.createdAt).toLocaleString()}
+                      {formatLocaleDateTime(comment.createdAt)}
                     </span>
                   </div>
 

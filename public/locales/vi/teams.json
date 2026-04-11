@@ -33,6 +33,23 @@
       "membersSectionTitle": "Thành viên nhóm"
     }
   },
+  "memberList": {
+    "columns": {
+      "name": "Tên",
+      "email": "Email",
+      "role": "Vai trò",
+      "joined": "Ngày tham gia",
+      "actions": "Hành động"
+    },
+    "roles": {
+      "lead": "Trưởng nhóm",
+      "member": "Thành viên"
+    },
+    "unknown": "Không rõ",
+    "notAvailable": "Không có",
+    "remove": "Xóa",
+    "empty": "Không tìm thấy thành viên"
+  },
   "validation": {
     "requiredField": "{{field}} là bắt buộc",
     "maxLength": "{{field}} phải có tối đa {{max}} ký tự",

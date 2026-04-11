@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/shared/components/ui/Button';
 import { NotificationItem } from '../components/NotificationItem';
@@ -6,6 +6,7 @@ import { useNotifications } from '../hooks/useNotifications';
 import { useNotificationMutations } from '../hooks/useNotificationMutations';
 import { sendNotification } from '../api/notification.api';
 import { useNotificationHub } from '../hooks/useNotificationHub';
+import DataState from '@/shared/components/feedback/DataState';
 import type { Notification } from '../types/notification.types';
 import clsx from 'clsx';
 import Modal from '@/shared/components/ui/Modal';
@@ -15,6 +16,7 @@ import { NotificationType, NotificationPriority } from '../types/notification.ty
 import { ensureApiResponseSuccess, useApiMutation } from '@/core/hooks/useApi';
 import type { ApiError } from '@/core/types/api.types';
 import { useTranslation } from 'react-i18next';
+import { useDialog } from '@/shared/components/ui';
 
 export const NotificationCenter = () => {
   const { t } = useTranslation('common');
@@ -26,9 +28,10 @@ export const NotificationCenter = () => {
   const [sendPriority, setSendPriority] = useState<NotificationPriority>(NotificationPriority.Normal);
   const [sendUserIds, setSendUserIds] = useState('');
   const navigate = useNavigate();
+  const { confirm } = useDialog();
 
 
-  const { data: notificationsResponse, isLoading } = useNotifications({
+  const { data: notificationsResponse, isLoading, error, refetch } = useNotifications({
     isRead: filterRead,
     pageSize: 50,
   });
@@ -64,8 +67,14 @@ export const NotificationCenter = () => {
     markAllAsReadMutation.mutate();
   };
 
-  const handleClearAll = () => {
-    if (confirm(t('notifications.confirmClearAll'))) {
+  const handleClearAll = async () => {
+    const isConfirmed = await confirm({
+      description: t('notifications.confirmClearAll'),
+      confirmLabel: t('notifications.center.clearHistory'),
+      variant: 'destructive',
+    });
+
+    if (isConfirmed) {
       clearAllMutation.mutate();
     }
   };
@@ -81,32 +90,42 @@ export const NotificationCenter = () => {
 
   const isSendDisabled = !sendTitle.trim() || !sendMessage.trim();
 
-  const handleNotificationClick = (notification: Notification) => {
-    // Mark as read first if not already
-    if (!notification.isRead) {
-      markAsReadMutation.mutate(notification.id);
-    }
+  const unreadCount = useMemo(
+    () => notifications.filter((n) => !n.isRead).length,
+    [notifications]
+  );
 
-    // Redirect if there's an action URL
-    if (notification.actionUrl) {
-      navigate(notification.actionUrl);
-    }
-  };
+  const handleNotificationClick = useCallback(
+    (notification: Notification) => {
+      if (!notification.isRead) {
+        markAsReadMutation.mutate(notification.id);
+      }
+      if (notification.actionUrl) {
+        navigate(notification.actionUrl);
+      }
+    },
+    [markAsReadMutation, navigate]
+  );
 
-  const unreadCount = notifications.filter(n => !n.isRead).length;
-
-  if (isLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center h-[60vh] space-y-4">
-        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-        <p className="text-muted-foreground font-medium">{t('notifications.center.loading')}</p>
-      </div>
-    );
-  }
+  const handleMarkAsRead = useCallback(
+    (id: string) => markAsReadMutation.mutate(id),
+    [markAsReadMutation]
+  );
+  const handleDeleteNotification = useCallback(
+    (id: string) => deleteNotificationMutation.mutate(id),
+    [deleteNotificationMutation]
+  );
 
   return (
-    <>
-    <div className="relative min-h-screen bg-background">
+    <DataState
+      isLoading={isLoading}
+      error={error}
+      isEmpty={notifications.length === 0}
+      onRetry={refetch}
+      emptyTitle={t('notifications.center.empty', { defaultValue: 'No notifications' })}
+    >
+      <>
+        <div className="relative min-h-screen bg-background">
       {/* Enhanced Background decoration */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-size-[32px_32px] pointer-events-none" />
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
@@ -260,8 +279,8 @@ export const NotificationCenter = () => {
                     >
                       <NotificationItem
                         notification={notification}
-                        onMarkAsRead={(id) => markAsReadMutation.mutate(id)}
-                        onDelete={(id) => deleteNotificationMutation.mutate(id)}
+                        onMarkAsRead={handleMarkAsRead}
+                        onDelete={handleDeleteNotification}
                         onClick={handleNotificationClick}
                       />
                     </div>
@@ -433,7 +452,8 @@ export const NotificationCenter = () => {
         </div>
       </div>
     </Modal>
-    </>
+      </>
+    </DataState>
   );
 };
 

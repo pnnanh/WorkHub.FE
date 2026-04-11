@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AgendaList } from './AgendaList';
 import { AgendaItemForm } from './AgendaItemForm';
 import { Button } from '@/shared/components/ui/Button';
 import type { AgendaItem, AddAgendaItemRequest } from '../types/meeting.types';
+import { useDialog } from '@/shared/components/ui';
 
 interface MeetingAgendaManagerProps {
     items: AgendaItem[];
@@ -19,6 +21,8 @@ export const MeetingAgendaManager: React.FC<MeetingAgendaManagerProps> = ({
     onDelete,
     isEditable,
 }) => {
+    const { t } = useTranslation('meetings');
+    const { confirm } = useDialog();
     const [isAdding, setIsAdding] = useState(false);
     const [editingItem, setEditingItem] = useState<AgendaItem | null>(null);
     const [isLoading, setIsLoading] = useState(false);
@@ -45,7 +49,13 @@ export const MeetingAgendaManager: React.FC<MeetingAgendaManagerProps> = ({
     };
 
     const handleDelete = async (itemId: string) => {
-        if (window.confirm('Are you sure you want to remove this agenda item?')) {
+        const isConfirmed = await confirm({
+            description: t('agenda.confirmRemove'),
+            confirmLabel: t('common.delete', { ns: 'common' }),
+            variant: 'destructive',
+        });
+
+        if (isConfirmed) {
             setIsLoading(true);
             try {
                 await onDelete(itemId);
@@ -66,7 +76,7 @@ export const MeetingAgendaManager: React.FC<MeetingAgendaManagerProps> = ({
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                     </svg>
-                    Agenda
+                    {t('agenda.title')}
                 </h3>
                 {isEditable && !isAdding && !editingItem && (
                     <Button
@@ -74,7 +84,7 @@ export const MeetingAgendaManager: React.FC<MeetingAgendaManagerProps> = ({
                         size="sm"
                         onClick={() => setIsAdding(true)}
                     >
-                        Add Item
+                        {t('agenda.add')}
                     </Button>
                 )}
             </div>

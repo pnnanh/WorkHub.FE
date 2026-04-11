@@ -2,6 +2,7 @@ import { ensureApiResponseSuccess, unwrapApiResponse, useApiMutation } from '@/c
 import type { ApiError } from '@/core/types/api.types';
 import { useQueryClient } from '@tanstack/react-query';
 import { calendarApi } from '../api/calendar.api';
+import { calendarKeys } from '../api/queryKeys';
 import type {
   CreateEventRequest,
   UpdateEventRequest,
@@ -16,7 +17,7 @@ export const useCalendarMutations = () => {
   const createEvent = useApiMutation<unknown, ApiError, CreateEventRequest>({
     mutationFn: async (data: CreateEventRequest) => unwrapApiResponse(await calendarApi.createEvent(data), 'Failed to create event'),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.eventsRoot() });
     },
   });
 
@@ -24,8 +25,8 @@ export const useCalendarMutations = () => {
     mutationFn: async ({ id, data }: { id: string; data: UpdateEventRequest }) =>
       unwrapApiResponse(await calendarApi.updateEvent(id, data), 'Failed to update event'),
     onSuccess: (_data, variables: { id: string; data: UpdateEventRequest }) => {
-      queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
-      queryClient.invalidateQueries({ queryKey: ['calendar', 'events', variables.id] });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.eventsRoot() });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.event(variables.id) });
     },
   });
 
@@ -34,7 +35,7 @@ export const useCalendarMutations = () => {
       ensureApiResponseSuccess(await calendarApi.deleteEvent(id), 'Failed to delete event');
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.eventsRoot() });
     },
   });
 
@@ -43,8 +44,9 @@ export const useCalendarMutations = () => {
       ensureApiResponseSuccess(await calendarApi.addAttendee(eventId, data), 'Failed to add attendee');
     },
     onSuccess: (_data, variables: { eventId: string; data: AddAttendeeRequest }) => {
-      queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
-      queryClient.invalidateQueries({ queryKey: ['calendar', 'events', variables.eventId] });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.eventsRoot() });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.event(variables.eventId) });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.attendees(variables.eventId) });
     },
   });
 
@@ -53,15 +55,16 @@ export const useCalendarMutations = () => {
       ensureApiResponseSuccess(await calendarApi.removeAttendee(eventId, userId), 'Failed to remove attendee');
     },
     onSuccess: (_data, variables: { eventId: string; userId: string }) => {
-      queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
-      queryClient.invalidateQueries({ queryKey: ['calendar', 'events', variables.eventId] });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.eventsRoot() });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.event(variables.eventId) });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.attendees(variables.eventId) });
     },
   });
 
   const markLeave = useApiMutation<unknown, ApiError, MarkLeaveRequest>({
     mutationFn: async (data: MarkLeaveRequest) => unwrapApiResponse(await calendarApi.markLeave(data), 'Failed to mark leave'),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.eventsRoot() });
     },
   });
 
@@ -70,8 +73,9 @@ export const useCalendarMutations = () => {
       ensureApiResponseSuccess(await calendarApi.respondToEvent(eventId, status), 'Failed to respond to event');
     },
     onSuccess: (_data, variables: { eventId: string; status: AttendeeResponseStatus }) => {
-      queryClient.invalidateQueries({ queryKey: ['calendar', 'events'] });
-      queryClient.invalidateQueries({ queryKey: ['calendar', 'events', variables.eventId] });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.eventsRoot() });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.event(variables.eventId) });
+      queryClient.invalidateQueries({ queryKey: calendarKeys.attendees(variables.eventId) });
     },
   });
 

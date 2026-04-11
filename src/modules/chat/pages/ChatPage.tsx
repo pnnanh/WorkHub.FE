@@ -1,25 +1,40 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChatList } from '../components/ChatList';
-import { ChatWindow } from '../components/ChatWindow';
-import { ChannelList } from '../components/ChannelList';
-import { AddMemberModal } from '../components/AddMemberModal';
-import { ChatMemberList } from '../components/ChatMemberList';
-import { useChatRooms } from '../hooks/useChatRooms';
-import { useChatMessages } from '../hooks/useChatMessages';
-import { useChatHub } from '../hooks/useChatHub';
-import { useChatMutations } from '../hooks/useChatMutations';
+import {
+  AddMemberModal,
+  ChatDesktopNavigation,
+  ChatEditMessageModal,
+  ChatEmptyState,
+  ChatMemberList,
+  ChatMobileHeader,
+  ChatMobileMembersDrawer,
+  ChatMobileRoomsDrawer,
+  ChatWindow,
+} from '../components';
+import { useChatRooms, useChatMessages, useChatHub, useChatMutations, useChatPageState } from '../hooks';
 import { useAuth } from '@/core/hooks/useAuth';
-import Modal from '@/shared/components/ui/Modal';
-import Button from '@/shared/components/ui/Button';
+import { useDialog } from '@/shared/components/ui';
 
 export const ChatPage = () => {
   const { t } = useTranslation('chat');
-  const [selectedRoomId, setSelectedRoomId] = useState<string | undefined>();
-  const [isAddMemberOpen, setIsAddMemberOpen] = useState(false);
-  const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
-  const [editContent, setEditContent] = useState('');
+  const {
+    selectedRoomId,
+    setSelectedRoomId,
+    isAddMemberOpen,
+    setIsAddMemberOpen,
+    isMobileRoomsOpen,
+    setIsMobileRoomsOpen,
+    isMobileMembersOpen,
+    setIsMobileMembersOpen,
+    editingMessageId,
+    editContent,
+    setEditContent,
+    handleSelectRoom,
+    openEdit,
+    closeEdit,
+  } = useChatPageState();
   const { user } = useAuth();
+  const { confirm } = useDialog();
   const currentUserId = user?.id || '';
 
   // Fetch rooms
@@ -44,6 +59,7 @@ export const ChatPage = () => {
   // Combine API messages with real-time messages
   const allMessages = [...messagesFromApi, ...realtimeMessages];
   const editingMessage = allMessages.find((message) => message.id === editingMessageId);
+  const lastMessageId = useMemo(() => allMessages[allMessages.length - 1]?.id, [allMessages]);
 
   // Mutations
   const {
@@ -58,14 +74,10 @@ export const ChatPage = () => {
 
   // Mark room as read when selected
   useEffect(() => {
-    if (selectedRoomId && allMessages.length > 0) {
-      const lastMessage = allMessages[allMessages.length - 1];
-      if (lastMessage) {
-        markReadMutation.mutate({ roomId: selectedRoomId, messageId: lastMessage.id });
-      }
+    if (selectedRoomId && lastMessageId) {
+      markReadMutation.mutate({ roomId: selectedRoomId, messageId: lastMessageId });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedRoomId]);
+  }, [lastMessageId, markReadMutation, selectedRoomId]);
 
   const handleSendMessage = async (content: string) => {
     if (!selectedRoomId) return;
@@ -87,56 +99,48 @@ export const ChatPage = () => {
     sendTypingIndicator(isTyping);
   };
 
-  const handleSelectRoom = (roomId: string) => {
-    setSelectedRoomId(roomId);
-  };
-
   const handleAddMember = async (userId: string) => {
     if (!selectedRoomId) return;
-    try {
-      await addMemberMutation.mutateAsync({
-        roomId: selectedRoomId,
-        data: { userId }
-      });
-    } catch (err) {
-      // Mutation error handled by React Query
-      void err;
-    }
+    await addMemberMutation.mutateAsync({
+      roomId: selectedRoomId,
+      data: { userId }
+    });
   };
 
   const handleRemoveMember = async (userId: string) => {
     if (!selectedRoomId) return;
-    if (!confirm(t('confirmations.removeMember'))) return;
+    const isConfirmed = await confirm({
+      description: t('confirmations.removeMember'),
+      confirmLabel: t('actions.removeMember'),
+      variant: 'destructive',
+    });
 
-    try {
-      await removeMemberMutation.mutateAsync({
-        roomId: selectedRoomId,
-        userId
-      });
-    } catch {
-      // Mutation error handled by React Query
-    }
+    if (!isConfirmed) return;
+
+    await removeMemberMutation.mutateAsync({
+      roomId: selectedRoomId,
+      userId
+    });
   };
 
   const handleLeaveRoom = async () => {
     if (!selectedRoomId) return;
-    if (!confirm(t('confirmations.leaveRoom'))) return;
+    const isConfirmed = await confirm({
+      description: t('confirmations.leaveRoom'),
+      confirmLabel: t('actions.leaveRoom'),
+      variant: 'destructive',
+    });
 
-    try {
-      await leaveRoomMutation.mutateAsync(selectedRoomId);
-      setSelectedRoomId(undefined);
-    } catch {
-      // Mutation error handled by React Query
-    }
+    if (!isConfirmed) return;
+
+    await leaveRoomMutation.mutateAsync(selectedRoomId);
+    setSelectedRoomId(undefined);
   };
 
   const typingUserNames = Array.from(typingUsers.values());
 
   const handleOpenEdit = (messageId: string) => {
-    const message = allMessages.find((item) => item.id === messageId);
-    if (!message || message.isDeleted) return;
-    setEditingMessageId(messageId);
-    setEditContent(message.content);
+    openEdit(messageId, allMessages);
   };
 
   const handleSaveEdit = async () => {
@@ -145,8 +149,7 @@ export const ChatPage = () => {
       messageId: editingMessageId,
       data: { content: editContent },
     });
-    setEditingMessageId(null);
-    setEditContent('');
+    closeEdit();
   };
 
   if (roomsLoading) {
@@ -160,16 +163,25 @@ export const ChatPage = () => {
   const selectedRoom = rooms.find((r) => r.id === selectedRoomId);
 
   return (
-    <div className="flex h-full bg-card overflow-hidden">
-      <ChannelList
-        channels={rooms}
-        selectedChannelId={selectedRoomId}
-        onSelectChannel={handleSelectRoom}
+    <div className="flex h-full flex-col overflow-hidden bg-card">
+      <ChatMobileHeader
+        roomName={selectedRoom?.name}
+        onOpenRooms={() => setIsMobileRoomsOpen(true)}
+        onOpenMembers={() => setIsMobileMembersOpen(true)}
+        isMembersDisabled={!selectedRoom}
       />
 
-      <ChatList
+      <ChatDesktopNavigation
         rooms={rooms}
         selectedRoomId={selectedRoomId}
+        onSelectRoom={handleSelectRoom}
+      />
+
+      <ChatMobileRoomsDrawer
+        isOpen={isMobileRoomsOpen}
+        rooms={rooms}
+        selectedRoomId={selectedRoomId}
+        onClose={() => setIsMobileRoomsOpen(false)}
         onSelectRoom={handleSelectRoom}
       />
 
@@ -193,8 +205,19 @@ export const ChatPage = () => {
               currentUserId={currentUserId}
               onRemoveMember={handleRemoveMember}
               isRemoving={removeMemberMutation.isPending}
+              className="hidden lg:flex"
             />
           </div>
+
+          <ChatMobileMembersDrawer
+            isOpen={isMobileMembersOpen}
+            room={selectedRoom}
+            currentUserId={currentUserId}
+            onClose={() => setIsMobileMembersOpen(false)}
+            onRemoveMember={handleRemoveMember}
+            isRemoving={removeMemberMutation.isPending}
+          />
+
           <AddMemberModal
             isOpen={isAddMemberOpen}
             onClose={() => setIsAddMemberOpen(false)}
@@ -204,46 +227,18 @@ export const ChatPage = () => {
           />
         </>
       ) : (
-        <div className="flex-1 flex items-center justify-center bg-muted">
-          <div className="text-center">
-            <h2 className="text-xl font-semibold text-foreground mb-2">
-              {t('selectConversation')}
-            </h2>
-            <p className="text-muted-foreground">
-              {t('selectConversationHint')}
-            </p>
-          </div>
-        </div>
+        <ChatEmptyState />
       )}
 
-      <Modal
-        open={Boolean(editingMessageId)}
-        onClose={() => setEditingMessageId(null)}
-        title={t('editMessage.title')}
-        footer={
-          <div className="flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => setEditingMessageId(null)}>
-              {t('actions.cancel')}
-            </Button>
-            <Button onClick={handleSaveEdit} isLoading={editMessageMutation.isPending}>
-              {t('editMessage.save')}
-            </Button>
-          </div>
-        }
-      >
-        <div className="space-y-3">
-          <label className="text-sm font-medium text-foreground">{t('editMessage.label')}</label>
-          <textarea
-            value={editContent}
-            onChange={(e) => setEditContent(e.target.value)}
-            rows={4}
-            className="w-full rounded-lg border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-          />
-          {editingMessage?.isDeleted && (
-            <div className="text-xs text-destructive">{t('editMessage.deleted')}</div>
-          )}
-        </div>
-      </Modal>
+      <ChatEditMessageModal
+        isOpen={Boolean(editingMessageId)}
+        editContent={editContent}
+        editingMessage={editingMessage}
+        isSaving={editMessageMutation.isPending}
+        onClose={closeEdit}
+        onSave={handleSaveEdit}
+        onChange={setEditContent}
+      />
     </div>
   );
 };

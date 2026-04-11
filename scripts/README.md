@@ -56,12 +56,54 @@ npm install
 
 ---
 
+### `scaffold-module.ps1`
+**Purpose:** Scaffold a new feature module with the full standard WorkHub FE architecture
+
+**Usage:**
+```powershell
+.\scripts\scaffold-module.ps1 -name <module-name>
+```
+
+**Parameters:**
+- `-name` — Module name in kebab-case (e.g., `invoices`, `time-tracking`)
+
+**What it generates** under `src/modules/<name>/`:
+- `types/<name>.types.ts` — Domain interfaces + query params type
+- `types/index.ts` — Barrel
+- `api/<name>.api.ts` — CRUD API functions (get list, get by id, create, update, delete)
+- `api/queryKeys.ts` — Query key factory (`<name>Keys`)
+- `api/index.ts` — Barrel
+- `hooks/use<Name>s.ts` — List query hook
+- `hooks/use<Name>.ts` — Detail query hook
+- `hooks/use<Name>Mutations.ts` — Create/update/delete mutation hooks
+- `hooks/index.ts` — Barrel
+- `validators/<name>.validators.ts` — Zod create/update schemas
+- `components/<Name>List.tsx` — List component stub
+- `components/index.ts` — Barrel
+- `pages/<Name>Page.tsx` — Page component stub
+- `pages/index.ts` — Barrel
+- `hooks/__tests__/use<Name>s.test.ts` — Hook test stub
+- `index.ts` — Public module barrel
+
+**Examples:**
+```powershell
+.\scripts\scaffold-module.ps1 -name invoices
+.\scripts\scaffold-module.ps1 -name time-tracking
+```
+
+**When to use:**
+- Starting a brand new feature module
+- Ensuring consistent structure across all modules
+
+---
+
 ## 🚀 Quick Reference
 
 | Task | Script | Command |
 |------|--------|---------|
 | Check for outdated packages | check-deps.ps1 | `.\scripts\check-deps.ps1` |
 | Clean install dependencies | clean-install.ps1 | `.\scripts\clean-install.ps1` |
+| Scaffold a new feature module | scaffold-module.ps1 | `.\scripts\scaffold-module.ps1 -name <name>` |
 
 ---
 

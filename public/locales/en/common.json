@@ -22,6 +22,8 @@
     "next": "Next",
     "previous": "Previous",
     "submit": "Submit",
+    "retry": "Retry",
+    "markAsRead": "Mark as read",
     "close": "Close",
     "view": "View",
     "download": "Download",
@@ -34,6 +36,11 @@
     "logout": "Logout",
     "yes": "Yes",
     "no": "No"
+  },
+  "dialogs": {
+    "confirmTitle": "Confirm action",
+    "promptTitle": "Provide details",
+    "inputLabel": "Value"
   },
   "language": {
     "change": "Change language",

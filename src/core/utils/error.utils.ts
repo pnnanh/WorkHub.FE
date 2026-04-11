@@ -5,7 +5,11 @@
 import type { ApiError } from '../types/api.types';
 import { AxiosError } from 'axios';
 import { trackError } from './telemetry';
-import { resolveApiErrorMessage } from './error-code-resolver';
+import {
+  getStatusFallbackErrorCode,
+  resolveApiErrorMessage,
+  resolveErrorCodeMessage,
+} from './error-code-resolver';
 
 type ProblemDetailsPayload = {
   title?: string;
@@ -26,6 +30,11 @@ type ProblemDetailsPayload = {
 };
 
 const DEFAULT_ERROR_TYPE = 'Error';
+const DEFAULT_ERROR_CODE = 'General.InternalError';
+
+const getFallbackErrorMessage = (errorCode = DEFAULT_ERROR_CODE): string => {
+  return resolveErrorCodeMessage(errorCode) ?? 'An unexpected error occurred';
+};
 
 const isRecord = (value: unknown): value is Record<string, unknown> => {
   return typeof value === 'object' && value !== null;
@@ -92,33 +101,40 @@ export const isAxiosError = (error: unknown): error is AxiosError => {
  */
 export const getErrorMessage = (error: unknown): string => {
   if (isApiError(error)) {
-    return error.message;
+    return error.message || resolveApiErrorMessage(error);
   }
 
   // Axios error with response
   if (isAxiosError(error) && error.response?.data) {
     const data = getProblemDetailsPayload(error);
     const details = normalizeDetails(data?.errors ?? data?.error?.details);
+    const errorCode = data?.errorCode || data?.error?.code;
+    const translatedByCode = errorCode ? resolveErrorCodeMessage(errorCode, data?.metadata) : null;
+    const translatedByStatus = data?.status
+      ? resolveErrorCodeMessage(getStatusFallbackErrorCode(data.status) ?? DEFAULT_ERROR_CODE, data?.metadata)
+      : null;
 
     return (
       data?.detail ||
       data?.error?.message ||
       data?.message ||
       getFirstValidationMessage(details) ||
+      translatedByCode ||
       data?.title ||
-      'An unexpected error occurred'
+      translatedByStatus ||
+      getFallbackErrorMessage()
     );
   }
 
   // Axios error without response
   if (isAxiosError(error)) {
     if (error.code === 'ECONNABORTED') {
-      return 'Request timeout. Please try again.';
+      return getFallbackErrorMessage('Client.Timeout');
     }
     if (error.code === 'ERR_NETWORK') {
-      return 'Network error. Please check your connection.';
+      return getFallbackErrorMessage('Client.NetworkError');
     }
-    return error.message || 'An unexpected error occurred';
+    return error.message || getFallbackErrorMessage();
   }
 
   // Standard Error object
@@ -132,7 +148,7 @@ export const getErrorMessage = (error: unknown): string => {
   }
 
   // Unknown error
-  return 'An unexpected error occurred';
+  return getFallbackErrorMessage();
 };
 
 /**
@@ -167,7 +183,7 @@ export const toApiError = (error: unknown): ApiError => {
         code: 'Client.NetworkError',
         type: 'NetworkError',
         title: 'Network Error',
-        message: 'Unable to connect to the server. Please check your internet connection.',
+        message: getFallbackErrorMessage('Client.NetworkError'),
         statusCode: 0,
       };
     }
@@ -177,7 +193,7 @@ export const toApiError = (error: unknown): ApiError => {
         code: 'Client.Timeout',
         type: 'TimeoutError',
         title: 'Timeout',
-        message: 'The request took too long. Please try again.',
+        message: getFallbackErrorMessage('Client.Timeout'),
         statusCode: 0,
       };
     }
@@ -262,6 +278,14 @@ export const getUserFriendlyError = (error: unknown): string => {
   return resolveApiErrorMessage(toApiError(error));
 };
 
+export const getDisplayErrorMessage = (error: unknown, fallbackMessage?: string): string => {
+  if (error !== null && error !== undefined) {
+    return getUserFriendlyError(error);
+  }
+
+  return fallbackMessage ?? getFallbackErrorMessage();
+};
+
 export default {
   isAxiosError,
   isApiError,
@@ -274,4 +298,5 @@ export default {
   getValidationErrors,
   logError,
   getUserFriendlyError,
+  getDisplayErrorMessage,
 };

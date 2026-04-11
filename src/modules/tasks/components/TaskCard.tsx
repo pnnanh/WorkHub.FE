@@ -3,11 +3,13 @@
  */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import Card, { CardContent, CardHeader, CardTitle } from '../../../shared/components/ui/Card';
 import Badge from '../../../shared/components/ui/Badge';
 import Button from '../../../shared/components/ui/Button';
 import type { Task, TaskStatus, TaskPriority } from '../types';
+import { formatLocaleDate } from '@/core/utils/date.utils';
 
 const statusColor: Record<TaskStatus, 'success' | 'info' | 'warning' | 'default' | 'danger'> = {
   ToDo: 'default',
@@ -29,7 +31,21 @@ interface TaskCardProps {
 }
 
 const TaskCard: React.FC<TaskCardProps> = ({ task }) => {
+  const { t } = useTranslation(['tasks', 'common']);
   const navigate = useNavigate();
+  const statusLabels: Record<TaskStatus, string> = {
+    ToDo: t('status.toDo'),
+    InProgress: t('status.inProgress'),
+    InReview: t('status.inReview'),
+    Done: t('status.done'),
+    Cancelled: t('status.cancelled'),
+  };
+  const priorityLabels: Record<TaskPriority, string> = {
+    Low: t('priority.low'),
+    Medium: t('priority.medium'),
+    High: t('priority.high'),
+    Urgent: t('priority.urgent'),
+  };
 
   return (
     <Card className="hover:shadow-md transition-shadow">
@@ -37,8 +53,8 @@ const TaskCard: React.FC<TaskCardProps> = ({ task }) => {
         <div className="flex items-start justify-between">
           <CardTitle className="text-base">{task.title}</CardTitle>
           <div className="flex gap-2">
-            <Badge variant={statusColor[task.status]}>{task.status}</Badge>
-            <Badge variant={priorityColor[task.priority]}>{task.priority}</Badge>
+            <Badge variant={statusColor[task.status]}>{statusLabels[task.status]}</Badge>
+            <Badge variant={priorityColor[task.priority]}>{priorityLabels[task.priority]}</Badge>
           </div>
         </div>
       </CardHeader>
@@ -48,9 +64,9 @@ const TaskCard: React.FC<TaskCardProps> = ({ task }) => {
         )}
         <div className="flex items-center justify-between text-xs text-muted-foreground">
           <div className="space-y-1">
-            {task.assigneeName && <div>Assignee: {task.assigneeName}</div>}
+            {task.assigneeName && <div>{t('pages.detail.assignee')}: {task.assigneeName}</div>}
             {task.dueDate && (
-              <div>Due: {new Date(task.dueDate).toLocaleDateString()}</div>
+              <div>{t('pages.detail.dueDate')}: {formatLocaleDate(task.dueDate)}</div>
             )}
           </div>
           <Button
@@ -58,7 +74,7 @@ const TaskCard: React.FC<TaskCardProps> = ({ task }) => {
             size="sm"
             onClick={() => navigate(`/tasks/${task.id}`)}
           >
-            View
+            {t('common.view')}
           </Button>
         </div>
       </CardContent>

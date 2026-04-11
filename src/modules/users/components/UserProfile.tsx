@@ -3,11 +3,13 @@
  */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Card, { CardContent, CardHeader, CardTitle } from '../../../shared/components/ui/Card';
 import Badge from '../../../shared/components/ui/Badge';
 import Separator from '../../../shared/components/ui/Separator';
 import UserAvatar from './UserAvatar';
 import type { UserProfile as UserProfileType } from '../types';
+import { formatLocaleDateTime } from '@/core/utils/date.utils';
 
 const statusColor: Record<UserProfileType['status'], 'success' | 'warning' | 'default' | 'destructive'> = {
   Active: 'success',
@@ -21,6 +23,8 @@ interface UserProfileProps {
 }
 
 const UserProfile: React.FC<UserProfileProps> = ({ profile }) => {
+  const { t } = useTranslation('users');
+
   return (
     <Card>
       <CardHeader className="flex items-center space-x-3">
@@ -31,7 +35,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ profile }) => {
           </CardTitle>
           <div className="flex items-center space-x-2 text-sm text-muted-foreground">
             <span>{profile.email}</span>
-            <Badge variant={statusColor[profile.status]}>{profile.status}</Badge>
+            <Badge variant={statusColor[profile.status]}>{t(`list.status.${profile.status.toLowerCase()}`)}</Badge>
           </div>
         </div>
       </CardHeader>
@@ -39,19 +43,19 @@ const UserProfile: React.FC<UserProfileProps> = ({ profile }) => {
         <Separator />
         {profile.phoneNumber && (
           <div>
-            <span className="font-semibold text-foreground">Phone: </span>
+            <span className="font-semibold text-foreground">{t('detail.phone')}: </span>
             <span>{profile.phoneNumber}</span>
           </div>
         )}
         {profile.bio && (
           <div>
-            <span className="font-semibold text-foreground">Bio: </span>
+            <span className="font-semibold text-foreground">{t('detail.bio')}: </span>
             <span>{profile.bio}</span>
           </div>
         )}
         <div className="text-xs text-muted-foreground">
-          <div>Created: {new Date(profile.createdAt).toLocaleString()}</div>
-          {profile.updatedAt && <div>Updated: {new Date(profile.updatedAt).toLocaleString()}</div>}
+          <div>{t('detail.created')}: {formatLocaleDateTime(profile.createdAt)}</div>
+          {profile.updatedAt && <div>{t('detail.updated')}: {formatLocaleDateTime(profile.updatedAt)}</div>}
         </div>
       </CardContent>
     </Card>

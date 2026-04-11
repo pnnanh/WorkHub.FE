@@ -1,6 +1,21 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import { chatHub, type ChatHubCallbacks } from '../signalr/chat.hub';
 import type { Message } from '../types/chat.types';
+
+const updateMessageById = (
+  messages: Message[],
+  messageId: string,
+  updater: (message: Message) => Message
+): Message[] => {
+  const messageIndex = messages.findIndex((message) => message.id === messageId);
+  if (messageIndex === -1) {
+    return messages;
+  }
+
+  const updatedMessages = [...messages];
+  updatedMessages[messageIndex] = updater(updatedMessages[messageIndex]);
+  return updatedMessages;
+};
 
 export const useChatHub = (roomId?: string) => {
   const [isConnected, setIsConnected] = useState(false);
@@ -14,25 +29,33 @@ export const useChatHub = (roomId?: string) => {
       },
       onMessageEdited: (messageId, content, editedAt) => {
         setMessages((prev) =>
-          prev.map((msg) =>
-            msg.id === messageId
-              ? { ...msg, content, isEdited: true, editedAt }
-              : msg
-          )
+          updateMessageById(prev, messageId, (message) => ({
+            ...message,
+            content,
+            isEdited: true,
+            editedAt,
+          }))
         );
       },
       onMessageDeleted: (messageId) => {
         setMessages((prev) =>
-          prev.map((msg) =>
-            msg.id === messageId
-              ? { ...msg, isDeleted: true, content: 'This message was deleted' }
-              : msg
-          )
+          updateMessageById(prev, messageId, (message) => ({
+            ...message,
+            isDeleted: true,
+            content: 'This message was deleted',
+          }))
         );
       },
       onUserTyping: (currentRoomId, userId, userName, isTyping) => {
         if (currentRoomId === roomId) {
           setTypingUsers((prev) => {
+            const alreadyTyping = prev.get(userId) === userName;
+            const alreadyStopped = !prev.has(userId);
+
+            if ((isTyping && alreadyTyping) || (!isTyping && alreadyStopped)) {
+              return prev;
+            }
+
             const newMap = new Map(prev);
             if (isTyping) {
               newMap.set(userId, userName);
@@ -87,10 +110,12 @@ export const useChatHub = (roomId?: string) => {
     [roomId, isConnected]
   );
 
+  const typingUserNames = useMemo(() => Array.from(typingUsers.values()), [typingUsers]);
+
   return {
     isConnected,
     messages,
-    typingUsers: Array.from(typingUsers.values()),
+    typingUsers: typingUserNames,
     sendMessage,
     sendTypingIndicator,
   };

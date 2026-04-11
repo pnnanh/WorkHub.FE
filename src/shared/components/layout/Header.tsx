@@ -9,7 +9,11 @@ import { LanguageSwitcher } from '@/shared/components/ui/LanguageSwitcher'
 import { AccessibilityPreferences } from '@/shared/components/ui/AccessibilityPreferences'
 import DayNightToggle from '@/shared/components/ui/DayNightToggle'
 
-const Header: React.FC = () => {
+interface HeaderProps {
+  onToggleSidebar?: () => void
+}
+
+const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
   const { t } = useTranslation('common')
 
   return (
@@ -23,6 +27,15 @@ const Header: React.FC = () => {
     >
       {/* Brand Section */}
       <div className="flex items-center gap-4 animate-[slideIn_0.5s_ease-out]">
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          className="inline-flex items-center justify-center rounded-lg border border-border px-2.5 py-2 text-lg text-foreground transition-colors hover:bg-accent lg:hidden"
+          aria-label={t('sidebar.collapse')}
+        >
+          ☰
+        </button>
+
         <div
           className="relative px-2 py-2 rounded-xl cursor-pointer
             bg-linear-to-br from-primary to-secondary

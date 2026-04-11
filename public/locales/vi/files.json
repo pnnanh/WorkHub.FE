@@ -39,10 +39,20 @@
     "delete": "Xóa",
     "rename": "Đổi tên",
     "edit": "Chỉnh sửa",
+    "retry": "Thử lại",
     "cancel": "Hủy",
     "save": "Lưu",
     "close": "Đóng",
     "preview": "Xem trước"
+  },
+  "sizes": {
+    "bytes": "Byte",
+    "kb": "KB",
+    "mb": "MB",
+    "gb": "GB"
+  },
+  "preview": {
+    "uploadedBy": "Tải lên bởi"
   },
   
   "fileTypes": {

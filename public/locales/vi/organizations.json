@@ -8,6 +8,8 @@
       "title": "Tổ chức",
       "create": "Tạo tổ chức",
       "searchPlaceholder": "Tìm kiếm tổ chức...",
+      "statusActive": "Hoạt động",
+      "statusArchived": "Đã lưu trữ",
       "refresh": "Làm mới",
       "empty": "Không tìm thấy tổ chức"
     },
@@ -102,6 +104,47 @@
         "noInvoices": "Chưa có hóa đơn nào."
       }
     }
+  },
+  "memberList": {
+    "columns": {
+      "name": "Tên",
+      "email": "Email",
+      "role": "Vai trò",
+      "joined": "Ngày tham gia",
+      "actions": "Hành động"
+    },
+    "roles": {
+      "owner": "Chủ sở hữu",
+      "admin": "Quản trị viên",
+      "member": "Thành viên"
+    },
+    "unknown": "Không rõ",
+    "notAvailable": "Không có",
+    "remove": "Xóa",
+    "empty": "Không tìm thấy thành viên"
+  },
+  "invitations": {
+    "empty": "Không có lời mời chờ xử lý.",
+    "columns": {
+      "email": "Email",
+      "role": "Vai trò",
+      "status": "Trạng thái",
+      "expires": "Hết hạn",
+      "actions": "Hành động"
+    },
+    "roles": {
+      "owner": "Chủ sở hữu",
+      "admin": "Quản trị viên",
+      "member": "Thành viên"
+    },
+    "status": {
+      "pending": "Đang chờ",
+      "accepted": "Đã chấp nhận",
+      "expired": "Đã hết hạn",
+      "cancelled": "Đã hủy"
+    },
+    "resend": "Gửi lại",
+    "cancel": "Hủy"
   },
   "validation": {
     "requiredField": "{{field}} là bắt buộc",

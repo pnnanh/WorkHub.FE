@@ -1,7 +1,9 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Meeting, MeetingStatus } from '../types/meeting.types';
 import Button from '@/shared/components/ui/Button';
 import { useNavigate } from 'react-router-dom';
+import { formatLocaleDate, formatLocaleTime } from '@/core/utils/date.utils';
 
 interface UpcomingMeetingsProps {
     meetings: Meeting[];
@@ -12,21 +14,8 @@ export const UpcomingMeetings: React.FC<UpcomingMeetingsProps> = ({
     meetings,
     isLoading,
 }) => {
+    const { t } = useTranslation(['meetings', 'common']);
     const navigate = useNavigate();
-
-    const formatTime = (dateStr: string) => {
-        return new Date(dateStr).toLocaleTimeString([], {
-            hour: '2-digit',
-            minute: '2-digit',
-        });
-    };
-
-    const formatDate = (dateStr: string) => {
-        return new Date(dateStr).toLocaleDateString([], {
-            month: 'short',
-            day: 'numeric',
-        });
-    };
 
     if (isLoading) {
         return (
@@ -41,14 +30,14 @@ export const UpcomingMeetings: React.FC<UpcomingMeetingsProps> = ({
     if (meetings.length === 0) {
         return (
             <div className="text-center py-10 bg-muted rounded-xl border-2 border-dashed border-border">
-                <p className="text-sm text-muted-foreground">No upcoming meetings scheduled.</p>
+                <p className="text-sm text-muted-foreground">{t('upcomingSection.empty')}</p>
                 <Button
                     variant="ghost"
                     size="sm"
                     className="mt-2"
                     onClick={() => navigate('/meetings')}
                 >
-                    View all
+                    {t('upcomingSection.viewAll')}
                 </Button>
             </div>
         );
@@ -64,10 +53,10 @@ export const UpcomingMeetings: React.FC<UpcomingMeetingsProps> = ({
                 >
                     <div className="flex flex-col items-center justify-center w-12 h-12 rounded-lg bg-primary/10 text-primary font-bold">
                         <span className="text-xs uppercase leading-none">
-                            {formatDate(meeting.startTime).split(' ')[0]}
+                            {formatLocaleDate(meeting.startTime, { month: 'short' })}
                         </span>
                         <span className="text-lg">
-                            {formatDate(meeting.startTime).split(' ')[1]}
+                            {formatLocaleDate(meeting.startTime, { day: 'numeric' })}
                         </span>
                     </div>
                     <div className="flex-1 min-w-0">
@@ -79,7 +68,7 @@ export const UpcomingMeetings: React.FC<UpcomingMeetingsProps> = ({
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <span>
-                                {formatTime(meeting.startTime)} - {formatTime(meeting.endTime)}
+                                {formatLocaleTime(meeting.startTime)} - {formatLocaleTime(meeting.endTime)}
                             </span>
                         </div>
                         {meeting.location && (

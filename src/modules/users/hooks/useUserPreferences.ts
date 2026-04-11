@@ -4,12 +4,13 @@
 
 import { createClientApiError, ensureApiResponseSuccess, unwrapApiResponse, useApiQuery, useApiMutation } from '../../../core/hooks/useApi';
 import { getUserPreferences, updatePreferences } from '../api';
+import { userKeys } from '../api/queryKeys';
 import type { ApiError } from '../../../core/types/api.types';
 import type { UserPreferences } from '../types';
 
 export const useUserPreferences = (userId?: string) => {
   return useApiQuery<UserPreferences, ApiError>({
-    queryKey: ['user', 'preferences', userId],
+    queryKey: userKeys.preferences(userId),
     enabled: Boolean(userId),
     queryFn: async () => {
       if (!userId) throw createClientApiError('User id is required', { code: 'General.BadRequest', statusCode: 400 });
@@ -26,7 +27,7 @@ export const useUpdatePreferences = () => {
       ensureApiResponseSuccess(response, 'Failed to update preferences');
     },
     meta: {
-      invalidateQueries: [['user', 'preferences']],
+      invalidateQueries: [userKeys.preferences()],
     },
   });
 };

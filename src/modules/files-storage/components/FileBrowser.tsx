@@ -4,6 +4,8 @@ import { FileUpload } from '../components/FileUpload';
 import { FileList } from '../components/FileList';
 import { FilePreview } from '../components/FilePreview';
 import { Button } from '@/shared/components/ui/Button';
+import Alert from '@/shared/components/ui/Alert';
+import EmptyState from '@/shared/components/feedback/EmptyState';
 import { useFiles } from '../hooks/useFiles';
 import { FileType, FileMetadata, GetFilesParams } from '../types/file.types';
 import Modal from '@/shared/components/ui/Modal';
@@ -51,7 +53,7 @@ export const FileBrowser = ({
     pageSize: 50,
   };
 
-  const { data: filesResponse, isLoading } = useFiles(params);
+  const { data: filesResponse, isLoading, error, refetch } = useFiles(params);
   const files = filesResponse?.value?.items || [];
 
   const handleFileClick = (file: FileMetadata) => {
@@ -103,6 +105,17 @@ export const FileBrowser = ({
     return (
       <div className="flex items-center justify-center h-64">
         <p className="text-muted-foreground">{t('search.searching')}</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="space-y-4">
+        <Alert variant="error" description={t('errors.loadFiles')} />
+        <Button variant="outline" onClick={() => refetch()}>
+          {t('actions.retry')}
+        </Button>
       </div>
     );
   }
@@ -163,13 +176,22 @@ export const FileBrowser = ({
       )}
 
       {/* Files List */}
-      <FileList
-        files={files}
-        onFileClick={handleFileClick}
-        viewMode={viewMode}
-        onShare={(file) => openShareModal(file)}
-        onEditMetadata={(file) => openMetaModal(file)}
-      />
+      {files.length === 0 ? (
+        <EmptyState
+          title={searchQuery ? t('search.noResults') : t('noFiles')}
+          description={searchQuery ? t('search.placeholder') : t('browseFiles')}
+          actionLabel={showUpload ? t('actions.upload') : undefined}
+          onAction={showUpload ? () => setShowUploadPanel(true) : undefined}
+        />
+      ) : (
+        <FileList
+          files={files}
+          onFileClick={handleFileClick}
+          viewMode={viewMode}
+          onShare={(file) => openShareModal(file)}
+          onEditMetadata={(file) => openMetaModal(file)}
+        />
+      )}
 
       {/* File Preview Modal */}
       {selectedFile && (

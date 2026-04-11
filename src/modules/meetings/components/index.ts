@@ -9,3 +9,7 @@ export * from './MeetingAgendaManager';
 export * from './MeetingMinutesManager';
 export * from './MeetingRSVP';
 export * from './UpcomingMeetings';
+export * from './MeetingAttendeesSection';
+export * from './MeetingRescheduleModal';
+export * from './MeetingDetailHeaderActions';
+export * from './MeetingSummarySection';

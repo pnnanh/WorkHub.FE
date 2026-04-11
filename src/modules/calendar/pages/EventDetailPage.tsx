@@ -12,19 +12,28 @@ import { useAuth } from '@/core/hooks/useAuth';
 import type { AttendeeResponseStatus } from '../types/calendar.types';
 import { useUsers } from '../../users/hooks';
 import React from 'react';
+import { formatLocaleDate } from '@/core/utils/date.utils';
+import { useDialog } from '@/shared/components/ui';
 
 export const EventDetailPage = () => {
   const { t } = useTranslation('calendar');
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { confirm } = useDialog();
   const { data, isLoading, error, refetch } = useCalendarEvent(id!);
   const { deleteEvent, respondToEvent, addAttendee, removeAttendee } = useCalendarMutations();
   const { data: usersData } = useUsers({ pageSize: 50 });
   const [selectedUserId, setSelectedUserId] = React.useState('');
 
   const handleDelete = async () => {
-    if (!confirm(t('confirmations.deleteEvent'))) return;
+    const isConfirmed = await confirm({
+      description: t('confirmations.deleteEvent'),
+      confirmLabel: t('deleteEvent'),
+      variant: 'destructive',
+    });
+
+    if (!isConfirmed) return;
 
     try {
       await deleteEvent.mutateAsync(id!);
@@ -66,7 +75,7 @@ export const EventDetailPage = () => {
   };
 
   if (isLoading) return <Loading />;
-  if (error) return <ErrorMessage message={t('errors.loadDetails')} />;
+  if (error) return <ErrorMessage error={error} message={t('errors.loadDetails')} />;
   if (!data?.value) return <ErrorMessage message={t('errors.eventNotFound')} />;
 
   const attendees = data.value.attendees || [];
@@ -132,7 +141,7 @@ export const EventDetailPage = () => {
                       {attendee.userName || attendee.userId}
                     </div>
                     <div className="text-xs text-muted-foreground">
-                      {t('added')} {new Date(attendee.addedAt).toLocaleDateString()}
+                      {t('added')} {formatLocaleDate(attendee.addedAt)}
                     </div>
                   </div>
                   <Button

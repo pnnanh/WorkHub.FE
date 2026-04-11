@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useApiMutation } from '@/core/hooks/useApi';
 import { useQueryClient } from '@tanstack/react-query';
 import { uploadFile, deleteFile } from '../api/files.api';
+import { fileKeys } from '../api/queryKeys';
 import type { FileUploadRequest } from '../types/file.types';
 
 export const useFileUpload = () => {
@@ -32,7 +33,7 @@ export const useFileUpload = () => {
       }
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['files'] });
+      queryClient.invalidateQueries({ queryKey: fileKeys.all() });
     },
   });
 
@@ -51,7 +52,7 @@ export const useFileMutations = () => {
   const deleteMutation = useApiMutation({
     mutationFn: (fileId: string) => deleteFile(fileId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['files'] });
+      queryClient.invalidateQueries({ queryKey: fileKeys.all() });
     },
   });
 

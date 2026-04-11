@@ -3,7 +3,7 @@
  * Enhanced with smooth animations and theme colors
  */
 
-import { memo, useState, useRef, useEffect } from 'react';
+import { memo, useState, useRef, useEffect, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
 type LanguageOption = {
@@ -23,6 +23,9 @@ export const LanguageSwitcher = memo(() => {
   const currentLanguage = i18n.language?.split('-')[0] || 'en';
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuItemRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const menuId = useId();
 
   const handleLanguageChange = (languageCode: string) => {
     i18n.changeLanguage(languageCode);
@@ -31,6 +34,61 @@ export const LanguageSwitcher = memo(() => {
 
   const toggleDropdown = () => {
     setIsOpen((prev) => !prev);
+  };
+
+  const focusMenuItem = (index: number) => {
+    const target = menuItemRefs.current[index];
+    if (target) {
+      target.focus();
+    }
+  };
+
+  const getCurrentLanguageIndex = () => {
+    const index = LANGUAGES.findIndex((lang) => lang.code === currentLanguage);
+    return index >= 0 ? index : 0;
+  };
+
+  const handleToggleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      setIsOpen(true);
+      requestAnimationFrame(() => focusMenuItem(getCurrentLanguageIndex()));
+    }
+
+    if (event.key === 'Escape') {
+      setIsOpen(false);
+    }
+  };
+
+  const handleMenuItemKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      focusMenuItem((index + 1) % LANGUAGES.length);
+    }
+
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      focusMenuItem((index - 1 + LANGUAGES.length) % LANGUAGES.length);
+    }
+
+    if (event.key === 'Home') {
+      event.preventDefault();
+      focusMenuItem(0);
+    }
+
+    if (event.key === 'End') {
+      event.preventDefault();
+      focusMenuItem(LANGUAGES.length - 1);
+    }
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setIsOpen(false);
+      toggleRef.current?.focus();
+    }
   };
 
   // Đóng dropdown khi click bên ngoài
@@ -48,6 +106,12 @@ export const LanguageSwitcher = memo(() => {
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      toggleRef.current?.focus();
+    }
   }, [isOpen]);
 
   const currentLang = LANGUAGES.find((lang) => lang.code === currentLanguage);
@@ -198,11 +262,15 @@ export const LanguageSwitcher = memo(() => {
 
       <div className="language-switcher" ref={dropdownRef}>
         <button
+          ref={toggleRef}
+          type="button"
           className="language-toggle"
           onClick={toggleDropdown}
+          onKeyDown={handleToggleKeyDown}
           aria-label={t('language.change')}
-          aria-haspopup="true"
+          aria-haspopup="menu"
           aria-expanded={isOpen}
+          aria-controls={menuId}
           title={t('language.current', { language: currentLang?.nativeName })}
         >
           <span className="language-flag">{currentLang?.flag || '🌐'}</span>
@@ -210,14 +278,21 @@ export const LanguageSwitcher = memo(() => {
         </button>
 
         <div
+          id={menuId}
           className={`language-menu ${isOpen ? 'open' : ''}`}
           role="menu"
           aria-orientation="vertical"
+          aria-label={t('language.change')}
         >
-          {LANGUAGES.map((language) => (
+          {LANGUAGES.map((language, index) => (
             <button
               key={language.code}
+              ref={(element) => {
+                menuItemRefs.current[index] = element;
+              }}
+              type="button"
               onClick={() => handleLanguageChange(language.code)}
+              onKeyDown={(event) => handleMenuItemKeyDown(event, index)}
               className={`language-menu-item ${
                 currentLanguage === language.code ? 'active' : ''
               }`}

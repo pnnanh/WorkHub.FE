@@ -11,6 +11,7 @@ import Alert from '../../../shared/components/ui/Alert';
 import Spinner from '../../../shared/components/ui/Spinner';
 import Card, { CardContent, CardHeader, CardTitle } from '../../../shared/components/ui/Card';
 import Badge from '../../../shared/components/ui/Badge';
+import { formatLocaleDate } from '@/core/utils/date.utils';
 
 const OrganizationPage: React.FC = () => {
   const { t } = useTranslation('organizations');
@@ -32,7 +33,7 @@ const OrganizationPage: React.FC = () => {
               {org.industry && <p className="text-sm text-muted-foreground mt-1">{org.industry}</p>}
             </div>
             <Badge variant={org.status === 'Active' ? 'success' : 'default'}>
-              {org.status}
+              {org.status === 'Active' ? t('pages.list.statusActive') : t('pages.list.statusArchived')}
             </Badge>
           </div>
         </CardHeader>
@@ -43,7 +44,7 @@ const OrganizationPage: React.FC = () => {
               <span className="font-semibold">{t('pages.detail.members')}:</span> {org.memberCount || 0}
             </div>
             <div>
-              <span className="font-semibold">{t('pages.detail.created')}:</span> {new Date(org.createdAt).toLocaleDateString()}
+              <span className="font-semibold">{t('pages.detail.created')}:</span> {formatLocaleDate(org.createdAt)}
             </div>
           </div>
         </CardContent>

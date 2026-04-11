@@ -14,12 +14,15 @@ import { UserRole } from '../../../core/types/auth.types';
 import { UserStatus } from '../types';
 import { useActivateUser, useDeactivateUser } from '../hooks';
 import Button from '../../../shared/components/ui/Button';
+import { formatLocaleDate } from '@/core/utils/date.utils';
+import { useDialog } from '@/shared/components/ui';
 
 const UserDetailPage: React.FC = () => {
   const { t } = useTranslation('users');
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user: currentUser } = useAuth();
+  const { confirm, prompt } = useDialog();
 
   const activateUser = useActivateUser(id);
   const deactivateUser = useDeactivateUser(id);
@@ -33,13 +36,25 @@ const UserDetailPage: React.FC = () => {
   });
 
   const handleActivate = async () => {
-    if (window.confirm(t('detail.confirmActivate'))) {
+    const isConfirmed = await confirm({
+      description: t('detail.confirmActivate'),
+      confirmLabel: t('detail.activateUser'),
+    });
+
+    if (isConfirmed) {
       await activateUser.mutateAsync();
     }
   };
 
   const handleDeactivate = async () => {
-    const reason = window.prompt(t('detail.deactivateReasonPrompt'));
+    const reason = await prompt({
+      title: t('detail.deactivateUser'),
+      description: t('detail.deactivateReasonPrompt'),
+      confirmLabel: t('detail.deactivateUser'),
+      inputLabel: t('detail.deactivateUser'),
+      multiline: true,
+    });
+
     if (reason !== null) {
       await deactivateUser.mutateAsync({ reason });
     }
@@ -175,14 +190,14 @@ const UserDetailPage: React.FC = () => {
                         : 'bg-red-100 text-red-800'
                         }`}
                     >
-                      {user.status}
+                      {t(`list.status.${user.status.toLowerCase()}`)}
                     </span>
                   </p>
                 </div>
                 <div>
                   <span className="text-sm text-muted-foreground">{t('detail.memberSince')}:</span>
                   <p className="text-foreground">
-                    {user.createdAt && new Date(user.createdAt).toLocaleDateString()}
+                    {user.createdAt && formatLocaleDate(user.createdAt)}
                   </p>
                 </div>
               </div>

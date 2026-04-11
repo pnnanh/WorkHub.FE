@@ -4,6 +4,7 @@
 
 import { unwrapApiResponse, useApiQuery } from '@/core/hooks/useApi';
 import { calendarApi } from '../api/calendar.api';
+import { calendarKeys } from '../api/queryKeys';
 import type { ApiError } from '@/core/types/api.types';
 import type { TimeSlot } from '../types/calendar.types';
 
@@ -12,7 +13,7 @@ export const useUserAvailability = (
   enabled: boolean = true
 ) => {
   return useApiQuery<TimeSlot[], ApiError>({
-    queryKey: ['calendar', 'availability', params],
+    queryKey: calendarKeys.availability(params),
     enabled: Boolean(params.userId && params.date) && enabled,
     queryFn: async () => {
       const response = await calendarApi.getUserAvailability(params);

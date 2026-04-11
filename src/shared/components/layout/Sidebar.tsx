@@ -29,6 +29,11 @@ interface NavItem {
   children?: NavItem[]
 }
 
+interface SidebarProps {
+  className?: string
+  onNavigate?: () => void
+}
+
 const navItems: NavItem[] = [
   { id: 'home', labelKey: 'navigation.dashboard', icon: <GoHome />, to: ROUTES.DASHBOARD },
   { id: 'calendar', labelKey: 'navigation.calendar', icon: <CiCalendar />, to: ROUTES.CALENDAR },
@@ -60,7 +65,7 @@ const settingItems: NavItem[] = [
   },
 ]
 
-const Sidebar: React.FC = () => {
+const Sidebar: React.FC<SidebarProps> = ({ className, onNavigate }) => {
   const navigate = useNavigate()
   const { t } = useTranslation('common')
   const [isCollapsed, setIsCollapsed] = useState(true)
@@ -72,6 +77,7 @@ const Sidebar: React.FC = () => {
       const navLink = (
         <NavLink
           to={item.to}
+          onClick={onNavigate}
           className={({ isActive }) =>
             `relative flex items-center w-full px-3.5 py-2.5 rounded-xl border border-transparent
             transition-all duration-200 cursor-pointer group
@@ -184,10 +190,11 @@ const Sidebar: React.FC = () => {
 
   return (
     <aside
-      className="flex flex-col h-max-screen
+      className={`flex flex-col h-max-screen
       bg-sidebar border-r border-sidebar-border
       shadow-lg shadow-foreground/5 dark:shadow-foreground/20
-      transition-all duration-300"
+      transition-all duration-300
+      ${className ?? ''}`}
     >
       {/* Header */}
       <div className={`mt-5 transition-all duration-300 ${isCollapsed ? 'px-5' : 'px-2.5'}`}>
@@ -320,11 +327,13 @@ const Sidebar: React.FC = () => {
             onSelect={(value) => {
               if (value === 'profile') {
                 navigate(ROUTES.PROFILE)
+                onNavigate?.()
                 return
               }
 
               if (value === 'logout') {
                 void logout()
+                onNavigate?.()
               }
             }}
           />

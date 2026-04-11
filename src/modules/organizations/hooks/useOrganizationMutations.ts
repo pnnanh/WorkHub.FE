@@ -12,6 +12,7 @@ import {
   removeOrganizationMember,
   updateMemberRole,
 } from '../api';
+import { organizationKeys } from '../api/queryKeys';
 import type {
   CreateOrganizationRequest,
   UpdateOrganizationRequest,
@@ -27,7 +28,7 @@ export const useCreateOrganization = () => {
       return unwrapApiResponse(response, 'Failed to create organization');
     },
     meta: {
-      invalidateQueries: [['organizations']],
+      invalidateQueries: [organizationKeys.all()],
     },
   });
 };
@@ -40,7 +41,7 @@ export const useUpdateOrganization = (id?: string) => {
       ensureApiResponseSuccess(response, 'Failed to update organization');
     },
     meta: {
-      invalidateQueries: [['organization', id], ['organizations']],
+      invalidateQueries: [organizationKeys.detail(id), organizationKeys.all()],
     },
   });
 };
@@ -53,7 +54,7 @@ export const useArchiveOrganization = (id?: string) => {
       ensureApiResponseSuccess(response, 'Failed to archive organization');
     },
     meta: {
-      invalidateQueries: [['organization', id], ['organizations']],
+      invalidateQueries: [organizationKeys.detail(id), organizationKeys.all()],
     },
   });
 };
@@ -66,7 +67,7 @@ export const useAddMember = (organizationId?: string) => {
       ensureApiResponseSuccess(response, 'Failed to add member');
     },
     meta: {
-      invalidateQueries: [['organization', organizationId, 'members']],
+      invalidateQueries: [organizationKeys.members(organizationId)],
     },
   });
 };
@@ -79,7 +80,7 @@ export const useRemoveMember = (organizationId?: string) => {
       ensureApiResponseSuccess(response, 'Failed to remove member');
     },
     meta: {
-      invalidateQueries: [['organization', organizationId, 'members']],
+      invalidateQueries: [organizationKeys.members(organizationId)],
     },
   });
 };
@@ -92,7 +93,7 @@ export const useUpdateMemberRole = (organizationId?: string) => {
       ensureApiResponseSuccess(response, 'Failed to update member role');
     },
     meta: {
-      invalidateQueries: [['organization', organizationId, 'members']],
+      invalidateQueries: [organizationKeys.members(organizationId)],
     },
   });
 };

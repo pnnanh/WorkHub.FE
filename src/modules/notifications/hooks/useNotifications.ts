@@ -1,17 +1,18 @@
 import { useApiQuery } from '@/core/hooks/useApi';
 import { getNotifications, getUnreadCount } from '../api/notification.api';
+import { notificationKeys } from '../api/queryKeys';
 import type { GetNotificationsParams } from '../types/notification.types';
 
 export const useNotifications = (params?: GetNotificationsParams) => {
   return useApiQuery({
-    queryKey: ['notifications', params],
+    queryKey: notificationKeys.list(params),
     queryFn: () => getNotifications(params),
   });
 };
 
 export const useUnreadCount = () => {
   return useApiQuery({
-    queryKey: ['notifications', 'unread-count'],
+    queryKey: notificationKeys.unreadCount(),
     queryFn: () => getUnreadCount(),
     refetchInterval: 30000, // Refresh every 30 seconds
   });

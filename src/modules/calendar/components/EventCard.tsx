@@ -3,6 +3,7 @@ import { Badge, type BadgeColor } from '@/shared/components/ui/Badge';
 import { Card } from '@/shared/components/ui/Card';
 import type { CalendarEvent } from '../types/calendar.types';
 import { EventType } from '../types/calendar.types';
+import { formatLocaleTime } from '@/core/utils/date.utils';
 
 interface EventCardProps {
   event: CalendarEvent;
@@ -25,13 +26,17 @@ export const EventCard = ({ event, onClick }: EventCardProps) => {
     [EventType.TaskDeadline]: t('eventTypes.taskDeadline'),
   };
 
-  const formatTime = (dateStr: string) => {
-    const date = new Date(dateStr);
-    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-  };
-
   return (
-    <Card className="p-4 hover:shadow-md transition-shadow cursor-pointer" onClick={onClick}>
+    <Card
+      className="p-4 hover:shadow-md transition-shadow cursor-pointer"
+      onClick={onClick}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? (e: React.KeyboardEvent) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); }
+      } : undefined}
+      aria-label={event.title}
+    >
       <div className="flex items-start justify-between mb-2">
         <h3 className="font-semibold text-lg">{event.title}</h3>
         <Badge color={eventTypeColors[event.eventType]}>
@@ -49,7 +54,7 @@ export const EventCard = ({ event, onClick }: EventCardProps) => {
             t('allDay')
           ) : (
             <>
-              {formatTime(event.startTime)} - {formatTime(event.endTime)}
+              {formatLocaleTime(event.startTime)} - {formatLocaleTime(event.endTime)}
             </>
           )}
         </span>
