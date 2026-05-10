@@ -15,4 +15,7 @@ export const chatKeys = {
       toNullable(params?.beforeMessageId),
       toNullable(params?.pageSize),
     ] as const,
+  threadReplies: (roomId: string, parentMessageId: string) =>
+    ['chat', 'thread', roomId, parentMessageId] as const,
+  pinnedMessages: (roomId: string) => ['chat', 'pinned', roomId] as const,
 };

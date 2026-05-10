@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import type { ApiResponse, PaginatedResponse } from '@/core/types/api.types';
-import type { FileMetadata, FileUploadResponse } from '@/modules/files-storage/types/file.types';
-import { FileType, FileVisibility } from '@/modules/files-storage/types/file.types';
+import type { FileMetadata, FileUploadResponse } from '@/modules/files-storage/types';
+import { FileType, FileVisibility } from '@/modules/files-storage/types';
 import { API_PREFIX } from '../constants';
 
 const mockFiles: FileMetadata[] = [

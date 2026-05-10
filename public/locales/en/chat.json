@@ -35,6 +35,13 @@
     "addMember": "Add Member",
     "removeMember": "Remove member",
     "leave": "Leave",
+    "leaveRoom": "Leave room",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "pin": "Pin",
+    "pinned": "Pinned",
+    "thread": "Thread",
+    "deleteRoom": "Delete room",
     "edit": "Edit",
     "delete": "Delete",
     "cancel": "Cancel",
@@ -58,7 +65,26 @@
   
   "confirmations": {
     "removeMember": "Are you sure you want to remove this member?",
-    "leaveRoom": "Are you sure you want to leave this chat?"
+    "leaveRoom": "Are you sure you want to leave this chat?",
+    "deleteRoom": "Are you sure you want to delete this room?"
+  },
+
+  "thread": {
+    "title": "Thread replies",
+    "close": "Close thread panel",
+    "replies": "replies",
+    "loading": "Loading replies...",
+    "noReplies": "No replies yet",
+    "replyPlaceholder": "Reply to thread...",
+    "enterHint": "Press Enter to send, Shift+Enter for a new line"
+  },
+
+  "pinnedMessages": {
+    "title": "Pinned messages",
+    "close": "Close pinned messages panel",
+    "loading": "Loading pinned messages...",
+    "empty": "No pinned messages",
+    "unpin": "Unpin"
   },
   
   "room": {

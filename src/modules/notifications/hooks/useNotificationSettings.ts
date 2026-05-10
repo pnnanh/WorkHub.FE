@@ -2,21 +2,23 @@
  * Hooks for notification settings
  */
 
-import { createClientApiError, ensureApiResponseSuccess, unwrapApiResponse, useApiQuery, useApiMutation } from '@/core/hooks/useApi';
+import { ensureApiResponseSuccess, unwrapApiResponse, useApiQuery, useApiMutation } from '@/core/hooks/useApi';
 import { getNotificationSettings, updateNotificationSettings } from '../api/notification.api';
 import { notificationKeys } from '../api/queryKeys';
 import type { ApiError } from '@/core/types/api.types';
 import type { NotificationSettingsPayload } from '../types/notification.types';
+import { useAuth } from '@/core/hooks/useAuth';
 
 export type { NotificationSettingsPayload };
 
-export const useNotificationSettings = (userId?: string) => {
+export const useNotificationSettings = () => {
+  const { user } = useAuth();
+
   return useApiQuery<NotificationSettingsPayload, ApiError>({
-    queryKey: notificationKeys.settings(userId),
-    enabled: Boolean(userId),
+    queryKey: notificationKeys.settings(user?.id),
+    enabled: Boolean(user?.id),
     queryFn: async () => {
-      if (!userId) throw createClientApiError('User id is required', { code: 'General.BadRequest', statusCode: 400 });
-      const response = await getNotificationSettings(userId);
+      const response = await getNotificationSettings(user!.id);
       return unwrapApiResponse(response, 'Failed to load notification settings') as NotificationSettingsPayload;
     },
   });

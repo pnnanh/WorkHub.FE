@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import type { ApiResponse } from '@/core/types/api.types';
-import type { Notification } from '@/modules/notifications/types/notification.types';
-import { NotificationType, NotificationPriority } from '@/modules/notifications/types/notification.types';
+import type { Notification } from '@/modules/notifications/types';
+import { NotificationType, NotificationPriority } from '@/modules/notifications/types';
 import { API_PREFIX } from '../constants';
 
 const mockNotifications: Notification[] = [
@@ -20,7 +20,7 @@ const mockNotifications: Notification[] = [
     id: 'notif-2',
     userId: 'user-1',
     type: NotificationType.MeetingReminder,
-    priority: NotificationPriority.Normal,
+    priority: NotificationPriority.Medium,
     title: 'Meeting in 15 minutes',
     message: 'Team standup starts at 10:00 AM',
     isRead: true,

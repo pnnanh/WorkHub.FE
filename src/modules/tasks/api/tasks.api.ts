@@ -22,6 +22,14 @@ import type {
   TaskStatistics,
   TaskHistoryEntry,
   TaskChecklistItem,
+  ReorderChecklistRequest,
+  TaskLabel,
+  AddTaskLabelRequest,
+  BulkUpdateTaskStatusRequest,
+  BulkAssignTasksRequest,
+  BulkCancelTasksRequest,
+  BulkDeleteTasksRequest,
+  AddTaskBlockerRequest,
   TaskAttachment,
   AddAttachmentRequest,
 } from '../types';
@@ -64,7 +72,7 @@ export const assignTask = (
 ): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.tasks.assign(id),
-    method: 'PUT',
+    method: 'POST',
     data: payload,
   });
 
@@ -72,7 +80,7 @@ export const assignTask = (
 export const unassignTask = (id: string): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.tasks.unassign(id),
-    method: 'PUT',
+    method: 'POST',
   });
 
 export const changeTaskStatus = (
@@ -158,6 +166,42 @@ export const deleteChecklistItem = (
     method: 'DELETE',
   });
 
+export const reorderChecklistItems = (
+  taskId: string,
+  payload: ReorderChecklistRequest
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.reorderChecklist(taskId),
+    method: 'PUT',
+    data: payload,
+  });
+
+// Labels
+export const getTaskLabels = (taskId: string): Promise<ApiResponse<TaskLabel[]>> =>
+  request<TaskLabel[]>({
+    url: API_ENDPOINTS.tasks.getLabels(taskId),
+    method: 'GET',
+  });
+
+export const addTaskLabel = (
+  taskId: string,
+  payload: AddTaskLabelRequest
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.addLabel(taskId),
+    method: 'POST',
+    data: payload,
+  });
+
+export const removeTaskLabel = (
+  taskId: string,
+  labelId: string
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.removeLabel(taskId, labelId),
+    method: 'DELETE',
+  });
+
 // Reminders
 export const addReminder = (
   id: string,
@@ -215,6 +259,68 @@ export const duplicateTask = (id: string): Promise<ApiResponse<Task>> =>
   request<Task>({
     url: API_ENDPOINTS.tasks.duplicate(id),
     method: 'POST',
+  });
+
+export const reopenTask = (id: string): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.reopen(id),
+    method: 'POST',
+  });
+
+// Bulk operations
+export const bulkUpdateTaskStatus = (
+  payload: BulkUpdateTaskStatusRequest
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.bulkUpdateStatus,
+    method: 'PUT',
+    data: payload,
+  });
+
+export const bulkAssignTasks = (
+  payload: BulkAssignTasksRequest
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.bulkAssign,
+    method: 'PUT',
+    data: payload,
+  });
+
+export const bulkCancelTasks = (
+  payload: BulkCancelTasksRequest
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.bulkCancel,
+    method: 'PUT',
+    data: payload,
+  });
+
+export const bulkDeleteTasks = (
+  payload: BulkDeleteTasksRequest
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.bulkDelete,
+    method: 'DELETE',
+    data: payload,
+  });
+
+export const addTaskBlocker = (
+  taskId: string,
+  payload: AddTaskBlockerRequest
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.blockers(taskId),
+    method: 'POST',
+    data: payload,
+  });
+
+export const removeTaskBlocker = (
+  taskId: string,
+  blockerTaskId: string
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.tasks.blocker(taskId, blockerTaskId),
+    method: 'DELETE',
   });
 
 // Attachments

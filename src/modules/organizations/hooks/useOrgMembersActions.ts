@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { bulkInviteMembers, cancelInvitation, resendInvitation, transferOwnership, addOrganizationMember } from '../api/organizations.api';
+import {
+  bulkInviteMembers,
+  cancelInvitation,
+  resendInvitation,
+  acceptInvitation,
+  declineInvitation,
+  transferOwnership,
+  addOrganizationMember,
+} from '../api/organizations.api';
 import { OrganizationMemberRole } from '../types/organization.types';
 
 export const useOrgMembersActions = (orgId?: string, onInvitationsChange?: () => void) => {
@@ -41,6 +49,18 @@ export const useOrgMembersActions = (orgId?: string, onInvitationsChange?: () =>
   const handleResendInvite = async (inviteId: string) => {
     if (!orgId) return;
     await resendInvitation(orgId, inviteId);
+  };
+
+  const handleAcceptInvite = async (inviteId: string) => {
+    if (!orgId) return;
+    await acceptInvitation(orgId, inviteId);
+    onInvitationsChange?.();
+  };
+
+  const handleDeclineInvite = async (inviteId: string) => {
+    if (!orgId) return;
+    await declineInvitation(orgId, inviteId);
+    onInvitationsChange?.();
   };
 
   const handleTransferOwnership = async () => {
@@ -86,6 +106,8 @@ export const useOrgMembersActions = (orgId?: string, onInvitationsChange?: () =>
     handleBulkInvite,
     handleCancelInvite,
     handleResendInvite,
+    handleAcceptInvite,
+    handleDeclineInvite,
     handleTransferOwnership,
     handleAddMember,
   };

@@ -7,7 +7,7 @@ import {
   ChatRoomType,
   RoomMemberRole,
   type RoomMember,
-} from '@/modules/chat/types/chat.types';
+} from '@/modules/chat/types';
 import { createErrorResponse, createPaginatedResponse, createSuccessResponse } from '../response-helpers';
 import { API_PREFIX, getPaginationParams } from '../constants';
 

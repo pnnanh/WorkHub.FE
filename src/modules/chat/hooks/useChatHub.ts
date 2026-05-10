@@ -21,6 +21,10 @@ export const useChatHub = (roomId?: string) => {
   const [isConnected, setIsConnected] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [typingUsers, setTypingUsers] = useState<Map<string, string>>(new Map());
+  const [muteState, setMuteState] = useState<{ roomId?: string; mutedUntil?: string }>({
+    roomId,
+    mutedUntil: undefined,
+  });
 
   useEffect(() => {
     const callbacks: ChatHubCallbacks = {
@@ -45,6 +49,39 @@ export const useChatHub = (roomId?: string) => {
             content: 'This message was deleted',
           }))
         );
+      },
+      onMessagePinned: (currentRoomId, messageId) => {
+        if (currentRoomId !== roomId) return;
+
+        setMessages((prev) =>
+          updateMessageById(prev, messageId, (message) => ({
+            ...message,
+            isPinned: true,
+            pinnedAt: message.pinnedAt ?? new Date().toISOString(),
+          }))
+        );
+      },
+      onMessageUnpinned: (currentRoomId, messageId) => {
+        if (currentRoomId !== roomId) return;
+
+        setMessages((prev) =>
+          updateMessageById(prev, messageId, (message) => ({
+            ...message,
+            isPinned: false,
+            pinnedAt: undefined,
+          }))
+        );
+      },
+      onRoomMuted: (currentRoomId, mutedUntilValue) => {
+        if (currentRoomId !== roomId) return;
+        setMuteState({
+          roomId: currentRoomId,
+          mutedUntil: mutedUntilValue ?? new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+        });
+      },
+      onRoomUnmuted: (currentRoomId) => {
+        if (currentRoomId !== roomId) return;
+        setMuteState({ roomId: currentRoomId, mutedUntil: undefined });
       },
       onUserTyping: (currentRoomId, userId, userName, isTyping) => {
         if (currentRoomId === roomId) {
@@ -111,10 +148,17 @@ export const useChatHub = (roomId?: string) => {
   );
 
   const typingUserNames = useMemo(() => Array.from(typingUsers.values()), [typingUsers]);
+  const mutedUntil = useMemo(() => {
+    if (!roomId || muteState.roomId !== roomId) {
+      return undefined;
+    }
+    return muteState.mutedUntil;
+  }, [muteState, roomId]);
 
   return {
     isConnected,
     messages,
+    mutedUntil,
     typingUsers: typingUserNames,
     sendMessage,
     sendTypingIndicator,

@@ -149,12 +149,22 @@ const OrganizationMembersSettings: React.FC<OrganizationMembersSettingsProps> = 
                   <div className="text-xs text-muted-foreground">{t('pages.settingsPage.members.inviteRole', { role: invite.role })}</div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Button size="sm" variant="secondary" onClick={() => membersActions.handleResendInvite(invite.id)}>
-                    {t('pages.settingsPage.members.resend')}
-                  </Button>
-                  <Button size="sm" variant="ghost" onClick={() => membersActions.handleCancelInvite(invite.id)}>
-                    {t('pages.settingsPage.members.cancel')}
-                  </Button>
+                  {invite.status === 'Pending' && (
+                    <>
+                      <Button size="sm" variant="primary" onClick={() => membersActions.handleAcceptInvite(invite.id)}>
+                        {t('pages.settingsPage.members.accept')}
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => membersActions.handleDeclineInvite(invite.id)}>
+                        {t('pages.settingsPage.members.decline')}
+                      </Button>
+                      <Button size="sm" variant="secondary" onClick={() => membersActions.handleResendInvite(invite.id)}>
+                        {t('pages.settingsPage.members.resend')}
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => membersActions.handleCancelInvite(invite.id)}>
+                        {t('pages.settingsPage.members.cancel')}
+                      </Button>
+                    </>
+                  )}
                 </div>
               </div>
             ))}

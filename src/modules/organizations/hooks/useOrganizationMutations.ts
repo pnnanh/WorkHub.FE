@@ -11,6 +11,8 @@ import {
   addOrganizationMember,
   removeOrganizationMember,
   updateMemberRole,
+  acceptInvitation,
+  declineInvitation,
 } from '../api';
 import { organizationKeys } from '../api/queryKeys';
 import type {
@@ -94,6 +96,32 @@ export const useUpdateMemberRole = (organizationId?: string) => {
     },
     meta: {
       invalidateQueries: [organizationKeys.members(organizationId)],
+    },
+  });
+};
+
+export const useAcceptInvitation = (organizationId?: string) => {
+  return useApiMutation<void, ApiError, string>({
+    mutationFn: async (inviteId) => {
+      if (!organizationId) throw createClientApiError('Organization ID is required', { code: 'General.BadRequest', statusCode: 400 });
+      const response = await acceptInvitation(organizationId, inviteId);
+      ensureApiResponseSuccess(response, 'Failed to accept invitation');
+    },
+    meta: {
+      invalidateQueries: [organizationKeys.invitations(organizationId), organizationKeys.members(organizationId), organizationKeys.detail(organizationId)],
+    },
+  });
+};
+
+export const useDeclineInvitation = (organizationId?: string) => {
+  return useApiMutation<void, ApiError, string>({
+    mutationFn: async (inviteId) => {
+      if (!organizationId) throw createClientApiError('Organization ID is required', { code: 'General.BadRequest', statusCode: 400 });
+      const response = await declineInvitation(organizationId, inviteId);
+      ensureApiResponseSuccess(response, 'Failed to decline invitation');
+    },
+    meta: {
+      invalidateQueries: [organizationKeys.invitations(organizationId), organizationKeys.detail(organizationId)],
     },
   });
 };

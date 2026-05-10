@@ -4,7 +4,7 @@ import {
   type CreateOrganizationRequest,
   type UpdateOrganizationRequest,
   OrganizationStatus,
-} from '@/modules/organizations/types/organization.types';
+} from '@/modules/organizations/types';
 import { createErrorResponse, createPaginatedResponse, createSuccessResponse } from '../response-helpers';
 import { API_PREFIX, getPaginationParams } from '../constants';
 

@@ -24,8 +24,8 @@ import { ROUTES } from '../../../shared/constants/routes'
 import googleLogo from '../../../assets/icons/logo-google.png'
 
 const LoginForm: React.FC = () => {
-  const { t, i18n } = useTranslation('auth')
-  const { loginSchema } = useMemo(() => createAuthSchemas(t), [t, i18n.language])
+  const { t } = useTranslation('auth')
+  const { loginSchema } = useMemo(() => createAuthSchemas(t), [t])
   
   const {
     register,
@@ -141,4 +141,5 @@ const LoginForm: React.FC = () => {
 }
 
 export default LoginForm
+
 

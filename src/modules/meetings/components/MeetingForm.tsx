@@ -19,8 +19,8 @@ interface MeetingFormProps {
 }
 
 export const MeetingForm = ({ onSubmit, onCancel, isLoading, defaultValues, apiError }: MeetingFormProps) => {
-  const { t, i18n } = useTranslation('meetings');
-  const { createMeetingSchema } = useMemo(() => createMeetingSchemas(t), [t, i18n.language]);
+  const { t } = useTranslation('meetings');
+  const { createMeetingSchema } = useMemo(() => createMeetingSchemas(t), [t]);
   const { control, handleSubmit, setError } = useForm<CreateMeetingFormData>({
     resolver: zodResolver(createMeetingSchema),
     defaultValues,
@@ -86,5 +86,6 @@ export const MeetingForm = ({ onSubmit, onCancel, isLoading, defaultValues, apiE
     </form>
   );
 };
+
 
 

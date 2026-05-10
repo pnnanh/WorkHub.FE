@@ -3,15 +3,13 @@
  * Manage notification preferences for email, push, and in-app notifications
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../../core/hooks/useAuth';
 import { useNotificationSettings, useUpdateNotificationSettings } from '../../notifications/hooks';
 
 const NotificationSettings: React.FC = () => {
   const { t } = useTranslation('settings');
-  const { user } = useAuth();
-  const { data: settings, isLoading, error } = useNotificationSettings(user?.id);
+  const { data: settings, isLoading, error } = useNotificationSettings();
   const updateSettings = useUpdateNotificationSettings();
 
   const [emailNotifications, setEmailNotifications] = useState({
@@ -29,21 +27,21 @@ const NotificationSettings: React.FC = () => {
     mentions: true,
   });
 
-  const syncNotificationSettings = (nextSettings: NonNullable<typeof settings>) => {
+  const syncNotificationSettings = useCallback((nextSettings: NonNullable<typeof settings>) => {
     if (nextSettings.emailNotifications) {
       setEmailNotifications((prev) => ({ ...prev, ...nextSettings.emailNotifications }));
     }
     if (nextSettings.pushNotifications) {
       setPushNotifications((prev) => ({ ...prev, ...nextSettings.pushNotifications }));
     }
-  };
+  }, []);
 
   useEffect(() => {
     if (settings) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       syncNotificationSettings(settings);
     }
-  }, [settings]);
+  }, [settings, syncNotificationSettings]);
 
   const handleEmailChange = (key: keyof typeof emailNotifications) => {
     setEmailNotifications((prev) => ({ ...prev, [key]: !prev[key] }));

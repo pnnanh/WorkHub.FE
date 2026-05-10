@@ -12,3 +12,5 @@ export * from './ChatMobileRoomsDrawer';
 export * from './ChatMobileMembersDrawer';
 export * from './ChatEmptyState';
 export * from './ChatEditMessageModal';
+export * from './PinnedMessagesPanel';
+export * from './ThreadRepliesPanel';

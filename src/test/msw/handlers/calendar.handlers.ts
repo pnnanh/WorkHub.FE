@@ -4,8 +4,8 @@ import type {
   CreateEventRequest,
   EventAttendee,
   UpdateEventRequest,
-} from '@/modules/calendar/types/calendar.types';
-import { AttendeeResponseStatus, EventType } from '@/modules/calendar/types/calendar.types';
+} from '@/modules/calendar/types';
+import { AttendeeResponseStatus, EventType } from '@/modules/calendar/types';
 import { createErrorResponse, createPaginatedResponse, createSuccessResponse } from '../response-helpers';
 import { API_PREFIX, getPaginationParams } from '../constants';
 

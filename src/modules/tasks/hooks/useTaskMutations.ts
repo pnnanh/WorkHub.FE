@@ -14,6 +14,16 @@ import {
   deleteComment,
   addChecklistItem,
   toggleChecklistItem,
+  reorderChecklistItems,
+  addTaskLabel,
+  removeTaskLabel,
+  bulkUpdateTaskStatus,
+  bulkAssignTasks,
+  bulkCancelTasks,
+  bulkDeleteTasks,
+  reopenTask,
+  addTaskBlocker,
+  removeTaskBlocker,
   addReminder,
   deleteReminder,
   addTaskAttachment,
@@ -29,6 +39,13 @@ import type {
   AddCommentRequest,
   UpdateCommentRequest,
   AddChecklistItemRequest,
+  ReorderChecklistRequest,
+  AddTaskLabelRequest,
+  BulkUpdateTaskStatusRequest,
+  BulkAssignTasksRequest,
+  BulkCancelTasksRequest,
+  BulkDeleteTasksRequest,
+  AddTaskBlockerRequest,
   Task,
   TaskComment,
   AddReminderRequest,
@@ -152,6 +169,45 @@ export const useToggleChecklistItem = (taskId?: string) => {
   });
 };
 
+export const useReorderChecklistItems = (taskId?: string) => {
+  return useApiMutation<void, ApiError, ReorderChecklistRequest>({
+    mutationFn: async (payload) => {
+      if (!taskId) throw createClientApiError('Task ID is required', { code: 'General.BadRequest', statusCode: 400 });
+      const response = await reorderChecklistItems(taskId, payload);
+      ensureApiResponseSuccess(response, 'Failed to reorder checklist items');
+    },
+    meta: {
+      invalidateQueries: [taskKeys.detail(taskId)],
+    },
+  });
+};
+
+export const useAddTaskLabel = (taskId?: string) => {
+  return useApiMutation<void, ApiError, AddTaskLabelRequest>({
+    mutationFn: async (payload) => {
+      if (!taskId) throw createClientApiError('Task ID is required', { code: 'General.BadRequest', statusCode: 400 });
+      const response = await addTaskLabel(taskId, payload);
+      ensureApiResponseSuccess(response, 'Failed to add task label');
+    },
+    meta: {
+      invalidateQueries: [taskKeys.detail(taskId), taskKeys.labels(taskId), taskKeys.all()],
+    },
+  });
+};
+
+export const useRemoveTaskLabel = (taskId?: string) => {
+  return useApiMutation<void, ApiError, string>({
+    mutationFn: async (labelId) => {
+      if (!taskId) throw createClientApiError('Task ID is required', { code: 'General.BadRequest', statusCode: 400 });
+      const response = await removeTaskLabel(taskId, labelId);
+      ensureApiResponseSuccess(response, 'Failed to remove task label');
+    },
+    meta: {
+      invalidateQueries: [taskKeys.detail(taskId), taskKeys.labels(taskId), taskKeys.all()],
+    },
+  });
+};
+
 export const useAddReminder = (taskId?: string) => {
   return useApiMutation<void, ApiError, AddReminderRequest>({
     mutationFn: async (payload) => {
@@ -211,6 +267,93 @@ export const useDeleteTask = () => {
     },
     meta: {
       invalidateQueries: [taskKeys.all()],
+    },
+  });
+};
+
+export const useBulkUpdateTaskStatus = () => {
+  return useApiMutation<void, ApiError, BulkUpdateTaskStatusRequest>({
+    mutationFn: async (payload) => {
+      const response = await bulkUpdateTaskStatus(payload);
+      ensureApiResponseSuccess(response, 'Failed to bulk update task status');
+    },
+    meta: {
+      invalidateQueries: [taskKeys.all(), taskKeys.statistics()],
+    },
+  });
+};
+
+export const useBulkAssignTasks = () => {
+  return useApiMutation<void, ApiError, BulkAssignTasksRequest>({
+    mutationFn: async (payload) => {
+      const response = await bulkAssignTasks(payload);
+      ensureApiResponseSuccess(response, 'Failed to bulk assign tasks');
+    },
+    meta: {
+      invalidateQueries: [taskKeys.all(), taskKeys.statistics()],
+    },
+  });
+};
+
+export const useBulkCancelTasks = () => {
+  return useApiMutation<void, ApiError, BulkCancelTasksRequest>({
+    mutationFn: async (payload) => {
+      const response = await bulkCancelTasks(payload);
+      ensureApiResponseSuccess(response, 'Failed to bulk cancel tasks');
+    },
+    meta: {
+      invalidateQueries: [taskKeys.all(), taskKeys.statistics()],
+    },
+  });
+};
+
+export const useBulkDeleteTasks = () => {
+  return useApiMutation<void, ApiError, BulkDeleteTasksRequest>({
+    mutationFn: async (payload) => {
+      const response = await bulkDeleteTasks(payload);
+      ensureApiResponseSuccess(response, 'Failed to bulk delete tasks');
+    },
+    meta: {
+      invalidateQueries: [taskKeys.all(), taskKeys.statistics()],
+    },
+  });
+};
+
+export const useReopenTask = (id?: string) => {
+  return useApiMutation<void, ApiError, void>({
+    mutationFn: async () => {
+      if (!id) throw createClientApiError('Task ID is required', { code: 'General.BadRequest', statusCode: 400 });
+      const response = await reopenTask(id);
+      ensureApiResponseSuccess(response, 'Failed to reopen task');
+    },
+    meta: {
+      invalidateQueries: [taskKeys.detail(id), taskKeys.all(), taskKeys.statistics()],
+    },
+  });
+};
+
+export const useAddTaskBlocker = (taskId?: string) => {
+  return useApiMutation<void, ApiError, AddTaskBlockerRequest>({
+    mutationFn: async (payload) => {
+      if (!taskId) throw createClientApiError('Task ID is required', { code: 'General.BadRequest', statusCode: 400 });
+      const response = await addTaskBlocker(taskId, payload);
+      ensureApiResponseSuccess(response, 'Failed to add task blocker');
+    },
+    meta: {
+      invalidateQueries: [taskKeys.detail(taskId), taskKeys.blockers(taskId), taskKeys.all()],
+    },
+  });
+};
+
+export const useRemoveTaskBlocker = (taskId?: string) => {
+  return useApiMutation<void, ApiError, string>({
+    mutationFn: async (blockerTaskId) => {
+      if (!taskId) throw createClientApiError('Task ID is required', { code: 'General.BadRequest', statusCode: 400 });
+      const response = await removeTaskBlocker(taskId, blockerTaskId);
+      ensureApiResponseSuccess(response, 'Failed to remove task blocker');
+    },
+    meta: {
+      invalidateQueries: [taskKeys.detail(taskId), taskKeys.blockers(taskId), taskKeys.all()],
     },
   });
 };

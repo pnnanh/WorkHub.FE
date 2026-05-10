@@ -3,6 +3,8 @@
  */
 
 import AuthService from '../../../core/auth/auth.service';
+import { API_ENDPOINTS } from '../../../config/api.config';
+import { request } from '../../../core/api/axios.config';
 import type {
   LoginRequest,
   LoginResponse,
@@ -24,6 +26,22 @@ export const forgotPassword = (payload: ForgotPasswordRequest): Promise<ApiRespo
 export const resetPassword = (payload: ResetPasswordRequest): Promise<ApiResponse<void>> => AuthService.resetPassword(payload);
 export const verifyEmail = (payload: VerifyEmailRequest): Promise<ApiResponse<void>> => AuthService.verifyEmail(payload);
 export const changePassword = (payload: ChangePasswordRequest): Promise<ApiResponse<void>> => AuthService.changePassword(payload);
+export const resendVerification = (payload: { email: string }): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.auth.resendVerification,
+    method: 'POST',
+    data: payload,
+  });
+export const getVerificationStatus = (): Promise<ApiResponse<{ isVerified: boolean }>> =>
+  request<{ isVerified: boolean }>({
+    url: API_ENDPOINTS.auth.verificationStatus,
+    method: 'GET',
+  });
+export const getAuthPermissions = (): Promise<ApiResponse<string[]>> =>
+  request<string[]>({
+    url: API_ENDPOINTS.auth.permissions,
+    method: 'GET',
+  });
 
 export const getStoredUser = () => AuthService.getUser();
 export const isAuthenticated = () => AuthService.isAuthenticated();

@@ -33,8 +33,8 @@ const TaskForm: React.FC<TaskFormProps> = ({
   defaultValues,
   apiError,
 }) => {
-  const { t, i18n } = useTranslation('tasks');
-  const { createTaskSchema } = useMemo(() => createTaskSchemas(t), [t, i18n.language]);
+  const { t } = useTranslation('tasks');
+  const { createTaskSchema } = useMemo(() => createTaskSchemas(t), [t]);
   
   const { control, handleSubmit, setError } = useForm<CreateTaskFormValues>({
     resolver: zodResolver(createTaskSchema),
@@ -107,5 +107,6 @@ const TaskForm: React.FC<TaskFormProps> = ({
 };
 
 export default TaskForm;
+
 
 

@@ -24,8 +24,8 @@ interface ResetPasswordFormProps {
 }
 
 const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ defaultEmail = '', defaultToken = '', onSuccess }) => {
-  const { t, i18n } = useTranslation('auth');
-  const { resetPasswordSchema } = useMemo(() => createAuthSchemas(t), [t, i18n.language]);
+  const { t } = useTranslation('auth');
+  const { resetPasswordSchema } = useMemo(() => createAuthSchemas(t), [t]);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const { control, handleSubmit, reset, setError } = useForm<ResetPasswordFormValues>({
@@ -106,4 +106,5 @@ const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ defaultEmail = ''
 };
 
 export default ResetPasswordForm;
+
 

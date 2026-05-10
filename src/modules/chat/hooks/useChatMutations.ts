@@ -1,5 +1,6 @@
 import { useApiMutation } from '@/core/hooks/useApi';
 import { useQueryClient } from '@tanstack/react-query';
+import type { ApiResponse } from '@/core/types/api.types';
 import { chatApi } from '../api/chat.api';
 import { chatKeys } from '../api/queryKeys';
 import type {
@@ -8,10 +9,34 @@ import type {
   EditMessageRequest,
   ReactToMessageRequest,
   AddMemberRequest,
+  MuteRoomRequest,
+  Message,
 } from '../types/chat.types';
 
 export const useChatMutations = () => {
   const queryClient = useQueryClient();
+
+  const updateMessagePinnedState = (
+    previous: ApiResponse<Message[]> | undefined,
+    messageId: string,
+    isPinned: boolean,
+    pinnedAt?: string
+  ): ApiResponse<Message[]> | undefined => {
+    if (!previous?.value) return previous;
+
+    return {
+      ...previous,
+      value: previous.value.map((message) =>
+        message.id === messageId
+          ? {
+              ...message,
+              isPinned,
+              pinnedAt: isPinned ? (pinnedAt ?? message.pinnedAt ?? new Date().toISOString()) : undefined,
+            }
+          : message
+      ),
+    };
+  };
 
   const createRoom = useApiMutation({
     mutationFn: (data: CreateRoomRequest) => chatApi.createRoom(data),
@@ -77,11 +102,134 @@ export const useChatMutations = () => {
     },
   });
 
+  const deleteRoom = useApiMutation({
+    mutationFn: (roomId: string) => chatApi.deleteRoom(roomId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: chatKeys.rooms() });
+      queryClient.invalidateQueries({ queryKey: chatKeys.messagesRoot() });
+    },
+  });
+
+  const muteRoom = useApiMutation({
+    mutationFn: ({ roomId, data }: { roomId: string; data?: MuteRoomRequest }) =>
+      chatApi.muteRoom(roomId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: chatKeys.rooms() });
+    },
+  });
+
+  const unmuteRoom = useApiMutation({
+    mutationFn: (roomId: string) => chatApi.unmuteRoom(roomId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: chatKeys.rooms() });
+    },
+  });
+
   const markRead = useApiMutation({
     mutationFn: ({ roomId, messageId }: { roomId: string; messageId: string }) =>
       chatApi.markRead(roomId, messageId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: chatKeys.rooms() });
+    },
+  });
+
+  const pinMessage = useApiMutation({
+    mutationFn: ({ messageId }: { roomId: string; messageId: string }) =>
+      chatApi.pinMessage(messageId),
+    onMutate: async (variables: { roomId: string; messageId: string }) => {
+      await queryClient.cancelQueries({ queryKey: chatKeys.messagesByRoom(variables.roomId) });
+      await queryClient.cancelQueries({ queryKey: chatKeys.pinnedMessages(variables.roomId) });
+
+      const previousMessages = queryClient.getQueriesData<ApiResponse<Message[]>>({
+        queryKey: chatKeys.messagesByRoom(variables.roomId),
+      });
+      const previousPinned = queryClient.getQueryData<ApiResponse<Message[]>>(
+        chatKeys.pinnedMessages(variables.roomId)
+      );
+
+      const optimisticPinnedAt = new Date().toISOString();
+
+      queryClient.setQueriesData<ApiResponse<Message[]>>(
+        { queryKey: chatKeys.messagesByRoom(variables.roomId) },
+        (current) => updateMessagePinnedState(current, variables.messageId, true, optimisticPinnedAt)
+      );
+
+      const pinnedCandidate = previousMessages
+        .flatMap(([, data]) => data?.value ?? [])
+        .find((message) => message.id === variables.messageId);
+
+      if (pinnedCandidate) {
+        queryClient.setQueryData<ApiResponse<Message[]>>(chatKeys.pinnedMessages(variables.roomId), (current) => {
+          if (!current?.value) return current;
+          const existing = current.value.some((message) => message.id === variables.messageId);
+          if (existing) return current;
+
+          return {
+            ...current,
+            value: [
+              {
+                ...pinnedCandidate,
+                isPinned: true,
+                pinnedAt: pinnedCandidate.pinnedAt ?? optimisticPinnedAt,
+              },
+              ...current.value,
+            ],
+          };
+        });
+      }
+
+      return { previousMessages, previousPinned };
+    },
+    onError: (_error, variables, context) => {
+      context?.previousMessages.forEach(([key, data]) => {
+        queryClient.setQueryData(key, data);
+      });
+      queryClient.setQueryData(chatKeys.pinnedMessages(variables.roomId), context?.previousPinned);
+    },
+    onSuccess: (_result, variables) => {
+      queryClient.invalidateQueries({ queryKey: chatKeys.messagesByRoom(variables.roomId) });
+      queryClient.invalidateQueries({ queryKey: chatKeys.pinnedMessages(variables.roomId) });
+    },
+  });
+
+  const unpinMessage = useApiMutation({
+    mutationFn: ({ messageId }: { roomId: string; messageId: string }) =>
+      chatApi.unpinMessage(messageId),
+    onMutate: async (variables: { roomId: string; messageId: string }) => {
+      await queryClient.cancelQueries({ queryKey: chatKeys.messagesByRoom(variables.roomId) });
+      await queryClient.cancelQueries({ queryKey: chatKeys.pinnedMessages(variables.roomId) });
+
+      const previousMessages = queryClient.getQueriesData<ApiResponse<Message[]>>({
+        queryKey: chatKeys.messagesByRoom(variables.roomId),
+      });
+      const previousPinned = queryClient.getQueryData<ApiResponse<Message[]>>(
+        chatKeys.pinnedMessages(variables.roomId)
+      );
+
+      queryClient.setQueriesData<ApiResponse<Message[]>>(
+        { queryKey: chatKeys.messagesByRoom(variables.roomId) },
+        (current) => updateMessagePinnedState(current, variables.messageId, false)
+      );
+
+      queryClient.setQueryData<ApiResponse<Message[]>>(chatKeys.pinnedMessages(variables.roomId), (current) => {
+        if (!current?.value) return current;
+        return {
+          ...current,
+          value: current.value.filter((message) => message.id !== variables.messageId),
+        };
+      });
+
+      return { previousMessages, previousPinned };
+    },
+    onError: (_error, variables, context) => {
+      context?.previousMessages.forEach(([key, data]) => {
+        queryClient.setQueryData(key, data);
+      });
+      queryClient.setQueryData(chatKeys.pinnedMessages(variables.roomId), context?.previousPinned);
+    },
+    onSuccess: (_result, variables) => {
+      queryClient.invalidateQueries({ queryKey: chatKeys.messagesByRoom(variables.roomId) });
+      queryClient.invalidateQueries({ queryKey: chatKeys.pinnedMessages(variables.roomId) });
     },
   });
 
@@ -94,6 +242,11 @@ export const useChatMutations = () => {
     addMember,
     removeMember,
     leaveRoom,
+    deleteRoom,
+    muteRoom,
+    unmuteRoom,
     markRead,
+    pinMessage,
+    unpinMessage,
   };
 };

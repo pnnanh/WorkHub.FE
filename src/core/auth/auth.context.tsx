@@ -43,13 +43,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   // refreshToken) don't need state in their dependency array, avoiding
   // unnecessary re-creations on every state update.
   const stateRef = useRef(state);
-  stateRef.current = state;
+
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
 
   // On mount: if a refresh token exists but the access token is not yet in
   // memory (page reload), attempt to restore the session silently.
   useEffect(() => {
     if (!AuthService.hasStoredSession()) {
-      setState((prev) => ({ ...prev, isLoading: false }));
       return;
     }
 
@@ -75,7 +77,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     };
 
     restoreSession();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+   
   }, []);
 
   // Listen for session-expired events dispatched by axios interceptor

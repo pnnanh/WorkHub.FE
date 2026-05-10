@@ -22,6 +22,9 @@ export const useNotificationHub = () => {
             // Invalidate queries to refetch
             queryClient.invalidateQueries({ queryKey: notificationKeys.all() });
           },
+          onNotificationsCleared: () => {
+            queryClient.invalidateQueries({ queryKey: notificationKeys.all() });
+          },
         });
 
         await notificationHub.start();

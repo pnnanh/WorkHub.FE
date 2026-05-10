@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, type DependencyList } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
 /**
  * Hook to detect if a component is in viewport
@@ -123,8 +123,7 @@ export function useIdle(timeout: number = 5000): boolean {
  * Hook to prefetch data when component is likely to be visited
  */
 export function usePrefetch<T>(
-  fetchFn: () => Promise<T>,
-  deps: DependencyList = []
+  fetchFn: () => Promise<T>
 ) {
   const isIdle = useIdle();
 
@@ -134,5 +133,5 @@ export function usePrefetch<T>(
         // Prefetch failures are silent
       });
     }
-  }, [isIdle, ...deps]);
+  }, [fetchFn, isIdle]);
 }

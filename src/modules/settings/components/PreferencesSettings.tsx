@@ -3,7 +3,7 @@
  * Manage language, timezone, theme, and other user preferences
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../core/hooks/useAuth';
 import { useUpdatePreferences, useUserPreferences } from '../../users/hooks';
@@ -29,7 +29,7 @@ const PreferencesSettings: React.FC = () => {
   const [dateFormat, setDateFormat] = useState('MM/DD/YYYY');
   const [screenReaderOptimizations, setScreenReaderOptimizations] = useState(false);
 
-  const syncPreferences = (nextPreferences: NonNullable<typeof preferences>) => {
+  const syncPreferences = useCallback((nextPreferences: NonNullable<typeof preferences>) => {
     setLanguage(nextPreferences.language || 'en');
     setTimezone(nextPreferences.timezone || 'UTC');
     setTheme(nextPreferences.theme || 'light');
@@ -43,14 +43,14 @@ const PreferencesSettings: React.FC = () => {
     if (nextPreferences.reduceMotion !== undefined) {
       setReducedMotionEnabled(Boolean(nextPreferences.reduceMotion));
     }
-  };
+  }, [setHighContrastEnabled, setReducedMotionEnabled]);
 
   useEffect(() => {
     if (preferences) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       syncPreferences(preferences);
     }
-  }, [preferences, setHighContrastEnabled, setReducedMotionEnabled]);
+  }, [preferences, syncPreferences]);
 
   const handleSave = async () => {
     await updatePreferences.mutateAsync({

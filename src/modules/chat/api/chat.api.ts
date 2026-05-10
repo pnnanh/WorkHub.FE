@@ -9,6 +9,7 @@ import type {
   EditMessageRequest,
   ReactToMessageRequest,
   AddMemberRequest,
+  MuteRoomRequest,
   GetMessagesParams,
   SearchMessagesParams,
   RoomMember,
@@ -41,6 +42,25 @@ export const chatApi = {
       url: API_ENDPOINTS.chat.updateRoom(roomId),
       method: 'PUT',
       data,
+    }),
+
+  deleteRoom: (roomId: string) =>
+    request<void>({
+      url: API_ENDPOINTS.chat.deleteRoom(roomId),
+      method: 'DELETE',
+    }),
+
+  muteRoom: (roomId: string, data?: MuteRoomRequest) =>
+    request<void>({
+      url: API_ENDPOINTS.chat.muteRoom(roomId),
+      method: 'POST',
+      data,
+    }),
+
+  unmuteRoom: (roomId: string) =>
+    request<void>({
+      url: API_ENDPOINTS.chat.unmuteRoom(roomId),
+      method: 'DELETE',
     }),
 
   transferCreator: (roomId: string, newCreatorId: string) =>
@@ -85,7 +105,7 @@ export const chatApi = {
   markRead: (roomId: string, messageId: string) =>
     request<void>({
       url: API_ENDPOINTS.chat.markRead(roomId),
-      method: 'PUT',
+      method: 'POST',
       data: { lastReadMessageId: messageId },
     }),
 
@@ -104,6 +124,18 @@ export const chatApi = {
       params: params as unknown as Record<string, unknown>,
     }),
 
+  getThreadReplies: (roomId: string, parentMessageId: string) =>
+    request<Message[]>({
+      url: API_ENDPOINTS.chat.getThreadReplies(roomId, parentMessageId),
+      method: 'GET',
+    }),
+
+  getPinnedMessages: (roomId: string) =>
+    request<Message[]>({
+      url: API_ENDPOINTS.chat.getPinnedMessages(roomId),
+      method: 'GET',
+    }),
+
   editMessage: (messageId: string, data: EditMessageRequest) =>
     request<Message>({
       url: API_ENDPOINTS.chat.editMessage(messageId),
@@ -114,6 +146,18 @@ export const chatApi = {
   deleteMessage: (messageId: string) =>
     request<void>({
       url: API_ENDPOINTS.chat.deleteMessage(messageId),
+      method: 'DELETE',
+    }),
+
+  pinMessage: (messageId: string) =>
+    request<void>({
+      url: API_ENDPOINTS.chat.pinMessage(messageId),
+      method: 'POST',
+    }),
+
+  unpinMessage: (messageId: string) =>
+    request<void>({
+      url: API_ENDPOINTS.chat.unpinMessage(messageId),
       method: 'DELETE',
     }),
 

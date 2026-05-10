@@ -95,6 +95,11 @@ export interface BulkInviteRequest {
   role: OrganizationMemberRole;
 }
 
+export interface CreateInvitationRequest {
+  email: string;
+  role: OrganizationMemberRole;
+}
+
 export interface OrganizationsQueryParams extends PaginationParams {
   search?: string;
   status?: OrganizationStatus;

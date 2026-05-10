@@ -22,8 +22,8 @@ interface EventFormProps {
 }
 
 export const EventForm = ({ onSubmit, onCancel, isLoading, defaultValues, apiError }: EventFormProps) => {
-  const { t, i18n } = useTranslation('calendar');
-  const { createEventSchema } = useMemo(() => createCalendarSchemas(t), [t, i18n.language]);
+  const { t } = useTranslation('calendar');
+  const { createEventSchema } = useMemo(() => createCalendarSchemas(t), [t]);
   const { control, handleSubmit, setError } = useForm<CreateEventFormData>({
     resolver: zodResolver(createEventSchema),
     defaultValues: {
@@ -109,4 +109,5 @@ export const EventForm = ({ onSubmit, onCancel, isLoading, defaultValues, apiErr
     </form>
   );
 };
+
 

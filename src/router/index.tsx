@@ -121,7 +121,7 @@ const AppRouter: React.FC = () => (
 
             {/* Calendar & Events */}
             <Route path={ROUTES.CALENDAR} element={<LazyComponent Component={CalendarPage} />} />
-            <Route path={ROUTES.CALENDAR + '/:id'} element={<LazyComponent Component={EventDetailPage} />} />
+            <Route path={ROUTES.CALENDAR_EVENT_DETAIL} element={<LazyComponent Component={EventDetailPage} />} />
 
             {/* Meetings */}
             <Route path={ROUTES.MEETINGS} element={<LazyComponent Component={MeetingsPage} />} />
@@ -129,6 +129,7 @@ const AppRouter: React.FC = () => (
 
             {/* Chat */}
             <Route path={ROUTES.CHAT} element={<LazyComponent Component={ChatPage} />} />
+            <Route path={ROUTES.CHAT_ROOM} element={<LazyComponent Component={ChatPage} />} />
 
             {/* Notifications */}
             <Route path={ROUTES.NOTIFICATIONS} element={<LazyComponent Component={NotificationCenter} />} />

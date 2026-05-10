@@ -5,7 +5,7 @@ import {
   type MeetingAttendee,
   MeetingStatus,
   AttendeeResponseStatus,
-} from '@/modules/meetings/types/meeting.types';
+} from '@/modules/meetings/types';
 import { createErrorResponse, createPaginatedResponse, createSuccessResponse } from '../response-helpers';
 import { API_PREFIX, getPaginationParams } from '../constants';
 

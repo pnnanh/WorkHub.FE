@@ -51,6 +51,10 @@ export interface Message {
   editedAt?: string;
   isDeleted: boolean;
   deletedAt?: string;
+  parentMessageId?: string;
+  replyCount?: number;
+  isPinned?: boolean;
+  pinnedAt?: string;
   reactions: MessageReaction[];
 }
 
@@ -63,6 +67,7 @@ export interface ChatRoom {
   members: RoomMember[];
   lastMessage?: Message;
   unreadCount?: number;
+  mutedUntil?: string;
 }
 
 export interface CreateRoomRequest {
@@ -73,7 +78,12 @@ export interface CreateRoomRequest {
 
 export interface SendMessageRequest {
   content: string;
+  parentMessageId?: string;
   attachmentIds?: string[];
+}
+
+export interface MuteRoomRequest {
+  muteDurationMinutes?: number;
 }
 
 export interface EditMessageRequest {

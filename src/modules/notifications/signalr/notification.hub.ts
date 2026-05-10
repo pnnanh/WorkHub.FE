@@ -6,6 +6,7 @@ import type { Notification } from '../types/notification.types';
 export interface NotificationHubCallbacks {
   onReceiveNotification?: (notification: Notification) => void;
   onNotificationRead?: (notificationId: string) => void;
+  onNotificationsCleared?: () => void;
 }
 
 class NotificationHub {
@@ -20,12 +21,19 @@ class NotificationHub {
     this.connection = createHubConnection(HubPaths.NOTIFICATIONS);
 
     // Register event handlers
-    this.connection.on('ReceiveNotification', (notification: Notification) => {
+    const handleNotificationReceived = (notification: Notification) => {
       this.callbacks.onReceiveNotification?.(notification);
-    });
+    };
+
+    this.connection.on('NotificationReceived', handleNotificationReceived);
+    this.connection.on('ReceiveNotification', handleNotificationReceived);
 
     this.connection.on('NotificationRead', (notificationId: string) => {
       this.callbacks.onNotificationRead?.(notificationId);
+    });
+
+    this.connection.on('NotificationsCleared', () => {
+      this.callbacks.onNotificationsCleared?.();
     });
 
     await this.connection.start();

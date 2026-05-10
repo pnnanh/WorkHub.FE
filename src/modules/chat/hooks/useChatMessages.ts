@@ -14,3 +14,21 @@ export const useChatMessages = (roomId: string, params?: GetMessagesParams) => {
     staleTime: 0,
   });
 };
+
+export const useThreadReplies = (roomId: string, parentMessageId: string) => {
+  return useApiQuery({
+    queryKey: chatKeys.threadReplies(roomId, parentMessageId),
+    queryFn: () => chatApi.getThreadReplies(roomId, parentMessageId),
+    enabled: !!roomId && !!parentMessageId,
+    staleTime: 0,
+  });
+};
+
+export const usePinnedMessages = (roomId: string) => {
+  return useApiQuery({
+    queryKey: chatKeys.pinnedMessages(roomId),
+    queryFn: () => chatApi.getPinnedMessages(roomId),
+    enabled: !!roomId,
+    staleTime: 0,
+  });
+};

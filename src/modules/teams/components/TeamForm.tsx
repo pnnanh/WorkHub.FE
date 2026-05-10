@@ -29,8 +29,8 @@ const TeamForm: React.FC<TeamFormProps> = ({
   defaultValues,
   apiError,
 }) => {
-  const { t, i18n } = useTranslation('teams');
-  const { createTeamSchema } = useMemo(() => createTeamSchemas(t), [t, i18n.language]);
+  const { t } = useTranslation('teams');
+  const { createTeamSchema } = useMemo(() => createTeamSchemas(t), [t]);
 
   const { control, handleSubmit, setError } = useForm<CreateTeamFormValues>({
     resolver: zodResolver(createTeamSchema),
@@ -77,4 +77,5 @@ const TeamForm: React.FC<TeamFormProps> = ({
 };
 
 export default TeamForm;
+
 
