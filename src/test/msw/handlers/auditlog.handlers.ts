@@ -1,6 +1,6 @@
 import { http, HttpResponse } from 'msw';
-import type { AuditLog } from '@/modules/auditlog/types/auditlog.types';
-import { AuditAction, EntityType } from '@/modules/auditlog/types/auditlog.types';
+import type { AuditLog } from '@/modules/auditlog/types';
+import { AuditAction, EntityType } from '@/modules/auditlog/types';
 import { createErrorResponse, createPaginatedResponse, createSuccessResponse } from '../response-helpers';
 import { API_PREFIX, getPaginationParams } from '../constants';
 

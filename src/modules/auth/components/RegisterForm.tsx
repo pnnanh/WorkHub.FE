@@ -18,8 +18,8 @@ import Alert from '../../../shared/components/ui/Alert';
 import { ROUTES } from '../../../shared/constants/routes';
 
 const RegisterForm: React.FC = () => {
-  const { t, i18n } = useTranslation('auth');
-  const { registerSchema } = useMemo(() => createAuthSchemas(t), [t, i18n.language]);
+  const { t } = useTranslation('auth');
+  const { registerSchema } = useMemo(() => createAuthSchemas(t), [t]);
   
   const { control, handleSubmit, setError } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
@@ -115,4 +115,5 @@ const RegisterForm: React.FC = () => {
 };
 
 export default RegisterForm;
+
 

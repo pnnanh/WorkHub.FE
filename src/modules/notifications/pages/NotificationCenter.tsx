@@ -25,7 +25,7 @@ export const NotificationCenter = () => {
   const [sendTitle, setSendTitle] = useState('');
   const [sendMessage, setSendMessage] = useState('');
   const [sendType, setSendType] = useState<NotificationType>(NotificationType.System);
-  const [sendPriority, setSendPriority] = useState<NotificationPriority>(NotificationPriority.Normal);
+  const [sendPriority, setSendPriority] = useState<NotificationPriority>(NotificationPriority.Medium);
   const [sendUserIds, setSendUserIds] = useState('');
   const navigate = useNavigate();
   const { confirm } = useDialog();
@@ -35,7 +35,10 @@ export const NotificationCenter = () => {
     isRead: filterRead,
     pageSize: 50,
   });
-  const notifications = notificationsResponse?.value || [];
+  const notifications = useMemo(
+    () => notificationsResponse?.value || [],
+    [notificationsResponse]
+  );
 
   const { markAllAsReadMutation, clearAllMutation, markAsReadMutation, deleteNotificationMutation } =
     useNotificationMutations();
@@ -402,13 +405,17 @@ export const NotificationCenter = () => {
             >
               <option value={NotificationType.System}>{t('notifications.types.system')}</option>
               <option value={NotificationType.TaskAssigned}>{t('notifications.types.taskAssigned')}</option>
-              <option value={NotificationType.TaskUpdated}>{t('notifications.types.taskUpdated')}</option>
-              <option value={NotificationType.TaskCompleted}>{t('notifications.types.taskCompleted')}</option>
-              <option value={NotificationType.MeetingInvite}>{t('notifications.types.meetingInvite')}</option>
+              <option value={NotificationType.TaskStatusChanged}>{t('notifications.types.taskStatusChanged')}</option>
+              <option value={NotificationType.TaskCommentAdded}>{t('notifications.types.taskCommentAdded')}</option>
+              <option value={NotificationType.MeetingScheduled}>{t('notifications.types.meetingScheduled')}</option>
+              <option value={NotificationType.MeetingRescheduled}>{t('notifications.types.meetingRescheduled')}</option>
               <option value={NotificationType.MeetingReminder}>{t('notifications.types.meetingReminder')}</option>
-              <option value={NotificationType.ChatMention}>{t('notifications.types.chatMention')}</option>
-              <option value={NotificationType.TeamInvite}>{t('notifications.types.teamInvite')}</option>
-              <option value={NotificationType.FileShared}>{t('notifications.types.fileShared')}</option>
+              <option value={NotificationType.MeetingStarted}>{t('notifications.types.meetingStarted')}</option>
+              <option value={NotificationType.TeamInvitation}>{t('notifications.types.teamInvitation')}</option>
+              <option value={NotificationType.OrganizationInvitation}>{t('notifications.types.organizationInvitation')}</option>
+              <option value={NotificationType.Mention}>{t('notifications.types.mention')}</option>
+              <option value={NotificationType.MessageReceived}>{t('notifications.types.messageReceived')}</option>
+              <option value={NotificationType.FileUploaded}>{t('notifications.types.fileUploaded')}</option>
             </Select>
           </div>
           <div className="group">
@@ -424,7 +431,7 @@ export const NotificationCenter = () => {
               className="transition-all focus:scale-[1.02]"
             >
               <option value={NotificationPriority.Low}>{t('notifications.priorities.low')}</option>
-              <option value={NotificationPriority.Normal}>{t('notifications.priorities.normal')}</option>
+              <option value={NotificationPriority.Medium}>{t('notifications.priorities.medium')}</option>
               <option value={NotificationPriority.High}>{t('notifications.priorities.high')}</option>
               <option value={NotificationPriority.Urgent}>{t('notifications.priorities.urgent')}</option>
             </Select>

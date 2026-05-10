@@ -1,19 +1,33 @@
 // Enums
 export enum NotificationType {
-  System = 0,
-  TaskAssigned = 1,
-  TaskUpdated = 2,
-  TaskCompleted = 3,
-  MeetingInvite = 4,
+  TaskAssigned = 0,
+  TaskStatusChanged = 1,
+  TaskCommentAdded = 2,
+  MeetingScheduled = 3,
+  MeetingRescheduled = 4,
   MeetingReminder = 5,
-  ChatMention = 6,
-  TeamInvite = 7,
-  FileShared = 8,
+  MeetingStarted = 6,
+  TeamInvitation = 7,
+  OrganizationInvitation = 8,
+  Mention = 9,
+  PasswordReset = 10,
+  EmailVerification = 11,
+  MessageReceived = 12,
+  FileUploaded = 13,
+  System = 99,
+
+  // Legacy aliases kept for backward compatibility in existing FE code.
+  TaskUpdated = TaskStatusChanged,
+  TaskCompleted = TaskStatusChanged,
+  MeetingInvite = MeetingScheduled,
+  ChatMention = Mention,
+  TeamInvite = TeamInvitation,
+  FileShared = FileUploaded,
 }
 
 export enum NotificationPriority {
   Low = 0,
-  Normal = 1,
+  Medium = 1,
   High = 2,
   Urgent = 3,
 }

@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw';
-import { UserStatus, type UserProfile, type UpdateProfileRequest } from '@/modules/users/types/user.types';
+import { UserStatus, type UserProfile, type UpdateProfileRequest } from '@/modules/users/types';
 import { createErrorResponse, createPaginatedResponse, createSuccessResponse } from '../response-helpers';
 import { API_PREFIX, getPaginationParams } from '../constants';
 

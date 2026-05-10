@@ -27,8 +27,8 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
   defaultValues,
   apiError,
 }) => {
-  const { t, i18n } = useTranslation('organizations');
-  const { createOrganizationSchema } = useMemo(() => createOrganizationSchemas(t), [t, i18n.language]);
+  const { t } = useTranslation('organizations');
+  const { createOrganizationSchema } = useMemo(() => createOrganizationSchemas(t), [t]);
 
   const { control, handleSubmit, setError } = useForm<CreateOrganizationFormValues>({
     resolver: zodResolver(createOrganizationSchema),
@@ -77,4 +77,5 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({
 };
 
 export default OrganizationForm;
+
 

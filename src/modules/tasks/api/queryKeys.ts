@@ -38,8 +38,10 @@ export const taskKeys = {
       toNullable(params?.pageSize),
     ] as const,
   detail: (taskId?: string) => ['tasks', 'detail', taskId ?? null] as const,
+  labels: (taskId?: string) => ['tasks', 'labels', taskId ?? null] as const,
   history: (taskId?: string) => ['tasks', 'history', taskId ?? null] as const,
   attachments: (taskId?: string) => ['tasks', 'attachments', taskId ?? null] as const,
+  blockers: (taskId?: string) => ['tasks', 'blockers', taskId ?? null] as const,
   statistics: (organizationId?: string, teamId?: string) =>
     ['tasks', 'statistics', organizationId ?? null, teamId ?? null] as const,
   overdue: () => ['tasks', 'overdue'] as const,

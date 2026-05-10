@@ -18,8 +18,8 @@ import Alert from '../../../shared/components/ui/Alert';
 import { ROUTES } from '../../../shared/constants/routes';
 
 const ForgotPasswordForm: React.FC = () => {
-  const { t, i18n } = useTranslation('auth');
-  const { forgotPasswordSchema } = useMemo(() => createAuthSchemas(t), [t, i18n.language]);
+  const { t } = useTranslation('auth');
+  const { forgotPasswordSchema } = useMemo(() => createAuthSchemas(t), [t]);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const { control, handleSubmit, reset, setError } = useForm<ForgotPasswordFormValues>({
@@ -75,4 +75,5 @@ const ForgotPasswordForm: React.FC = () => {
 };
 
 export default ForgotPasswordForm;
+
 

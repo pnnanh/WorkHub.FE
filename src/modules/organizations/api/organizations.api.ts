@@ -17,6 +17,7 @@ import type {
   OrganizationMember,
   TransferOwnershipRequest,
   BulkInviteRequest,
+  CreateInvitationRequest,
   OrganizationInvitation,
   InvitationsQueryParams,
   OrganizationStatistics,
@@ -109,7 +110,7 @@ export const transferOwnership = (
 ): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.organizations.transferOwnership(id),
-    method: 'PUT',
+    method: 'POST',
     data: payload,
   });
 
@@ -120,6 +121,16 @@ export const bulkInviteMembers = (
 ): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.organizations.bulkInvite(id),
+    method: 'POST',
+    data: payload,
+  });
+
+export const createInvitation = (
+  id: string,
+  payload: CreateInvitationRequest
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.organizations.invitations(id),
     method: 'POST',
     data: payload,
   });
@@ -152,6 +163,26 @@ export const resendInvitation = (
 ): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.organizations.resendInvitation(organizationId, inviteId),
+    method: 'POST',
+  });
+
+// Accept invitation
+export const acceptInvitation = (
+  organizationId: string,
+  inviteId: string
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.organizations.acceptInvitation(organizationId, inviteId),
+    method: 'POST',
+  });
+
+// Decline invitation
+export const declineInvitation = (
+  organizationId: string,
+  inviteId: string
+): Promise<ApiResponse<void>> =>
+  request<void>({
+    url: API_ENDPOINTS.organizations.declineInvitation(organizationId, inviteId),
     method: 'POST',
   });
 

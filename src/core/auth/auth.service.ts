@@ -137,7 +137,7 @@ export class AuthService {
   static async changePassword(data: ChangePasswordRequest): Promise<ApiResponse<void>> {
     return request<void>({
       url: API_ENDPOINTS.auth.changePassword,
-      method: 'PUT',
+      method: 'POST',
       data,
     });
   }

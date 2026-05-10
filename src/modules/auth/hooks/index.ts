@@ -5,3 +5,6 @@ export * from './useResetPassword';
 export * from './useVerifyEmail';
 export * from './useLogout';
 export * from './useChangePassword';
+export * from './useAuthPermissions';
+export * from './useVerificationStatus';
+export * from './useResendVerification';

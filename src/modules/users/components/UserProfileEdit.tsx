@@ -24,8 +24,8 @@ interface UserProfileEditProps {
 }
 
 const UserProfileEdit: React.FC<UserProfileEditProps> = ({ profile, onSubmit, isSubmitting, apiError, successMessage }) => {
-  const { t, i18n } = useTranslation('users');
-  const { updateProfileSchema } = useMemo(() => createUserSchemas(t), [t, i18n.language]);
+  const { t } = useTranslation('users');
+  const { updateProfileSchema } = useMemo(() => createUserSchemas(t), [t]);
 
   const { control, handleSubmit, reset, setError } = useForm<UpdateProfileFormValues>({
     resolver: zodResolver(updateProfileSchema),
@@ -102,4 +102,5 @@ const UserProfileEdit: React.FC<UserProfileEditProps> = ({ profile, onSubmit, is
 };
 
 export default UserProfileEdit;
+
 

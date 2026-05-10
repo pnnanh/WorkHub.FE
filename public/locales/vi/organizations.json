@@ -56,6 +56,8 @@
         "selectNewOwner": "Chọn chủ sở hữu mới",
         "pendingInvitations": "Lời mời đang chờ",
         "inviteRole": "Vai trò: {{role}}",
+        "accept": "Chấp nhận",
+        "decline": "Từ chối",
         "resend": "Gửi lại",
         "cancel": "Hủy",
         "noPendingInvitations": "Không có lời mời đang chờ.",

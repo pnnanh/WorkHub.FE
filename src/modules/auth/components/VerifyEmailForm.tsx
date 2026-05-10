@@ -30,8 +30,8 @@ const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
   defaultUserId = '',
   defaultVerificationToken = '',
 }) => {
-  const { t, i18n } = useTranslation('auth');
-  const { verifyEmailSchema } = useMemo(() => createAuthSchemas(t), [t, i18n.language]);
+  const { t } = useTranslation('auth');
+  const { verifyEmailSchema } = useMemo(() => createAuthSchemas(t), [t]);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const hasAutoSubmittedRef = useRef(false);
   const autoVerificationKey = defaultUserId && defaultVerificationToken
@@ -165,4 +165,5 @@ const VerifyEmailForm: React.FC<VerifyEmailFormProps> = ({
 };
 
 export default VerifyEmailForm;
+
 

@@ -3,7 +3,7 @@
  * Manage account information, email, password, and profile
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { User } from '../../../core/types/auth.types';
 import { useAuth } from '../../../core/hooks/useAuth';
@@ -42,7 +42,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
     confirmPassword: '',
   });
 
-  const syncProfileFromServer = (serverProfile: NonNullable<typeof profile>) => {
+  const syncProfileFromServer = useCallback((serverProfile: NonNullable<typeof profile>) => {
     setProfileForm((prev) => ({
       ...prev,
       firstName: serverProfile.firstName || prev.firstName,
@@ -50,30 +50,30 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ user }) => {
       phoneNumber: serverProfile.phoneNumber || '',
       bio: serverProfile.bio || '',
     }));
-  };
+  }, []);
 
-  const syncProfileFromUser = (authUser: User) => {
+  const syncProfileFromUser = useCallback((authUser: User) => {
     setProfileForm((prev) => ({
       ...prev,
       firstName: authUser.firstName || prev.firstName,
       lastName: authUser.lastName || prev.lastName,
       phoneNumber: authUser.phoneNumber || prev.phoneNumber,
     }));
-  };
+  }, []);
 
   useEffect(() => {
     if (profile) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       syncProfileFromServer(profile);
     }
-  }, [profile]);
+  }, [profile, syncProfileFromServer]);
 
   useEffect(() => {
     if (user) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       syncProfileFromUser(user);
     }
-  }, [user]);
+  }, [user, syncProfileFromUser]);
 
   const changePasswordMutation = useApiMutation<void, ApiError, typeof passwordForm>({
     mutationFn: async (payload) => {

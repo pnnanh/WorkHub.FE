@@ -7,7 +7,7 @@ import {
   type AddTeamMemberRequest,
   TeamStatus,
   TeamMemberRole,
-} from '@/modules/teams/types/team.types';
+} from '@/modules/teams/types';
 import { createErrorResponse, createPaginatedResponse, createSuccessResponse } from '../response-helpers';
 import { API_PREFIX, getPaginationParams } from '../constants';
 

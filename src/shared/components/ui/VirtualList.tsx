@@ -25,6 +25,8 @@ export const VirtualList = memo(<T,>({
 }: VirtualListProps<T>) => {
   const parentRef = useRef<HTMLDivElement>(null);
 
+  // TanStack Virtual returns imperative APIs that React Compiler marks as incompatible.
+  // eslint-disable-next-line react-hooks/incompatible-library
   const virtualizer = useVirtualizer({
     count: items.length,
     getScrollElement: () => parentRef.current,
@@ -99,6 +101,8 @@ export const VirtualGrid = memo(<T,>({
   // Calculate rows needed
   const rowCount = Math.ceil(items.length / columnCount);
 
+  // TanStack Virtual returns imperative APIs that React Compiler marks as incompatible.
+  // eslint-disable-next-line react-hooks/incompatible-library
   const virtualizer = useVirtualizer({
     count: rowCount,
     getScrollElement: () => parentRef.current,

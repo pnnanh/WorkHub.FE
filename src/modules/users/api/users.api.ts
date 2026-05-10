@@ -74,6 +74,12 @@ export const searchUsers = (query: string): Promise<ApiResponse<PaginatedRespons
     params: { query },
   });
 
+export const getCurrentUserPermissions = (): Promise<ApiResponse<string[]>> =>
+  request<string[]>({
+    url: API_ENDPOINTS.users.myPermissions,
+    method: 'GET',
+  });
+
 export const updatePreferences = (preferences: UserPreferences): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.users.updatePreferences,

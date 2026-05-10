@@ -3,7 +3,7 @@
  * Manage privacy, security, and data preferences
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../core/hooks/useAuth';
 import { useUpdatePreferences, useUserPreferences } from '../../users/hooks';
@@ -19,18 +19,21 @@ const PrivacySettings: React.FC = () => {
   const [showOnlineStatus, setShowOnlineStatus] = useState(true);
   const [activityStatus, setActivityStatus] = useState(true);
 
-  const syncPrivacyPreferences = (nextPreferences: NonNullable<typeof preferences>) => {
-    setProfileVisibility(nextPreferences.profileVisibility ?? true);
-    setShowOnlineStatus(nextPreferences.showOnlineStatus ?? true);
-    setActivityStatus(nextPreferences.activityStatus ?? true);
-  };
+  const syncPrivacyPreferences = useCallback(
+    (nextPreferences: NonNullable<typeof preferences>) => {
+      setProfileVisibility(nextPreferences.profileVisibility ?? true);
+      setShowOnlineStatus(nextPreferences.showOnlineStatus ?? true);
+      setActivityStatus(nextPreferences.activityStatus ?? true);
+    },
+    []
+  );
 
   useEffect(() => {
     if (preferences) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       syncPrivacyPreferences(preferences);
     }
-  }, [preferences]);
+  }, [preferences, syncPrivacyPreferences]);
 
   const handleSave = async () => {
     await updatePreferences.mutateAsync({

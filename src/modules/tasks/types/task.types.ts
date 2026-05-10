@@ -80,6 +80,13 @@ export interface TaskAttachment {
   uploadedAt: string;
 }
 
+export interface TaskLabel {
+  id: string;
+  taskId: string;
+  name: string;
+  color?: string;
+}
+
 export interface TaskStatistics {
   totalTasks: number;
   todoCount: number;
@@ -141,12 +148,49 @@ export interface AddChecklistItemRequest {
   description: string;
 }
 
+export interface ReorderChecklistItemRequest {
+  itemId: string;
+  order: number;
+}
+
+export interface ReorderChecklistRequest {
+  items: ReorderChecklistItemRequest[];
+}
+
 export interface AddReminderRequest {
   reminderAt: string;
 }
 
 export interface AddAttachmentRequest {
   fileId: string;
+}
+
+export interface AddTaskLabelRequest {
+  name: string;
+  color?: string;
+}
+
+export interface BulkUpdateTaskStatusRequest {
+  taskIds: string[];
+  newStatus: TaskStatus;
+}
+
+export interface BulkAssignTasksRequest {
+  taskIds: string[];
+  assigneeId: string;
+}
+
+export interface BulkCancelTasksRequest {
+  taskIds: string[];
+  reason?: string;
+}
+
+export interface BulkDeleteTasksRequest {
+  taskIds: string[];
+}
+
+export interface AddTaskBlockerRequest {
+  blockerTaskId: string;
 }
 
 export interface TasksQueryParams extends PaginationParams {

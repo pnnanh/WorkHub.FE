@@ -19,7 +19,10 @@ export const useSessionTimeout = () => {
   // Keep logout in a ref so resetTimer has a stable identity even as the
   // logout function identity changes (AuthContext rebuilds it on state updates).
   const logoutRef = useRef(logout);
-  logoutRef.current = logout;
+
+  useEffect(() => {
+    logoutRef.current = logout;
+  }, [logout]);
 
   const resetTimer = useCallback(() => {
     if (timerRef.current) {
@@ -29,7 +32,7 @@ export const useSessionTimeout = () => {
       logoutRef.current();
     }, APP_CONFIG.SESSION_TIMEOUT);
   // resetTimer depends only on the timeout duration, not on logout identity.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+   
   }, []);
 
   useEffect(() => {

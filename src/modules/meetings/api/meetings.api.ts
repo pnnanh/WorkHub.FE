@@ -145,14 +145,14 @@ export const meetingsApi = {
   respondToMeeting: (meetingId: string, data: RespondMeetingRequest) =>
     request<void>({
       url: API_ENDPOINTS.meetings.respond(meetingId),
-      method: 'PUT',
+      method: 'POST',
       data,
     }),
 
   cancelMeeting: (meetingId: string) =>
     request<MeetingDetails>({
       url: API_ENDPOINTS.meetings.cancel(meetingId),
-      method: 'DELETE',
+      method: 'POST',
     }),
 };
 

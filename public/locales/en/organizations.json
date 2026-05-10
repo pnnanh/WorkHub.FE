@@ -56,6 +56,8 @@
         "selectNewOwner": "Select new owner",
         "pendingInvitations": "Pending Invitations",
         "inviteRole": "Role: {{role}}",
+        "accept": "Accept",
+        "decline": "Decline",
         "resend": "Resend",
         "cancel": "Cancel",
         "noPendingInvitations": "No pending invitations.",

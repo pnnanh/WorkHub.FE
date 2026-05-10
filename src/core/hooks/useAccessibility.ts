@@ -2,7 +2,7 @@
  * Accessibility utilities and hooks
  */
 
-import { useEffect, useRef, createElement, type RefObject } from 'react';
+import { useEffect, useRef, createElement, useCallback, type RefObject } from 'react';
 
 /**
  * Focus trap hook - keeps focus within an element
@@ -100,7 +100,7 @@ export function useKeyboardNavigation<T extends HTMLElement>(
   const { onSelect, loop = true, orientation = 'vertical' } = options;
   const currentIndex = useRef(0);
 
-  const handleKeyDown = (e: KeyboardEvent) => {
+  const handleKeyDown = useCallback((e: KeyboardEvent) => {
     const keys = orientation === 'vertical' ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight'];
     const [prevKey, nextKey] = keys;
 
@@ -128,12 +128,12 @@ export function useKeyboardNavigation<T extends HTMLElement>(
       currentIndex.current = items.length - 1;
       items[items.length - 1]?.focus();
     }
-  };
+  }, [items, loop, onSelect, orientation]);
 
   useEffect(() => {
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [items]);
+  }, [handleKeyDown]);
 
   return currentIndex;
 }

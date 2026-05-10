@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Message } from '../types/chat.types';
 import {
@@ -11,6 +11,8 @@ import {
   ChatMobileMembersDrawer,
   ChatMobileRoomsDrawer,
   ChatWindow,
+  PinnedMessagesPanel,
+  ThreadRepliesPanel,
 } from '../components';
 import { useChatRooms, useChatMessages, useChatHub, useChatMutations, useChatPageState } from '../hooks';
 import { useAuth } from '@/core/hooks/useAuth';
@@ -38,6 +40,9 @@ export const ChatPage = () => {
   const { confirm } = useDialog();
   const currentUserId = user?.id || '';
 
+  const [showPinnedPanel, setShowPinnedPanel] = useState(false);
+  const [threadMessage, setThreadMessage] = useState<Message | null>(null);
+
   // Fetch rooms
   const { data: roomsResponse, isLoading: roomsLoading } = useChatRooms();
   const rooms = roomsResponse?.value || [];
@@ -46,12 +51,16 @@ export const ChatPage = () => {
   const { data: messagesResponse } = useChatMessages(selectedRoomId || '', {
     pageSize: 100,
   });
-  const messagesFromApi = messagesResponse?.value || [];
+  const messagesFromApi = useMemo(
+    () => (messagesResponse?.value || []) as Message[],
+    [messagesResponse]
+  );
 
   // Real-time hub connection
   const {
     isConnected,
     messages: realtimeMessages,
+    mutedUntil: realtimeMutedUntil,
     typingUsers,
     sendMessage,
     sendTypingIndicator,
@@ -79,6 +88,10 @@ export const ChatPage = () => {
     addMember: addMemberMutation,
     leaveRoom: leaveRoomMutation,
     removeMember: removeMemberMutation,
+    deleteRoom: deleteRoomMutation,
+    muteRoom: muteRoomMutation,
+    unmuteRoom: unmuteRoomMutation,
+    pinMessage: pinMessageMutation,
   } = useChatMutations();
 
   // Track the last message ID we already sent a markRead for so the effect
@@ -156,6 +169,41 @@ export const ChatPage = () => {
     setSelectedRoomId(undefined);
   };
 
+  const handleDeleteRoom = async () => {
+    if (!selectedRoomId) return;
+    const isConfirmed = await confirm({
+      description: t('confirmations.deleteRoom'),
+      confirmLabel: t('actions.deleteRoom'),
+      variant: 'destructive',
+    });
+    if (!isConfirmed) return;
+    await deleteRoomMutation.mutateAsync(selectedRoomId);
+    setSelectedRoomId(undefined);
+  };
+
+  const handleMuteRoom = () => {
+    if (!selectedRoomId) return;
+    muteRoomMutation.mutate({ roomId: selectedRoomId });
+  };
+
+  const handleUnmuteRoom = () => {
+    if (!selectedRoomId) return;
+    unmuteRoomMutation.mutate(selectedRoomId);
+  };
+
+  const handlePinMessage = (messageId: string) => {
+    if (!selectedRoomId) return;
+    pinMessageMutation.mutate({ roomId: selectedRoomId, messageId });
+  };
+
+  const handleSendThreadReply = (content: string, parentMessageId: string) => {
+    if (!selectedRoomId) return;
+    sendMessageMutation.mutate({
+      roomId: selectedRoomId,
+      data: { content, parentMessageId },
+    });
+  };
+
   const typingUserNames = Array.from(typingUsers.values());
 
   const handleOpenEdit = (messageId: string) => {
@@ -180,6 +228,9 @@ export const ChatPage = () => {
   }
 
   const selectedRoom = rooms.find((r) => r.id === selectedRoomId);
+  const liveSelectedRoom = selectedRoom
+    ? { ...selectedRoom, mutedUntil: realtimeMutedUntil ?? selectedRoom.mutedUntil }
+    : undefined;
 
   return (
     <div className="flex h-full flex-col overflow-hidden bg-card">
@@ -204,11 +255,11 @@ export const ChatPage = () => {
         onSelectRoom={handleSelectRoom}
       />
 
-      {selectedRoom ? (
+      {liveSelectedRoom ? (
         <>
           <div className="flex-1 flex overflow-hidden">
             <ChatWindow
-              room={selectedRoom}
+              room={liveSelectedRoom}
               messages={allMessages}
               currentUserId={currentUserId}
               typingUsers={typingUserNames}
@@ -216,11 +267,36 @@ export const ChatPage = () => {
               onTyping={handleTyping}
               onEditMessage={handleOpenEdit}
               onDeleteMessage={(messageId) => deleteMessageMutation.mutate(messageId)}
+              onPinMessage={handlePinMessage}
+              onOpenThread={(message) => { setThreadMessage(message); setShowPinnedPanel(false); }}
+              onShowPinned={() => { setShowPinnedPanel((v) => !v); setThreadMessage(null); }}
+              onMuteRoom={handleMuteRoom}
+              onUnmuteRoom={handleUnmuteRoom}
               onAddMember={() => setIsAddMemberOpen(true)}
               onLeaveRoom={handleLeaveRoom}
+              onDeleteRoom={handleDeleteRoom}
             />
+            {showPinnedPanel && (
+              <div className="w-72 shrink-0">
+                <PinnedMessagesPanel
+                  roomId={liveSelectedRoom.id}
+                  onClose={() => setShowPinnedPanel(false)}
+                />
+              </div>
+            )}
+            {threadMessage && !showPinnedPanel && (
+              <div className="w-80 shrink-0">
+                <ThreadRepliesPanel
+                  roomId={liveSelectedRoom.id}
+                  parentMessage={threadMessage}
+                  currentUserId={currentUserId}
+                  onClose={() => setThreadMessage(null)}
+                  onSendReply={handleSendThreadReply}
+                />
+              </div>
+            )}
             <ChatMemberList
-              room={selectedRoom}
+              room={liveSelectedRoom}
               currentUserId={currentUserId}
               onRemoveMember={handleRemoveMember}
               isRemoving={removeMemberMutation.isPending}
@@ -230,7 +306,7 @@ export const ChatPage = () => {
 
           <ChatMobileMembersDrawer
             isOpen={isMobileMembersOpen}
-            room={selectedRoom}
+            room={liveSelectedRoom}
             currentUserId={currentUserId}
             onClose={() => setIsMobileMembersOpen(false)}
             onRemoveMember={handleRemoveMember}
@@ -242,7 +318,7 @@ export const ChatPage = () => {
             onClose={() => setIsAddMemberOpen(false)}
             onAdd={handleAddMember}
             isLoading={addMemberMutation.isPending}
-            currentMemberIds={selectedRoom.members.map(m => m.userId)}
+            currentMemberIds={liveSelectedRoom.members.map(m => m.userId)}
           />
         </>
       ) : (

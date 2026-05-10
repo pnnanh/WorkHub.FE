@@ -64,11 +64,8 @@ export const calendarApi = {
   suggestTimes: (params: SuggestTimesParams) =>
     request<TimeSlot[]>({
       url: API_ENDPOINTS.calendar.suggestTimes,
-      method: 'GET',
-      params: {
-        ...params,
-        attendeeIds: params.attendeeIds.join(','),
-      },
+      method: 'POST',
+      data: params,
     }),
 
   markLeave: (data: MarkLeaveRequest) =>
@@ -81,8 +78,21 @@ export const calendarApi = {
   respondToEvent: (id: string, status: AttendeeResponseStatus) =>
     request<void>({
       url: API_ENDPOINTS.calendar.respondToEvent(id),
-      method: 'PUT',
+      method: 'POST',
       data: { status },
+    }),
+
+  deleteEventOccurrence: (id: string, occurrenceDate: string) =>
+    request<void>({
+      url: API_ENDPOINTS.calendar.deleteOccurrence(id),
+      method: 'DELETE',
+      params: { occurrenceDate },
+    }),
+
+  deleteEventSeries: (id: string) =>
+    request<void>({
+      url: API_ENDPOINTS.calendar.deleteSeries(id),
+      method: 'DELETE',
     }),
 
   getAttendees: (id: string) =>
@@ -94,8 +104,8 @@ export const calendarApi = {
   checkConflicts: (params: { startTime: string; endTime: string }) =>
     request<boolean>({
       url: API_ENDPOINTS.calendar.conflictCheck,
-      method: 'GET',
-      params,
+      method: 'POST',
+      data: params,
     }),
 
   getUserAvailability: (params: { userId: string; date: string }) =>

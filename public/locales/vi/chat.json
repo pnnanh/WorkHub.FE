@@ -35,6 +35,13 @@
     "addMember": "Thêm thành viên",
     "removeMember": "Xóa thành viên",
     "leave": "Rời khỏi",
+    "leaveRoom": "Rời phòng",
+    "mute": "Tắt thông báo",
+    "unmute": "Bật thông báo",
+    "pin": "Ghim",
+    "pinned": "Đã ghim",
+    "thread": "Luồng",
+    "deleteRoom": "Xóa phòng",
     "edit": "Chỉnh sửa",
     "delete": "Xóa",
     "cancel": "Hủy",
@@ -58,7 +65,26 @@
   
   "confirmations": {
     "removeMember": "Bạn có chắc chắn muốn xóa thành viên này?",
-    "leaveRoom": "Bạn có chắc chắn muốn rời khỏi cuộc trò chuyện này?"
+    "leaveRoom": "Bạn có chắc chắn muốn rời khỏi cuộc trò chuyện này?",
+    "deleteRoom": "Bạn có chắc chắn muốn xóa phòng này?"
+  },
+
+  "thread": {
+    "title": "Phản hồi theo luồng",
+    "close": "Đóng bảng luồng",
+    "replies": "phản hồi",
+    "loading": "Đang tải phản hồi...",
+    "noReplies": "Chưa có phản hồi",
+    "replyPlaceholder": "Trả lời trong luồng...",
+    "enterHint": "Nhấn Enter để gửi, Shift+Enter để xuống dòng"
+  },
+
+  "pinnedMessages": {
+    "title": "Tin nhắn đã ghim",
+    "close": "Đóng bảng tin nhắn đã ghim",
+    "loading": "Đang tải tin nhắn đã ghim...",
+    "empty": "Chưa có tin nhắn đã ghim",
+    "unpin": "Bỏ ghim"
   },
   
   "room": {

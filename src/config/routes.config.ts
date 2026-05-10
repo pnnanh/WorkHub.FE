@@ -36,6 +36,7 @@ export const ROUTES = {
 
   // Calendar routes
   CALENDAR: '/calendar',
+  CALENDAR_EVENT_DETAIL: '/calendar/:id',
 
   // Meeting routes
   MEETINGS: '/meetings',

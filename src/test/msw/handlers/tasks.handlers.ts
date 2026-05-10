@@ -7,7 +7,7 @@ import {
   type ChangeStatusRequest,
   TaskStatus,
   TaskPriority,
-} from '@/modules/tasks/types/task.types';
+} from '@/modules/tasks/types';
 import { createErrorResponse, createPaginatedResponse, createSuccessResponse } from '../response-helpers';
 import { API_PREFIX, getPaginationParams } from '../constants';
 
@@ -157,7 +157,7 @@ export const taskHandlers = [
     return HttpResponse.json(createSuccessResponse<void>(undefined));
   }),
 
-  http.put(`${API_PREFIX}/tasks/:id/assign`, async ({ params, request }) => {
+  http.post(`${API_PREFIX}/tasks/:id/assign`, async ({ params, request }) => {
     const body = (await request.json()) as AssignTaskRequest;
     const taskIndex = findTaskIndex(params.id as string);
 
