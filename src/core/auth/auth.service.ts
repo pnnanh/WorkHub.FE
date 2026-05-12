@@ -11,6 +11,7 @@ import { tokenStore } from './token.store';
 import type {
   User,
   AuthTokens,
+  RefreshTokenResponse,
   LoginRequest,
   LoginResponse,
   RegisterRequest,
@@ -44,21 +45,6 @@ export class AuthService {
         expiresIn: this.calculateExpiresIn(response.value.expiresAt),
       });
       
-      // Construct User object from flat response
-      const user: User = {
-        id: response.value.userId,
-        email: response.value.email,
-        firstName: response.value.firstName,
-        lastName: response.value.lastName,
-        fullName: `${response.value.firstName} ${response.value.lastName}`,
-        roles: [], // Will be populated from token claims
-        isActive: true,
-        isEmailVerified: true,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-      
-      this.saveUser(user);
     }
 
     return response;
@@ -76,8 +62,8 @@ export class AuthService {
   /**
    * Register new user
    */
-  static async register(data: RegisterRequest): Promise<ApiResponse<User>> {
-    return request<User>({
+  static async register(data: RegisterRequest): Promise<ApiResponse<{ userId: string }>> {
+    return request<{ userId: string }>({
       url: API_ENDPOINTS.auth.register,
       method: 'POST',
       data,
@@ -89,9 +75,16 @@ export class AuthService {
    */
   static async logout(): Promise<void> {
     try {
+      const refreshToken = this.getRefreshToken();
+      const user = this.getUser();
       await request({
         url: API_ENDPOINTS.auth.logout,
         method: 'POST',
+        data: {
+          userId: user?.id,
+          refreshToken: refreshToken ?? '',
+          accessToken: tokenStore.getAccessToken(),
+        },
       });
     } finally {
       this.clearTokens();
@@ -100,7 +93,9 @@ export class AuthService {
   }
 
   /**
-   * Refresh access token
+   * Refresh access token.
+   * The BE refresh endpoint returns expiresAt (ISO date string). This method
+   * normalises it to expiresIn (seconds) before storing, matching AuthTokens.
    */
   static async refreshToken(): Promise<ApiResponse<AuthTokens>> {
     const refreshToken = this.getRefreshToken();
@@ -118,17 +113,23 @@ export class AuthService {
       };
     }
 
-    const response = await request<AuthTokens>({
+    const response = await request<RefreshTokenResponse>({
       url: API_ENDPOINTS.auth.refresh,
       method: 'POST',
       data: { refreshToken } as RefreshTokenRequest,
     });
 
     if (response.isSuccess && response.value) {
-      this.saveTokens(response.value);
+      const tokens: AuthTokens = {
+        accessToken: response.value.accessToken,
+        refreshToken: response.value.refreshToken,
+        expiresIn: this.calculateExpiresIn(response.value.expiresAt),
+      };
+      this.saveTokens(tokens);
+      return { ...response, value: tokens };
     }
 
-    return response;
+    return response as unknown as ApiResponse<AuthTokens>;
   }
 
   /**
@@ -137,7 +138,7 @@ export class AuthService {
   static async changePassword(data: ChangePasswordRequest): Promise<ApiResponse<void>> {
     return request<void>({
       url: API_ENDPOINTS.auth.changePassword,
-      method: 'POST',
+      method: 'PUT',
       data,
     });
   }

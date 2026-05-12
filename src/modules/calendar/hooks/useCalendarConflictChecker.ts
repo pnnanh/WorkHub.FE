@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { useCalendarConflicts } from './useCalendarConflicts';
+import { useUserStore } from '@/store/userStore';
 
 export const useCalendarConflictChecker = () => {
   const [conflictStart, setConflictStart] = useState('');
   const [conflictEnd, setConflictEnd] = useState('');
+  const userId = useUserStore((state) => state.profile?.id ?? '');
 
   const conflictsQuery = useCalendarConflicts(
-    { startTime: conflictStart, endTime: conflictEnd },
-    Boolean(conflictStart && conflictEnd)
+    { userId, startTime: conflictStart, endTime: conflictEnd },
+    Boolean(userId && conflictStart && conflictEnd)
   );
 
   return {

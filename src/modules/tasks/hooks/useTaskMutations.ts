@@ -105,14 +105,14 @@ export const useChangeTaskStatus = (id?: string) => {
 };
 
 export const useAddComment = (taskId?: string) => {
-  return useApiMutation<TaskComment, ApiError, AddCommentRequest>({
+  return useApiMutation<void, ApiError, AddCommentRequest>({
     mutationFn: async (payload) => {
       if (!taskId) throw createClientApiError('Task ID is required', { code: 'General.BadRequest', statusCode: 400 });
       const response = await addComment(taskId, payload);
-      return unwrapApiResponse(response, 'Failed to add comment');
+      ensureApiResponseSuccess(response, 'Failed to add comment');
     },
     meta: {
-      invalidateQueries: [taskKeys.detail(taskId)],
+      invalidateQueries: [taskKeys.detail(taskId), taskKeys.comments(taskId)],
     },
   });
 };

@@ -6,11 +6,12 @@ const verificationStatusKeys = {
   all: () => ['auth', 'verification-status'] as const,
 };
 
-export const useVerificationStatus = () => {
+export const useVerificationStatus = (email: string | undefined) => {
   return useApiQuery<{ isVerified: boolean }, ApiError>({
-    queryKey: verificationStatusKeys.all(),
+    queryKey: [...verificationStatusKeys.all(), email],
+    enabled: Boolean(email),
     queryFn: async () => {
-      const response = await getVerificationStatus();
+      const response = await getVerificationStatus(email!);
       return unwrapApiResponse(response, 'Failed to load verification status');
     },
   });

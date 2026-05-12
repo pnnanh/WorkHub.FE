@@ -36,7 +36,7 @@ const mockUser: User = {
   firstName: 'Test',
   lastName: 'User',
   fullName: 'Test User',
-  roles: [UserRole.User],
+  roles: [UserRole.Member],
   isActive: true,
   isEmailVerified: true,
   createdAt: '2024-01-01T00:00:00.000Z',
@@ -237,7 +237,7 @@ describe('AuthProvider', () => {
       });
 
       // Roles come from /users/me, not from login response
-      expect(screen.getByTestId('user-roles').textContent).toBe(UserRole.User);
+      expect(screen.getByTestId('user-roles').textContent).toBe(UserRole.Member);
     });
 
     it('sets error state when credentials are incorrect', async () => {

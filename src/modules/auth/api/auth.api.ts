@@ -14,12 +14,11 @@ import type {
   VerifyEmailRequest,
   ChangePasswordRequest,
   AuthTokens,
-  User,
 } from '../../../core/types/auth.types';
 import type { ApiResponse } from '../../../core/types/api.types';
 
 export const login = (payload: LoginRequest): Promise<ApiResponse<LoginResponse>> => AuthService.login(payload);
-export const register = (payload: RegisterRequest): Promise<ApiResponse<User>> => AuthService.register(payload);
+export const register = (payload: RegisterRequest): Promise<ApiResponse<{ userId: string }>> => AuthService.register(payload);
 export const logout = (): Promise<void> => AuthService.logout();
 export const refresh = (): Promise<ApiResponse<AuthTokens>> => AuthService.refreshToken();
 export const forgotPassword = (payload: ForgotPasswordRequest): Promise<ApiResponse<void>> => AuthService.forgotPassword(payload);
@@ -32,13 +31,20 @@ export const resendVerification = (payload: { email: string }): Promise<ApiRespo
     method: 'POST',
     data: payload,
   });
-export const getVerificationStatus = (): Promise<ApiResponse<{ isVerified: boolean }>> =>
+export const getVerificationStatus = (email: string): Promise<ApiResponse<{ isVerified: boolean }>> =>
   request<{ isVerified: boolean }>({
     url: API_ENDPOINTS.auth.verificationStatus,
     method: 'GET',
+    params: { email },
   });
-export const getAuthPermissions = (): Promise<ApiResponse<string[]>> =>
-  request<string[]>({
+export interface AuthPermissionsDto {
+  roles: string[];
+  permissions: string[];
+  organizationRoles: Record<string, string>;
+}
+
+export const getAuthPermissions = (): Promise<ApiResponse<AuthPermissionsDto>> =>
+  request<AuthPermissionsDto>({
     url: API_ENDPOINTS.auth.permissions,
     method: 'GET',
   });

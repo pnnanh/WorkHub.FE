@@ -9,20 +9,22 @@ import { useNotifications, useUnreadCount } from '@/modules/notifications/hooks'
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/core/hooks/useAuth';
 import { formatLocaleDate } from '@/core/utils/date.utils';
+import { useUserStore } from '@/store/userStore';
 
 const DashboardPage: React.FC = () => {
   const { t } = useTranslation('common');
   const navigate = useNavigate();
   const { user } = useAuth();
+  const activeOrganizationId = useUserStore((state) => state.activeOrganizationId);
   const { data: taskStats, isPending: isStatsLoading, error: statsError } = useTaskStatistics();
-  const { data: overdueTasks, isPending: isOverdueLoading, error: overdueError } = useOverdueTasks();
+  const { data: overdueTasks, isPending: isOverdueLoading, error: overdueError } = useOverdueTasks(activeOrganizationId ?? undefined);
   const { data: myTasksResponse, isPending: isMyTasksLoading, error: myTasksError } = useMyTasks({ pageSize: 5 });
   const { data: upcomingMeetings, isLoading: isUpcomingLoading, error: meetingsError } = useUpcomingMeetings(5);
   const { data: notificationsResponse, isLoading: isNotificationsLoading, error: notificationsError } = useNotifications({ pageSize: 5 });
   const { data: unreadCountResponse } = useUnreadCount();
 
   const unreadCount = unreadCountResponse?.value ?? 0;
-  const notifications = notificationsResponse?.value || [];
+  const notifications = notificationsResponse?.value?.items ?? [];
   const myTasks = myTasksResponse?.items || [];
 
   const totalTasks = taskStats?.totalTasks ?? 0;

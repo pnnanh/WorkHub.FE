@@ -1,18 +1,16 @@
 import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 import { API_CONFIG } from '../../config/api.config';
-import { APP_CONFIG } from '../../config/app.config';
-import { storage } from '../utils/storage.utils';
+import { tokenStore } from '../auth/token.store';
 
 const httpLink = createHttpLink({
     uri: `${API_CONFIG.BASE_URL}/graphql`,
 });
 
 const authLink = setContext((_, { headers }) => {
-    // Get the authentication token from local storage if it exists
-    const token = storage.local.get<string>(APP_CONFIG.TOKEN_STORAGE_KEY);
+    // Read the access token from in-memory store (never from localStorage).
+    const token = tokenStore.getAccessToken();
 
-    // Return the headers to the context so httpLink can read them
     return {
         headers: {
             ...headers,

@@ -3,13 +3,17 @@ import { notificationHub } from '../signalr/notification.hub';
 import type { Notification } from '../types/notification.types';
 import { useQueryClient } from '@tanstack/react-query';
 import { notificationKeys } from '../api/queryKeys';
+import { useUserStore } from '@/store/userStore';
 
 export const useNotificationHub = () => {
   const [isConnected, setIsConnected] = useState(false);
   const [latestNotification, setLatestNotification] = useState<Notification | null>(null);
   const queryClient = useQueryClient();
+  const userId = useUserStore((state) => state.profile?.id);
 
   useEffect(() => {
+    if (!userId) return;
+
     const startConnection = async () => {
       try {
         notificationHub.setCallbacks({
@@ -27,7 +31,7 @@ export const useNotificationHub = () => {
           },
         });
 
-        await notificationHub.start();
+        await notificationHub.start(userId);
         setIsConnected(true);
       } catch (error) {
         console.error('Failed to connect to notification hub:', error);
@@ -41,7 +45,7 @@ export const useNotificationHub = () => {
       notificationHub.stop().catch(console.error);
       setIsConnected(false);
     };
-  }, [queryClient]);
+  }, [queryClient, userId]);
 
   return {
     isConnected,

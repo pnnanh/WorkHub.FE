@@ -15,9 +15,9 @@ export const useTaskStatistics = (
 ) => {
   return useApiQuery<TaskStatistics, ApiError>({
     queryKey: taskKeys.statistics(organizationId, teamId),
-    enabled,
+    enabled: enabled && Boolean(organizationId),
     queryFn: async () => {
-      const response = await getTaskStatistics(organizationId, teamId);
+      const response = await getTaskStatistics(organizationId!, teamId);
       return unwrapApiResponse(response, 'Failed to load task statistics');
     },
   });

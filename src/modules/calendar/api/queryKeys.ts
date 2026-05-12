@@ -14,10 +14,10 @@ export const calendarKeys = {
       params.endDate,
     ] as const,
   event: (eventId?: string) => ['calendar', 'event', eventId ?? null] as const,
-  conflicts: (params: { startTime: string; endTime: string }) =>
-    ['calendar', 'conflicts', params.startTime, params.endTime] as const,
-  availability: (params: { userId: string; date: string }) =>
-    ['calendar', 'availability', params.userId, params.date] as const,
+  conflicts: (params: { userId: string; startTime: string; endTime: string }) =>
+    ['calendar', 'conflicts', params.userId, params.startTime, params.endTime] as const,
+  availability: (params: { userId: string; startDate: string; endDate: string }) =>
+    ['calendar', 'availability', params.userId, params.startDate, params.endDate] as const,
   suggestedTimes: (params: SuggestTimesParams) =>
     [
       'calendar',

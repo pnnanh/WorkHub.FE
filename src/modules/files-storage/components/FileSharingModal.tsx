@@ -10,7 +10,7 @@ interface FileSharingModalProps {
     file: FileMetadata;
     isOpen: boolean;
     onClose: () => void;
-    onShare: (userIds: string[], permissions: string) => Promise<void>;
+    onShare: (userIds: string[], generatePublicLink?: boolean, expiryMinutes?: number) => Promise<void>;
     isLoading?: boolean;
 }
 
@@ -23,12 +23,12 @@ export const FileSharingModal: React.FC<FileSharingModalProps> = ({
 }) => {
     const { t } = useTranslation('files');
     const [email, setEmail] = useState('');
-    const [permission, setPermission] = useState('read');
+    const [generatePublicLink, setGeneratePublicLink] = useState(false);
 
     const handleShare = async () => {
         if (!email.trim()) return;
         // In a real app, you'd resolve emails to IDs
-        await onShare([email], permission);
+        await onShare([email], generatePublicLink);
         setEmail('');
     };
 
@@ -67,15 +67,15 @@ export const FileSharingModal: React.FC<FileSharingModalProps> = ({
 
                     <div className="space-y-1.5">
                         <Label>{t('share.linkSettings')}</Label>
-                        <select
-                            value={permission}
-                            onChange={(e) => setPermission(e.target.value)}
-                            className="w-full h-10 px-3 bg-card border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                        >
-                            <option value="read">{t('viewOnly')}</option>
-                            <option value="write">{t('allowEditing')}</option>
-                            <option value="admin">{t('fullAccess')}</option>
-                        </select>
+                        <label className="flex items-center gap-2 text-sm cursor-pointer">
+                            <input
+                                type="checkbox"
+                                checked={generatePublicLink}
+                                onChange={(e) => setGeneratePublicLink(e.target.checked)}
+                                className="rounded border-border"
+                            />
+                            {t('share.generatePublicLink', 'Generate public link')}
+                        </label>
                     </div>
                 </div>
 

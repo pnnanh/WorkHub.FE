@@ -8,12 +8,12 @@ import { calendarKeys } from '../api/queryKeys';
 import type { ApiError } from '@/core/types/api.types';
 
 export const useCalendarConflicts = (
-  params: { startTime: string; endTime: string },
+  params: { userId: string; startTime: string; endTime: string },
   enabled: boolean = true
 ) => {
   return useApiQuery<boolean, ApiError>({
     queryKey: calendarKeys.conflicts(params),
-    enabled: Boolean(params.startTime && params.endTime) && enabled,
+    enabled: Boolean(params.userId && params.startTime && params.endTime) && enabled,
     queryFn: async () => {
       const response = await calendarApi.checkConflicts(params);
       return unwrapApiResponse(response, 'Failed to check conflicts');

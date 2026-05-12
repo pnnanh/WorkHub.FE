@@ -79,11 +79,12 @@ export interface CreateRoomRequest {
 export interface SendMessageRequest {
   content: string;
   parentMessageId?: string;
-  attachmentIds?: string[];
+  /** File URLs (not IDs) as expected by the BE SendMessageRequest.AttachmentUrls field. */
+  attachmentUrls?: string[];
 }
 
 export interface MuteRoomRequest {
-  muteDurationMinutes?: number;
+  mutedUntil: string | null;
 }
 
 export interface EditMessageRequest {

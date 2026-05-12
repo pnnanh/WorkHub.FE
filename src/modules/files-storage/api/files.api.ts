@@ -16,28 +16,19 @@ export const uploadFile = async (
   formData.append('file', uploadRequest.file);
 
   if (uploadRequest.entityType) {
-    formData.append('entityType', uploadRequest.entityType);
+    formData.append('relatedEntityType', uploadRequest.entityType);
   }
   if (uploadRequest.entityId) {
-    formData.append('entityId', uploadRequest.entityId);
+    formData.append('relatedEntityId', uploadRequest.entityId);
   }
   if (uploadRequest.visibility !== undefined) {
-    formData.append('visibility', uploadRequest.visibility.toString());
-  }
-  if (uploadRequest.description) {
-    formData.append('description', uploadRequest.description);
-  }
-  if (uploadRequest.tags && uploadRequest.tags.length > 0) {
-    formData.append('tags', JSON.stringify(uploadRequest.tags));
+    formData.append('accessControl', uploadRequest.visibility.toString());
   }
 
   return request<FileUploadResponse>({
     url: API_ENDPOINTS.files.upload,
     method: 'POST',
     data: formData,
-    headers: {
-      'Content-Type': 'multipart/form-data',
-    },
   });
 };
 
@@ -69,12 +60,12 @@ export const getFiles = async (
   });
 };
 
-// Get recent files
-export const getRecentFiles = async (limit: number = 10): Promise<ApiResponse<FileMetadata[]>> => {
+// Get recent files — BE expects `pageSize` (not `limit`) + optional `pageNumber`
+export const getRecentFiles = async (pageSize: number = 10): Promise<ApiResponse<FileMetadata[]>> => {
   return request<FileMetadata[]>({
     url: API_ENDPOINTS.files.recent,
     method: 'GET',
-    params: { limit },
+    params: { pageSize },
   });
 };
 
@@ -91,18 +82,17 @@ export const getEntityFiles = async (
 
 // Download file
 export const downloadFile = async (fileId: string): Promise<Blob> => {
-  const response = await fetch(`${API_CONFIG.BASE_URL}${API_ENDPOINTS.files.download(fileId)}`, {
+  const response = await request<Blob>({
+    url: API_ENDPOINTS.files.download(fileId),
     method: 'GET',
-    headers: {
-      Authorization: `Bearer ${localStorage.getItem('accessToken')}`,
-    },
+    responseType: 'blob',
   });
 
-  if (!response.ok) {
+  if (!response.isSuccess || !response.value) {
     throw new Error('Download failed');
   }
 
-  return response.blob();
+  return response.value;
 };
 
 // Get temporary file URL
@@ -121,8 +111,11 @@ export const deleteFile = async (fileId: string): Promise<ApiResponse<void>> => 
   });
 };
 
-// Share file
-export const shareFile = async (fileId: string, payload: { userIds: string[]; permissions: string }): Promise<ApiResponse<void>> => {
+// Share file — BE expects { userIds, generatePublicLink, expiryMinutes }
+export const shareFile = async (
+  fileId: string,
+  payload: { userIds: string[]; generatePublicLink?: boolean; expiryMinutes?: number }
+): Promise<ApiResponse<void>> => {
   return request<void>({
     url: API_ENDPOINTS.files.share(fileId),
     method: 'POST',

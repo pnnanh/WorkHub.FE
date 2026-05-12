@@ -64,29 +64,38 @@ export const calendarApi = {
   suggestTimes: (params: SuggestTimesParams) =>
     request<TimeSlot[]>({
       url: API_ENDPOINTS.calendar.suggestTimes,
-      method: 'POST',
-      data: params,
+      method: 'GET',
+      params: params as unknown as Record<string, unknown>,
     }),
 
-  markLeave: (data: MarkLeaveRequest) =>
-    request<CalendarEventDetails>({
+  markLeave: async (data: MarkLeaveRequest) => {
+    // BE returns the new event's Guid on success; follow-up GET to return the full event details.
+    const createResponse = await request<string>({
       url: API_ENDPOINTS.calendar.markLeave,
       method: 'POST',
       data,
-    }),
+    });
+    if (!createResponse.isSuccess || !createResponse.value) {
+      return createResponse as unknown as Awaited<ReturnType<typeof calendarApi.getEvent>>;
+    }
+    return request<CalendarEventDetails>({
+      url: API_ENDPOINTS.calendar.getEvent(createResponse.value),
+      method: 'GET',
+    });
+  },
 
   respondToEvent: (id: string, status: AttendeeResponseStatus) =>
     request<void>({
       url: API_ENDPOINTS.calendar.respondToEvent(id),
-      method: 'POST',
+      method: 'PUT',
       data: { status },
     }),
 
-  deleteEventOccurrence: (id: string, occurrenceDate: string) =>
+  deleteEventOccurrence: (id: string, occurrenceStartUtc: string) =>
     request<void>({
       url: API_ENDPOINTS.calendar.deleteOccurrence(id),
       method: 'DELETE',
-      params: { occurrenceDate },
+      data: { occurrenceStartUtc },
     }),
 
   deleteEventSeries: (id: string) =>
@@ -101,14 +110,14 @@ export const calendarApi = {
       method: 'GET',
     }),
 
-  checkConflicts: (params: { startTime: string; endTime: string }) =>
+  checkConflicts: (params: { userId: string; startTime: string; endTime: string }) =>
     request<boolean>({
       url: API_ENDPOINTS.calendar.conflictCheck,
-      method: 'POST',
-      data: params,
+      method: 'GET',
+      params: params as unknown as Record<string, unknown>,
     }),
 
-  getUserAvailability: (params: { userId: string; date: string }) =>
+  getUserAvailability: (params: { userId: string; startDate: string; endDate: string }) =>
     request<TimeSlot[]>({
       url: API_ENDPOINTS.calendar.availability,
       method: 'GET',

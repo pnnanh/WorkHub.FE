@@ -62,6 +62,11 @@ export interface UsersQueryParams extends PaginationParams {
   [key: string]: unknown;
 }
 
+export interface UserPermissionsDto {
+  roles: string[];
+  permissions: string[];
+}
+
 export type UserProfileResponse = ApiResponse<UserProfile>;
 export type UserListResponse = ApiResponse<PaginatedResponse<UserListItem>>;
 export type UpdateProfileResponse = ApiResponse<void>;

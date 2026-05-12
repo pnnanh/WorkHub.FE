@@ -42,6 +42,7 @@ export interface TaskDetails extends Task {
   comments?: TaskComment[];
   checklistItems?: TaskChecklistItem[];
   attachments?: TaskAttachment[];
+  labels?: TaskLabel[];
 }
 
 export interface TaskComment {

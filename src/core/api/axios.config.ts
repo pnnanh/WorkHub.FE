@@ -11,6 +11,7 @@ import { storage } from '../utils/storage.utils';
 import { tokenStore } from '../auth/token.store';
 import { toApiError } from '../utils/error.utils';
 import type { ApiResponse } from '../types/api.types';
+import { useUserStore } from '../../store/userStore';
 
 const isDev = import.meta.env.DEV;
 
@@ -24,6 +25,13 @@ const inFlightRequests = new Map<string, Promise<ApiResponse<unknown>>>();
 function getRequestKey(url: string, params?: Record<string, unknown>): string {
   return `GET:${url}:${JSON.stringify(params ?? null)}`;
 }
+
+/**
+ * Shared refresh-token promise.
+ * When multiple concurrent requests fail with 401, only ONE refresh call is made.
+ * All other requestors await this same promise and receive the new token.
+ */
+let _refreshPromise: Promise<string> | null = null;
 
 /**
  * Create Axios instance
@@ -80,6 +88,12 @@ axiosInstance.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`;
     }
 
+    // Attach the active organization context required by the backend middleware.
+    const orgId = useUserStore.getState().activeOrganizationId;
+    if (orgId && config.headers) {
+      config.headers['X-Organization-Id'] = orgId;
+    }
+
     return config;
   },
   (error: AxiosError) => Promise.reject(error)
@@ -120,8 +134,10 @@ axiosInstance.interceptors.response.use(
 
     const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean; _retryCount?: number };
 
-    // Handle network errors with exponential-backoff retry (max 3 attempts)
-    if (!error.response && error.code === 'ERR_NETWORK' && originalRequest) {
+    // Handle network errors with exponential-backoff retry (max 3 attempts).
+    // Only retry safe/idempotent GET requests to avoid duplicate mutations.
+    const method = originalRequest?.method?.toUpperCase();
+    if (!error.response && error.code === 'ERR_NETWORK' && originalRequest && method === 'GET') {
       originalRequest._retryCount = originalRequest._retryCount || 0;
 
       if (originalRequest._retryCount < 3) {
@@ -137,7 +153,7 @@ axiosInstance.interceptors.response.use(
       }
     }
 
-    // Handle 401 Unauthorized — attempt token refresh once.
+    // Handle 401 Unauthorized — share a single refresh call across all concurrent 401s.
     if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
       originalRequest._retry = true;
 
@@ -148,29 +164,34 @@ axiosInstance.interceptors.response.use(
           throw new Error('No refresh token available');
         }
 
-        // Call refresh endpoint directly (bypass axiosInstance to avoid interceptor loops)
-        const response = await axios.post(
-          `${API_CONFIG.BASE_URL}/api/v1/auth/refresh`,
-          { refreshToken }
-        );
-
-        const data = response.data as { accessToken?: string; refreshToken?: string };
-
-        if (data?.accessToken && data?.refreshToken) {
-          // Store new access token in memory; persist new refresh token
-          tokenStore.setAccessToken(data.accessToken);
-          storage.local.set(APP_CONFIG.REFRESH_TOKEN_STORAGE_KEY, data.refreshToken);
-
-          if (originalRequest.headers) {
-            originalRequest.headers.Authorization = `Bearer ${data.accessToken}`;
-          }
-
-          return axiosInstance(originalRequest);
+        // If no refresh is in flight, start one. All concurrent 401s share this promise.
+        if (!_refreshPromise) {
+          _refreshPromise = axios
+            .post(`${API_CONFIG.BASE_URL}/api/v1/auth/refresh`, { refreshToken })
+            .then((res) => {
+              const data = res.data as { accessToken?: string; refreshToken?: string };
+              if (!data?.accessToken || !data?.refreshToken) {
+                throw new Error('Invalid refresh response');
+              }
+              tokenStore.setAccessToken(data.accessToken);
+              storage.local.set(APP_CONFIG.REFRESH_TOKEN_STORAGE_KEY, data.refreshToken);
+              return data.accessToken;
+            })
+            .finally(() => {
+              _refreshPromise = null;
+            });
         }
 
-        throw new Error('Invalid refresh response');
+        const newAccessToken = await _refreshPromise;
+
+        if (originalRequest.headers) {
+          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+        }
+
+        return axiosInstance(originalRequest);
       } catch {
         // Refresh failed — wipe all auth state and notify the app
+        _refreshPromise = null;
         tokenStore.clear();
         storage.local.remove(APP_CONFIG.REFRESH_TOKEN_STORAGE_KEY);
         storage.local.remove(APP_CONFIG.USER_STORAGE_KEY);
@@ -178,6 +199,18 @@ axiosInstance.interceptors.response.use(
         window.dispatchEvent(new CustomEvent('auth:session-expired'));
 
         return Promise.reject(error);
+      }
+    }
+
+    // Handle 403 from OrganizationContextMiddleware — stale or invalid activeOrganizationId.
+    // Clear the stored org so the next request won't keep hitting the same wall.
+    if (error.response?.status === 403) {
+      const problemDetails = error.response.data as { title?: string } | undefined;
+      const title = problemDetails?.title ?? '';
+      if (title === 'Organization Access Denied') {
+        const { setActiveOrganizationId } = useUserStore.getState();
+        setActiveOrganizationId(null);
+        window.dispatchEvent(new CustomEvent('auth:org-access-denied'));
       }
     }
 

@@ -50,11 +50,16 @@ export const chatApi = {
       method: 'DELETE',
     }),
 
-  muteRoom: (roomId: string, data?: MuteRoomRequest) =>
+  muteRoom: (roomId: string, muteDurationMinutes?: number) =>
     request<void>({
       url: API_ENDPOINTS.chat.muteRoom(roomId),
       method: 'POST',
-      data,
+      data: {
+        mutedUntil:
+          muteDurationMinutes != null
+            ? new Date(Date.now() + muteDurationMinutes * 60 * 1000).toISOString()
+            : null,
+      } satisfies MuteRoomRequest,
     }),
 
   unmuteRoom: (roomId: string) =>
@@ -105,7 +110,7 @@ export const chatApi = {
   markRead: (roomId: string, messageId: string) =>
     request<void>({
       url: API_ENDPOINTS.chat.markRead(roomId),
-      method: 'POST',
+      method: 'PUT',
       data: { lastReadMessageId: messageId },
     }),
 
@@ -137,7 +142,7 @@ export const chatApi = {
     }),
 
   editMessage: (messageId: string, data: EditMessageRequest) =>
-    request<Message>({
+    request<void>({
       url: API_ENDPOINTS.chat.editMessage(messageId),
       method: 'PUT',
       data,
@@ -168,11 +173,10 @@ export const chatApi = {
       data,
     }),
 
-  removeReaction: (messageId: string, data: ReactToMessageRequest) =>
+  removeReaction: (messageId: string) =>
     request<void>({
       url: API_ENDPOINTS.chat.removeReaction(messageId),
       method: 'DELETE',
-      data,
     }),
 
   searchMessages: (roomId: string, params: SearchMessagesParams) =>

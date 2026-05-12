@@ -21,12 +21,15 @@ export interface User extends BaseEntity {
 }
 
 /**
- * User role
+ * User role — must match the role names issued in JWT claims by the backend.
+ * Role hierarchy: Owner > Admin > Manager > Member > Guest
  */
 export enum UserRole {
+  Owner = 'Owner',
   Admin = 'Admin',
-  User = 'User',
   Manager = 'Manager',
+  Member = 'Member',
+  Guest = 'Guest',
 }
 
 /**
@@ -36,6 +39,16 @@ export interface AuthTokens {
   accessToken: string;
   refreshToken: string;
   expiresIn: number;
+}
+
+/**
+ * Refresh token response — BE returns expiresAt (ISO date) instead of expiresIn (seconds).
+ * The auth service converts this to AuthTokens before storing.
+ */
+export interface RefreshTokenResponse {
+  accessToken: string;
+  refreshToken: string;
+  expiresAt: string;
 }
 
 /**
@@ -127,7 +140,7 @@ export interface AuthState {
  */
 export interface AuthActions {
   login: (credentials: LoginRequest) => Promise<ApiResponse<LoginResponse>>;
-  register: (data: RegisterRequest) => Promise<ApiResponse<User>>;
+  register: (data: RegisterRequest) => Promise<ApiResponse<{ userId: string }>>;
   logout: () => Promise<void>;
   refreshToken: () => Promise<ApiResponse<AuthTokens>>;
   updateUser: (user: User) => void;

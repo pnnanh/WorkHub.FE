@@ -22,7 +22,6 @@ export interface FileMetadata {
   originalFileName: string;
   fileType: FileType;
   mimeType: string;
-  filePath: string;
   fileSize: number;
   uploadedBy: string;
   uploadedByName?: string;
@@ -40,8 +39,6 @@ export interface FileUploadRequest {
   entityType?: string;
   entityId?: string;
   visibility?: FileVisibility;
-  description?: string;
-  tags?: string[];
 }
 
 export interface GetFilesParams {
@@ -58,7 +55,6 @@ export interface GetFilesParams {
 export interface FileUploadResponse {
   fileId: string;
   fileName: string;
-  fileUrl: string;
   fileSize: number;
 }
 

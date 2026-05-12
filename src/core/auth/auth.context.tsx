@@ -10,6 +10,7 @@ import AuthService from './auth.service';
 import { request } from '../api/axios.config';
 import { API_ENDPOINTS } from '../../config/api.config';
 import type { AuthContextType, AuthState, LoginRequest, RegisterRequest, User } from '../types/auth.types';
+import { UserRole } from '../types/auth.types';
 
 /**
  * Initial state:
@@ -23,7 +24,10 @@ import type { AuthContextType, AuthState, LoginRequest, RegisterRequest, User } 
 // This matters in tests (multiple mounts per file) and in React Strict Mode
 // (double-invocation).
 const getInitialState = (): AuthState => ({
-  user: AuthService.getUser(),
+  // User profile is never cached in localStorage (security: prevents XSS
+  // credential harvest). The session-restore effect fetches a fresh profile
+  // from /users/me before setting isAuthenticated = true.
+  user: null,
   isAuthenticated: false,
   isLoading: AuthService.hasStoredSession(),
   error: null,
@@ -56,21 +60,25 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     const restoreSession = async () => {
-      const refreshed = await AuthService.refreshToken();
+      try {
+        const refreshed = await AuthService.refreshToken();
 
-      if (!refreshed.isSuccess) {
-        AuthService.clearAll();
-        setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
-        return;
-      }
+        if (!refreshed.isSuccess) {
+          AuthService.clearAll();
+          setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
+          return;
+        }
 
-      // Fetch the full profile (includes roles) before marking authenticated.
-      const profileRes = await request<User>({ url: API_ENDPOINTS.users.me });
+        // Fetch the full profile (includes roles) before marking authenticated.
+        const profileRes = await request<User>({ url: API_ENDPOINTS.users.me });
 
-      if (profileRes.isSuccess && profileRes.value) {
-        AuthService.saveUser(profileRes.value);
-        setState({ user: profileRes.value, isAuthenticated: true, isLoading: false, error: null });
-      } else {
+        if (profileRes.isSuccess && profileRes.value) {
+          setState({ user: profileRes.value, isAuthenticated: true, isLoading: false, error: null });
+        } else {
+          AuthService.clearAll();
+          setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
+        }
+      } catch {
         AuthService.clearAll();
         setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
       }
@@ -91,6 +99,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     return () => window.removeEventListener('auth:session-expired', handleSessionExpired);
   }, [queryClient]);
 
+  // Invalidate queries that may have been cached under the now-invalid org when
+  // the axios interceptor detects an org-access-denied 403 and clears the org ID.
+  useEffect(() => {
+    const handleOrgAccessDenied = () => {
+      queryClient.clear();
+    };
+
+    window.addEventListener('auth:org-access-denied', handleOrgAccessDenied);
+    return () => window.removeEventListener('auth:org-access-denied', handleOrgAccessDenied);
+  }, [queryClient]);
+
   const login = useCallback(async (credentials: LoginRequest) => {
     setState((prev) => ({ ...prev, isLoading: true, error: null }));
 
@@ -108,17 +127,23 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         lastName: response.value.lastName,
         fullName: `${response.value.firstName} ${response.value.lastName}`,
         roles: [],
-        isActive: true,
-        isEmailVerified: true,
+        isActive: false,
+        isEmailVerified: false,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       };
 
-      const fullUser = profileRes.isSuccess && profileRes.value
-        ? { ...baseUser, ...profileRes.value }
+      const profile = profileRes.isSuccess && profileRes.value ? profileRes.value : null;
+      const fullUser: User = profile
+        ? {
+            ...baseUser,
+            ...profile,
+            fullName: profile.fullName ?? `${profile.firstName} ${profile.lastName}`,
+            roles: ((profile as unknown as { roles?: string[] }).roles ?? []) as UserRole[],
+            isActive: (profile as unknown as { status?: string }).status === 'Active',
+            isEmailVerified: (profile as unknown as { isEmailVerified?: boolean }).isEmailVerified ?? false,
+          }
         : baseUser;
-
-      AuthService.saveUser(fullUser);
 
       setState({
         user: fullUser,

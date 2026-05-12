@@ -36,7 +36,7 @@ export const NotificationCenter = () => {
     pageSize: 50,
   });
   const notifications = useMemo(
-    () => notificationsResponse?.value || [],
+    () => notificationsResponse?.value?.items ?? [],
     [notificationsResponse]
   );
 
