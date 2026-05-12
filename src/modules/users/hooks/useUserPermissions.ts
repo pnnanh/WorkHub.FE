@@ -8,7 +8,7 @@ import { getCurrentUserPermissions } from '../api';
 import { userKeys } from '../api/queryKeys';
 
 export const useUserPermissions = () => {
-  return useApiQuery<string[], ApiError>({
+  return useApiQuery<import('../types').UserPermissionsDto, ApiError>({
     queryKey: userKeys.permissions(),
     queryFn: async () => {
       const response = await getCurrentUserPermissions();

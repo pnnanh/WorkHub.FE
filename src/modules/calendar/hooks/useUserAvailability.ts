@@ -9,12 +9,12 @@ import type { ApiError } from '@/core/types/api.types';
 import type { TimeSlot } from '../types/calendar.types';
 
 export const useUserAvailability = (
-  params: { userId: string; date: string },
+  params: { userId: string; startDate: string; endDate: string },
   enabled: boolean = true
 ) => {
   return useApiQuery<TimeSlot[], ApiError>({
     queryKey: calendarKeys.availability(params),
-    enabled: Boolean(params.userId && params.date) && enabled,
+    enabled: Boolean(params.userId && params.startDate && params.endDate) && enabled,
     queryFn: async () => {
       const response = await calendarApi.getUserAvailability(params);
       return unwrapApiResponse(response, 'Failed to load availability');

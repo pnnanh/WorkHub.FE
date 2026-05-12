@@ -23,14 +23,23 @@ import type {
   OrganizationStatistics,
 } from '../types';
 
-export const createOrganization = (
+export const createOrganization = async (
   payload: CreateOrganizationRequest
-): Promise<ApiResponse<Organization>> =>
-  request<Organization>({
+): Promise<ApiResponse<Organization>> => {
+  // BE returns the new organization's Guid (201 Created). Follow up with GET to return full object.
+  const createResponse = await request<string>({
     url: API_ENDPOINTS.organizations.create,
     method: 'POST',
     data: payload,
   });
+  if (!createResponse.isSuccess || !createResponse.value) {
+    return createResponse as unknown as ApiResponse<Organization>;
+  }
+  return request<Organization>({
+    url: API_ENDPOINTS.organizations.get(createResponse.value),
+    method: 'GET',
+  });
+};
 
 export const updateOrganization = (
   id: string,
@@ -110,7 +119,7 @@ export const transferOwnership = (
 ): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.organizations.transferOwnership(id),
-    method: 'POST',
+    method: 'PUT',
     data: payload,
   });
 
@@ -125,11 +134,12 @@ export const bulkInviteMembers = (
     data: payload,
   });
 
+// Create invitation — BE returns the invitation Guid (201 Created)
 export const createInvitation = (
   id: string,
   payload: CreateInvitationRequest
-): Promise<ApiResponse<void>> =>
-  request<void>({
+): Promise<ApiResponse<string>> =>
+  request<string>({
     url: API_ENDPOINTS.organizations.invitations(id),
     method: 'POST',
     data: payload,

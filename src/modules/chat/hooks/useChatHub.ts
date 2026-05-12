@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useMemo } from 'react';
+import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { chatHub, type ChatHubCallbacks } from '../signalr/chat.hub';
 import type { Message } from '../types/chat.types';
 
@@ -17,6 +17,28 @@ const updateMessageById = (
   return updatedMessages;
 };
 
+// Map a raw SignalR message payload (PascalCase or camelCase) to the FE Message shape.
+function normalizeMessage(raw: Record<string, unknown>): Message {
+  return {
+    id: (raw.id ?? raw.messageId) as string,
+    roomId: (raw.roomId ?? raw.chatRoomId) as string,
+    senderId: raw.senderId as string,
+    senderName: raw.senderName as string | undefined,
+    senderAvatar: raw.senderAvatar as string | undefined,
+    content: raw.content as string,
+    sentAt: (raw.sentAt ?? raw.createdAt) as string,
+    isEdited: (raw.isEdited as boolean) ?? false,
+    editedAt: raw.editedAt as string | undefined,
+    isDeleted: (raw.isDeleted as boolean) ?? false,
+    deletedAt: raw.deletedAt as string | undefined,
+    parentMessageId: raw.parentMessageId as string | undefined,
+    replyCount: raw.replyCount as number | undefined,
+    isPinned: raw.isPinned as boolean | undefined,
+    pinnedAt: raw.pinnedAt as string | undefined,
+    reactions: (raw.reactions as Message['reactions']) ?? [],
+  };
+}
+
 export const useChatHub = (roomId?: string) => {
   const [isConnected, setIsConnected] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -26,10 +48,24 @@ export const useChatHub = (roomId?: string) => {
     mutedUntil: undefined,
   });
 
+  // Per-user typing-timeout refs. When a typing event arrives we set a 4-second
+  // timer; if no StopTyping arrives before it fires we clear the user ourselves.
+  const typingTimers = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+
   useEffect(() => {
+    const clearTypingTimer = (userId: string) => {
+      const timer = typingTimers.current.get(userId);
+      if (timer !== undefined) {
+        clearTimeout(timer);
+        typingTimers.current.delete(userId);
+      }
+    };
+
     const callbacks: ChatHubCallbacks = {
       onReceiveMessage: (message) => {
-        setMessages((prev) => [...prev, message]);
+        // Normalise the payload to handle PascalCase fields broadcast by the BE.
+        const normalised = normalizeMessage(message as unknown as Record<string, unknown>);
+        setMessages((prev) => [...prev, normalised]);
       },
       onMessageEdited: (messageId, content, editedAt) => {
         setMessages((prev) =>
@@ -84,24 +120,40 @@ export const useChatHub = (roomId?: string) => {
         setMuteState({ roomId: currentRoomId, mutedUntil: undefined });
       },
       onUserTyping: (currentRoomId, userId, userName, isTyping) => {
-        if (currentRoomId === roomId) {
-          setTypingUsers((prev) => {
-            const alreadyTyping = prev.get(userId) === userName;
-            const alreadyStopped = !prev.has(userId);
+        if (currentRoomId !== roomId) return;
 
-            if ((isTyping && alreadyTyping) || (!isTyping && alreadyStopped)) {
-              return prev;
-            }
+        setTypingUsers((prev) => {
+          const alreadyTyping = prev.get(userId) === userName;
+          const alreadyStopped = !prev.has(userId);
 
-            const newMap = new Map(prev);
-            if (isTyping) {
-              newMap.set(userId, userName);
-            } else {
-              newMap.delete(userId);
-            }
-            return newMap;
-          });
-        }
+          if ((isTyping && alreadyTyping) || (!isTyping && alreadyStopped)) {
+            return prev;
+          }
+
+          const newMap = new Map(prev);
+          if (isTyping) {
+            newMap.set(userId, userName);
+
+            // Auto-clear the typing indicator if StopTyping never arrives (BE gap).
+            clearTypingTimer(userId);
+            typingTimers.current.set(
+              userId,
+              setTimeout(() => {
+                setTypingUsers((current) => {
+                  if (!current.has(userId)) return current;
+                  const updated = new Map(current);
+                  updated.delete(userId);
+                  return updated;
+                });
+                typingTimers.current.delete(userId);
+              }, 4000)
+            );
+          } else {
+            newMap.delete(userId);
+            clearTypingTimer(userId);
+          }
+          return newMap;
+        });
       },
     };
 
@@ -126,6 +178,9 @@ export const useChatHub = (roomId?: string) => {
       if (roomId) {
         chatHub.leaveRoom(roomId);
       }
+      // Clean up all pending typing timers on unmount
+      typingTimers.current.forEach((timer) => clearTimeout(timer));
+      typingTimers.current.clear();
     };
   }, [roomId]);
 

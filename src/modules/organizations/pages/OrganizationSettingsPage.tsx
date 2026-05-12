@@ -26,6 +26,7 @@ import { useUsers } from '../../users/hooks';
 import { useDialog } from '@/shared/components/ui';
 import { DataState } from '@/shared/components/feedback';
 import { useState } from 'react';
+import { useUserStore } from '@/store/userStore';
 
 type SettingsTab = 'general' | 'members' | 'permissions' | 'integrations' | 'billing';
 
@@ -35,6 +36,12 @@ const OrganizationSettingsPage: React.FC = () => {
   const navigate = useNavigate();
   const { confirm } = useDialog();
   const [activeTab, setActiveTab] = useState<SettingsTab>('general');
+  const setActiveOrganizationId = useUserStore((s) => s.setActiveOrganizationId);
+
+  // Keep org context in sync when navigating to settings for a specific org
+  useEffect(() => {
+    if (id) setActiveOrganizationId(id);
+  }, [id, setActiveOrganizationId]);
 
   const { data: organization, isLoading } = useOrganization(id);
   const removeMember = useRemoveMember(id);

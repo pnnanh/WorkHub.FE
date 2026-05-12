@@ -17,7 +17,7 @@ const renderWithRoute = (ui: React.ReactElement, initialEntry = '/protected') =>
   );
 };
 
-const buildAuthUser = (roles: UserRole[] = [UserRole.User]) => ({
+const buildAuthUser = (roles: UserRole[] = [UserRole.Member]) => ({
   id: 'user-1',
   email: 'user@test.com',
   firstName: 'Test',
@@ -89,7 +89,7 @@ describe('PrivateRoute', () => {
   describe('role-guard: authenticated access without role requirement', () => {
     it('renders protected content when authenticated with no required roles', () => {
       vi.spyOn(authModule, 'useAuth').mockReturnValue({
-        user: buildAuthUser([UserRole.User]),
+        user: buildAuthUser([UserRole.Member]),
         isAuthenticated: true,
         isLoading: false,
         error: null,
@@ -107,7 +107,7 @@ describe('PrivateRoute', () => {
   describe('role-guard: role-restricted access', () => {
     it('redirects to forbidden when authenticated user lacks required role', () => {
       vi.spyOn(authModule, 'useAuth').mockReturnValue({
-        user: buildAuthUser([UserRole.User]),
+        user: buildAuthUser([UserRole.Member]),
         isAuthenticated: true,
         isLoading: false,
         error: null,

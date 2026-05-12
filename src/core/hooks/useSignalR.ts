@@ -16,6 +16,8 @@ interface UseSignalROptions {
  */
 export const useSignalR = ({ hubUrl, enabled = true, onReconnecting, onReconnected, onClose }: UseSignalROptions) => {
   const connectionRef = useRef<signalR.HubConnection | null>(null);
+  // Guards invoke/on from creating a new connection during or after teardown.
+  const isTearingDownRef = useRef(false);
 
   const getConnection = useCallback(() => {
     if (!connectionRef.current) {
@@ -27,6 +29,7 @@ export const useSignalR = ({ hubUrl, enabled = true, onReconnecting, onReconnect
   useEffect(() => {
     if (!enabled) return;
 
+    isTearingDownRef.current = false;
     const connection = getConnection();
 
     if (onReconnecting) {
@@ -46,6 +49,7 @@ export const useSignalR = ({ hubUrl, enabled = true, onReconnecting, onReconnect
     }
 
     return () => {
+      isTearingDownRef.current = true;
       if (connection.state !== signalR.HubConnectionState.Disconnected) {
         connection.stop();
       }
@@ -54,6 +58,9 @@ export const useSignalR = ({ hubUrl, enabled = true, onReconnecting, onReconnect
   }, [enabled, getConnection, onReconnecting, onReconnected, onClose]);
 
   const invoke = useCallback(async <T = void>(method: string, ...args: unknown[]): Promise<T> => {
+    if (isTearingDownRef.current) {
+      throw new Error('SignalR connection is closing');
+    }
     const connection = getConnection();
     if (connection.state !== signalR.HubConnectionState.Connected) {
       throw new Error('SignalR not connected');
@@ -62,6 +69,9 @@ export const useSignalR = ({ hubUrl, enabled = true, onReconnecting, onReconnect
   }, [getConnection]);
 
   const on = useCallback((event: string, callback: (...args: unknown[]) => void) => {
+    if (isTearingDownRef.current) {
+      return () => {};
+    }
     const connection = getConnection();
     connection.on(event, callback);
     return () => connection.off(event, callback);

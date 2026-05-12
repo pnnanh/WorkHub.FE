@@ -9,7 +9,6 @@ import type {
   EditMessageRequest,
   ReactToMessageRequest,
   AddMemberRequest,
-  MuteRoomRequest,
   Message,
 } from '../types/chat.types';
 
@@ -111,8 +110,8 @@ export const useChatMutations = () => {
   });
 
   const muteRoom = useApiMutation({
-    mutationFn: ({ roomId, data }: { roomId: string; data?: MuteRoomRequest }) =>
-      chatApi.muteRoom(roomId, data),
+    mutationFn: ({ roomId, muteDurationMinutes }: { roomId: string; muteDurationMinutes?: number }) =>
+      chatApi.muteRoom(roomId, muteDurationMinutes),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: chatKeys.rooms() });
     },

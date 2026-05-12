@@ -12,6 +12,7 @@ import type {
   UsersQueryParams,
   DeactivateUserRequest,
   UserPreferences,
+  UserPermissionsDto,
 } from '../types';
 
 export const getCurrentUser = (): Promise<ApiResponse<UserProfile>> =>
@@ -42,7 +43,7 @@ export const deactivateUser = (
 ): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.users.deactivate(id),
-    method: 'DELETE',
+    method: 'POST',
     data: payload,
   });
 
@@ -71,11 +72,11 @@ export const searchUsers = (query: string): Promise<ApiResponse<PaginatedRespons
   request<PaginatedResponse<UserListItem>>({
     url: API_ENDPOINTS.users.search,
     method: 'GET',
-    params: { query },
+    params: { searchTerm: query },
   });
 
-export const getCurrentUserPermissions = (): Promise<ApiResponse<string[]>> =>
-  request<string[]>({
+export const getCurrentUserPermissions = (): Promise<ApiResponse<UserPermissionsDto>> =>
+  request<UserPermissionsDto>({
     url: API_ENDPOINTS.users.myPermissions,
     method: 'GET',
   });

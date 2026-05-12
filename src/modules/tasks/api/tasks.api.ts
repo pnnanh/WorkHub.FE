@@ -21,7 +21,6 @@ import type {
   TaskSearchParams,
   TaskStatistics,
   TaskHistoryEntry,
-  TaskChecklistItem,
   ReorderChecklistRequest,
   TaskLabel,
   AddTaskLabelRequest,
@@ -34,8 +33,8 @@ import type {
   AddAttachmentRequest,
 } from '../types';
 
-export const createTask = (payload: CreateTaskRequest): Promise<ApiResponse<Task>> =>
-  request<Task>({
+export const createTask = (payload: CreateTaskRequest): Promise<ApiResponse<{ id: string }>> =>
+  request<{ id: string }>({
     url: API_ENDPOINTS.tasks.create,
     method: 'POST',
     data: payload,
@@ -72,7 +71,7 @@ export const assignTask = (
 ): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.tasks.assign(id),
-    method: 'POST',
+    method: 'PUT',
     data: payload,
   });
 
@@ -80,7 +79,7 @@ export const assignTask = (
 export const unassignTask = (id: string): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.tasks.unassign(id),
-    method: 'POST',
+    method: 'PUT',
   });
 
 export const changeTaskStatus = (
@@ -104,15 +103,15 @@ export const completeTask = (id: string): Promise<ApiResponse<void>> =>
 export const addComment = (
   id: string,
   payload: AddCommentRequest
-): Promise<ApiResponse<TaskComment>> =>
-  request<TaskComment>({
+): Promise<ApiResponse<void>> =>
+  request<void>({
     url: API_ENDPOINTS.tasks.addComment(id),
     method: 'POST',
     data: payload,
   });
 
-export const getComments = (id: string): Promise<ApiResponse<TaskComment[]>> =>
-  request<TaskComment[]>({
+export const getComments = (id: string): Promise<ApiResponse<PaginatedResponse<TaskComment>>> =>
+  request<PaginatedResponse<TaskComment>>({
     url: API_ENDPOINTS.tasks.getComments(id),
     method: 'GET',
   });
@@ -141,8 +140,8 @@ export const deleteComment = (
 export const addChecklistItem = (
   id: string,
   payload: AddChecklistItemRequest
-): Promise<ApiResponse<TaskChecklistItem>> =>
-  request<TaskChecklistItem>({
+): Promise<ApiResponse<{ itemId: string }>> =>
+  request<{ itemId: string }>({
     url: API_ENDPOINTS.tasks.addChecklist(id),
     method: 'POST',
     data: payload,
@@ -173,7 +172,7 @@ export const reorderChecklistItems = (
   request<void>({
     url: API_ENDPOINTS.tasks.reorderChecklist(taskId),
     method: 'PUT',
-    data: payload,
+    data: { orderedItemIds: payload.items.map((i) => i.itemId) },
   });
 
 // Labels
@@ -230,15 +229,16 @@ export const searchTasks = (
   });
 
 // Get overdue tasks
-export const getOverdueTasks = (): Promise<ApiResponse<Task[]>> =>
+export const getOverdueTasks = (organizationId: string): Promise<ApiResponse<Task[]>> =>
   request<Task[]>({
     url: API_ENDPOINTS.tasks.overdue,
     method: 'GET',
+    params: { organizationId },
   });
 
 // Get task statistics
 export const getTaskStatistics = (
-  organizationId?: string,
+  organizationId: string,
   teamId?: string
 ): Promise<ApiResponse<TaskStatistics>> =>
   request<TaskStatistics>({
@@ -255,8 +255,8 @@ export const getTaskHistory = (id: string): Promise<ApiResponse<TaskHistoryEntry
   });
 
 // Duplicate task
-export const duplicateTask = (id: string): Promise<ApiResponse<Task>> =>
-  request<Task>({
+export const duplicateTask = (id: string): Promise<ApiResponse<{ id: string }>> =>
+  request<{ id: string }>({
     url: API_ENDPOINTS.tasks.duplicate(id),
     method: 'POST',
   });
@@ -291,7 +291,7 @@ export const bulkCancelTasks = (
 ): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.tasks.bulkCancel,
-    method: 'PUT',
+    method: 'POST',
     data: payload,
   });
 
@@ -300,7 +300,7 @@ export const bulkDeleteTasks = (
 ): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.tasks.bulkDelete,
-    method: 'DELETE',
+    method: 'POST',
     data: payload,
   });
 
@@ -350,10 +350,17 @@ export const getMyTasks = (
     params,
   });
 
-// Delete/cancel a task
-export const deleteTask = (id: string): Promise<ApiResponse<void>> =>
+/**
+ * NOTE: The BE DELETE /tasks/{id} endpoint cancels the task (sets status to Cancelled).
+ * It does NOT permanently delete it. Use `changeTaskStatus` with `Cancelled` for clarity
+ * in new UI flows. This function is kept for backward compatibility.
+ */
+export const cancelTask = (id: string): Promise<ApiResponse<void>> =>
   request<void>({
     url: API_ENDPOINTS.tasks.delete(id),
     method: 'DELETE',
   });
+
+/** @deprecated Use `cancelTask` — the BE endpoint cancels (not deletes) the task. */
+export const deleteTask = cancelTask;
 

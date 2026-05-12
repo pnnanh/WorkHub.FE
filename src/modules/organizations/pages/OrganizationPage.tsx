@@ -2,7 +2,7 @@
  * Organization Detail Page
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useOrganization, useOrganizationMembers } from '../hooks';
@@ -12,10 +12,17 @@ import Spinner from '../../../shared/components/ui/Spinner';
 import Card, { CardContent, CardHeader, CardTitle } from '../../../shared/components/ui/Card';
 import Badge from '../../../shared/components/ui/Badge';
 import { formatLocaleDate } from '@/core/utils/date.utils';
+import { useUserStore } from '@/store/userStore';
 
 const OrganizationPage: React.FC = () => {
   const { t } = useTranslation('organizations');
   const { id } = useParams<{ id: string }>();
+  const setActiveOrganizationId = useUserStore((s) => s.setActiveOrganizationId);
+
+  // Set the active org context when the user navigates to an org page
+  useEffect(() => {
+    if (id) setActiveOrganizationId(id);
+  }, [id, setActiveOrganizationId]);
 
   const { data: org, isPending: orgLoading, error: orgError } = useOrganization(id);
   const { data: membersData, isPending: membersLoading } = useOrganizationMembers(id);

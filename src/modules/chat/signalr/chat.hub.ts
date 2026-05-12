@@ -18,11 +18,15 @@ export interface ChatHubCallbacks {
   onReactionRemoved?: (messageId: string, userId: string, reaction: string) => void;
   onMemberJoined?: (roomId: string, userId: string, userName: string) => void;
   onMemberLeft?: (roomId: string, userId: string) => void;
+  onConnectionStateChanged?: (state: signalR.HubConnectionState) => void;
+  onSendError?: (error: Error) => void;
+  onDisconnected?: (error?: Error) => void;
 }
 
 export class ChatHub {
   private connection: signalR.HubConnection;
   private callbacks: ChatHubCallbacks = {};
+  private joinedRooms = new Set<string>();
 
   private resolveRoomId(payload: { roomId?: string; chatRoomId?: string }) {
     return payload.roomId ?? payload.chatRoomId;
@@ -132,7 +136,28 @@ export class ChatHub {
 
   async start() {
     if (this.connection.state === signalR.HubConnectionState.Disconnected) {
+      this.connection.onreconnected(async () => {
+        this.callbacks.onConnectionStateChanged?.(signalR.HubConnectionState.Connected);
+        for (const roomId of this.joinedRooms) {
+          try {
+            await this.connection.invoke('JoinRoom', roomId);
+          } catch {
+            // Re-join failed silently — will retry on next reconnect
+          }
+        }
+      });
+
+      this.connection.onclose((error) => {
+        this.callbacks.onDisconnected?.(error ?? undefined);
+        this.callbacks.onConnectionStateChanged?.(signalR.HubConnectionState.Disconnected);
+      });
+
+      this.connection.onreconnecting(() => {
+        this.callbacks.onConnectionStateChanged?.(signalR.HubConnectionState.Reconnecting);
+      });
+
       await this.connection.start();
+      this.callbacks.onConnectionStateChanged?.(signalR.HubConnectionState.Connected);
     }
   }
 
@@ -147,11 +172,8 @@ export class ChatHub {
   }
 
   async joinRoom(roomId: string) {
-    try {
-      await this.connection.invoke('JoinRoom', roomId);
-    } catch {
-      // Join failed silently
-    }
+    await this.connection.invoke('JoinRoom', roomId);
+    this.joinedRooms.add(roomId);
   }
 
   async leaveRoom(roomId: string) {
@@ -159,14 +181,18 @@ export class ChatHub {
       await this.connection.invoke('LeaveRoom', roomId);
     } catch {
       // Leave failed silently
+    } finally {
+      this.joinedRooms.delete(roomId);
     }
   }
 
   async sendMessage(roomId: string, content: string) {
     try {
       await this.connection.invoke('SendMessage', { roomId, content });
-    } catch {
-      await this.connection.invoke('SendMessage', roomId, content);
+    } catch (err) {
+      const error = err instanceof Error ? err : new Error(String(err));
+      this.callbacks.onSendError?.(error);
+      throw error;
     }
   }
 

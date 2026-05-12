@@ -31,7 +31,7 @@ export const API_CONFIG = {
   RETRY_DELAY: 1000, // 1 second
 
   // File upload
-  MAX_FILE_SIZE: 10 * 1024 * 1024, // 10MB
+  MAX_FILE_SIZE: 50 * 1024 * 1024, // 50MB — matches BE RequestSizeLimit
   ALLOWED_FILE_TYPES: [
     'image/jpeg',
     'image/png',
@@ -67,7 +67,7 @@ export const API_ENDPOINTS = {
     me: '/api/v1/users/me',
     profile: (id: string) => `/api/v1/users/${id}`,
     updateProfile: (id: string) => `/api/v1/users/${id}/profile`,
-    deactivate: (id: string) => `/api/v1/users/${id}`,
+    deactivate: (id: string) => `/api/v1/users/${id}/deactivate`,
     activate: (id: string) => `/api/v1/users/${id}/activate`,
     suspend: (id: string) => `/api/v1/users/${id}/suspend`,
     list: '/api/v1/users',
@@ -154,7 +154,8 @@ export const API_ENDPOINTS = {
     bulkUpdateStatus: '/api/v1/tasks/bulk/status',
     bulkAssign: '/api/v1/tasks/bulk/assign',
     bulkCancel: '/api/v1/tasks/bulk/cancel',
-    bulkDelete: '/api/v1/tasks/bulk',
+    // POST /tasks/bulk/delete avoids DELETE+body which may be stripped by proxies (RFC 7231).
+    bulkDelete: '/api/v1/tasks/bulk/delete',
     blockers: (id: string) => `/api/v1/tasks/${id}/blockers`,
     blocker: (taskId: string, blockerTaskId: string) =>
       `/api/v1/tasks/${taskId}/blockers/${blockerTaskId}`,
@@ -234,17 +235,15 @@ export const API_ENDPOINTS = {
     removeReaction: (id: string) => `/api/v1/chat/messages/${id}/react`,
   },
   presence: {
-    get: (userId: string) => `/api/v1/presence/${userId}`,
-    bulk: '/api/v1/presence/bulk',
-    updateStatus: '/api/v1/presence/update-status',
-    onlineCount: '/api/v1/presence/online-count',
-    onlineUsers: '/api/v1/presence/online-users',
+    get: (userId: string) => `/api/v1/users/presence/${userId}`,
+    bulk: '/api/v1/users/presence/bulk',
+    updateStatus: '/api/v1/users/presence/status',
+    onlineCount: '/api/v1/users/presence/online/count',
+    onlineUsers: '/api/v1/users/presence/online/users',
   },
   notifications: {
-    send: '/api/v1/notifications/send',
     list: '/api/v1/notifications',
     markAsRead: (id: string) => `/api/v1/notifications/${id}/read`,
-    markMultipleRead: '/api/v1/notifications/read',
     markAllAsRead: '/api/v1/notifications/read-all',
     delete: (id: string) => `/api/v1/notifications/${id}`,
     clear: '/api/v1/notifications/clear',
@@ -253,7 +252,7 @@ export const API_ENDPOINTS = {
     updateSettings: '/api/v1/notifications/settings',
     getSettings: (userId: string) => `/api/v1/notifications/settings/${userId}`,
     statistics: '/api/v1/notifications/statistics',
-    stream: '/api/notifications/stream',
+    stream: '/api/v1/notifications/stream',
   },
   files: {
     upload: '/api/v1/files/upload',
@@ -269,7 +268,7 @@ export const API_ENDPOINTS = {
     statistics: '/api/v1/files/statistics',
   },
   auditLog: {
-    log: '/api/v1/audit',
+    // 'log' endpoint removed — audit entries are written server-side only.
     getEntityAudit: (type: string, id: string) => `/api/v1/audit/entities/${type}/${id}`,
     getUserActivity: (userId: string) => `/api/v1/audit/users/${userId}/activity`,
     search: '/api/v1/audit/search',

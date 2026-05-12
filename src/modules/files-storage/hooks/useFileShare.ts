@@ -7,9 +7,9 @@ import type { ApiError } from '@/core/types/api.types';
 import { shareFile } from '../api/files.api';
 
 export const useFileShare = () => {
-  return useApiMutation<void, ApiError, { fileId: string; userIds: string[]; permissions: string }>({
-    mutationFn: async ({ fileId, userIds, permissions }) => {
-      const response = await shareFile(fileId, { userIds, permissions });
+  return useApiMutation<void, ApiError, { fileId: string; userIds: string[]; generatePublicLink?: boolean; expiryMinutes?: number }>({
+    mutationFn: async ({ fileId, userIds, generatePublicLink = false, expiryMinutes }) => {
+      const response = await shareFile(fileId, { userIds, generatePublicLink, expiryMinutes });
       ensureApiResponseSuccess(response, 'Failed to share file');
     },
     meta: {

@@ -145,7 +145,7 @@ export const meetingsApi = {
   respondToMeeting: (meetingId: string, data: RespondMeetingRequest) =>
     request<void>({
       url: API_ENDPOINTS.meetings.respond(meetingId),
-      method: 'POST',
+      method: 'PUT',
       data,
     }),
 

@@ -7,12 +7,12 @@ import { getOverdueTasks, taskKeys } from '../api';
 import type { ApiError } from '../../../core/types/api.types';
 import type { Task } from '../types';
 
-export const useOverdueTasks = (enabled: boolean = true) => {
+export const useOverdueTasks = (organizationId: string | undefined, enabled: boolean = true) => {
   return useApiQuery<Task[], ApiError>({
     queryKey: taskKeys.overdue(),
-    enabled,
+    enabled: Boolean(organizationId) && enabled,
     queryFn: async () => {
-      const response = await getOverdueTasks();
+      const response = await getOverdueTasks(organizationId!);
       return unwrapApiResponse(response, 'Failed to load overdue tasks');
     },
   });

@@ -38,7 +38,6 @@ export const FileBrowser = ({
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [isMetaOpen, setIsMetaOpen] = useState(false);
   const [shareUserIds, setShareUserIds] = useState('');
-  const [sharePermissions, setSharePermissions] = useState('Read');
   const [metaDescription, setMetaDescription] = useState('');
   const [metaVisibility, setMetaVisibility] = useState<FileVisibility>(FileVisibility.Private);
 
@@ -87,7 +86,7 @@ export const FileBrowser = ({
       .filter(Boolean);
     if (userIds.length === 0) return;
 
-    await shareFile({ fileId: activeFile.id, userIds, permissions: sharePermissions });
+    await shareFile({ fileId: activeFile.id, userIds, generatePublicLink: false });
     setIsShareOpen(false);
   };
 
@@ -225,13 +224,6 @@ export const FileBrowser = ({
               value={shareUserIds}
               onChange={(e) => setShareUserIds(e.target.value)}
             />
-          </div>
-          <div>
-            <label className="mb-1 block text-sm font-medium text-foreground">{t('share.linkSettings')}</label>
-            <Select value={sharePermissions} onChange={(e) => setSharePermissions(e.target.value)}>
-              <option value="Read">Read</option>
-              <option value="Edit">Edit</option>
-            </Select>
           </div>
         </div>
       </Modal>

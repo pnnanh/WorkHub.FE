@@ -1,21 +1,21 @@
 import { request } from '@/core/api/axios.config';
 import { API_ENDPOINTS } from '@/config/api.config';
 import type { ApiResponse } from '@/core/types/api.types';
+import type { PaginatedResponse } from '@/core/types/common.types';
 import type {
   Notification,
   GetNotificationsParams,
   MarkNotificationsReadRequest,
-  SendNotificationRequest,
   NotificationSettingsPayload,
 } from '../types/notification.types';
 
 type NotificationStatistics = Record<string, unknown>;
 
-// Get user notifications
+// Get user notifications (paginated)
 export const getNotifications = async (
   params?: GetNotificationsParams
-): Promise<ApiResponse<Notification[]>> => {
-  return request<Notification[]>({
+): Promise<ApiResponse<PaginatedResponse<Notification>>> => {
+  return request<PaginatedResponse<Notification>>({
     url: API_ENDPOINTS.notifications.list,
     method: 'GET',
     params: params as Record<string, unknown>,
@@ -38,15 +38,13 @@ export const markAsRead = async (notificationId: string): Promise<ApiResponse<vo
   });
 };
 
-// Mark multiple notifications as read
+// Mark multiple notifications as read — the BE does not expose a bulk endpoint,
+// so we fire individual requests in parallel.
 export const markMultipleAsRead = async (
   data: MarkNotificationsReadRequest
 ): Promise<ApiResponse<void>> => {
-  return request<void>({
-    url: API_ENDPOINTS.notifications.markMultipleRead,
-    method: 'PUT',
-    data,
-  });
+  await Promise.all(data.notificationIds.map((id) => markAsRead(id)));
+  return { value: null as unknown as void, isSuccess: true, isFailure: false, error: null };
 };
 
 // Mark all notifications as read
@@ -73,17 +71,6 @@ export const clearAllNotifications = async (): Promise<ApiResponse<void>> => {
   });
 };
 
-// Send notification
-export const sendNotification = async (
-  data: SendNotificationRequest
-): Promise<ApiResponse<void>> => {
-  return request<void>({
-    url: API_ENDPOINTS.notifications.send,
-    method: 'POST',
-    data,
-  });
-};
-
 // Update notification settings
 export const updateNotificationSettings = async (settings: NotificationSettingsPayload): Promise<ApiResponse<void>> => {
   return request<void>({
@@ -107,5 +94,23 @@ export const getNotificationStatistics = async (): Promise<ApiResponse<Notificat
     url: API_ENDPOINTS.notifications.statistics,
     method: 'GET',
   });
+};
+
+// Send notification — this feature is not yet available in the backend.
+// The function is kept for UI compatibility but will always return a failure response.
+export const sendNotification = async (
+  _data: import('../types/notification.types').SendNotificationRequest
+): Promise<ApiResponse<void>> => {
+  return {
+    value: null as unknown as void,
+    isSuccess: false,
+    isFailure: true,
+    error: {
+      type: 'NOT_IMPLEMENTED',
+      code: 'NOT_IMPLEMENTED',
+      message: 'Send notification is not yet supported.',
+      statusCode: 501,
+    },
+  };
 };
 

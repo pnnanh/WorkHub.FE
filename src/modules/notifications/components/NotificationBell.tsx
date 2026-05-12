@@ -20,7 +20,7 @@ export const NotificationBell = () => {
   const { data: notificationsResponse } = useNotifications({
     pageSize: 10,
   })
-  const notifications = notificationsResponse?.value || []
+  const notifications = notificationsResponse?.value?.items ?? []
 
   const { markAsReadMutation, deleteNotificationMutation } = useNotificationMutations()
 

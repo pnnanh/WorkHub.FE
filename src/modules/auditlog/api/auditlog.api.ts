@@ -5,7 +5,6 @@ import type {
   AuditLog,
   GetAuditLogsParams,
   SearchAuditLogsParams,
-  CreateAuditLogRequest,
 } from '../types/auditlog.types';
 
 // Get audit logs
@@ -22,16 +21,8 @@ export const getAuditLogs = async (
   });
 };
 
-// Create audit log entry
-export const createAuditLog = async (
-  data: CreateAuditLogRequest
-): Promise<ApiResponse<AuditLog>> => {
-  return request<AuditLog>({
-    url: API_ENDPOINTS.auditLog.log,
-    method: 'POST',
-    data,
-  });
-};
+// Create audit log entry — removed: audit logs are created internally by the server.
+// Do NOT expose this to the frontend; any authenticated user could forge entries.
 
 // Get entity audit history
 export const getEntityAudit = async (

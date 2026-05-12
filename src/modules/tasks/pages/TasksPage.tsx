@@ -66,7 +66,7 @@ const TasksPage: React.FC = () => {
     isPending: isOverdueLoading,
     error: overdueError,
     refetch: refetchOverdue,
-  } = useOverdueTasks();
+  } = useOverdueTasks(effectiveOrganizationId || undefined);
 
   const createTask = useCreateTask();
   const isCreating = createTask.isPending;

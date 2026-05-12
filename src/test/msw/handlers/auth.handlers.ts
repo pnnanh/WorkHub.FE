@@ -20,7 +20,7 @@ const mockUser: User = {
   firstName: 'Test',
   lastName: 'User',
   fullName: 'Test User',
-  roles: [UserRole.User],
+  roles: [UserRole.Member],
   isActive: true,
   isEmailVerified: true,
   phoneNumber: '+1234567890',
@@ -60,7 +60,7 @@ export const authHandlers = [
       firstName: body.firstName,
       lastName: body.lastName,
       fullName: `${body.firstName} ${body.lastName}`,
-      roles: [UserRole.User],
+      roles: [UserRole.Member],
       isActive: true,
       isEmailVerified: false,
       createdAt: new Date().toISOString(),
@@ -82,7 +82,7 @@ export const authHandlers = [
         createSuccessResponse({
           accessToken: 'new-mock-access-token',
           refreshToken: 'new-mock-refresh-token',
-          expiresIn: 3600,
+          expiresAt: new Date(Date.now() + 3600000).toISOString(),
         })
       );
     }

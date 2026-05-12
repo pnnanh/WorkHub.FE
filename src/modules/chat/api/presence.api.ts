@@ -4,6 +4,10 @@ import { API_ENDPOINTS } from '@/config/api.config';
 export interface UserPresence {
   userId: string;
   isOnline: boolean;
+  status: string;
+  connectionCount?: number;
+  checkedAt: string;
+  /** @deprecated BE does not return lastSeen; use checkedAt instead */
   lastSeen?: string;
 }
 
@@ -22,7 +26,7 @@ export const presenceApi = {
     request<UserPresence[]>({
       url: API_ENDPOINTS.presence.bulk,
       method: 'POST',
-      data: { userIds },
+      data: userIds,
     }),
 
   updateStatus: (data: UpdatePresenceStatusRequest) =>
