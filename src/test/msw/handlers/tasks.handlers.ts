@@ -157,7 +157,7 @@ export const taskHandlers = [
     return HttpResponse.json(createSuccessResponse<void>(undefined));
   }),
 
-  http.post(`${API_PREFIX}/tasks/:id/assign`, async ({ params, request }) => {
+  http.put(`${API_PREFIX}/tasks/:id/assign`, async ({ params, request }) => {
     const body = (await request.json()) as AssignTaskRequest;
     const taskIndex = findTaskIndex(params.id as string);
 

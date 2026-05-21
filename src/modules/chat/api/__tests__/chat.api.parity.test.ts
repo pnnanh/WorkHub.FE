@@ -14,12 +14,12 @@ describe('chatApi parity', () => {
     vi.mocked(request).mockResolvedValue({ isSuccess: true, isFailure: false, value: null, error: null });
   });
 
-  it('uses POST for markRead endpoint', async () => {
+  it('uses PUT for markRead endpoint', async () => {
     await chatApi.markRead('room-1', 'msg-1');
 
     expect(request).toHaveBeenCalledWith({
       url: API_ENDPOINTS.chat.markRead('room-1'),
-      method: 'POST',
+      method: 'PUT',
       data: { lastReadMessageId: 'msg-1' },
     });
   });

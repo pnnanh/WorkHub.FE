@@ -25,7 +25,7 @@ Object.defineProperty(URL, 'createObjectURL', { value: createObjectURLSpy, writa
 Object.defineProperty(URL, 'revokeObjectURL', { value: revokeObjectURLSpy, writable: true });
 
 // Mock all task mutation hooks — MSW coverage for these is in useTaskMutations.test.ts
-vi.mock('../useTaskMutations', () => ({
+const mutationHookMocks = vi.hoisted(() => ({
   useAddComment: vi.fn(),
   useUpdateComment: vi.fn(),
   useDeleteComment: vi.fn(),
@@ -37,62 +37,84 @@ vi.mock('../useTaskMutations', () => ({
   useDuplicateTask: vi.fn(),
 }));
 
-import * as mutations from '../useTaskMutations';
+vi.mock('@/modules/tasks/hooks/useTaskMutations', () => ({
+  useAddComment: mutationHookMocks.useAddComment,
+  useUpdateComment: mutationHookMocks.useUpdateComment,
+  useDeleteComment: mutationHookMocks.useDeleteComment,
+  useChangeTaskStatus: mutationHookMocks.useChangeTaskStatus,
+  useAddChecklistItem: mutationHookMocks.useAddChecklistItem,
+  useToggleChecklistItem: mutationHookMocks.useToggleChecklistItem,
+  useAddReminder: mutationHookMocks.useAddReminder,
+  useAddTaskAttachment: mutationHookMocks.useAddTaskAttachment,
+  useDuplicateTask: mutationHookMocks.useDuplicateTask,
+}));
+
+import * as mutations from '@/modules/tasks/hooks';
 import * as fileApi from '@/modules/files-storage/api';
 import { useTaskDetailPageActions } from '../useTaskDetailPageActions';
 import { TaskStatus } from '../../types';
 import type { TaskAttachment } from '../../types';
 
-const makeMutateAsync = (impl: (...args: unknown[]) => unknown = vi.fn().mockResolvedValue(undefined)) =>
+type MutationImpl = ReturnType<typeof vi.fn>;
+
+const makeMutateAsync = (impl: MutationImpl = vi.fn().mockResolvedValue(undefined)) =>
   ({ mutateAsync: impl, isPending: false }) as unknown as ReturnType<typeof mutations.useAddComment>;
 
-const buildAttachment = (overrides: Partial<TaskAttachment> = {}): TaskAttachment => ({
-  id: 'att-1',
-  fileId: 'file-1',
-  fileName: 'report.pdf',
-  fileSize: 1024,
-  mimeType: 'application/pdf',
-  uploadedAt: new Date().toISOString(),
-  uploadedBy: 'user-1',
-  ...overrides,
-});
+const buildAttachment = (overrides: Partial<TaskAttachment> = {}): TaskAttachment => {
+  const base: TaskAttachment = {
+    id: 'att-1',
+    taskId: 'task-1',
+    fileId: 'file-1',
+    fileName: 'report.pdf',
+    fileSize: 1024,
+    contentType: 'application/pdf',
+    uploadedAt: new Date().toISOString(),
+    uploadedById: 'user-1',
+  };
+
+  return {
+    ...base,
+    ...overrides,
+    taskId: overrides.taskId ?? base.taskId,
+  };
+};
 
 const setupMutationMocks = (overrides: Partial<{
-  addComment: ReturnType<typeof vi.fn>;
-  updateComment: ReturnType<typeof vi.fn>;
-  deleteComment: ReturnType<typeof vi.fn>;
-  changeStatus: ReturnType<typeof vi.fn>;
-  addChecklistItem: ReturnType<typeof vi.fn>;
-  toggleChecklistItem: ReturnType<typeof vi.fn>;
-  addReminder: ReturnType<typeof vi.fn>;
-  addAttachment: ReturnType<typeof vi.fn>;
-  duplicate: ReturnType<typeof vi.fn>;
+  addComment: MutationImpl;
+  updateComment: MutationImpl;
+  deleteComment: MutationImpl;
+  changeStatus: MutationImpl;
+  addChecklistItem: MutationImpl;
+  toggleChecklistItem: MutationImpl;
+  addReminder: MutationImpl;
+  addAttachment: MutationImpl;
+  duplicate: MutationImpl;
 }> = {}) => {
-  vi.mocked(mutations.useAddComment).mockReturnValue(
+  mutationHookMocks.useAddComment.mockReturnValue(
     makeMutateAsync(overrides.addComment ?? vi.fn().mockResolvedValue(undefined))
   );
-  vi.mocked(mutations.useUpdateComment).mockReturnValue(
+  mutationHookMocks.useUpdateComment.mockReturnValue(
     makeMutateAsync(overrides.updateComment ?? vi.fn().mockResolvedValue(undefined))
   );
-  vi.mocked(mutations.useDeleteComment).mockReturnValue(
+  mutationHookMocks.useDeleteComment.mockReturnValue(
     makeMutateAsync(overrides.deleteComment ?? vi.fn().mockResolvedValue(undefined))
   );
-  vi.mocked(mutations.useChangeTaskStatus).mockReturnValue(
+  mutationHookMocks.useChangeTaskStatus.mockReturnValue(
     makeMutateAsync(overrides.changeStatus ?? vi.fn().mockResolvedValue(undefined))
   );
-  vi.mocked(mutations.useAddChecklistItem).mockReturnValue(
+  mutationHookMocks.useAddChecklistItem.mockReturnValue(
     makeMutateAsync(overrides.addChecklistItem ?? vi.fn().mockResolvedValue(undefined))
   );
-  vi.mocked(mutations.useToggleChecklistItem).mockReturnValue(
+  mutationHookMocks.useToggleChecklistItem.mockReturnValue(
     makeMutateAsync(overrides.toggleChecklistItem ?? vi.fn().mockResolvedValue(undefined))
   );
-  vi.mocked(mutations.useAddReminder).mockReturnValue(
+  mutationHookMocks.useAddReminder.mockReturnValue(
     makeMutateAsync(overrides.addReminder ?? vi.fn().mockResolvedValue(undefined))
   );
-  vi.mocked(mutations.useAddTaskAttachment).mockReturnValue(
+  mutationHookMocks.useAddTaskAttachment.mockReturnValue(
     makeMutateAsync(overrides.addAttachment ?? vi.fn().mockResolvedValue(undefined))
   );
-  vi.mocked(mutations.useDuplicateTask).mockReturnValue(
+  mutationHookMocks.useDuplicateTask.mockReturnValue(
     makeMutateAsync(overrides.duplicate ?? vi.fn().mockResolvedValue({ id: 'task-99' }))
   );
 };
@@ -318,7 +340,7 @@ describe('useTaskDetailPageActions', () => {
         isSuccess: true,
         isFailure: false,
         error: null,
-        value: { fileId: 'file-abc', fileName: 'test.pdf', fileSize: 512, mimeType: 'application/pdf', url: '', entityType: 'Task', entityId: 'entity-task-1', visibility: 'Organization', uploadedAt: '', uploadedBy: '' },
+        value: { fileId: 'file-abc', fileName: 'test.pdf', fileSize: 512 },
       });
 
       const file = new File(['content'], 'test.pdf', { type: 'application/pdf' });
@@ -456,7 +478,7 @@ describe('useTaskDetailPageActions', () => {
 
   describe('loading flag delegation', () => {
     it('exposes isPending flags from underlying mutations', () => {
-      vi.mocked(mutations.useAddComment).mockReturnValue({
+      mutationHookMocks.useAddComment.mockReturnValue({
         mutateAsync: vi.fn(),
         isPending: true,
       } as unknown as ReturnType<typeof mutations.useAddComment>);

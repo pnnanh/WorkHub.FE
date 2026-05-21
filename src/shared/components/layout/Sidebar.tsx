@@ -201,7 +201,7 @@ const Sidebar: React.FC<SidebarProps> = ({ className, onNavigate }) => {
         {isCollapsed ? (
           <div className="flex items-center justify-between">
             <img
-              src="https://i.ibb.co/ZHYQ04D/footer-logo.png"
+              src="/images/logo-light.svg"
               alt="logo"
               className="w-32 cursor-pointer transition-all duration-300
                 hover:scale-105 hover:drop-shadow-[0_4px_6px_var(--primary)]
@@ -219,7 +219,7 @@ const Sidebar: React.FC<SidebarProps> = ({ className, onNavigate }) => {
           </div>
         ) : (
           <img
-            src="https://i.ibb.co/0BZfPq6/darklogo.png"
+            src="/images/logo-dark.svg"
             alt="logo"
             className="w-12 mx-auto cursor-pointer hover:scale-110 transition-transform duration-300"
             onClick={() => setIsCollapsed(!isCollapsed)}
@@ -282,14 +282,14 @@ const Sidebar: React.FC<SidebarProps> = ({ className, onNavigate }) => {
         ${isCollapsed ? 'justify-between' : 'justify-center'}`}
       >
         <div className="flex items-center gap-3">
-          <img
-            src="https://img.freepik.com/free-photo/indoor-picture-cheerful-handsome-young-man-having-folded-hands-looking-directly-smiling-sincerely-wearing-casual-clothes_176532-10257.jpg?t=st=1724478146~exp=1724481746~hmac=7de91a5b9271ecb4309974122ae6f47d71c01f7fff840c69755f781a03d9e340&w=996"
-            alt="avatar"
-            className="w-10 h-10 rounded-full object-cover cursor-pointer
-              border-2 border-ring shadow-[0_0_0_3px_var(--ring)]/20
+          <div
+            className="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer
+              bg-sidebar-accent border-2 border-ring shadow-[0_0_0_3px_var(--ring)]/20
               hover:scale-110 hover:shadow-[0_0_0_4px_var(--ring)]/30
               transition-all duration-300"
-          />
+          >
+            <RiAccountCircleLine className="text-2xl text-sidebar-foreground" />
+          </div>
           {isCollapsed && (
             <h3 className="text-sm font-semibold text-sidebar-foreground">
               {user?.firstName ? `${user.firstName} ${user.lastName}` : ''}

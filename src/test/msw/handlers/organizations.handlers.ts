@@ -73,7 +73,7 @@ export const organizationHandlers = [
 
     mockOrganizations.push(newOrganization);
 
-    return HttpResponse.json(createSuccessResponse<OrganizationDetails>(newOrganization), { status: 201 });
+    return HttpResponse.json(createSuccessResponse<string>(newOrganization.id), { status: 201 });
   }),
 
   http.put(`${API_PREFIX}/organizations/:id`, async ({ params, request }) => {

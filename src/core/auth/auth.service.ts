@@ -10,6 +10,7 @@ import { request } from '../api/axios.config';
 import { tokenStore } from './token.store';
 import type {
   User,
+  UserRole,
   AuthTokens,
   RefreshTokenResponse,
   LoginRequest,
@@ -44,7 +45,19 @@ export class AuthService {
         refreshToken: response.value.refreshToken,
         expiresIn: this.calculateExpiresIn(response.value.expiresAt),
       });
-      
+      // Save user info derived from the login response
+      this.saveUser({
+        id: response.value.userId,
+        email: response.value.email,
+        firstName: response.value.firstName,
+        lastName: response.value.lastName,
+        fullName: `${response.value.firstName} ${response.value.lastName}`,
+        roles: [] as UserRole[],
+        isActive: true,
+        isEmailVerified: false,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      });
     }
 
     return response;

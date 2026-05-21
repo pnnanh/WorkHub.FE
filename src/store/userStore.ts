@@ -3,7 +3,7 @@
  */
 
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import type { User } from '../core/types/auth.types';
 
 const ORG_STORAGE_KEY = 'workhub_active_org_id';
@@ -15,6 +15,20 @@ interface UserStoreState {
   setActiveOrganizationId: (id: string | null) => void;
 }
 
+const noOpStorage = {
+  getItem: () => null,
+  setItem: () => {},
+  removeItem: () => {},
+};
+
+const getPersistStorage = () => {
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return noOpStorage;
+  }
+
+  return window.localStorage;
+};
+
 export const useUserStore = create<UserStoreState>()(
   persist(
     (set) => ({
@@ -25,6 +39,7 @@ export const useUserStore = create<UserStoreState>()(
     }),
     {
       name: ORG_STORAGE_KEY,
+      storage: createJSONStorage(getPersistStorage),
       // Only persist the org selection — profile comes from the auth session
       partialize: (state) => ({ activeOrganizationId: state.activeOrganizationId }),
     }

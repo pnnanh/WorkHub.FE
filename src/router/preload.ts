@@ -4,6 +4,7 @@
  */
 
 import { ComponentType } from 'react';
+import { DashboardPage } from '../modules/dashboard/pages';
 
 // Cache of preloaded components
 const preloadedComponents = new Set<string>();
@@ -34,7 +35,7 @@ export function preloadComponent(
  * Preload routes by name
  */
 export const preloadRoute = {
-  dashboard: () => preloadComponent(() => import('../modules/dashboard/pages').then((m) => ({ default: m.DashboardPage })), 'dashboard'),
+  dashboard: () => preloadComponent(() => Promise.resolve({ default: DashboardPage }), 'dashboard'),
   profile: () => preloadComponent(() => import('../modules/users/pages').then((m) => ({ default: m.ProfilePage })), 'profile'),
   users: () => preloadComponent(() => import('../modules/users/pages').then((m) => ({ default: m.UsersListPage })), 'users'),
   userDetail: () => preloadComponent(() => import('../modules/users/pages').then((m) => ({ default: m.UserDetailPage })), 'userDetail'),

@@ -24,7 +24,8 @@ export const graphqlClient = new ApolloClient({
     cache: new InMemoryCache(),
     defaultOptions: {
         watchQuery: {
-            fetchPolicy: 'network-only', // Prefer fresh data for now
+            // cache-and-network: returns cached data immediately, then updates from network.
+            fetchPolicy: 'cache-and-network',
         },
     },
 });

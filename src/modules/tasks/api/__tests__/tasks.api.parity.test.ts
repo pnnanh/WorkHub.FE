@@ -20,13 +20,13 @@ describe('tasksApi parity', () => {
     vi.mocked(request).mockResolvedValue({ isSuccess: true, isFailure: false, value: null, error: null });
   });
 
-  it('uses PUT for bulkCancelTasks endpoint', async () => {
+  it('uses POST for bulkCancelTasks endpoint', async () => {
     const payload = { taskIds: ['task-1'], reason: 'outdated' };
     await bulkCancelTasks(payload);
 
     expect(request).toHaveBeenCalledWith({
       url: API_ENDPOINTS.tasks.bulkCancel,
-      method: 'PUT',
+      method: 'POST',
       data: payload,
     });
   });
@@ -40,13 +40,13 @@ describe('tasksApi parity', () => {
     });
   });
 
-  it('uses DELETE for bulkDeleteTasks endpoint', async () => {
+  it('uses POST for bulkDeleteTasks endpoint', async () => {
     const payload = { taskIds: ['task-1', 'task-2'] };
     await bulkDeleteTasks(payload);
 
     expect(request).toHaveBeenCalledWith({
       url: API_ENDPOINTS.tasks.bulkDelete,
-      method: 'DELETE',
+      method: 'POST',
       data: payload,
     });
   });

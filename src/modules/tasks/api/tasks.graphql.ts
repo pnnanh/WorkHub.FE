@@ -1,3 +1,9 @@
+/**
+ * @deprecated These GraphQL operations are no longer used. The Tasks module
+ * has migrated to REST-based data fetching via React Query (see tasks.api.ts).
+ * These definitions are kept for reference only and can be deleted once the
+ * GraphQL endpoint is fully removed from the backend.
+ */
 import { gql } from '@apollo/client';
 
 export const GET_TASKS = gql`
