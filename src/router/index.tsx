@@ -16,6 +16,7 @@ import {
   ResetPasswordPage,
   VerifyEmailPage,
 } from '../modules/auth/pages';
+import { DashboardPage } from '../modules/dashboard/pages';
 import {
   UnauthorizedPage,
   ForbiddenPage,
@@ -57,9 +58,13 @@ const NotificationCenter = lazy(() =>
 const FilesPage = lazy(() => import('../modules/files-storage/pages/FilesPage').then((m) => ({ default: m.FilesPage })));
 const AuditLogPage = lazy(() => import('../modules/auditlog/pages/AuditLogPage').then((m) => ({ default: m.AuditLogPage })));
 const SettingsPage = lazy(() => import('../modules/settings/pages/SettingsPage'));
-const DashboardPage = lazy(() => import('../modules/dashboard/pages').then((m) => ({ default: m.DashboardPage })));
+// DashboardPage is eagerly imported above — it is the default post-login landing page
 const SystemHealthPage = lazy(() => import('../modules/admin/pages/SystemHealthPage'));
 const UiComponentsDemoPage = lazy(() => import('../modules/admin/pages/UiComponentsDemoPage'));
+const AdminDashboardPage = lazy(() => import('../modules/admin/pages/AdminDashboardPage'));
+const InvitationResponsePage = lazy(() =>
+  import('../modules/organizations/pages').then((m) => ({ default: m.InvitationResponsePage }))
+);
 
 const LazyComponent = ({ Component }: { Component: React.LazyExoticComponent<React.ComponentType> }) => (
   <Suspense fallback={<Loading fullScreen />}>
@@ -89,6 +94,9 @@ const AppRouter: React.FC = () => (
 
             {/* Admin Only Routes */}
             <Route element={<PrivateRoute requiredRoles={[UserRole.Admin]} />}>
+              {/* Admin Hub */}
+              <Route path={ROUTES.ADMIN} element={<LazyComponent Component={AdminDashboardPage} />} />
+
               {/* User Management */}
               <Route path={ROUTES.USERS} element={<LazyComponent Component={UsersListPage} />} />
               <Route path={ROUTES.USER_DETAIL} element={<LazyComponent Component={UserDetailPage} />} />
@@ -144,6 +152,14 @@ const AppRouter: React.FC = () => (
 
         {/* Root Redirect */}
         <Route path="/" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+
+        {/* Invitation deeplink — protected, requires login */}
+        <Route element={<PrivateRoute />}>
+          <Route
+            path={ROUTES.INVITATION_RESPONSE}
+            element={<LazyComponent Component={InvitationResponsePage} />}
+          />
+        </Route>
 
         {/* Error Pages */}
         <Route path={ROUTES.UNAUTHORIZED} element={<UnauthorizedPage />} />

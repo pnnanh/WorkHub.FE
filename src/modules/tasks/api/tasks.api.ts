@@ -295,6 +295,8 @@ export const bulkCancelTasks = (
     data: payload,
   });
 
+// TODO: [UNCONFIRMED] No BE endpoint is documented for bulk-delete tasks (POST /api/v1/tasks/bulk-delete).
+// Confirm with the backend team before wiring this to UI features.
 export const bulkDeleteTasks = (
   payload: BulkDeleteTasksRequest
 ): Promise<ApiResponse<void>> =>
@@ -304,6 +306,8 @@ export const bulkDeleteTasks = (
     data: payload,
   });
 
+// TODO: [UNCONFIRMED] No BE endpoint is documented for adding a task blocker
+// (POST /api/v1/tasks/:id/blockers). Confirm with the backend team before use.
 export const addTaskBlocker = (
   taskId: string,
   payload: AddTaskBlockerRequest
@@ -314,6 +318,8 @@ export const addTaskBlocker = (
     data: payload,
   });
 
+// TODO: [UNCONFIRMED] No BE endpoint is documented for removing a task blocker
+// (DELETE /api/v1/tasks/:id/blockers/:blockerTaskId). Confirm with the backend team before use.
 export const removeTaskBlocker = (
   taskId: string,
   blockerTaskId: string

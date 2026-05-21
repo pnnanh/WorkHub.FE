@@ -36,12 +36,16 @@ export const presenceApi = {
       data,
     }),
 
+  // TODO: [UNCONFIRMED] The GET /api/v1/presence/online-count endpoint is not documented
+  // in the BE API reference. Verify with the backend team before using in production features.
   getOnlineCount: () =>
     request<number>({
       url: API_ENDPOINTS.presence.onlineCount,
       method: 'GET',
     }),
 
+  // TODO: [UNCONFIRMED] The GET /api/v1/presence/online-users endpoint is not documented
+  // in the BE API reference. Verify with the backend team before using in production features.
   getOnlineUsers: () =>
     request<string[]>({
       url: API_ENDPOINTS.presence.onlineUsers,

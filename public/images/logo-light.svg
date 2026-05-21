@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" fill="none">
+  <!-- Icon mark -->
+  <rect x="4" y="8" width="24" height="24" rx="6" fill="#6366f1"/>
+  <path d="M10 20 L16 14 L22 20 L16 26 Z" fill="white" opacity="0.9"/>
+  <circle cx="16" cy="20" r="3" fill="white"/>
+  <!-- Wordmark -->
+  <text x="36" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1e1b4b" letter-spacing="-0.3">Work</text>
+  <text x="76" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#6366f1" letter-spacing="-0.3">Hub</text>
+</svg>

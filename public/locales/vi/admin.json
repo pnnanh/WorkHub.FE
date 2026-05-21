@@ -126,5 +126,31 @@
       "inProgress": "Đang thực hiện",
       "done": "Hoàn thành"
     }
+  },
+  "dashboard": {
+    "title": "Trang quản trị",
+    "subtitle": "Quản lý người dùng, tổ chức và giám sát sức khỏe hệ thống.",
+    "cards": {
+      "users": {
+        "title": "Quản lý người dùng",
+        "description": "Xem, kích hoạt, tạm ngưng và quản lý tất cả người dùng.",
+        "action": "Quản lý người dùng"
+      },
+      "organizations": {
+        "title": "Tổ chức",
+        "description": "Xem và quản lý các tổ chức cùng thành viên của họ.",
+        "action": "Quản lý tổ chức"
+      },
+      "auditLog": {
+        "title": "Nhật ký hoạt động",
+        "description": "Xem lại toàn bộ hoạt động hệ thống và sự kiện bảo mật.",
+        "action": "Xem nhật ký"
+      },
+      "systemHealth": {
+        "title": "Sức khỏe hệ thống",
+        "description": "Giám sát tình trạng cơ sở hạ tầng, uptime và chỉ số hiệu năng.",
+        "action": "Xem sức khỏe hệ thống"
+      }
+    }
   }
 }

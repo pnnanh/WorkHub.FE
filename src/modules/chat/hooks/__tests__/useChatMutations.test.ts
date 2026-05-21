@@ -3,21 +3,22 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createElement } from 'react';
 import type { PropsWithChildren } from 'react';
-import { chatApi } from '../../api/chat.api';
 import { useChatMutations } from '../useChatMutations';
 
-vi.mock('../../api/chat.api', () => ({
-  chatApi: {
-    createRoom: vi.fn(),
-    sendMessage: vi.fn(),
-    editMessage: vi.fn(),
-    deleteMessage: vi.fn(),
-    reactToMessage: vi.fn(),
-    addMember: vi.fn(),
-    removeMember: vi.fn(),
-    leaveRoom: vi.fn(),
-    markRead: vi.fn(),
-  },
+const chatApiMocks = vi.hoisted(() => ({
+  createRoom: vi.fn(),
+  sendMessage: vi.fn(),
+  editMessage: vi.fn(),
+  deleteMessage: vi.fn(),
+  reactToMessage: vi.fn(),
+  addMember: vi.fn(),
+  removeMember: vi.fn(),
+  leaveRoom: vi.fn(),
+  markRead: vi.fn(),
+}));
+
+vi.mock('@/modules/chat/api/chat.api', () => ({
+  chatApi: chatApiMocks,
 }));
 
 const createWrapper = () => {
@@ -43,7 +44,7 @@ describe('useChatMutations — failure modes', () => {
 
   describe('sendMessage', () => {
     it('transitions to error state when the API call fails', async () => {
-      vi.mocked(chatApi.sendMessage).mockRejectedValue(networkError);
+      chatApiMocks.sendMessage.mockRejectedValue(networkError);
 
       const { result } = renderHook(() => useChatMutations(), { wrapper: createWrapper() });
 
@@ -54,7 +55,7 @@ describe('useChatMutations — failure modes', () => {
     });
 
     it('transitions to success state when the API call succeeds', async () => {
-      vi.mocked(chatApi.sendMessage).mockResolvedValue(apiSuccess(null));
+      chatApiMocks.sendMessage.mockResolvedValue(apiSuccess(null));
 
       const { result } = renderHook(() => useChatMutations(), { wrapper: createWrapper() });
 
@@ -66,7 +67,7 @@ describe('useChatMutations — failure modes', () => {
 
   describe('editMessage', () => {
     it('transitions to error state when editing fails', async () => {
-      vi.mocked(chatApi.editMessage).mockRejectedValue(networkError);
+      chatApiMocks.editMessage.mockRejectedValue(networkError);
 
       const { result } = renderHook(() => useChatMutations(), { wrapper: createWrapper() });
 
@@ -76,7 +77,7 @@ describe('useChatMutations — failure modes', () => {
     });
 
     it('succeeds when API returns success', async () => {
-      vi.mocked(chatApi.editMessage).mockResolvedValue(apiSuccess(null));
+      chatApiMocks.editMessage.mockResolvedValue(apiSuccess(null));
 
       const { result } = renderHook(() => useChatMutations(), { wrapper: createWrapper() });
 
@@ -88,7 +89,7 @@ describe('useChatMutations — failure modes', () => {
 
   describe('deleteMessage', () => {
     it('transitions to error state when delete fails', async () => {
-      vi.mocked(chatApi.deleteMessage).mockRejectedValue(networkError);
+      chatApiMocks.deleteMessage.mockRejectedValue(networkError);
 
       const { result } = renderHook(() => useChatMutations(), { wrapper: createWrapper() });
 
@@ -98,7 +99,7 @@ describe('useChatMutations — failure modes', () => {
     });
 
     it('succeeds when API returns success', async () => {
-      vi.mocked(chatApi.deleteMessage).mockResolvedValue(apiSuccess(null));
+      chatApiMocks.deleteMessage.mockResolvedValue(apiSuccess(null));
 
       const { result } = renderHook(() => useChatMutations(), { wrapper: createWrapper() });
 
@@ -110,7 +111,7 @@ describe('useChatMutations — failure modes', () => {
 
   describe('addMember', () => {
     it('transitions to error state when adding a member fails', async () => {
-      vi.mocked(chatApi.addMember).mockRejectedValue(networkError);
+      chatApiMocks.addMember.mockRejectedValue(networkError);
 
       const { result } = renderHook(() => useChatMutations(), { wrapper: createWrapper() });
 
@@ -122,7 +123,7 @@ describe('useChatMutations — failure modes', () => {
 
   describe('leaveRoom', () => {
     it('transitions to error state when leaving a room fails', async () => {
-      vi.mocked(chatApi.leaveRoom).mockRejectedValue(networkError);
+      chatApiMocks.leaveRoom.mockRejectedValue(networkError);
 
       const { result } = renderHook(() => useChatMutations(), { wrapper: createWrapper() });
 
@@ -132,7 +133,7 @@ describe('useChatMutations — failure modes', () => {
     });
 
     it('succeeds when API returns success', async () => {
-      vi.mocked(chatApi.leaveRoom).mockResolvedValue(apiSuccess(null));
+      chatApiMocks.leaveRoom.mockResolvedValue(apiSuccess(null));
 
       const { result } = renderHook(() => useChatMutations(), { wrapper: createWrapper() });
 
@@ -144,7 +145,7 @@ describe('useChatMutations — failure modes', () => {
 
   describe('markRead', () => {
     it('transitions to error state when markRead fails', async () => {
-      vi.mocked(chatApi.markRead).mockRejectedValue(networkError);
+      chatApiMocks.markRead.mockRejectedValue(networkError);
 
       const { result } = renderHook(() => useChatMutations(), { wrapper: createWrapper() });
 

@@ -46,15 +46,13 @@ import type {
   BulkCancelTasksRequest,
   BulkDeleteTasksRequest,
   AddTaskBlockerRequest,
-  Task,
-  TaskComment,
   AddReminderRequest,
   TaskAttachment,
   AddAttachmentRequest,
 } from '../types';
 
 export const useCreateTask = () => {
-  return useApiMutation<Task, ApiError, CreateTaskRequest>({
+  return useApiMutation<{ id: string }, ApiError, CreateTaskRequest>({
     mutationFn: async (payload) => {
       const response = await createTask(payload);
       return unwrapApiResponse(response, 'Failed to create task');
@@ -248,7 +246,7 @@ export const useAddTaskAttachment = (taskId?: string) => {
 };
 
 export const useDuplicateTask = () => {
-  return useApiMutation<Task, ApiError, string>({
+  return useApiMutation<{ id: string }, ApiError, string>({
     mutationFn: async (taskId) => {
       const response = await duplicateTask(taskId);
       return unwrapApiResponse(response, 'Failed to duplicate task');

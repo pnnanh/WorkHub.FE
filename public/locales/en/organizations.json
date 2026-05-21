@@ -153,5 +153,19 @@
     "maxLength": "{{field}} must be at most {{max}} characters",
     "invalidUrl": "{{field}} must be a valid URL",
     "invalidUserId": "Invalid user ID"
+  },
+  "invitationResponse": {
+    "title": "Organization Invitation",
+    "subtitle": "You have been invited to join {{orgName}}.",
+    "fallbackOrgName": "this organization",
+    "accept": "Accept Invitation",
+    "decline": "Decline Invitation",
+    "acceptedTitle": "Invitation Accepted!",
+    "acceptedMessage": "You are now a member of {{orgName}}.",
+    "declinedTitle": "Invitation Declined",
+    "declinedMessage": "You have declined the invitation to {{orgName}}.",
+    "goToOrganization": "View Organization",
+    "goToDashboard": "Go to Dashboard",
+    "errorMessage": "Something went wrong. The invitation may have expired or been cancelled."
   }
 }

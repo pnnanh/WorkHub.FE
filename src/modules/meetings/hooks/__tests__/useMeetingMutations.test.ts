@@ -3,27 +3,28 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createElement } from 'react';
 import type { PropsWithChildren } from 'react';
-import { meetingsApi } from '../../api/meetings.api';
 import { useMeetingMutations } from '../useMeetingMutations';
 import { MeetingStatus } from '../../types/meeting.types';
 
-vi.mock('../../api/meetings.api', () => ({
-  meetingsApi: {
-    createMeeting: vi.fn(),
-    updateMeeting: vi.fn(),
-    rescheduleMeeting: vi.fn(),
-    addAttendee: vi.fn(),
-    removeAttendee: vi.fn(),
-    addAgendaItem: vi.fn(),
-    updateAgendaItem: vi.fn(),
-    deleteAgendaItem: vi.fn(),
-    startMeeting: vi.fn(),
-    endMeeting: vi.fn(),
-    addMinutes: vi.fn(),
-    updateMinutes: vi.fn(),
-    respondToMeeting: vi.fn(),
-    cancelMeeting: vi.fn(),
-  },
+const meetingsApiMocks = vi.hoisted(() => ({
+  createMeeting: vi.fn(),
+  updateMeeting: vi.fn(),
+  rescheduleMeeting: vi.fn(),
+  addAttendee: vi.fn(),
+  removeAttendee: vi.fn(),
+  addAgendaItem: vi.fn(),
+  updateAgendaItem: vi.fn(),
+  deleteAgendaItem: vi.fn(),
+  startMeeting: vi.fn(),
+  endMeeting: vi.fn(),
+  addMinutes: vi.fn(),
+  updateMinutes: vi.fn(),
+  respondToMeeting: vi.fn(),
+  cancelMeeting: vi.fn(),
+}));
+
+vi.mock('@/modules/meetings/api/meetings.api', () => ({
+  meetingsApi: meetingsApiMocks,
 }));
 
 const createWrapper = () => {
@@ -52,7 +53,7 @@ describe('useMeetingMutations — failure modes', () => {
 
   describe('createMeeting', () => {
     it('transitions to error state when creation fails', async () => {
-      vi.mocked(meetingsApi.createMeeting).mockResolvedValue(apiFailure);
+      meetingsApiMocks.createMeeting.mockResolvedValue(apiFailure);
 
       const { result } = renderHook(() => useMeetingMutations(), { wrapper: createWrapper() });
 
@@ -79,7 +80,7 @@ describe('useMeetingMutations — failure modes', () => {
         agendaItems: [],
         actionItems: [],
       };
-      vi.mocked(meetingsApi.createMeeting).mockResolvedValue(apiSuccess(mockMeeting));
+      meetingsApiMocks.createMeeting.mockResolvedValue(apiSuccess(mockMeeting));
 
       const { result } = renderHook(() => useMeetingMutations(), { wrapper: createWrapper() });
 
@@ -95,7 +96,7 @@ describe('useMeetingMutations — failure modes', () => {
 
   describe('cancelMeeting', () => {
     it('transitions to error state when cancellation fails', async () => {
-      vi.mocked(meetingsApi.cancelMeeting).mockResolvedValue(apiFailure);
+      meetingsApiMocks.cancelMeeting.mockResolvedValue(apiFailure);
 
       const { result } = renderHook(() => useMeetingMutations(), { wrapper: createWrapper() });
 
@@ -105,7 +106,7 @@ describe('useMeetingMutations — failure modes', () => {
     });
 
     it('transitions to success state when cancellation succeeds', async () => {
-      vi.mocked(meetingsApi.cancelMeeting).mockResolvedValue(
+      meetingsApiMocks.cancelMeeting.mockResolvedValue(
         apiSuccess({ id: 'meeting-1', status: MeetingStatus.Cancelled })
       );
 
@@ -119,7 +120,7 @@ describe('useMeetingMutations — failure modes', () => {
 
   describe('startMeeting', () => {
     it('transitions to error state when starting fails', async () => {
-      vi.mocked(meetingsApi.startMeeting).mockResolvedValue(apiFailure);
+      meetingsApiMocks.startMeeting.mockResolvedValue(apiFailure);
 
       const { result } = renderHook(() => useMeetingMutations(), { wrapper: createWrapper() });
 
@@ -129,7 +130,7 @@ describe('useMeetingMutations — failure modes', () => {
     });
 
     it('transitions to success state when starting succeeds', async () => {
-      vi.mocked(meetingsApi.startMeeting).mockResolvedValue(apiSuccess({ id: 'meeting-1', status: MeetingStatus.InProgress }));
+      meetingsApiMocks.startMeeting.mockResolvedValue(apiSuccess({ id: 'meeting-1', status: MeetingStatus.InProgress }));
 
       const { result } = renderHook(() => useMeetingMutations(), { wrapper: createWrapper() });
 
@@ -141,7 +142,7 @@ describe('useMeetingMutations — failure modes', () => {
 
   describe('endMeeting', () => {
     it('transitions to error state when ending fails', async () => {
-      vi.mocked(meetingsApi.endMeeting).mockResolvedValue(apiFailure);
+      meetingsApiMocks.endMeeting.mockResolvedValue(apiFailure);
 
       const { result } = renderHook(() => useMeetingMutations(), { wrapper: createWrapper() });
 
@@ -153,7 +154,7 @@ describe('useMeetingMutations — failure modes', () => {
 
   describe('addAttendee', () => {
     it('transitions to error state when adding attendee fails', async () => {
-      vi.mocked(meetingsApi.addAttendee).mockResolvedValue(apiFailure);
+      meetingsApiMocks.addAttendee.mockResolvedValue(apiFailure);
 
       const { result } = renderHook(() => useMeetingMutations(), { wrapper: createWrapper() });
 
@@ -163,7 +164,7 @@ describe('useMeetingMutations — failure modes', () => {
     });
 
     it('transitions to success state when adding attendee succeeds', async () => {
-      vi.mocked(meetingsApi.addAttendee).mockResolvedValue(apiSuccess(undefined));
+      meetingsApiMocks.addAttendee.mockResolvedValue(apiSuccess(undefined));
 
       const { result } = renderHook(() => useMeetingMutations(), { wrapper: createWrapper() });
 
@@ -175,7 +176,7 @@ describe('useMeetingMutations — failure modes', () => {
 
   describe('respondToMeeting', () => {
     it('transitions to error state when responding fails', async () => {
-      vi.mocked(meetingsApi.respondToMeeting).mockResolvedValue(apiFailure);
+      meetingsApiMocks.respondToMeeting.mockResolvedValue(apiFailure);
 
       const { result } = renderHook(() => useMeetingMutations(), { wrapper: createWrapper() });
 
@@ -187,7 +188,7 @@ describe('useMeetingMutations — failure modes', () => {
 
   describe('addAgendaItem', () => {
     it('transitions to error state when adding agenda item fails', async () => {
-      vi.mocked(meetingsApi.addAgendaItem).mockResolvedValue(apiFailure);
+      meetingsApiMocks.addAgendaItem.mockResolvedValue(apiFailure);
 
       const { result } = renderHook(() => useMeetingMutations(), { wrapper: createWrapper() });
 

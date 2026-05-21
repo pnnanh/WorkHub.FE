@@ -153,5 +153,19 @@
     "maxLength": "{{field}} phải có tối đa {{max}} ký tự",
     "invalidUrl": "{{field}} phải là URL hợp lệ",
     "invalidUserId": "Mã người dùng không hợp lệ"
+  },
+  "invitationResponse": {
+    "title": "Lời mời tham gia tổ chức",
+    "subtitle": "Bạn đã được mời tham gia {{orgName}}.",
+    "fallbackOrgName": "tổ chức này",
+    "accept": "Chấp nhận lời mời",
+    "decline": "Từ chối lời mời",
+    "acceptedTitle": "Đã chấp nhận lời mời!",
+    "acceptedMessage": "Bạn hiện là thành viên của {{orgName}}.",
+    "declinedTitle": "Đã từ chối lời mời",
+    "declinedMessage": "Bạn đã từ chối lời mời tham gia {{orgName}}.",
+    "goToOrganization": "Xem tổ chức",
+    "goToDashboard": "Về trang chủ",
+    "errorMessage": "Đã xảy ra lỗi. Lời mời có thể đã hết hạn hoặc bị hủy."
   }
 }

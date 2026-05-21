@@ -99,6 +99,7 @@ export const getNotificationStatistics = async (): Promise<ApiResponse<Notificat
 // Send notification — this feature is not yet available in the backend.
 // The function is kept for UI compatibility but will always return a failure response.
 export const sendNotification = async (
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _data: import('../types/notification.types').SendNotificationRequest
 ): Promise<ApiResponse<void>> => {
   return {

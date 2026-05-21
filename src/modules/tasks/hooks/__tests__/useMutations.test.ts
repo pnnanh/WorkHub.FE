@@ -3,11 +3,22 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createElement } from 'react';
 import type { PropsWithChildren } from 'react';
-import * as tasksApi from '../../api/tasks.api';
 import { useCreateTask, useUpdateTask, useDeleteTask, useChangeTaskStatus } from '../useTaskMutations';
 import { TaskStatus } from '../../types';
 
-vi.mock('../../api/tasks.api');
+const taskApiMocks = vi.hoisted(() => ({
+  createTask: vi.fn(),
+  updateTask: vi.fn(),
+  deleteTask: vi.fn(),
+  changeTaskStatus: vi.fn(),
+}));
+
+vi.mock('@/modules/tasks/api/tasks.api', () => ({
+  createTask: taskApiMocks.createTask,
+  updateTask: taskApiMocks.updateTask,
+  deleteTask: taskApiMocks.deleteTask,
+  changeTaskStatus: taskApiMocks.changeTaskStatus,
+}));
 
 const createWrapper = () => {
   const queryClient = new QueryClient({
@@ -45,7 +56,7 @@ describe('useCreateTask — failure modes', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('transitions to error state when task creation fails', async () => {
-    vi.mocked(tasksApi.createTask).mockResolvedValue(apiFailure);
+    taskApiMocks.createTask.mockResolvedValue(apiFailure);
 
     const { result } = renderHook(() => useCreateTask(), { wrapper: createWrapper() });
 
@@ -60,7 +71,7 @@ describe('useCreateTask — failure modes', () => {
   });
 
   it('transitions to success state when task creation succeeds', async () => {
-    vi.mocked(tasksApi.createTask).mockResolvedValue(apiSuccess(minimalTask));
+    taskApiMocks.createTask.mockResolvedValue(apiSuccess(minimalTask));
 
     const { result } = renderHook(() => useCreateTask(), { wrapper: createWrapper() });
 
@@ -75,7 +86,7 @@ describe('useCreateTask — failure modes', () => {
   });
 
   it('throws when API returns success false but no value', async () => {
-    vi.mocked(tasksApi.createTask).mockResolvedValue({ isSuccess: false, isFailure: true, value: null, error: null });
+    taskApiMocks.createTask.mockResolvedValue({ isSuccess: false, isFailure: true, value: null, error: null });
 
     const { result } = renderHook(() => useCreateTask(), { wrapper: createWrapper() });
 
@@ -89,7 +100,7 @@ describe('useUpdateTask — failure modes', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('transitions to error state when update fails', async () => {
-    vi.mocked(tasksApi.updateTask).mockResolvedValue(apiFailure);
+    taskApiMocks.updateTask.mockResolvedValue(apiFailure);
 
     const { result } = renderHook(() => useUpdateTask('task-1'), { wrapper: createWrapper() });
 
@@ -99,7 +110,7 @@ describe('useUpdateTask — failure modes', () => {
   });
 
   it('transitions to success state when update succeeds', async () => {
-    vi.mocked(tasksApi.updateTask).mockResolvedValue(apiSuccess(undefined));
+    taskApiMocks.updateTask.mockResolvedValue(apiSuccess(undefined));
 
     const { result } = renderHook(() => useUpdateTask('task-1'), { wrapper: createWrapper() });
 
@@ -114,7 +125,7 @@ describe('useUpdateTask — failure modes', () => {
     result.current.mutate({ title: 'Updated' });
 
     await waitFor(() => expect(result.current.isError).toBe(true));
-    expect(tasksApi.updateTask).not.toHaveBeenCalled();
+    expect(taskApiMocks.updateTask).not.toHaveBeenCalled();
   });
 });
 
@@ -122,7 +133,7 @@ describe('useChangeTaskStatus — failure modes', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('transitions to error state when status change fails', async () => {
-    vi.mocked(tasksApi.changeTaskStatus).mockResolvedValue(apiFailure);
+    taskApiMocks.changeTaskStatus.mockResolvedValue(apiFailure);
 
     const { result } = renderHook(() => useChangeTaskStatus('task-1'), { wrapper: createWrapper() });
 
@@ -132,7 +143,7 @@ describe('useChangeTaskStatus — failure modes', () => {
   });
 
   it('transitions to success state when status change succeeds', async () => {
-    vi.mocked(tasksApi.changeTaskStatus).mockResolvedValue(apiSuccess(undefined));
+    taskApiMocks.changeTaskStatus.mockResolvedValue(apiSuccess(undefined));
 
     const { result } = renderHook(() => useChangeTaskStatus('task-1'), { wrapper: createWrapper() });
 
@@ -147,7 +158,7 @@ describe('useChangeTaskStatus — failure modes', () => {
     result.current.mutate({ newStatus: TaskStatus.Done });
 
     await waitFor(() => expect(result.current.isError).toBe(true));
-    expect(tasksApi.changeTaskStatus).not.toHaveBeenCalled();
+    expect(taskApiMocks.changeTaskStatus).not.toHaveBeenCalled();
   });
 });
 
@@ -155,7 +166,7 @@ describe('useDeleteTask — failure modes', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('transitions to error state when delete fails', async () => {
-    vi.mocked(tasksApi.deleteTask).mockResolvedValue(apiFailure);
+    taskApiMocks.deleteTask.mockResolvedValue(apiFailure);
 
     const { result } = renderHook(() => useDeleteTask(), { wrapper: createWrapper() });
 
@@ -165,7 +176,7 @@ describe('useDeleteTask — failure modes', () => {
   });
 
   it('transitions to success state when delete succeeds', async () => {
-    vi.mocked(tasksApi.deleteTask).mockResolvedValue(apiSuccess(undefined));
+    taskApiMocks.deleteTask.mockResolvedValue(apiSuccess(undefined));
 
     const { result } = renderHook(() => useDeleteTask(), { wrapper: createWrapper() });
 

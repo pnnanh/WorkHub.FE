@@ -189,10 +189,15 @@ export class ChatHub {
   async sendMessage(roomId: string, content: string) {
     try {
       await this.connection.invoke('SendMessage', { roomId, content });
-    } catch (err) {
-      const error = err instanceof Error ? err : new Error(String(err));
-      this.callbacks.onSendError?.(error);
-      throw error;
+    } catch {
+      // Legacy positional-args fallback while BE is migrating to request-object signature
+      try {
+        await this.connection.invoke('SendMessage', roomId, content);
+      } catch (err) {
+        const error = err instanceof Error ? err : new Error(String(err));
+        this.callbacks.onSendError?.(error);
+        throw error;
+      }
     }
   }
 

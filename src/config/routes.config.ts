@@ -24,6 +24,7 @@ export const ROUTES = {
   ORGANIZATIONS: '/organizations',
   ORGANIZATION_DETAIL: '/organizations/:id',
   ORGANIZATION_SETTINGS: '/organizations/:id/settings',
+  INVITATION_RESPONSE: '/invitations/:organizationId/:inviteId',
 
   // Team routes
   TEAMS: '/teams',
@@ -57,6 +58,9 @@ export const ROUTES = {
 
   // Settings
   SETTINGS: '/settings',
+
+  // Admin hub
+  ADMIN: '/admin',
 
   // System
   SYSTEM_HEALTH: '/system/health',

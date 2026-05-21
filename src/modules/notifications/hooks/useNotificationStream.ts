@@ -8,6 +8,7 @@
  * Real-time notifications are delivered via the SignalR hub (useNotificationHub).
  * This hook is kept as a no-op stub to avoid breaking any future import sites.
  */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const useNotificationStream = (_enabled = true) => {
   return { disconnect: () => undefined };
 };

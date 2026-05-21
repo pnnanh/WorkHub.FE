@@ -38,6 +38,8 @@ export const FileBrowser = ({
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [isMetaOpen, setIsMetaOpen] = useState(false);
   const [shareUserIds, setShareUserIds] = useState('');
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [_sharePermissions, setSharePermissions] = useState('Read');
   const [metaDescription, setMetaDescription] = useState('');
   const [metaVisibility, setMetaVisibility] = useState<FileVisibility>(FileVisibility.Private);
 

@@ -74,7 +74,7 @@ export const ChatPage = () => {
     return [
       ...messagesFromApi as Message[],
       ...(realtimeMessages as Message[]).filter((m) => !seen.has(m.id)),
-    ];
+    ].sort((a, b) => new Date(a.sentAt).getTime() - new Date(b.sentAt).getTime());
   }, [messagesFromApi, realtimeMessages]);
   const editingMessage = allMessages.find((message) => message.id === editingMessageId);
   const lastMessageId = useMemo(() => allMessages[allMessages.length - 1]?.id, [allMessages]);

@@ -126,5 +126,31 @@
       "inProgress": "In Progress",
       "done": "Done"
     }
+  },
+  "dashboard": {
+    "title": "Admin Dashboard",
+    "subtitle": "Manage users, organizations, and monitor system health.",
+    "cards": {
+      "users": {
+        "title": "User Management",
+        "description": "View, activate, suspend, and manage all platform users.",
+        "action": "Manage Users"
+      },
+      "organizations": {
+        "title": "Organizations",
+        "description": "View and manage organizations and their memberships.",
+        "action": "Manage Organizations"
+      },
+      "auditLog": {
+        "title": "Audit Log",
+        "description": "Review system-wide activity records and security events.",
+        "action": "View Audit Log"
+      },
+      "systemHealth": {
+        "title": "System Health",
+        "description": "Monitor infrastructure health, uptime, and performance metrics.",
+        "action": "View System Health"
+      }
+    }
   }
 }
