@@ -1,0 +1,40 @@
+flowchart TD
+    subgraph "Mutation Triggers Cache Invalidation"
+        Mutation["useMutation\n(create / update / delete)"]
+        OnSuccess["onSuccess callback"]
+        Invalidate["queryClient.invalidateQueries(key)"]
+        Refetch["React Query\nauto-refetch\n(background)"]
+        UI["UI re-renders\nwith fresh data"]
+    end
+
+    Mutation -->|"mutate() called"| OnSuccess
+    OnSuccess --> Invalidate
+    Invalidate --> Refetch
+    Refetch --> UI
+
+    subgraph "Key Invalidation Patterns"
+        TaskCreate["createTask mutation\n→ invalidate ['tasks','list']"]
+        TaskUpdate["updateTask mutation\n→ invalidate ['tasks','list']\n→ invalidate ['tasks','detail',id]"]
+        TaskDelete["deleteTask mutation\n→ invalidate ['tasks','list']"]
+
+        ChatSend["sendMessage mutation\n→ invalidate ['chat','messages',roomId]"]
+
+        NotifRead["markNotifRead mutation\n→ invalidate ['notifications','list']\n→ invalidate ['notifications','unread-count']"]
+
+        OrgUpdate["updateOrg mutation\n→ invalidate ['organizations','detail',orgId]\n→ invalidate ['organizations','list']"]
+
+        ProfileUpdate["updateProfile mutation\n→ invalidate ['users','me']"]
+    end
+
+    subgraph "Optimistic Update Pattern (where used)"
+        OptimisticUpdate["queryClient.setQueryData\n(before request)"]
+        RollbackOnError["onError: queryClient.setQueryData\n(revert to previous)"]
+        ConfirmOnSuccess["onSettled: invalidateQueries\n(confirm with server)"]
+    end
+
+    subgraph "Manual Invalidation (SignalR)"
+        SignalREvent["SignalR Event Received\n(ReceiveMessage, ReceiveNotification)"]
+        ManualInvalidate["queryClient.invalidateQueries\n(called from hub handler)"]
+        SignalREvent --> ManualInvalidate
+        ManualInvalidate --> Refetch
+    end

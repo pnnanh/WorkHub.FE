@@ -1,0 +1,52 @@
+sequenceDiagram
+    participant U as User
+    participant ChatPage as ChatPage
+    participant ChatHook as useChatRoom
+    participant ChatHubSingleton as chatHub (Singleton)
+    participant SR as SignalR /hubs/chat
+    participant BE as Backend
+    participant RQ as React Query Cache
+    participant NotifHook as useNotificationHub
+    participant NotifHub as notificationHub (Singleton)
+    participant SR2 as SignalR /hubs/notifications
+
+    Note over ChatHubSingleton,SR: === CHAT HUB INIT ===
+    ChatPage->>ChatHook: mount
+    ChatHook->>ChatHubSingleton: chatHub.start()
+    ChatHubSingleton->>SR: WebSocket connect (with accessToken)
+    SR-->>ChatHubSingleton: Connected
+    ChatHook->>ChatHubSingleton: chatHub.joinRoom(roomId)
+    ChatHubSingleton->>SR: JoinRoom {roomId}
+    SR-->>ChatHubSingleton: Room joined
+
+    Note over ChatHubSingleton,RQ: === SEND MESSAGE ===
+    U->>ChatPage: Type + send message
+    ChatPage->>ChatHook: sendMessage(content)
+    ChatHook->>SR: SendMessage {roomId, content}
+    SR->>BE: Persist message
+    BE-->>SR: Broadcast to room
+    SR-->>ChatHubSingleton: ReceiveMessage event
+    ChatHubSingleton->>RQ: queryClient.invalidateQueries(['chat','messages',roomId])
+    RQ-->>ChatPage: Re-render with new message
+
+    Note over NotifHub,RQ: === NOTIFICATION HUB ===
+    NotifHook->>NotifHub: notificationHub.start()
+    NotifHub->>SR2: WebSocket connect (with accessToken)
+    SR2-->>NotifHub: Connected
+    NotifHook->>NotifHub: joinUserGroup(userId)
+    NotifHub->>SR2: JoinUserGroup {userId}
+    SR2-->>NotifHub: Group joined
+
+    Note over SR2,RQ: === NOTIFICATION RECEIVED ===
+    BE->>SR2: Push notification to user group
+    SR2-->>NotifHub: ReceiveNotification event
+    NotifHub->>RQ: invalidateQueries(['notifications','list'])
+    NotifHub->>RQ: invalidateQueries(['notifications','unread-count'])
+    RQ-->>U: Notification bell updates
+
+    Note over ChatHubSingleton,SR: === HUB RECONNECT ===
+    SR--xChatHubSingleton: Connection dropped
+    ChatHubSingleton->>ChatHubSingleton: Auto-reconnect (SignalR built-in)
+    ChatHubSingleton->>SR: Reconnect with fresh token
+    SR-->>ChatHubSingleton: Reconnected
+    ChatHubSingleton->>SR: Re-join all rooms (joinedRooms Set)

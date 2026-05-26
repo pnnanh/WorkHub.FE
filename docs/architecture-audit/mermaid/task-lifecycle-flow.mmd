@@ -1,0 +1,48 @@
+flowchart TD
+    subgraph "Task Status State Machine"
+        Open(["Open\n(initial state)"])
+        InProgress(["In Progress"])
+        UnderReview(["Under Review"])
+        Done(["Done"])
+        Cancelled(["Cancelled"])
+        Blocked(["Blocked"])
+    end
+
+    Open -->|"Assign + Start\nPATCH status='in-progress'"| InProgress
+    Open -->|"Cancel Task\nPATCH status='cancelled'"| Cancelled
+    InProgress -->|"Submit for Review\nPATCH status='under-review'"| UnderReview
+    InProgress -->|"Block (dependency)\nPATCH status='blocked'"| Blocked
+    InProgress -->|"Cancel\nPATCH status='cancelled'"| Cancelled
+    UnderReview -->|"Approve\nPATCH status='done'"| Done
+    UnderReview -->|"Request Changes\nPATCH status='in-progress'"| InProgress
+    Blocked -->|"Unblock\nPATCH status='in-progress'"| InProgress
+    Done -->|"Reopen\nPATCH status='open'"| Open
+    Cancelled -->|"Reopen\nPATCH status='open'"| Open
+
+    subgraph "UI Transitions"
+        TaskCard["TaskCard\n(shows current status badge)"]
+        StatusSelect["Status Dropdown\n(allowed transitions only)"]
+        DnDBoard["Kanban Board\n(DnD kit drag → column = status)"]
+        UpdateMutation["useUpdateTask mutation\nPATCH /api/tasks/:id"]
+        Optimistic["Optimistic update\n(UI updates before server confirms)"]
+        InvalidateOnSuccess["invalidate\n['tasks','list']\n['tasks','detail',id]"]
+    end
+
+    TaskCard --> StatusSelect
+    StatusSelect -->|"User selects status"| UpdateMutation
+    DnDBoard -->|"Card dropped in column"| UpdateMutation
+    UpdateMutation --> Optimistic
+    Optimistic -->|"onSuccess"| InvalidateOnSuccess
+    InvalidateOnSuccess --> TaskCard
+
+    subgraph "Priority Levels"
+        PL["low → medium → high → urgent"]
+    end
+
+    subgraph "Due Date Flow"
+        DueDateSet["Task has dueDate set"]
+        Overdue["Overdue\n(dueDate < now AND status != done)"]
+        DueSoon["Due Soon\n(dueDate < now + 24h)"]
+        DueDateSet -->|"Passes dueDate"| Overdue
+        DueDateSet -->|"Approaching"| DueSoon
+    end

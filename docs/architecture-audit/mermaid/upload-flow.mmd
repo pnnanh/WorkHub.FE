@@ -1,0 +1,48 @@
+sequenceDiagram
+    participant U as User
+    participant FileComp as FileUploadComponent
+    participant Hook as useFileUpload
+    participant FormData as FormData Builder
+    participant AX as Axios Client
+    participant BE as Backend /api/files
+    participant RQ as React Query
+
+    Note over U,RQ: === FILE SELECT ===
+    U->>FileComp: Select file(s) via input
+    FileComp->>FileComp: Validate: type, size (client-side)
+    alt File invalid
+        FileComp-->>U: Show error (too large / wrong type)
+    else File valid
+        FileComp-->>U: Preview thumbnail (if image)
+        FileComp->>Hook: uploadFile(file, metadata)
+    end
+
+    Note over Hook,BE: === UPLOAD ===
+    Hook->>FormData: new FormData()
+    FormData->>FormData: append('file', file)
+    FormData->>FormData: append('orgId', activeOrgId)
+    FormData->>FormData: append('folderId', folderId)
+
+    Hook->>AX: POST /api/files\n(multipart/form-data)
+    AX->>AX: Set Content-Type: multipart/form-data\n(axios handles boundary automatically)
+    AX->>BE: Upload with onUploadProgress callback
+
+    loop Progress updates
+        BE-->>AX: Partial upload acknowledgment
+        AX->>Hook: onUploadProgress(percentage)
+        Hook-->>FileComp: setProgress(percentage)
+        FileComp-->>U: Show progress bar
+    end
+
+    alt Upload success
+        BE-->>AX: 200 { fileId, url, name }
+        AX-->>Hook: FileResponse
+        Hook->>RQ: invalidateQueries(['files','list'])
+        Hook-->>FileComp: onSuccess(fileId)
+        FileComp-->>U: Show success + file appears in list
+    else Upload failed
+        BE-->>AX: Error (4xx/5xx)
+        AX-->>Hook: ApiError
+        Hook-->>FileComp: onError(error)
+        FileComp-->>U: Show error toast + retry option
+    end

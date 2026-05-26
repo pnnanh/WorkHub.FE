@@ -1,0 +1,61 @@
+flowchart TD
+    subgraph "Admin Route Guard"
+        AR["AdminRoute\n(Route Guard Component)"]
+        Auth{"useAuth()\nuser loaded?"}
+        IsAdmin{"user.role\n=== 'Admin'?"}
+        Deny["Redirect to\n/unauthorized"]
+        Allow["Render AdminLayout\n+ child routes"]
+    end
+
+    AR --> Auth
+    Auth -->|"loading: true"| Spinner["Show Spinner"]
+    Auth -->|"user: null"| LoginRedirect["Redirect to /login"]
+    Auth -->|"user resolved"| IsAdmin
+    IsAdmin -->|"No"| Deny
+    IsAdmin -->|"Yes"| Allow
+
+    subgraph "Admin Pages"
+        AdminDash["AdminDashboard\n/admin"]
+        AdminUsers["AdminUsersPage\n/admin/users"]
+        AdminOrgs["AdminOrgsPage\n/admin/organizations"]
+        AdminSettings["AdminSettingsPage\n/admin/settings"]
+    end
+
+    Allow --> AdminDash
+    Allow --> AdminUsers
+    Allow --> AdminOrgs
+    Allow --> AdminSettings
+
+    subgraph "Admin User Actions"
+        ListUsers["GET /admin/users\nuseAdminUsers()"]
+        CreateUser["POST /admin/users\ncreateUser mutation"]
+        UpdateRole["PATCH /admin/users/:id/role\nupdateUserRole mutation"]
+        DeactivateUser["PATCH /admin/users/:id/deactivate\ndeactivateUser mutation"]
+        DeleteUser["DELETE /admin/users/:id\ndeleteUser mutation"]
+    end
+
+    AdminUsers --> ListUsers
+    AdminUsers --> CreateUser
+    AdminUsers --> UpdateRole
+    AdminUsers --> DeactivateUser
+    AdminUsers --> DeleteUser
+
+    subgraph "Admin Org Actions"
+        ListOrgs["GET /admin/organizations\nuseAdminOrgs()"]
+        CreateOrg["POST /admin/organizations\ncreateOrg mutation"]
+        SuspendOrg["PATCH /admin/organizations/:id/suspend"]
+        DeleteOrg["DELETE /admin/organizations/:id"]
+    end
+
+    AdminOrgs --> ListOrgs
+    AdminOrgs --> CreateOrg
+    AdminOrgs --> SuspendOrg
+    AdminOrgs --> DeleteOrg
+
+    subgraph "Cache Invalidation"
+        CreateUser --> Inv1["invalidate ['admin','users']"]
+        UpdateRole --> Inv2["invalidate ['admin','users']"]
+        DeactivateUser --> Inv3["invalidate ['admin','users']"]
+        DeleteUser --> Inv4["invalidate ['admin','users']"]
+        CreateOrg --> Inv5["invalidate ['admin','orgs']"]
+    end

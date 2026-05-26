@@ -1,0 +1,70 @@
+flowchart TD
+    Root["/"]
+
+    subgraph "Public Routes (Eager)"
+        Login["/login\nLoginPage"]
+        Register["/register\nRegisterPage"]
+        Forgot["/forgot-password\nForgotPasswordPage"]
+        Reset["/reset-password\nResetPasswordPage"]
+        Verify["/verify-email\nVerifyEmailPage"]
+    end
+
+    subgraph "Protected Routes (PrivateRoute)"
+        Dashboard["/dashboard\nDashboardPage ← EAGER"]
+        Tasks["/tasks\nTasksPage ← Lazy"]
+        TaskDetail["/tasks/:id\nTaskDetailPage ← Lazy"]
+        Chat["/chat\nChatPage ← Lazy"]
+        ChatRoom["/chat/:roomId\nChatRoomPage ← Lazy"]
+        Calendar["/calendar\nCalendarPage ← Lazy"]
+        Meetings["/meetings\nMeetingsPage ← Lazy"]
+        Files["/files\nFilesPage ← Lazy"]
+        Notifs["/notifications\nNotificationsPage ← Lazy"]
+        Orgs["/organizations\nOrganizationsPage ← Lazy"]
+        OrgDetail["/organizations/:id\nOrgDetailPage ← Lazy"]
+        Teams["/teams\nTeamsPage ← Lazy"]
+        Users["/users\nUsersPage ← Lazy"]
+        Settings["/settings\nSettingsPage ← Lazy"]
+        AuditLog["/audit-log\nAuditLogPage ← Lazy"]
+    end
+
+    subgraph "Admin Routes (AdminRoute)"
+        AdminDash["/admin\nAdminDashboardPage ← Lazy"]
+        AdminUsers["/admin/users\nAdminUsersPage ← Lazy"]
+        AdminOrgs["/admin/organizations\nAdminOrgsPage ← Lazy"]
+        AdminSettings["/admin/settings\nAdminSettingsPage ← Lazy"]
+    end
+
+    subgraph "Error Routes"
+        NotFound["* → 404Page"]
+        Unauthorized["/unauthorized\nUnauthorizedPage"]
+    end
+
+    Root --> Login
+    Root --> Register
+    Root --> Forgot
+    Root --> Reset
+    Root --> Verify
+
+    Root -->|PrivateRoute check| Dashboard
+    Root -->|PrivateRoute check| Tasks
+    Tasks --> TaskDetail
+    Root -->|PrivateRoute check| Chat
+    Chat --> ChatRoom
+    Root -->|PrivateRoute check| Calendar
+    Root -->|PrivateRoute check| Meetings
+    Root -->|PrivateRoute check| Files
+    Root -->|PrivateRoute check| Notifs
+    Root -->|PrivateRoute check| Orgs
+    Orgs --> OrgDetail
+    Root -->|PrivateRoute check| Teams
+    Root -->|PrivateRoute check| Users
+    Root -->|PrivateRoute check| Settings
+    Root -->|PrivateRoute check| AuditLog
+
+    Root -->|AdminRoute check| AdminDash
+    AdminDash --> AdminUsers
+    AdminDash --> AdminOrgs
+    AdminDash --> AdminSettings
+
+    Root --> NotFound
+    Root --> Unauthorized

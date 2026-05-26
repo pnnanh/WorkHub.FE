@@ -1,0 +1,40 @@
+flowchart TD
+    subgraph "Task Filter Flow (useTasksPageState)"
+        URL["URL / Route Params\n(?status=open&priority=high)"]
+        FilterState["Local State\nuseTasksPageState hook\n(filters, sorting, pagination)"]
+        Debounce["Debounce Search Input\n(300ms)"]
+        QueryKey["React Query Key\n['tasks','list',{filters}]"]
+        API["GET /api/tasks\n?status&priority&search&page"]
+        TaskList["TaskList Component\nRender filtered results"]
+    end
+
+    URL -->|"Read initial filters\nfrom URL params"| FilterState
+    FilterState -->|"Search text"| Debounce
+    Debounce -->|"Debounced value"| QueryKey
+    FilterState -->|"status, priority,\nassignee, dueDate"| QueryKey
+    QueryKey -->|"Trigger fetch\nwhen key changes"| API
+    API -->|"Paginated results"| TaskList
+
+    subgraph "Filter Controls"
+        StatusFilter["Status Filter\n(open/in-progress/done/cancelled)"]
+        PriorityFilter["Priority Filter\n(low/medium/high/urgent)"]
+        AssigneeFilter["Assignee Filter\n(user dropdown)"]
+        DateFilter["Due Date Filter\n(date range picker)"]
+        SearchInput["Search Input\n(text search)"]
+        SortControl["Sort Control\n(field + direction)"]
+        PageControl["Pagination\n(page + pageSize)"]
+    end
+
+    StatusFilter -->|"setFilter('status', value)"| FilterState
+    PriorityFilter -->|"setFilter('priority', value)"| FilterState
+    AssigneeFilter -->|"setFilter('assignee', value)"| FilterState
+    DateFilter -->|"setFilter('dueDate', range)"| FilterState
+    SearchInput -->|"setSearch(text)"| Debounce
+    SortControl -->|"setSorting(field, dir)"| FilterState
+    PageControl -->|"setPage(n)"| FilterState
+
+    subgraph "Cache Behavior"
+        Cache["React Query\nCache by key\n(staleTime: 5min)"]
+        QueryKey -->|"Same filters = cache hit"| Cache
+        Cache -->|"Stale or new filters\n= background refetch"| API
+    end

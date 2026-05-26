@@ -1,0 +1,65 @@
+sequenceDiagram
+    participant U as User / Browser
+    participant LP as LoginPage
+    participant AS as AuthService
+    participant AX as Axios Client
+    participant BE as Backend API
+    participant TS as tokenStore
+    participant AC as AuthContext
+    participant LS as localStorage
+
+    Note over U,LS: === LOGIN FLOW ===
+    U->>LP: Submit credentials
+    LP->>AS: authService.login(email, password)
+    AS->>AX: POST /auth/login
+    AX->>BE: {email, password}
+    BE-->>AX: {accessToken, refreshToken, user}
+    AX-->>AS: Response
+    AS->>TS: tokenStore.setAccessToken(accessToken)
+    AS->>LS: setItem('workhub_refresh_token', refreshToken)
+    AS->>LS: setItem('workhub_user', JSON.stringify(user))
+    AS-->>AC: Return user
+    AC->>AC: setUser(user), setLoading(false)
+    AC-->>LP: auth resolved
+    LP->>U: Navigate to /dashboard
+
+    Note over U,LS: === SESSION RESTORE (Page Refresh) ===
+    U->>AC: App mounts — AuthProvider init
+    AC->>LS: getItem('workhub_refresh_token')
+    alt Refresh token exists
+        AC->>AS: authService.restoreSession()
+        AS->>AX: POST /auth/refresh {refreshToken}
+        AX->>BE: Refresh request
+        BE-->>AX: {newAccessToken, newRefreshToken}
+        AX-->>AS: Response
+        AS->>TS: setAccessToken(newAccessToken)
+        AS->>LS: Update refresh token
+        AS->>AX: GET /users/me
+        AX->>BE: Authenticated request
+        BE-->>AS: User profile
+        AS-->>AC: setUser(user)
+        AC-->>U: Auth resolved — render app
+    else No refresh token
+        AC->>AC: setUser(null), setLoading(false)
+        AC-->>U: Redirect to /login
+    end
+
+    Note over U,LS: === TOKEN REFRESH (Mid-Session) ===
+    AX->>BE: API request with expired token
+    BE-->>AX: 401 Unauthorized
+    AX->>AX: Response interceptor triggers
+    AX->>BE: POST /auth/refresh
+    BE-->>AX: New accessToken
+    AX->>TS: setAccessToken(newAccessToken)
+    AX->>BE: Retry original request
+    BE-->>AX: 200 OK
+
+    Note over U,LS: === LOGOUT ===
+    U->>AC: logout()
+    AC->>AS: authService.logout()
+    AS->>AX: POST /auth/logout
+    AS->>TS: clearAccessToken()
+    AS->>LS: removeItem('workhub_refresh_token')
+    AS->>LS: removeItem('workhub_user')
+    AC->>AC: setUser(null)
+    AC-->>U: Navigate to /login

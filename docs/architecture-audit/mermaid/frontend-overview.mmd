@@ -1,0 +1,68 @@
+graph TD
+    subgraph "Entry Point"
+        main["main.tsx\n(Bootstrap)"]
+    end
+
+    subgraph "Provider Stack"
+        QueryProvider["QueryClientProvider\n(TanStack RQ 5.96)"]
+        ApolloProvider["ApolloProvider\n(Apollo 4.1.6)"]
+        RouterProvider["BrowserRouter\n(React Router 7.14)"]
+        AuthProvider["AuthProvider\n(AuthContext)"]
+        ThemeProvider["ThemeProvider\n(CSS Variables)"]
+        I18nProvider["I18nProvider\n(i18next)"]
+    end
+
+    subgraph "App Shell"
+        AppLayout["AppLayout\n(Sidebar + Header + Outlet)"]
+        PrivateRoute["PrivateRoute\n(Auth Guard)"]
+        AdminRoute["AdminRoute\n(Role Guard)"]
+    end
+
+    subgraph "State Layers"
+        ReactQuery["React Query Cache\n(Server State)"]
+        Zustand["Zustand Stores\n(uiStore + userStore)"]
+        AuthCtx["AuthContext\n(user + token lifecycle)"]
+        LocalState["Local State\n(useState, useReducer)"]
+    end
+
+    subgraph "Data Access"
+        AxiosClient["Axios Client\n(api.client.ts)"]
+        ApolloClient["Apollo InMemoryCache\n(graphql.config.ts)"]
+        SignalR["SignalR Hubs\n(chatHub + notificationHub)"]
+    end
+
+    subgraph "Feature Modules"
+        Auth["auth"]
+        Tasks["tasks"]
+        Chat["chat"]
+        Dashboard["dashboard"]
+        Org["organizations"]
+        Admin["admin"]
+        Others["calendar / meetings /\nfiles / users / teams /\nsettings / auditlog"]
+    end
+
+    main --> QueryProvider
+    QueryProvider --> ApolloProvider
+    ApolloProvider --> RouterProvider
+    RouterProvider --> I18nProvider
+    I18nProvider --> ThemeProvider
+    ThemeProvider --> AuthProvider
+    AuthProvider --> AppLayout
+    AppLayout --> PrivateRoute
+    PrivateRoute --> AdminRoute
+
+    AppLayout --> ReactQuery
+    AppLayout --> Zustand
+    AppLayout --> AuthCtx
+
+    ReactQuery --> AxiosClient
+    ApolloClient --> AxiosClient
+    SignalR -->|"WebSocket /hubs/chat\n/hubs/notifications"| ReactQuery
+
+    PrivateRoute --> Auth
+    PrivateRoute --> Tasks
+    PrivateRoute --> Chat
+    PrivateRoute --> Dashboard
+    PrivateRoute --> Org
+    AdminRoute --> Admin
+    PrivateRoute --> Others
