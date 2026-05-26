@@ -270,14 +270,14 @@ For frequently-used modules:
 
 For frontend-specific guides, see:
 
-- [Documentation Index](../INDEX.md) - Main documentation hub
+- [Documentation Index](../README.md) - Main documentation hub
 - [Module Guides](../modules/) - Frontend module documentation
 - [Development Workflow](../development/01_WORKFLOW.md) - Dev process
 - [API Integration Guide](../development/05_API_INTEGRATION.md) - How to call APIs from React
 
 ### Architecture
 
-- [Project Structure](../PROJECT_STRUCTURE.md) - Overall project organization
+- [Project Structure](../structure.md) - Overall project organization
 - [Component Guidelines](../code-component.md) - Frontend component patterns
 
 ---

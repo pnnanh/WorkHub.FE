@@ -677,7 +677,7 @@ function TaskCard({ task }: Props) {
 
 ## 📚 Further Reading
 
-- [Development Guide](DEVELOPMENT_GUIDE.md)
-- [Architecture](ARCHITECTURE.md)
+- [Development Guide](dev-guide.md)
+- [Architecture](architecture.md)
 - [Tailwind CSS Docs](https://tailwindcss.com/docs)
 - [React Aria Guidelines](https://www.w3.org/WAI/ARIA/apg/)

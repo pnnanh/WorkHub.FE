@@ -689,5 +689,5 @@ NODE_OPTIONS=--max_old_space_size=4096 npm run build
 ## 📚 Further Reading
 
 - [Vite Build Guide](https://vitejs.dev/guide/build.html)
-- [Performance Best Practices](DEVELOPMENT_GUIDE.md#performance)
-- [Architecture Overview](ARCHITECTURE.md)
+- [Performance Best Practices](dev-guide.md#performance)
+- [Architecture Overview](architecture.md)
