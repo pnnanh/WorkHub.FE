@@ -378,7 +378,7 @@ A: Backend is separate repository using .NET 8, Entity Framework Core, PostgreSQ
 ### Development
 
 **Q: How do I add a new module?**  
-A: Follow [Module Architecture Guide](ARCHITECTURE.md#module-architecture) to create proper structure with api/, components/, hooks/, pages/, types/.
+A: Follow [Module Architecture Guide](architecture.md#module-architecture) to create proper structure with api/, components/, hooks/, pages/, types/.
 
 **Q: How do I add a new API endpoint?**  
 A:
@@ -389,45 +389,45 @@ A:
 4. Invalidate cache after mutations
 
 **Q: Should I use REST or GraphQL?**  
-A: Use REST for CRUD operations, GraphQL for complex queries with related data. See [API Integration](DEVELOPMENT_GUIDE.md#api-integration).
+A: Use REST for CRUD operations, GraphQL for complex queries with related data. See [API Integration](dev-guide.md#api-integration).
 
 **Q: How do I handle authentication?**  
 A: Use `useAuth()` from core auth context. Access token is stored in memory (`tokenStore`), refresh token in localStorage for session restore. See [Auth Module](modules/01_AUTH.md).
 
 **Q: How do I add real-time features?**  
-A: Use SignalR via `@/core/api/signalr.config.ts`. Subscribe to events in components. See [Real-time Guide](DEVELOPMENT_GUIDE.md#real-time).
+A: Use SignalR via `@/core/api/signalr.config.ts`. Subscribe to events in components. See [Real-time Guide](dev-guide.md#real-time).
 
 **Q: How do I add translations?**  
-A: Add to `public/locales/[lang]/[namespace].json`, use `t('key')` in components. See [i18n Guide](DEVELOPMENT_GUIDE.md#i18n).
+A: Add to `public/locales/[lang]/[namespace].json`, use `t('key')` in components. See [i18n Guide](dev-guide.md#i18n).
 
 **Q: How do I style components?**  
-A: Use Tailwind CSS utility classes. For custom styles, use CSS modules or styled-components. See [Component Guide](COMPONENT_LIBRARY.md).
+A: Use Tailwind CSS utility classes. For custom styles, use CSS modules or styled-components. See [Component Guide](components.md).
 
 **Q: How do I add a new route?**  
 A: Add to `src/config/routes.config.ts` and `src/router/index.tsx`. Use `<PrivateRoute>` for protected routes.
 
 **Q: How do I handle forms?**  
-A: Use React Hook Form with Zod validation. See [Form Handling](DEVELOPMENT_GUIDE.md#forms).
+A: Use React Hook Form with Zod validation. See [Form Handling](dev-guide.md#forms).
 
 **Q: How do I test components?**  
-A: Use Vitest + React Testing Library. See [Testing Guide](DEVELOPMENT_GUIDE.md#testing).
+A: Use Vitest + React Testing Library. See [Testing Guide](dev-guide.md#testing).
 
 ### Deployment
 
 **Q: How do I deploy to production?**  
-A: `npm run build` then deploy `dist/` folder to static hosting. See [Deployment Guide](DEPLOYMENT.md).
+A: `npm run build` then deploy `dist/` folder to static hosting. See [Deployment Guide](deploy.md).
 
 **Q: What environment variables do I need?**  
-A: See [Environment Configuration](DEPLOYMENT.md#environment-configuration). Minimum: `VITE_API_BASE_URL`.
+A: See [Environment Configuration](deploy.md#environment-configuration). Minimum: `VITE_API_BASE_URL`.
 
 **Q: Can I deploy to Vercel/Netlify?**  
-A: Yes! Both support Vite projects out of the box. See [Static Hosting](DEPLOYMENT.md#option-1-static-hosting).
+A: Yes! Both support Vite projects out of the box. See [Static Hosting](deploy.md#option-1-static-hosting).
 
 **Q: How do I enable HTTPS?**  
 A: Configure SSL certificate on your hosting provider or use reverse proxy (nginx) with Let's Encrypt.
 
 **Q: How do I optimize performance?**  
-A: See [Performance Optimization](DEPLOYMENT.md#performance-optimization) for code splitting, lazy loading, caching strategies.
+A: See [Performance Optimization](deploy.md#performance-optimization) for code splitting, lazy loading, caching strategies.
 
 ### Troubleshooting
 
@@ -793,9 +793,9 @@ docker system prune -a          # Remove unused images
 
 ## 📚 Related Documents
 
-- [Getting Started](GETTING_STARTED.md)
-- [Architecture](ARCHITECTURE.md)
-- [Development Guide](DEVELOPMENT_GUIDE.md)
-- [Deployment](DEPLOYMENT.md)
-- [Contributing](CONTRIBUTING.md)
-- [Component Library](COMPONENT_LIBRARY.md)
+- [Getting Started](setup.md)
+- [Architecture](architecture.md)
+- [Development Guide](dev-guide.md)
+- [Deployment](deploy.md)
+- [Contributing](contributing.md)
+- [Component Library](components.md)

@@ -1,0 +1,35 @@
+graph TD
+    subgraph "Rendering Layers"
+        subgraph "L1: Bootstrap (main.tsx)"
+            Bootstrap["React.createRoot\n+ Provider Stack\n(QueryClient, Apollo, Router, Auth)"]
+        end
+
+        subgraph "L2: Router Shell"
+            RouterShell["BrowserRouter\nRoutes, PrivateRoute, AdminRoute\nRoute-level Suspense boundaries"]
+        end
+
+        subgraph "L3: App Layout (Eager)"
+            AppLayout["AppLayout\nSidebar + AppHeader + <Outlet />"]
+        end
+
+        subgraph "L4: Feature Pages"
+            EagerPages["Eager Pages\nDashboardPage\nLoginPage, RegisterPage\nForgotPasswordPage\nResetPasswordPage\nVerifyEmailPage"]
+            LazyPages["Lazy Pages (all others)\nTasksPage, ChatPage\nCalendarPage, FilesPage\nOrgsPage, UsersPage\nAdminPage, etc.\n(React.lazy + dynamic import)"]
+        end
+
+        subgraph "L5: Feature Components"
+            FeatureComponents["Module-specific Components\nTaskList, ChatComposer\nOrgMemberRow, etc."]
+        end
+
+        subgraph "L6: Shared UI"
+            SharedUI["Shared Components\nButton, Input, Modal\nCard, Badge, Spinner\nToast (Sonner)"]
+        end
+    end
+
+    Bootstrap --> RouterShell
+    RouterShell --> AppLayout
+    AppLayout --> EagerPages
+    AppLayout --> LazyPages
+    EagerPages --> FeatureComponents
+    LazyPages --> FeatureComponents
+    FeatureComponents --> SharedUI

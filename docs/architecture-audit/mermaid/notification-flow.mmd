@@ -1,0 +1,48 @@
+sequenceDiagram
+    participant BE as Backend
+    participant NH as notificationHub\n(/hubs/notifications)
+    participant NHook as useNotificationHub
+    participant RQ as React Query
+    participant Bell as NotificationBell
+    participant NPage as NotificationsPage
+    participant U as User
+
+    Note over NHook,NH: === HUB INITIALIZATION ===
+    NHook->>NHook: Read userId from userStore.profile?.id
+    Note over NHook: ⚠️ TECH DEBT: race with auth context
+    NHook->>NH: notificationHub.start()
+    NH-->>NHook: Connected to /hubs/notifications
+    NHook->>NH: joinUserGroup(userId)
+    NH-->>NHook: User group joined
+
+    Note over BE,U: === NOTIFICATION DELIVERY ===
+    BE->>NH: Push to user group: ReceiveNotification {id, type, title, data}
+    NH->>NHook: ReceiveNotification event fires
+    NHook->>RQ: queryClient.invalidateQueries(['notifications','list'])
+    NHook->>RQ: queryClient.invalidateQueries(['notifications','unread-count'])
+
+    par Update bell
+        RQ->>Bell: Re-fetch unread count
+        Bell->>Bell: Update badge number
+        Bell-->>U: Visual indicator updates
+    and Update page (if open)
+        RQ->>NPage: Re-fetch notifications list
+        NPage-->>U: New notification appears in list
+    end
+
+    Note over U,NHook: === MARK AS READ ===
+    U->>NPage: Click notification
+    NPage->>RQ: useMutation PATCH /notifications/:id/read
+    RQ-->>BE: Mark read request
+    BE-->>RQ: 200 OK
+    RQ->>RQ: invalidateQueries(['notifications','list'])
+    RQ->>RQ: invalidateQueries(['notifications','unread-count'])
+    RQ-->>Bell: Unread count decrements
+    Bell-->>U: Badge count updates
+
+    Note over U,NHook: === MARK ALL AS READ ===
+    U->>NPage: Click "Mark all read"
+    NPage->>RQ: useMutation POST /notifications/mark-all-read
+    BE-->>RQ: 200 OK
+    RQ->>RQ: invalidateQueries(['notifications'])
+    RQ-->>Bell: Badge clears to 0

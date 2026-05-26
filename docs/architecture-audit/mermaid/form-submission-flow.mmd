@@ -1,0 +1,60 @@
+sequenceDiagram
+    participant U as User
+    participant Form as Form Component
+    participant RHF as React Hook Form
+    participant Zod as Zod Schema
+    participant Hook as Feature Hook
+    participant Mutation as RQ useMutation
+    participant AX as Axios Client
+    participant BE as Backend
+
+    Note over Form,Zod: === FORM INITIALIZATION ===
+    Form->>RHF: useForm({ resolver: zodResolver(schema) })
+    RHF->>Zod: Register schema validation
+
+    Note over U,BE: === USER INPUT + CLIENT VALIDATION ===
+    U->>Form: Fill fields
+    Form->>RHF: onChange trigger
+    RHF->>Zod: Validate field in real-time (mode: 'onChange')
+    alt Validation fails
+        Zod-->>RHF: ZodError
+        RHF-->>Form: fieldState.error set
+        Form-->>U: Show inline error message (i18n key)
+    else Validation passes
+        Zod-->>RHF: Valid
+        RHF-->>Form: fieldState.error cleared
+    end
+
+    Note over U,BE: === SUBMIT ===
+    U->>Form: Click Submit
+    Form->>RHF: handleSubmit()
+    RHF->>Zod: Full schema validation
+    alt Schema invalid
+        Zod-->>Form: All errors
+        Form-->>U: Show all field errors
+    else Schema valid
+        RHF->>Hook: onSubmit(formValues)
+        Hook->>Mutation: mutate(formValues)
+        Mutation->>AX: POST /api/resource
+        AX->>BE: Request body
+
+        alt Success
+            BE-->>AX: 200/201
+            AX-->>Mutation: Response data
+            Mutation->>Mutation: onSuccess callback
+            Mutation->>Hook: Invalidate related queries
+            Hook-->>Form: Close / navigate
+            Form-->>U: Toast success notification
+        else Server Validation Error (400)
+            BE-->>AX: {errors: [{field, message}]}
+            AX-->>Mutation: ApiError
+            Mutation->>Hook: onError callback
+            Hook->>RHF: setError(field, {message: t(errorCode)})
+            RHF-->>Form: Field-level server errors shown
+            Form-->>U: Inline server error under field
+        else Server Error (500)
+            BE-->>Mutation: 5xx
+            Mutation-->>Form: isError: true
+            Form-->>U: Toast error notification
+        end
+    end

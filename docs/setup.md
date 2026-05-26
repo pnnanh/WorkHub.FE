@@ -591,10 +591,10 @@ cat src/test/setupTests.ts
 
 ### Essential Reading
 
-1. **[Architecture](ARCHITECTURE.md)** - System design and patterns
-2. **[Development Guide](DEVELOPMENT_GUIDE.md)** - Daily development workflow
+1. **[Architecture](architecture.md)** - System design and patterns
+2. **[Development Guide](dev-guide.md)** - Daily development workflow
 3. **[Module Docs](modules/)** - Feature module documentation
-4. **[Component Library](COMPONENT_LIBRARY.md)** - Reusable components
+4. **[Component Library](components.md)** - Reusable components
 
 ### Learning Resources
 
@@ -609,13 +609,13 @@ cat src/test/setupTests.ts
 ### Internal Resources
 
 - Backend API Documentation: `docs/backend-reference/`
-- Code Generation Rules: `docs/CODEGEN_RULES.md`
+- Code Generation Rules: `docs/codegen.md`
 - Reference: `docs/REFERENCE.md`
 
 ### Get Help
 
 - 💬 **Team Chat:** Ask in the development channel
-- 📖 **Full Documentation:** See `docs/INDEX.md`
+- 📖 **Full Documentation:** See `docs/README.md`
 - 🐛 **Issues:** Check existing issues or create new one
 - 👥 **Team:** Reach out to senior developers
 

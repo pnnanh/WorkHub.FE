@@ -1,0 +1,39 @@
+flowchart TD
+    subgraph "State Ownership Decision"
+        Q1{"Where does\nthe data\ncome from?"}
+        Q2{"Does it survive\nacross routes?"}
+        Q3{"Is it provider-like\nor cross-cutting?"}
+        Q4{"Is it feature-local\nor ephemeral?"}
+
+        RQ["✅ React Query\n(Server State)\nstaleTime: 5min\ngcTime: 24h"]
+        Zustand["✅ Zustand\n(App-Wide Client State)\nuiStore + userStore"]
+        Context["✅ Context\n(Cross-Cutting Providers)\nAuthContext, ThemeContext"]
+        Local["✅ Local State\n(useState / useReducer)\nModal open, form input, tab"]
+    end
+
+    Q1 -->|"Backend / API"| RQ
+    Q1 -->|"Client-owned"| Q2
+    Q2 -->|"Yes"| Q3
+    Q2 -->|"No — screen-local"| Q4
+    Q3 -->|"Provider (auth, theme)"| Context
+    Q3 -->|"UI preferences, session"| Zustand
+    Q4 -->|"UI interaction state"| Local
+
+    subgraph "React Query Cache"
+        RQ --> RQPERSIST["Persisted to localStorage\nKey: WORKHUB_QUERY_CACHE_V2\nPrefixes: preferences, theme, ui ONLY"]
+        RQ --> RQMEM["In-Memory Only\nAll feature data (tasks, chat, etc.)"]
+    end
+
+    subgraph "Zustand Stores"
+        UIStore["uiStore\n(not persisted)\n- sidebarOpen\n- activeModal\n- globalLoading"]
+        UserStore["userStore\n(persisted: activeOrganizationId)\nKey: workhub_active_org_id"]
+        Zustand --> UIStore
+        Zustand --> UserStore
+    end
+
+    subgraph "AuthContext"
+        AuthState["user: User | null\nloading: boolean\nlogin() / logout() / refresh()"]
+        TokenStore["tokenStore (module-level)\n_accessToken: string | null\n(never persisted)"]
+        Context --> AuthState
+        AuthState --> TokenStore
+    end

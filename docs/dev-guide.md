@@ -953,6 +953,6 @@ npm run type-check   # Check types
 
 ### Further Reading
 
-- [Architecture](ARCHITECTURE.md)
-- [Component Library](COMPONENT_LIBRARY.md)
+- [Architecture](architecture.md)
+- [Component Library](components.md)
 - [Module Docs](modules/)

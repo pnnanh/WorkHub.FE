@@ -1,0 +1,67 @@
+graph TD
+    subgraph "Provider Hierarchy (main.tsx)"
+        QP["QueryClientProvider"]
+        AP["ApolloProvider"]
+        BR["BrowserRouter"]
+        I18N["I18nProvider"]
+        TP["ThemeProvider"]
+        AUTH["AuthProvider"]
+        QP --> AP --> BR --> I18N --> TP --> AUTH
+    end
+
+    subgraph "App Shell"
+        AL["AppLayout"]
+        HDR["AppHeader"]
+        SB["Sidebar"]
+        OUTLET["<Outlet /> (Feature Pages)"]
+        AL --> HDR
+        AL --> SB
+        AL --> OUTLET
+    end
+
+    subgraph "Sidebar Components"
+        SBLOGO["SidebarLogo"]
+        SBNAV["SidebarNavList"]
+        SBNAVITEM["SidebarNavItem (x14)"]
+        SBUSER["SidebarUserMenu"]
+        SB --> SBLOGO
+        SB --> SBNAV
+        SBNAV --> SBNAVITEM
+        SB --> SBUSER
+    end
+
+    subgraph "Header Components"
+        SEARCH["GlobalSearchBar"]
+        NOTIFBELL["NotificationBell"]
+        ORGSWITCH["OrgSwitcher"]
+        AVATAR["UserAvatar"]
+        HDR --> SEARCH
+        HDR --> NOTIFBELL
+        HDR --> ORGSWITCH
+        HDR --> AVATAR
+    end
+
+    subgraph "Feature Page Example: Tasks"
+        TP2["TasksPage"]
+        TF["TaskFiltersBar"]
+        TL["TaskList"]
+        TC["TaskCard (xN)"]
+        TM["TaskDetailModal"]
+        TP2 --> TF
+        TP2 --> TL
+        TL --> TC
+        TP2 --> TM
+    end
+
+    subgraph "Shared UI"
+        BTN["Button"]
+        INPUT["Input"]
+        MODAL["Modal"]
+        CARD["Card"]
+        BADGE["Badge"]
+        SPINNER["Spinner"]
+        TOAST["Toast (Sonner)"]
+    end
+
+    AUTH --> AL
+    OUTLET --> TP2

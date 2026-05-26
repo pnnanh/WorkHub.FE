@@ -23,9 +23,9 @@ Guidelines for contributing to the WorkHub Frontend project.
 Before contributing:
 
 1. **Read the documentation:**
-   - [Getting Started](GETTING_STARTED.md)
-   - [Architecture](ARCHITECTURE.md)
-   - [Development Guide](DEVELOPMENT_GUIDE.md)
+   - [Getting Started](setup.md)
+   - [Architecture](architecture.md)
+   - [Development Guide](dev-guide.md)
 
 2. **Set up your environment:**
 
@@ -546,9 +546,9 @@ git push origin feature/my-feature
 
 ### Resources
 
-- [Development Guide](DEVELOPMENT_GUIDE.md)
-- [Architecture](ARCHITECTURE.md)
-- [Component Library](COMPONENT_LIBRARY.md)
+- [Development Guide](dev-guide.md)
+- [Architecture](architecture.md)
+- [Component Library](components.md)
 
 ---
 

@@ -789,7 +789,7 @@ Components re-render with new data
 
 ## 📚 Further Reading
 
-- [Development Guide](DEVELOPMENT_GUIDE.md) - Development workflow
-- [Component Library](COMPONENT_LIBRARY.md) - Reusable components
+- [Development Guide](dev-guide.md) - Development workflow
+- [Component Library](components.md) - Reusable components
 - [Module Documentation](modules/) - Feature modules
 - [Backend Reference](backend-reference/) - Backend API docs

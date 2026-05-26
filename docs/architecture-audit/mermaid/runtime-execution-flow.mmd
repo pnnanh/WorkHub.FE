@@ -1,0 +1,56 @@
+sequenceDiagram
+    participant Browser as Browser
+    participant Vite as Vite Dev Server / CDN
+    participant Main as main.tsx (Eager)
+    participant Auth as AuthProvider
+    participant LS as localStorage
+    participant BE as Backend API
+    participant RQ as React Query
+    participant RQPersist as RQ Persist Cache
+    participant Router as React Router
+
+    Note over Browser,Router: === COLD START (First Visit / No Cache) ===
+    Browser->>Vite: GET / (index.html)
+    Vite-->>Browser: index.html
+    Browser->>Vite: GET /assets/vendor-*.js (React, RQ, etc.)
+    Browser->>Vite: GET /assets/main-*.js (eager app chunks)
+    Vite-->>Browser: All eager chunks
+
+    Browser->>Main: React.createRoot().render()
+    Main->>Main: Mount provider stack\n(QueryClient, Apollo, Router, I18n, Theme, Auth)
+
+    Main->>RQPersist: Check localStorage WORKHUB_QUERY_CACHE_V2
+    RQPersist-->>Main: Restore cache for prefixes:\npreferences, theme, ui
+
+    Main->>Auth: AuthProvider mounts
+    Auth->>LS: getItem('workhub_refresh_token')
+
+    alt Has refresh token
+        Auth->>BE: POST /auth/refresh
+        BE-->>Auth: New accessToken + user
+        Auth->>BE: GET /users/me
+        BE-->>Auth: User profile
+        Auth->>Auth: setUser(user), setLoading(false)
+    else No refresh token
+        Auth->>Auth: setUser(null), setLoading(false)
+    end
+
+    Auth->>Router: Auth resolved
+    Router->>Router: Evaluate current path
+
+    alt Auth user + protected path
+        Router->>Browser: Render DashboardPage (eager)
+        Browser->>RQ: DashboardPage fires 6 queries
+        RQ->>BE: 6 parallel API requests
+        BE-->>RQ: Data responses
+        RQ-->>Browser: Dashboard renders fully
+    else No auth + protected path
+        Router->>Browser: Redirect to /login
+    else Auth user + lazy route
+        Router->>Vite: Dynamic import chunk (e.g., tasks-chunk.js)
+        Vite-->>Browser: Lazy chunk loaded
+        Browser->>RQ: Page queries fire
+        RQ->>BE: Data fetch
+        BE-->>RQ: Response
+        RQ-->>Browser: Page renders
+    end

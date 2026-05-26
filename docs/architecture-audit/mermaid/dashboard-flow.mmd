@@ -1,0 +1,54 @@
+sequenceDiagram
+    participant U as User
+    participant DP as DashboardPage (Eager)
+    participant RQ as React Query
+    participant AX as Axios Client
+    participant BE as Backend
+    participant Cache as RQ Cache (localStorage)
+
+    Note over DP,Cache: === DASHBOARD MOUNT ===
+    U->>DP: Navigate to /dashboard
+    DP->>DP: Check localStorage WORKHUB_QUERY_CACHE_V2
+    Note over DP,Cache: preferences/theme/ui keys restored from localStorage
+
+    Note over DP,RQ: === 6 PARALLEL QUERIES FIRE ===
+    par Query 1
+        DP->>RQ: useTaskStatistics()
+        RQ->>AX: GET /api/tasks/statistics
+        AX->>BE: Request
+    and Query 2
+        DP->>RQ: useOverdueTasks()
+        RQ->>AX: GET /api/tasks?filter=overdue
+        AX->>BE: Request
+    and Query 3
+        DP->>RQ: useMyTasks()
+        RQ->>AX: GET /api/tasks?assignee=me
+        AX->>BE: Request
+    and Query 4
+        DP->>RQ: useUpcomingMeetings()
+        RQ->>AX: GET /api/meetings?upcoming=true
+        AX->>BE: Request
+    and Query 5
+        DP->>RQ: useNotifications()
+        RQ->>AX: GET /api/notifications
+        AX->>BE: Request
+    and Query 6
+        DP->>RQ: useUnreadCount()
+        RQ->>AX: GET /api/notifications/unread-count
+        AX->>BE: Request
+    end
+
+    Note over DP,BE: === RESPONSES (variable timing) ===
+    BE-->>RQ: Statistics response
+    BE-->>RQ: Overdue tasks response
+    BE-->>RQ: My tasks response
+    BE-->>RQ: Meetings response
+    BE-->>RQ: Notifications response
+    BE-->>RQ: Unread count response
+
+    Note over DP,DP: All 6 must resolve before page renders (9 isPending checks)
+    RQ-->>DP: All data resolved
+    DP-->>U: Full dashboard renders
+
+    Note over DP,Cache: === TECH DEBT: Sequential bottleneck ===
+    Note over DP,Cache: Page waits for SLOWEST of 6 queries before rendering anything

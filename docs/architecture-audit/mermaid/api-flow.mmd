@@ -1,0 +1,44 @@
+sequenceDiagram
+    participant C as Component
+    participant Hook as Feature Hook
+    participant RQ as React Query
+    participant AX as Axios Client
+    participant INT as Request Interceptor
+    participant BE as Backend API
+    participant RESP as Response Interceptor
+
+    C->>Hook: call useXxx()
+    Hook->>RQ: useQuery(['feature','resource', params])
+    RQ->>RQ: Check cache (staleTime: 5min)
+
+    alt Cache HIT and fresh
+        RQ-->>C: Return cached data
+    else Cache MISS or stale
+        RQ->>AX: axiosClient.get('/api/resource')
+        AX->>INT: Request Interceptor runs
+        INT->>INT: Attach Authorization: Bearer {accessToken}
+        INT->>INT: Dedup check (pending requests map)
+        INT->>BE: HTTP Request
+
+        alt Success
+            BE-->>RESP: 200 OK + data
+            RESP->>RESP: Normalize response
+            RESP-->>RQ: Return typed data
+            RQ->>RQ: Update cache
+            RQ-->>C: Return {data, isLoading: false}
+        else 401 Unauthorized
+            BE-->>RESP: 401
+            RESP->>RESP: Attempt token refresh
+            RESP->>BE: POST /auth/refresh (refreshToken from localStorage)
+            BE-->>RESP: New accessToken
+            RESP->>INT: Retry original request with new token
+            INT->>BE: Retry HTTP request
+            BE-->>RQ: 200 OK
+            RQ-->>C: Return data
+        else 403 / Other Error
+            BE-->>RESP: 403 / 5xx
+            RESP->>RESP: Map to ApiError type
+            RESP-->>RQ: Throw ApiError
+            RQ-->>C: Return {error, isError: true}
+        end
+    end

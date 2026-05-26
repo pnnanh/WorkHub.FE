@@ -1,0 +1,58 @@
+graph TD
+    subgraph "Core Infrastructure"
+        CoreAPI["core/api\n(axios client, request wrapper)"]
+        CoreAuth["core/auth\n(tokenStore, AuthService)"]
+        CoreUtils["core/utils\n(helpers, formatters)"]
+        CoreHooks["core/hooks\n(generic hooks)"]
+        CoreTypes["core/types\n(shared types)"]
+    end
+
+    subgraph "Shared UI"
+        SharedComponents["shared/components\n(Button, Input, Modal, Card...)"]
+        SharedLayout["shared/components/layout\n(AppLayout, Sidebar, AppHeader)"]
+    end
+
+    subgraph "Feature Modules"
+        Auth["modules/auth"]
+        Tasks["modules/tasks"]
+        Chat["modules/chat"]
+        Dashboard["modules/dashboard"]
+        Organizations["modules/organizations"]
+        Teams["modules/teams"]
+        Users["modules/users"]
+        Calendar["modules/calendar"]
+        Meetings["modules/meetings"]
+        Files["modules/files-storage"]
+        Notifications["modules/notifications"]
+        Settings["modules/settings"]
+        AuditLog["modules/auditlog"]
+        Admin["modules/admin"]
+    end
+
+    %% Core dependencies (allowed)
+    Tasks --> CoreAPI
+    Tasks --> SharedComponents
+    Chat --> CoreAPI
+    Chat --> CoreAuth
+    Dashboard --> CoreAPI
+    Organizations --> CoreAPI
+    Notifications --> CoreAPI
+    Auth --> CoreAuth
+
+    %% Shared depends on core (allowed)
+    SharedComponents --> CoreUtils
+    SharedLayout --> CoreHooks
+
+    %% Cross-feature: only via public APIs (required)
+    Dashboard -->|"public API"| Notifications
+    Dashboard -->|"public API"| Tasks
+    Admin -->|"public API"| Users
+    Admin -->|"public API"| Organizations
+    Teams -->|"public API"| Users
+    Organizations -->|"public API"| Teams
+
+    %% All features depend on core
+    Auth --> CoreTypes
+    Tasks --> CoreTypes
+    Chat --> CoreTypes
+    Notifications --> CoreTypes

@@ -1,0 +1,55 @@
+graph TD
+    subgraph "Vite Build Output"
+        Index["index.html\n(entry point)"]
+        
+        subgraph "Eager Chunks (Critical Path)"
+            VendorChunk["vendor-[hash].js\n(React 19, React DOM,\nReact Router 7)"]
+            RQChunk["react-query-[hash].js\n(TanStack RQ 5.96)"]
+            ApolloChunk["apollo-vendor-[hash].js\n(Apollo Client 4.1.6)"]
+            MainChunk["main-[hash].js\n(App bootstrap,\nProviders, AppLayout,\nDashboardPage, Auth pages)"]
+        end
+
+        subgraph "Lazy Chunks (Route-Based)"
+            TasksChunk["tasks-[hash].js\n(TasksPage, TaskDetailPage,\nTaskList, TaskCard,\ntask hooks + API)"]
+            ChatChunk["chat-[hash].js\n(ChatPage, ChatRoomPage,\nChatComposer, chatHub\nsignalR integration)"]
+            CalChunk["calendar-[hash].js\n(CalendarPage + libs)"]
+            OrgChunk["organizations-[hash].js\n(OrgPage, OrgDetail,\nmember management)"]
+            AdminChunk["admin-[hash].js\n(AdminDash, AdminUsers,\nAdminOrgs, AdminSettings)"]
+            OtherChunks["other-[hash].js x N\n(meetings, files, users,\nteams, settings, auditlog,\nnotifications)"]
+        end
+
+        subgraph "Shared Vendor Chunks"
+            UILibChunk["ui-lib-[hash].js\n(radix-ui, lucide-react,\nshadcn components)"]
+            FormChunk["form-[hash].js\n(react-hook-form, zod)"]
+            SignalRChunk["signalr-[hash].js\n(@microsoft/signalr)"]
+            I18nChunk["i18n-[hash].js\n(i18next, react-i18next)"]
+            DnDChunk["dnd-[hash].js\n(@dnd-kit/*)"]
+        end
+    end
+
+    subgraph "Hosting / CDN"
+        CDN["CDN / Static Host\n(e.g., Azure Static Web Apps\nor Nginx)"]
+        BEApi["Backend API\n(ASP.NET Core)"]
+        SignalRServer["SignalR Server\n(/hubs/chat\n/hubs/notifications)"]
+    end
+
+    Index --> VendorChunk
+    Index --> RQChunk
+    Index --> ApolloChunk
+    Index --> MainChunk
+    MainChunk -->|"React.lazy() on route"| TasksChunk
+    MainChunk -->|"React.lazy() on route"| ChatChunk
+    MainChunk -->|"React.lazy() on route"| CalChunk
+    MainChunk -->|"React.lazy() on route"| OrgChunk
+    MainChunk -->|"React.lazy() on route"| AdminChunk
+    MainChunk -->|"React.lazy() on route"| OtherChunks
+
+    CDN --> Index
+    CDN --> VendorChunk
+    CDN --> MainChunk
+    CDN --> TasksChunk
+    CDN --> ChatChunk
+
+    MainChunk -->|"REST /api/*"| BEApi
+    ChatChunk -->|"WebSocket"| SignalRServer
+    MainChunk -->|"WebSocket"| SignalRServer

@@ -1,0 +1,70 @@
+graph TD
+    subgraph "Layout Components"
+        AppLayout["AppLayout\n(shell wrapper)"]
+        AppHeader["AppHeader\n(top nav bar)"]
+        Sidebar["Sidebar\n(left nav)"]
+        PageContainer["PageContainer\n(content area wrapper)"]
+    end
+
+    subgraph "Navigation"
+        SidebarNavList["SidebarNavList"]
+        SidebarNavItem["SidebarNavItem"]
+        SidebarLogo["SidebarLogo"]
+        SidebarUserMenu["SidebarUserMenu"]
+    end
+
+    subgraph "Header Widgets"
+        GlobalSearchBar["GlobalSearchBar"]
+        NotificationBell["NotificationBell"]
+        OrgSwitcher["OrgSwitcher"]
+        UserAvatar["UserAvatar"]
+        ThemeToggle["ThemeToggle"]
+    end
+
+    subgraph "Feedback"
+        Toast["Toast (Sonner)"]
+        Spinner["Spinner / Skeleton"]
+        EmptyState["EmptyState"]
+        ErrorBoundary["ErrorBoundary"]
+        ProgressBar["RouteProgressBar\n(fake setTimeout)"]
+    end
+
+    subgraph "Data Display"
+        DataTable["DataTable"]
+        Pagination["Pagination"]
+        Badge["Badge"]
+        Card["Card"]
+        Avatar["Avatar"]
+    end
+
+    subgraph "Input & Forms"
+        Button["Button (variants)"]
+        Input["Input"]
+        TextArea["TextArea"]
+        Select["Select / Combobox"]
+        Checkbox["Checkbox"]
+        DatePicker["DatePicker"]
+        FileUploadInput["FileUploadInput"]
+    end
+
+    subgraph "Overlays"
+        Modal["Modal"]
+        Sheet["Sheet (slide-over)"]
+        Tooltip["Tooltip"]
+        Dropdown["DropdownMenu"]
+        ContextMenu["ContextMenu"]
+        Dialog["ConfirmDialog"]
+    end
+
+    AppLayout --> AppHeader
+    AppLayout --> Sidebar
+    AppLayout --> PageContainer
+    Sidebar --> SidebarNavList
+    SidebarNavList --> SidebarNavItem
+    Sidebar --> SidebarLogo
+    Sidebar --> SidebarUserMenu
+    AppHeader --> GlobalSearchBar
+    AppHeader --> NotificationBell
+    AppHeader --> OrgSwitcher
+    AppHeader --> UserAvatar
+    AppHeader --> ThemeToggle

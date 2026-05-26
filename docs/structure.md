@@ -28,17 +28,17 @@ WorkHub.FE/
 │   └── workflows/           # Automated build, test, deploy workflows
 │
 ├── docs/                     # 📚 Project documentation
-│   ├── INDEX.md             # Documentation navigation hub
-│   ├── GETTING_STARTED.md   # Onboarding guide
-│   ├── ARCHITECTURE.md      # System architecture
-│   ├── DEVELOPMENT_GUIDE.md # Development practices
-│   ├── COMPONENT_LIBRARY.md # UI components reference
-│   ├── DEPLOYMENT.md        # Deployment guide
-│   ├── CONTRIBUTING.md      # Contribution guidelines
-│   ├── REFERENCE.md         # Troubleshooting, FAQ, glossary
-│   ├── MIGRATION_SUMMARY.md # Documentation changes history
-│   ├── PROJECT_STRUCTURE.md # This file - source structure
-│   ├── CODEGEN_RULES.md     # Code generation rules
+│   ├── README.md            # Documentation navigation hub
+│   ├── setup.md             # Onboarding guide
+│   ├── architecture.md      # System architecture
+│   ├── guidelines.md        # Internal engineering rules
+│   ├── dev-guide.md         # Development practices
+│   ├── components.md        # UI component reference
+│   ├── deploy.md            # Deployment guide
+│   ├── contributing.md      # Contribution guidelines
+│   ├── reference.md         # Troubleshooting, FAQ, glossary
+│   ├── structure.md         # This file — source structure
+│   ├── codegen.md           # Code generation rules
 │   ├── modules/             # Module-specific documentation (11 files)
 │   │   ├── 01_AUTH.md
 │   │   ├── 02_USERS.md
@@ -55,8 +55,9 @@ WorkHub.FE/
 │       ├── README.md
 │       ├── API_REFERENCE.md
 │       ├── GRAPHQL.md
-│       ├── DATABASE.md
-│       └── [11 module business logic files]
+│       ├── DATABASE_ER_DIAGRAM.md
+│       ├── BACKEND_GUIDE.md
+│       └── BUSINESS_RULES.md
 │
 ├── public/                   # Static assets served directly
 │   ├── locales/             # Translation files (i18n)
@@ -706,10 +707,10 @@ import { TaskList } from './components/TaskList';
 
 ## 🔗 Related Documentation
 
-- [Architecture Guide](ARCHITECTURE.md) - High-level architecture
-- [Development Guide](DEVELOPMENT_GUIDE.md) - Development workflow
+- [Architecture Guide](architecture.md) - High-level architecture
+- [Development Guide](dev-guide.md) - Development workflow
 - [Module Documentation](modules/) - Individual module docs
-- [Component Library](COMPONENT_LIBRARY.md) - UI components
+- [Component Library](components.md) - UI components
 
 ---
 
@@ -718,7 +719,7 @@ import { TaskList } from './components/TaskList';
 If you're unsure where to put something:
 
 1. Check existing similar features
-2. Consult [Architecture Guide](ARCHITECTURE.md)
+2. Consult [Architecture Guide](architecture.md)
 3. Ask the team
 4. Document your decision
 
