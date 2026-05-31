@@ -3,13 +3,20 @@
  * Centralized configuration for API endpoints and settings
  */
 
+// Warn at startup if the API base URL is missing in non-development deployments.
+if (import.meta.env.MODE !== 'development' && !import.meta.env.VITE_API_BASE_URL) {
+  console.warn(
+    '[WorkHub] VITE_API_BASE_URL is not set. All API calls will use relative URLs, ' +
+    'which will fail in cross-origin or subdomain deployments.'
+  );
+}
+
 export const API_CONFIG = {
   // Base URLs
   // In dev mode with proxy: empty string for relative URLs
-  // In production: full backend URL
-  BASE_URL: import.meta.env.VITE_API_BASE_URL || (import.meta.env.MODE === 'development' ? '' : 'https://localhost:7117'),
+  // In production: must be set via VITE_API_BASE_URL environment variable
+  BASE_URL: import.meta.env.VITE_API_BASE_URL || (import.meta.env.MODE === 'development' ? '' : ''),
   API_VERSION: 'v1',
-
   // Endpoints
   get API_BASE() {
     return `${this.BASE_URL}/api/${this.API_VERSION}`;
@@ -175,7 +182,7 @@ export const API_ENDPOINTS = {
     markLeave: '/api/v1/calendar/leave',
     // New endpoints
     respondToEvent: (id: string) => `/api/v1/calendar/events/${id}/respond`,
-    deleteOccurrence: (id: string) => `/api/v1/calendar/events/${id}/occurrences`,
+    deleteOccurrence: (id: string) => `/api/v1/calendar/events/${id}/occurrences/cancel`,
     deleteSeries: (id: string) => `/api/v1/calendar/events/${id}/series`,
     getAttendees: (id: string) => `/api/v1/calendar/events/${id}/attendees`,
     conflictCheck: '/api/v1/calendar/conflict-check',
@@ -197,7 +204,8 @@ export const API_ENDPOINTS = {
     end: (id: string) => `/api/v1/meetings/${id}/end`,
     addMinutes: (id: string) => `/api/v1/meetings/${id}/minutes`,
     updateMinutes: (id: string) => `/api/v1/meetings/${id}/minutes`,
-    addNotes: (id: string) => `/api/v1/meetings/${id}/notes`,
+    // addNotes maps to the /minutes endpoint — the BE does not have a separate notes concept.
+    addNotes: (id: string) => `/api/v1/meetings/${id}/minutes`,
     addAgenda: (id: string) => `/api/v1/meetings/${id}/agenda`,
     getAgenda: (id: string) => `/api/v1/meetings/${id}/agenda`,
     updateAgenda: (id: string, itemId: string) => `/api/v1/meetings/${id}/agenda/${itemId}`,

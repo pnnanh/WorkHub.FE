@@ -94,7 +94,8 @@ export const calendarApi = {
   deleteEventOccurrence: (id: string, occurrenceStartUtc: string) =>
     request<void>({
       url: API_ENDPOINTS.calendar.deleteOccurrence(id),
-      method: 'DELETE',
+      // POST instead of DELETE: DELETE+body is stripped by some proxies (RFC 7231).
+      method: 'POST',
       data: { occurrenceStartUtc },
     }),
 

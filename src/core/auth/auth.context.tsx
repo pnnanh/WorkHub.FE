@@ -11,6 +11,7 @@ import { request } from '../api/axios.config';
 import { API_ENDPOINTS } from '../../config/api.config';
 import type { AuthContextType, AuthState, LoginRequest, RegisterRequest, User } from '../types/auth.types';
 import { UserRole } from '../types/auth.types';
+import { useUserStore } from '../../store/userStore';
 
 /**
  * Initial state:
@@ -65,6 +66,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
         if (!refreshed.isSuccess) {
           AuthService.clearAll();
+          useUserStore.getState().setActiveOrganizationId(null);
           setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
           return;
         }
@@ -76,10 +78,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           setState({ user: profileRes.value, isAuthenticated: true, isLoading: false, error: null });
         } else {
           AuthService.clearAll();
+          useUserStore.getState().setActiveOrganizationId(null);
           setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
         }
       } catch {
         AuthService.clearAll();
+        useUserStore.getState().setActiveOrganizationId(null);
         setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
       }
     };
@@ -183,8 +187,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const logout = useCallback(async () => {
     setState((prev) => ({ ...prev, isLoading: true }));
-    await AuthService.logout();
+    await AuthService.logout(stateRef.current.user?.id);
     queryClient.clear();
+    useUserStore.getState().setActiveOrganizationId(null);
     setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
   }, [queryClient]);
 

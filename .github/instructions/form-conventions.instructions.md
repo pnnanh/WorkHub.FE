@@ -14,7 +14,7 @@ applyTo: "src/**/*.ts, src/**/*.tsx"
 ## Validator Location
 
 - All schemas live in `src/modules/<feature>/validators/<feature>.validators.ts`
-- Export both a static default instance AND a factory that accepts the `t` translator for i18n-aware error messages
+- Export both a static default instance (for type inference only — do NOT use it at runtime in components) AND a factory that accepts the `t` translator for i18n-aware error messages
 - Barrel-export from `src/modules/<feature>/validators/index.ts`
 
 ```
@@ -56,7 +56,9 @@ const buildTaskSchemas = (t: TasksTranslator) => {
   return { createTaskSchema };
 };
 
-// Static default (for type inference)
+// Static default — for type inference ONLY; do not use at runtime in components
+// Import `defaultTranslator` from `src/core/utils/i18n.utils.ts` — it is a no-op
+// translator that returns the `defaultValue` directly.
 const defaultSchemas = buildTaskSchemas(defaultTranslator);
 export const { createTaskSchema } = defaultSchemas;
 
@@ -88,6 +90,14 @@ const TaskForm: React.FC<TaskFormProps> = ({ onSubmit, isSubmitting, apiError })
   });
 
   useApiFormErrors(apiError, setError); // Map server validation errors → fields
+  // Pass `apiError` directly from your mutation hook's `error` return value.
+  // Pass `null` or `undefined` when there is no error — `useApiFormErrors` handles falsy values safely.
+  // If a server error key does not match any registered field, `useApiFormErrors` calls
+  // setError("root.serverError", { message }) so the error surfaces at the form level via <FormError />.
+  // Pass `error` from the React Query mutation hook directly; pass null/undefined when there
+  // is no error — `useApiFormErrors` handles falsy values safely.
+  // If a server error field does not match any registered field, `useApiFormErrors` calls
+  // setError("root.serverError", { message }) so it surfaces via <FormError> at form level.
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -95,6 +105,30 @@ const TaskForm: React.FC<TaskFormProps> = ({ onSubmit, isSubmitting, apiError })
     </form>
   );
 };
+```
+
+## Conditional Fields
+
+For forms with optional sections or fields that depend on other field values:
+
+- Use `z.discriminatedUnion` or `.superRefine()` in the schema to encode the conditional constraint.
+- Conditionally render the `Controller`-backed component in JSX; the field must still be registered when visible.
+- Add `shouldUnregister: true` to `useForm` options if the field value should be cleared when the field is hidden.
+
+```typescript
+const schema = z.object({
+  type: z.enum(['simple', 'detailed']),
+  details: z.string().optional(),
+}).superRefine((data, ctx) => {
+  if (data.type === 'detailed' && !data.details) {
+    ctx.addIssue({ code: 'custom', path: ['details'], message: 'Details required' });
+  }
+});
+
+// In component:
+const { watch } = useForm({ shouldUnregister: true });
+const type = watch('type');
+{type === 'detailed' && <FormTextarea name="details" control={control} label="Details" />}
 ```
 
 ## Shared Form Components
@@ -113,5 +147,5 @@ Use wrappers from `src/shared/components/forms/` — they integrate `Controller`
 
 - Do NOT call `useTranslation` without specifying the feature namespace
 - Do NOT define validators inline in page/component files — colocate in `validators/`
-- Do NOT use `register` directly for complex inputs — prefer `Controller`-backed form components
-- Always call `useApiFormErrors(apiError, setError)` when the form submits to the API
+- Do NOT use `register` directly for any input — always use the shared `Controller`-backed components from `src/shared/components/forms/`
+- Always call `useApiFormErrors(apiError, setError)` when the form submits to the API. Pass `error` from the React Query hook directly; `null`/`undefined` is safe when there is no error.

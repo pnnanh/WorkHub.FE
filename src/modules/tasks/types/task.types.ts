@@ -138,7 +138,7 @@ export interface ChangeStatusRequest {
 
 export interface AddCommentRequest {
   content: string;
-  mentions?: string[];
+  mentionedUserIds?: string[];
 }
 
 export interface UpdateCommentRequest {
@@ -149,13 +149,8 @@ export interface AddChecklistItemRequest {
   description: string;
 }
 
-export interface ReorderChecklistItemRequest {
-  itemId: string;
-  order: number;
-}
-
 export interface ReorderChecklistRequest {
-  items: ReorderChecklistItemRequest[];
+  orderedItemIds: string[];
 }
 
 export interface AddReminderRequest {
@@ -207,7 +202,8 @@ export interface TasksQueryParams extends PaginationParams {
 }
 
 export interface TaskSearchParams extends PaginationParams {
-  query: string;
+  // Mapped to BE SearchTasksQuery.SearchTerm (query parameter name: searchTerm)
+  searchTerm: string;
   organizationId?: string;
   [key: string]: unknown;
 }

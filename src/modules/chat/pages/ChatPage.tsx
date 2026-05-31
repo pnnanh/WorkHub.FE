@@ -118,7 +118,8 @@ export const ChatPage = () => {
     if (isConnected) {
       sendMessage(content);
     } else {
-      // Fallback to REST API
+      // Fallback to REST API — guard against double-submit
+      if (sendMessageMutation.isPending) return;
       sendMessageMutation.mutate({
         roomId: selectedRoomId,
         data: { content },

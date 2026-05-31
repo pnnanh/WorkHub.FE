@@ -22,6 +22,8 @@ src/modules/<feature>/
 │   ├── <Feature>List.tsx       # Container
 │   └── __tests__/
 │
+> The listed components are common examples, not an exhaustive list. Additional components (e.g. `<Feature>Modal.tsx`, `<Feature>EmptyState.tsx`, `<Feature>Drawer.tsx`) follow the same `<Feature><Role>` naming convention and live in `components/`.
+│
 ├── hooks/
 │   ├── use<Feature>s.ts        # Query hooks (list / single)
 │   ├── use<Feature>Mutations.ts # Mutation hooks
@@ -46,6 +48,8 @@ src/modules/<feature>/
 ├── constants.ts                # Feature-level constants
 └── index.ts                    # Public module API
 ```
+
+Test files are named `<SourceFile>.test.ts(x)` and co-located under `__tests__/` within the same subdirectory as the file under test. Use Vitest and React Testing Library for component tests.
 
 Optional subdirectories (add only when needed):
 
@@ -72,7 +76,7 @@ export { default as MyTasksPage } from './pages/MyTasksPage';
 
 // Hooks (public API for cross-feature use)
 export { useTasks, useMyTasks, useTaskStatistics } from './hooks';
-export { useCreateTask, useUpdateTask, useDeleteTask } from './hooks/useTaskMutations';
+export { useCreateTask, useUpdateTask, useDeleteTask } from './hooks';
 
 // Types (shared with other modules / core)
 export type { Task, TaskDetails, TaskStatus, TaskPriority } from './types';
@@ -95,14 +99,19 @@ export type { Task, TaskDetails, TaskStatus, TaskPriority } from './types';
 
 ```
 pages → hooks → api
-pages → components → shared
+pages → components
+components → types
+hooks → validators
+hooks → types
+api → types
 ```
 
 - Pages orchestrate; they call hooks and render components
-- Hooks manage data fetching / mutation logic
-- Components are presentational; they receive props from pages
+- Hooks manage data fetching / mutation logic; they may import from `validators/` and `types/`
+- Components are presentational; they receive props and do not call hooks that fetch data or trigger mutations directly. They may be composed within other components or pages. Components may import from `types/` directly.
+- API functions may import from `types/` directly
 - Do NOT import another feature's internal files — use its `index.ts` exports only
-- Cross-feature shared logic belongs in `src/core/`
+- Cross-feature shared logic belongs in `src/core/`, which follows the same subdirectory conventions (`types/`, `hooks/`, `components/`, `utils/`) and is the only place modules may share code without going through another module's `index.ts`
 
 ## Rules
 

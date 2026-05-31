@@ -59,12 +59,12 @@ export const useApiMutation = <TData = unknown, TError = unknown, TVariables = v
     // or cause unintended side effects (e.g. double task creation).
     retry: 0,
     ...options,
-    onError: (error, variables, context, mutationContext) => {
+    onError: (error, variables, context) => {
       logError(error, 'useApiMutation');
-      options.onError?.(error, variables, context, mutationContext);
+      options.onError?.(error, variables, context);
     },
-    onSuccess: (data, variables, context, mutationContext) => {
-      options.onSuccess?.(data, variables, context, mutationContext);
+    onSuccess: (data, variables, context) => {
+      options.onSuccess?.(data, variables, context);
       if (options.meta && Array.isArray(options.meta.invalidateQueries)) {
         options.meta.invalidateQueries.forEach((key: unknown[]) => queryClient.invalidateQueries({ queryKey: key }));
       }

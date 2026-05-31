@@ -21,6 +21,7 @@ export interface ChatHubCallbacks {
   onConnectionStateChanged?: (state: signalR.HubConnectionState) => void;
   onSendError?: (error: Error) => void;
   onDisconnected?: (error?: Error) => void;
+  onMessageFailed?: (error: string, errorCode: string, temporaryId?: string) => void;
 }
 
 export class ChatHub {
@@ -87,17 +88,23 @@ export class ChatHub {
       this.callbacks.onRoomUnmuted?.(payload.roomId);
     });
 
-    this.connection.on('UserTyping', (payloadOrRoomId: string | { userId: string; userName: string; roomId: string }, userId?: string, userName?: string, isTyping = true) => {
+    this.connection.on('UserTyping', (payloadOrRoomId: string | { userId?: string; UserId?: string; userName?: string; UserName?: string; roomId?: string; RoomId?: string }) => {
       if (typeof payloadOrRoomId === 'string') {
-        this.callbacks.onUserTyping?.(payloadOrRoomId, userId ?? '', userName ?? '', isTyping);
+        // Legacy positional-arg form — not expected from current BE
+        this.callbacks.onUserTyping?.(payloadOrRoomId, '', '', true);
         return;
       }
 
-      this.callbacks.onUserTyping?.(payloadOrRoomId.roomId, payloadOrRoomId.userId, payloadOrRoomId.userName, true);
+      const roomId = payloadOrRoomId.roomId ?? payloadOrRoomId.RoomId ?? '';
+      const userId = payloadOrRoomId.userId ?? payloadOrRoomId.UserId ?? '';
+      const userName = payloadOrRoomId.userName ?? payloadOrRoomId.UserName ?? '';
+      this.callbacks.onUserTyping?.(roomId, userId, userName, true);
     });
 
-    this.connection.on('UserStoppedTyping', (payload: { userId: string; roomId: string }) => {
-      this.callbacks.onUserTyping?.(payload.roomId, payload.userId, '', false);
+    this.connection.on('TypingStopped', (payload: { userId?: string; UserId?: string; roomId?: string; RoomId?: string }) => {
+      const roomId = payload.roomId ?? payload.RoomId ?? '';
+      const userId = payload.userId ?? payload.UserId ?? '';
+      this.callbacks.onUserTyping?.(roomId, userId, '', false);
     });
 
     this.connection.on('MessageReaction', (messageId: string, userId: string, reaction: string) => {
@@ -123,14 +130,23 @@ export class ChatHub {
       this.callbacks.onMemberJoined?.(roomId, payload.userId, payload.userName);
     });
 
-    this.connection.on('MemberLeft', (roomId: string, userId: string) => {
-      this.callbacks.onMemberLeft?.(roomId, userId);
+    // BE sends MemberLeft as a single object { roomId, userId, timestamp }
+    this.connection.on('MemberLeft', (payload: { roomId?: string; chatRoomId?: string; userId: string }) => {
+      const roomId = this.resolveRoomId(payload);
+      if (!roomId) return;
+      this.callbacks.onMemberLeft?.(roomId, payload.userId);
     });
 
     this.connection.on('MemberRemoved', (payload: { roomId?: string; chatRoomId?: string; userId: string }) => {
       const roomId = this.resolveRoomId(payload);
       if (!roomId) return;
       this.callbacks.onMemberLeft?.(roomId, payload.userId);
+    });
+
+    this.connection.on('MessageFailed', (payload: { Error?: string; ErrorCode?: string; Code?: string; TemporaryId?: string }) => {
+      const error = payload.Error ?? 'Message failed to send';
+      const errorCode = payload.ErrorCode ?? payload.Code ?? 'Unknown';
+      this.callbacks.onMessageFailed?.(error, errorCode, payload.TemporaryId);
     });
   }
 

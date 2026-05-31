@@ -7,6 +7,21 @@ import type {
   FileUploadResponse,
   GetFilesParams,
 } from '../types/file.types';
+import { FileVisibility } from '../types/file.types';
+
+/**
+ * Maps the FE FileVisibility enum (Private/Team/Organization/Public) to the
+ * BE FileAccessControl string enum name (Private/Restricted/Public).
+ * Team and Organization both map to Restricted (entity-scoped access).
+ */
+function toFileAccessControlName(visibility: FileVisibility): string {
+  switch (visibility) {
+    case FileVisibility.Public: return 'Public';
+    case FileVisibility.Team:
+    case FileVisibility.Organization: return 'Restricted';
+    default: return 'Private';
+  }
+}
 
 // Upload file
 export const uploadFile = async (
@@ -22,7 +37,7 @@ export const uploadFile = async (
     formData.append('relatedEntityId', uploadRequest.entityId);
   }
   if (uploadRequest.visibility !== undefined) {
-    formData.append('accessControl', uploadRequest.visibility.toString());
+    formData.append('accessControl', toFileAccessControlName(uploadRequest.visibility));
   }
 
   return request<FileUploadResponse>({
@@ -40,12 +55,18 @@ export const getFileMetadata = async (fileId: string): Promise<ApiResponse<FileM
   });
 };
 
-// Update file metadata
-export const updateFileMetadata = async (fileId: string, data: Partial<FileMetadata>): Promise<ApiResponse<FileMetadata>> => {
+// Update file metadata — BE expects { newFileName?, accessControl? }
+export const updateFileMetadata = async (
+  fileId: string,
+  data: { fileName?: string; visibility?: FileVisibility }
+): Promise<ApiResponse<FileMetadata>> => {
   return request<FileMetadata>({
     url: API_ENDPOINTS.files.updateMetadata(fileId),
     method: 'PUT',
-    data,
+    data: {
+      newFileName: data.fileName,
+      accessControl: data.visibility !== undefined ? toFileAccessControlName(data.visibility) : undefined,
+    },
   });
 };
 
@@ -123,11 +144,12 @@ export const shareFile = async (
   });
 };
 
-// Get storage statistics
-export const getStorageStatistics = async (): Promise<ApiResponse<Record<string, unknown>>> => {
+// Get storage statistics — BE requires ?organizationId=<guid>
+export const getStorageStatistics = async (organizationId: string): Promise<ApiResponse<Record<string, unknown>>> => {
   return request<Record<string, unknown>>({
     url: API_ENDPOINTS.files.statistics,
     method: 'GET',
+    params: { organizationId },
   });
 };
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react';
 import * as signalR from '@microsoft/signalr';
 import { createHubConnection } from '../api/signalr.config';
+import { trackError } from '../utils/telemetry';
 
 interface UseSignalROptions {
   hubUrl: string;
@@ -43,8 +44,10 @@ export const useSignalR = ({ hubUrl, enabled = true, onReconnecting, onReconnect
     }
 
     if (connection.state === signalR.HubConnectionState.Disconnected) {
-      connection.start().catch(() => {
-        // Connection failed — will auto-retry via withAutomaticReconnect
+      connection.start().catch((err: Error) => {
+        if (import.meta.env.DEV) console.error('[SignalR] Connection failed:', err);
+        trackError(err, 'SignalR.connect');
+        onClose?.(err);
       });
     }
 

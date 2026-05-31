@@ -39,7 +39,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 
 ## Shared Component Catalogue
 
-Import from `src/shared/components/` module — never deep-import internal files.
+Always import from the top-level barrel `src/shared/components/index.ts` or from the sub-module barrels (`ui/index.ts`, `forms/index.ts`, `feedback/index.ts`). Never import directly from individual component files (e.g. `ui/Button/Button.tsx`).
 
 ### Base UI (`src/shared/components/ui/`)
 
@@ -82,7 +82,9 @@ Integrate with `react-hook-form` via `Controller` internally.
 - Export from the appropriate `index.ts` barrel (`ui/index.ts`, `forms/index.ts`, etc.)
 - Export both the component and its props type
 - Accept a `className` prop for consumer overrides; merge with `clsx`
+- Spread remaining props (`...rest`) onto the root HTML element so consumers can pass aria attributes, data attributes, and native event handlers without requiring explicit prop declarations
 - Use `React.forwardRef` when the component wraps an HTML element
+- Include appropriate ARIA attributes on interactive elements (e.g. `aria-label`, `role`, `aria-disabled`). Components wrapping native HTML controls must not suppress native accessibility semantics.
 
 ```typescript
 // index.ts barrel
@@ -94,5 +96,5 @@ export type { ButtonProps } from './Button';
 
 - Do NOT use hardcoded hex/rgb color values — always use CSS variable tokens
 - Do NOT import shared components from deep paths — use the module's `index.ts`
-- Do NOT duplicate base UI elements — check the catalogue before creating a new component
+- Do NOT duplicate base UI elements — check the catalogue before creating a new component. If an existing component covers 80%+ of the use-case, extend it via additional props or variants rather than creating a new component. Only create a new shared component when no catalogue entry is a reasonable fit.
 - Do NOT use `cn()` — this codebase uses `clsx()` directly

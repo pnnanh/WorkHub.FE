@@ -10,15 +10,17 @@ applyTo: "src/**/*.ts, src/**/*.tsx"
 | State Type | Tool | Location | When to Use |
 |-----------|------|----------|-------------|
 | **Server state** | React Query | Feature hooks | Any data fetched from the API |
-| **App-wide client state** | Zustand | `src/store/` | Truly global UI concerns (theme, sidebar, user profile) |
-| **Cross-cutting provider state** | Context | Feature-level provider | Auth session, feature-specific shared state |
+| **App-wide client state** | Zustand | `src/store/` | Truly global UI concerns (theme, sidebar, extended user profile data) |
+| **Cross-cutting provider state** | Context | Feature-level provider | Auth session identity (tokens, `isAuthenticated`, user ID), feature-specific shared state |
 | **Local UI state** | `useState` / `useReducer` | Component body | Modal open/close, local form input, toggles |
+
+> **Auth vs. profile split:** `useAuth()` provides auth session state (tokens, `isAuthenticated`, user identity from JWT). Extended profile data (display name, avatar, preferences) is stored in `userStore`. Do not read profile fields from `useAuth()` — use `useUserStore()` instead.
 
 **Default rule:** Start with `useState`. Reach for Zustand only when state is shared across unrelated parts of the app.
 
 ## React Query (Server State)
 
-Use for all data that originates from the API. Do not duplicate server data in Zustand.
+Use for all data that originates from the API. Do not duplicate server data in Zustand. Derived values computed from server state must be calculated with `useMemo` inside the consuming component or hook — do not store derived values in Zustand or Context.
 
 ```typescript
 // ✅ Correct: server data in React Query
@@ -31,7 +33,7 @@ const { tasks } = useTaskStore(); // avoid
 ## Zustand (Global Client State)
 
 - Only two global stores exist: `uiStore` (theme, sidebar) and `userStore` (profile)
-- New stores require clear justification that the state is truly global and not server-derived
+- New stores are only permitted when (1) the state is mutated by at least two unrelated feature subtrees, (2) it cannot be derived from React Query cache, and (3) it does not reflect server data. Document the justification in a comment at the top of the store file.
 
 ```typescript
 // src/store/uiStore.ts
@@ -72,7 +74,7 @@ const [activeTab, setActiveTab] = useState('details'); // tab selection
 
 ## Rules
 
-- Do NOT put server data (anything fetched from the API) in Zustand
-- Do NOT create feature-level Zustand stores unless state genuinely needs to persist across independent renders outside React's tree
+- Do NOT put server data (anything fetched from the API) in Zustand. For optimistic UI, use React Query's `onMutate` / `cancelQueries` / `setQueryData` pattern. Do not create Zustand state to mirror the pending server value.
+- Do NOT create feature-level Zustand stores unless the state must be read or written by code that cannot access a shared React Context ancestor (e.g., non-component utilities, separate React roots)
 - Do NOT use Context for state that only needs to live in a single component
 - Do NOT use `useReducer` when `useState` is sufficient

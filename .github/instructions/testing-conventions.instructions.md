@@ -68,11 +68,17 @@ describe('TaskForm', () => {
 - Place handlers in `src/test/msw/handlers/<feature>.handlers.ts`
 - Import and spread into the main `src/test/msw/handlers.ts`
 - Use `createSuccessResponse`, `createErrorResponse`, `createPaginatedResponse` helpers
+- The MSW server is set up in `src/test/msw/server.ts` and started globally via `src/test/setup.ts` (`beforeAll(server.listen)`, `afterEach(server.resetHandlers)`, `afterAll(server.close)`). Do not instantiate a new server in individual test files.
+- The MSW server is set up in `src/test/msw/server.ts` and started globally via `src/test/setup.ts` (`beforeAll(server.listen)`, `afterEach(server.resetHandlers)`, `afterAll(server.close)`). Do not instantiate a new server in individual test files.
 
 ```typescript
 import { http, HttpResponse } from 'msw';
 import { API_PREFIX } from '../constants';
 import { createPaginatedResponse, createSuccessResponse, createErrorResponse } from '../response-helpers';
+
+// mockTasks is a module-level const — it is a read-only fixture and must never be mutated.
+// In test files, always construct mutable mock objects inside each `it` block or reset in `beforeEach`.
+const mockTasks = [ /* ... */ ] as const;
 
 export const taskHandlers = [
   http.get(`${API_PREFIX}/tasks`, ({ request }) => {
@@ -105,6 +111,26 @@ export const handlers = [
 ];
 ```
 
+## Overriding Handlers in Tests
+
+To override a handler for a single test (e.g. to simulate an error response), use `server.use(...)` inside the test body. `afterEach(server.resetHandlers)` in the global setup restores defaults automatically.
+
+```typescript
+import { server } from '@/test/msw/server';
+import { http, HttpResponse } from 'msw';
+import { createErrorResponse } from '@/test/msw/response-helpers';
+import { API_PREFIX } from '@/test/msw/constants';
+
+it('shows an error when the server fails', async () => {
+  server.use(
+    http.get(`${API_PREFIX}/tasks`, () =>
+      HttpResponse.json(createErrorResponse('Server error', 500, 'SERVER_ERROR'), { status: 500 })
+    )
+  );
+  // ... render and assert
+});
+```
+
 ## Mocking Modules
 
 ```typescript
@@ -118,9 +144,29 @@ beforeEach(() => vi.clearAllMocks());
 vi.spyOn(authModule, 'useAuth').mockReturnValue({ user: null, isAuthenticated: false, /* ... */ });
 ```
 
+## Overriding Handlers for Error Cases
+
+To test an error response for a normally-success endpoint, override the handler inside the test body using `server.use(...)`. The global `afterEach(server.resetHandlers)` in `src/test/setup.ts` restores defaults automatically after each test.
+
+```typescript
+import { server } from '@/test/msw/server';
+import { http, HttpResponse } from 'msw';
+import { API_PREFIX } from '@/test/msw/constants';
+import { createErrorResponse } from '@/test/msw/response-helpers';
+
+it('shows error state on server failure', async () => {
+  server.use(
+    http.get(`${API_PREFIX}/tasks`, () =>
+      HttpResponse.json(createErrorResponse('Server error', 500, 'SERVER_ERROR'), { status: 500 })
+    )
+  );
+  // ... render and assert error UI
+});
+```
+
 ## Rules
 
 - Do NOT import from `@testing-library/react` — always use `@/test/test-utils`
-- Do NOT share mutable mock data between tests — create fresh instances per test
+- Do NOT share mutable mock data between tests — create fresh instances per test. Handler-level fixture arrays like `mockTasks` are fine as module-level `const` values as long as they are never mutated. In test files, always construct mutable mock objects inside each `it` block or reset them in `beforeEach`.
 - Do NOT use `screen.getByTestId` as first choice — prefer accessible queries (`getByRole`, `getByLabelText`)
 - Do NOT write MSW handlers inline in test files — put them in `src/test/msw/handlers/`

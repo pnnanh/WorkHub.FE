@@ -25,7 +25,7 @@ export const listTasks = (params?: TasksQueryParams): Promise<ApiResponse<Pagina
 - Place in `src/modules/<feature>/api/queryKeys.ts`
 - Export a `<feature>Keys` object with stable, hierarchical arrays
 - Key structure: `['feature']` → `['feature', 'list']` → `['feature', 'list', params]` / `['feature', 'detail', id]`
-- Use `null` (not `undefined`) for optional params with `toNullable()`
+- Use `null` (not `undefined`) for optional params — apply the `?? null` null-coalescing pattern to convert `undefined` values to `null` in key arrays (e.g. `params?.status ?? null`)
 
 ```typescript
 export const taskKeys = {
@@ -41,6 +41,7 @@ export const taskKeys = {
 - Place in `src/modules/<feature>/hooks/use<Feature>s.ts`
 - Use `useApiQuery` wrapper (NOT raw `useQuery`) — it applies project-wide defaults
 - Unwrap the response with `unwrapApiResponse(response, fallbackMessage)`
+- For queries that depend on optional params, pass `enabled: !!id` to `useApiQuery` to prevent fetching until the value is defined
 
 ```typescript
 export const useTasks = (params?: TasksQueryParams) => {
@@ -59,6 +60,7 @@ export const useTasks = (params?: TasksQueryParams) => {
 - Place in `src/modules/<feature>/hooks/use<Feature>Mutations.ts`
 - Use `useApiMutation` wrapper (NOT raw `useMutation`) — mutations never retry
 - Declare `meta.invalidateQueries` with the keys to invalidate on success
+- For optimistic updates, use `onMutate` / `onError` callbacks directly on the `useApiMutation` call. Do not place optimistic logic inside `mutationFn`
 
 ```typescript
 export const useCreateTask = () => {
@@ -89,3 +91,4 @@ export const useUpdateTask = (id?: string) => {
 - Do NOT use raw `useQuery` / `useMutation` — always use `useApiQuery` / `useApiMutation`
 - Do NOT hardcode query keys as strings — always use the `<feature>Keys` factory
 - Do NOT retry mutations (`useApiMutation` enforces `retry: 0`)
+- Let `unwrapApiResponse` errors propagate — do not catch them inside `queryFn` or `mutationFn`. Handle them at the call site via the `error` return value of the hook or a React Query error boundary.

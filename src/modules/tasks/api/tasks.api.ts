@@ -172,7 +172,7 @@ export const reorderChecklistItems = (
   request<void>({
     url: API_ENDPOINTS.tasks.reorderChecklist(taskId),
     method: 'PUT',
-    data: { orderedItemIds: payload.items.map((i) => i.itemId) },
+    data: payload,
   });
 
 // Labels
