@@ -20,13 +20,13 @@ const updateMessageById = (
 // Map a raw SignalR message payload (PascalCase or camelCase) to the FE Message shape.
 function normalizeMessage(raw: Record<string, unknown>): Message {
   return {
-    id: (raw.id ?? raw.messageId) as string,
-    roomId: (raw.roomId ?? raw.chatRoomId) as string,
-    senderId: raw.senderId as string,
-    senderName: raw.senderName as string | undefined,
-    senderAvatar: raw.senderAvatar as string | undefined,
-    content: raw.content as string,
-    sentAt: (raw.sentAt ?? raw.createdAt) as string,
+    id: (raw.id ?? raw.messageId ?? raw.MessageId) as string,
+    roomId: (raw.roomId ?? raw.chatRoomId ?? raw.RoomId) as string,
+    senderId: (raw.senderId ?? raw.SenderId ?? '') as string,
+    senderName: (raw.senderName ?? raw.SenderName) as string | undefined,
+    senderAvatar: (raw.senderAvatar ?? raw.SenderAvatar) as string | undefined,
+    content: (raw.content ?? raw.Content ?? '') as string,
+    sentAt: (raw.sentAt ?? raw.createdAt ?? raw.SentAt ?? raw.CreatedAt) as string,
     isEdited: (raw.isEdited as boolean) ?? false,
     editedAt: raw.editedAt as string | undefined,
     isDeleted: (raw.isDeleted as boolean) ?? false,

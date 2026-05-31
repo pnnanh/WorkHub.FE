@@ -9,6 +9,13 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const devProxyTarget = env.VITE_DEV_PROXY_TARGET || 'http://localhost:5000'
 
+  // Fail fast in production builds if the API base URL is not configured.
+  if (mode === 'production' && !env.VITE_API_BASE_URL) {
+    throw new Error(
+      'VITE_API_BASE_URL is required for production builds. Set it in your .env.production or CI environment.'
+    )
+  }
+
   return {
   plugins: [
     react(),

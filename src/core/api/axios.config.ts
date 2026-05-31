@@ -214,6 +214,16 @@ axiosInstance.interceptors.response.use(
       }
     }
 
+    // Handle 400 "Missing Organization Context" — occurs when no active org is set.
+    // Dispatch an event so the app shell can prompt the user to select an org.
+    if (error.response?.status === 400) {
+      const problemDetails = error.response.data as { title?: string } | undefined;
+      const title = problemDetails?.title ?? '';
+      if (title === 'Missing Organization Context') {
+        window.dispatchEvent(new CustomEvent('auth:org-missing-context'));
+      }
+    }
+
     return Promise.reject(error);
   }
 );
@@ -232,10 +242,12 @@ export const request = async <T>(config: {
   params?: Record<string, unknown>;
   headers?: Record<string, string>;
   responseType?: 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream';
+  signal?: AbortSignal;
 }): Promise<ApiResponse<T>> => {
-  // Deduplication: if an identical GET is already in flight, reuse its promise.
+  // Deduplication: only deduplicate GETs without an abort signal.
+  // Requests with a signal have component-scoped lifecycles and must not share a promise.
   const isGet = !config.method || config.method === 'GET';
-  if (isGet) {
+  if (isGet && !config.signal) {
     const key = getRequestKey(config.url, config.params);
     const existing = inFlightRequests.get(key);
     if (existing) {
@@ -258,6 +270,7 @@ async function executeRequest<T>(config: {
   params?: Record<string, unknown>;
   headers?: Record<string, string>;
   responseType?: 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream';
+  signal?: AbortSignal;
 }): Promise<ApiResponse<T>> {
   try {
     const response = await axiosInstance.request<unknown>({
@@ -267,6 +280,7 @@ async function executeRequest<T>(config: {
       params: config.params,
       headers: config.headers,
       responseType: config.responseType,
+      signal: config.signal,
     });
 
     // For non-json response types (blob, arraybuffer, etc.)

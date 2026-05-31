@@ -4,7 +4,7 @@ import { Button } from '@/shared/components/ui/Button';
 import { NotificationItem } from '../components/NotificationItem';
 import { useNotifications } from '../hooks/useNotifications';
 import { useNotificationMutations } from '../hooks/useNotificationMutations';
-import { sendNotification } from '../api/notification.api';
+import { useSendNotification } from '../hooks/useSendNotification';
 import { useNotificationHub } from '../hooks/useNotificationHub';
 import DataState from '@/shared/components/feedback/DataState';
 import type { Notification } from '../types/notification.types';
@@ -13,8 +13,6 @@ import Modal from '@/shared/components/ui/Modal';
 import Input from '@/shared/components/ui/Input';
 import Select from '@/shared/components/ui/Select';
 import { NotificationType, NotificationPriority } from '../types/notification.types';
-import { ensureApiResponseSuccess, useApiMutation } from '@/core/hooks/useApi';
-import type { ApiError } from '@/core/types/api.types';
 import { useTranslation } from 'react-i18next';
 import { useDialog } from '@/shared/components/ui';
 
@@ -43,25 +41,7 @@ export const NotificationCenter = () => {
   const { markAllAsReadMutation, clearAllMutation, markAsReadMutation, deleteNotificationMutation } =
     useNotificationMutations();
 
-  const sendMutation = useApiMutation<void, ApiError, void>({
-    mutationFn: async () => {
-      const userIds = sendUserIds
-        .split(/[\n,;]+/)
-        .map((id) => id.trim())
-        .filter(Boolean);
-      const response = await sendNotification({
-        title: sendTitle,
-        message: sendMessage,
-        type: sendType,
-        priority: sendPriority,
-        userIds: userIds.length > 0 ? userIds : undefined,
-      });
-      ensureApiResponseSuccess(response, t('errors.unknown'));
-    },
-    meta: {
-      invalidateQueries: [['notifications']],
-    },
-  });
+  const sendMutation = useSendNotification();
 
   // Connect to SignalR for real-time notifications
   useNotificationHub();
@@ -84,7 +64,17 @@ export const NotificationCenter = () => {
 
   const handleSend = async () => {
     if (!sendTitle.trim() || !sendMessage.trim()) return;
-    await sendMutation.mutateAsync();
+    const userIds = sendUserIds
+      .split(/[\n,;]+/)
+      .map((id) => id.trim())
+      .filter(Boolean);
+    await sendMutation.mutateAsync({
+      title: sendTitle,
+      message: sendMessage,
+      type: sendType,
+      priority: sendPriority,
+      userIds: userIds.length > 0 ? userIds : undefined,
+    });
     setIsSendOpen(false);
     setSendTitle('');
     setSendMessage('');

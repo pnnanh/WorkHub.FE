@@ -3,6 +3,7 @@
  */
 
 import React, { useState, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import { IoMdCloudUpload } from 'react-icons/io';
 import { MdDelete } from 'react-icons/md';
@@ -30,6 +31,7 @@ export const UploadFile: React.FC<UploadFileProps> = ({
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const { t } = useTranslation('common');
 
   React.useEffect(() => {
     return () => {
@@ -43,6 +45,15 @@ export const UploadFile: React.FC<UploadFileProps> = ({
     inputRef.current?.click();
   };
 
+  const isTypeAccepted = (fileType: string, acceptPattern: string): boolean => {
+    if (!acceptPattern || acceptPattern === '*/*') return true;
+    return acceptPattern.split(',').some((pattern) => {
+      const p = pattern.trim();
+      if (p.endsWith('/*')) return fileType.startsWith(p.slice(0, -1));
+      return fileType === p;
+    });
+  };
+
   const processFiles = (fileList: FileList | null) => {
     if (!fileList) return;
 
@@ -51,11 +62,11 @@ export const UploadFile: React.FC<UploadFileProps> = ({
 
     Array.from(fileList).forEach((file) => {
       if (file.size > maxSize) {
-        console.warn(`File ${file.name} is too large`);
+        if (import.meta.env.DEV) console.warn(`File ${file.name} is too large`);
         return;
       }
 
-      if (!accept || file.type.match(accept.replace('*', '.*'))) {
+      if (!accept || isTypeAccepted(file.type, accept)) {
         newFiles.push(file);
         if (file.type.startsWith('image/')) {
           newPreviewUrls.push(URL.createObjectURL(file));
@@ -116,6 +127,7 @@ export const UploadFile: React.FC<UploadFileProps> = ({
         <div
           onDragEnter={handleDragEnter}
           onDragLeave={handleDragLeave}
+          onDragOver={(e) => e.preventDefault()}
           onDrop={handleDrop}
           className={clsx(
             'w-full flex flex-col items-center justify-center rounded-lg py-12 px-6 border-2 border-dashed transition-all duration-300 cursor-pointer',
@@ -135,10 +147,10 @@ export const UploadFile: React.FC<UploadFileProps> = ({
           />
           <IoMdCloudUpload className="text-5xl text-primary mb-3" />
           <p className="text-center text-foreground font-medium mb-1">
-            Kéo và thả tệp tại đây
+            {t('common.dragAndDropHere')}
           </p>
           <p className="text-center text-muted-foreground text-sm mb-4">
-            hoặc
+            {t('common.or')}
           </p>
           <button
             className={clsx(
@@ -147,14 +159,14 @@ export const UploadFile: React.FC<UploadFileProps> = ({
             )}
               type="button"
           >
-            Chọn tệp
+            {t('common.selectFile')}
           </button>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
           {previewUrls.map((url, index) => (
             <div
-              key={index}
+              key={url || index}
               className="relative group overflow-hidden rounded-lg bg-muted aspect-square"
             >
               {url ? <img src={url} alt={`Preview ${index + 1}`} className="h-full w-full object-cover" /> : null}

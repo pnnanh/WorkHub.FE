@@ -72,6 +72,16 @@ const LazyComponent = ({ Component }: { Component: React.LazyExoticComponent<Rea
   </Suspense>
 );
 
+/** Wraps a lazy route with its own ErrorBoundary so a crash in one module
+ *  does not unmount the entire app shell. Use for high-risk realtime modules. */
+const SafeLazyComponent = ({ Component }: { Component: React.LazyExoticComponent<React.ComponentType> }) => (
+  <ErrorBoundary>
+    <Suspense fallback={<Loading fullScreen />}>
+      <Component />
+    </Suspense>
+  </ErrorBoundary>
+);
+
 const AppRouter: React.FC = () => (
   <BrowserRouter>
     <ErrorBoundary>
@@ -136,14 +146,14 @@ const AppRouter: React.FC = () => (
             <Route path={ROUTES.MEETING_DETAIL} element={<LazyComponent Component={MeetingDetailPage} />} />
 
             {/* Chat */}
-            <Route path={ROUTES.CHAT} element={<LazyComponent Component={ChatPage} />} />
-            <Route path={ROUTES.CHAT_ROOM} element={<LazyComponent Component={ChatPage} />} />
+            <Route path={ROUTES.CHAT} element={<SafeLazyComponent Component={ChatPage} />} />
+            <Route path={ROUTES.CHAT_ROOM} element={<SafeLazyComponent Component={ChatPage} />} />
 
             {/* Notifications */}
-            <Route path={ROUTES.NOTIFICATIONS} element={<LazyComponent Component={NotificationCenter} />} />
+            <Route path={ROUTES.NOTIFICATIONS} element={<SafeLazyComponent Component={NotificationCenter} />} />
 
             {/* File Storage */}
-            <Route path={ROUTES.FILES} element={<LazyComponent Component={FilesPage} />} />
+            <Route path={ROUTES.FILES} element={<SafeLazyComponent Component={FilesPage} />} />
 
             {/* Settings */}
             <Route path={ROUTES.SETTINGS} element={<LazyComponent Component={SettingsPage} />} />

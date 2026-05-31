@@ -62,18 +62,8 @@ describe('AuthService', () => {
       expect(AuthService.isAuthenticated()).toBe(false);
     });
 
-    it('returns false when only token exists', () => {
-      storage.local.set(APP_CONFIG.TOKEN_STORAGE_KEY, 'token');
-      expect(AuthService.isAuthenticated()).toBe(false);
-    });
-
-    it('returns true when both token and user exist', () => {
+    it('returns true when access token exists (user no longer stored in localStorage)', () => {
       AuthService.saveTokens({ accessToken: 'tk', refreshToken: 'rt', expiresIn: 900 });
-      AuthService.saveUser({
-        id: 'u1', email: 'a@b.com', firstName: 'A', lastName: 'B',
-        fullName: 'A B', roles: [], isActive: true, isEmailVerified: true,
-        createdAt: '', updatedAt: '',
-      });
       expect(AuthService.isAuthenticated()).toBe(true);
     });
   });
@@ -105,7 +95,9 @@ describe('AuthService', () => {
       expect(response.value?.accessToken).toBe('mock-access-token');
       expect(AuthService.getAccessToken()).toBe('mock-access-token');
       expect(AuthService.getRefreshToken()).toBe('mock-refresh-token');
-      expect(AuthService.getUser()).toBeTruthy();
+      // User profile is no longer cached in localStorage after login; it is
+      // fetched from /users/me and held in AuthContext memory only.
+      expect(AuthService.getUser()).toBeNull();
     });
 
     it('returns error on invalid credentials', async () => {

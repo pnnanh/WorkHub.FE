@@ -2,6 +2,8 @@
  * Storage utilities for LocalStorage and SessionStorage
  */
 
+import { trackError } from './telemetry';
+
 /**
  * Storage type
  */
@@ -57,8 +59,13 @@ export const setItem = <T>(key: string, value: T, type: StorageType = 'local'): 
     const storage = getStorage(type);
     const serializedValue = JSON.stringify(value);
     storage.setItem(key, serializedValue);
-  } catch {
-    // Storage write failed silently (quota exceeded, etc.)
+  } catch (e) {
+    if (e instanceof DOMException && e.name === 'QuotaExceededError') {
+      if (import.meta.env.DEV) {
+        console.warn('[storage] QuotaExceededError: failed to persist key:', key);
+      }
+      trackError(e, 'storage.setItem.quota');
+    }
   }
 };
 

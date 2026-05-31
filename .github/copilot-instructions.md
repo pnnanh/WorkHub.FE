@@ -105,7 +105,7 @@ Components are feature-specific UI building blocks.
 ### Components should not
 
 * know about unrelated feature flows
-* fetch data unless explicitly designed as a smart boundary component
+* fetch data directly, except when the component is explicitly documented as a container component responsible for owning a query (e.g., annotated with a comment and co-located with its query key)
 * duplicate business logic already available in hooks
 
 ---
@@ -161,6 +161,8 @@ Examples:
 
 Do not move feature-specific business logic into `core` just because it is used in more than one place once or twice.
 
+Place shared domain model types (e.g., `Task`, `User`, `Organization`) that are used across multiple feature modules in `src/core/types/`. Do not duplicate these types per feature module.
+
 ---
 
 ## `src/shared`
@@ -176,7 +178,7 @@ Examples:
 * layout primitives
 * common feedback components
 
-Do not move something into `shared` until it is genuinely reusable and stable.
+Do not move something into `shared` until the pattern appears in at least three places. Three occurrences is the concrete threshold for 'genuinely reusable and stable'.
 
 ---
 
@@ -188,6 +190,7 @@ Default dependency direction:
 pages -> hooks -> api
 pages -> components
 components -> shared
+shared -> core  (only for generic utilities)
 hooks -> core
 api -> core
 ```
@@ -232,13 +235,12 @@ modules/chat/components -> modules/organizations/hooks
 modules/tasks/api -> modules/users/components
 ```
 
-If cross-feature interaction is required, prefer:
+If cross-feature interaction is required, apply this prioritized order:
 
-* shared domain primitives
-* `core` services
-* explicit integration hooks
-* public module APIs (for example, `modules/<feature>/index.ts` exports)
-* backend orchestration
+1. If the interaction is UI-only, use shared domain primitives.
+2. If it involves data access, use public module APIs (`modules/<feature>/index.ts` exports) and import only from there. Do not import directly from `modules/<otherFeature>/api`.
+3. If it requires coordination logic, use an explicit integration hook in `core`.
+4. Prefer backend orchestration only when client-side coordination creates tight coupling.
 
 Avoid tightly coupling feature modules together.
 
@@ -323,7 +325,7 @@ A page should answer:
 * What high-level actions does this screen expose?
 * Which sections compose this screen?
 
-If a page also contains many of these, it is too large:
+If a page also contains 3 or more of these, it is too large:
 
 * multiple independent local UI concerns
 * heavy mapping logic
@@ -517,6 +519,7 @@ Core rules:
 * always show user-friendly error messages
 * never silently swallow errors
 * prefer consistent error conversion
+* In `api` layer functions, convert HTTP error responses to typed error objects before throwing (e.g., `{ status: number, code: string, message: string }`). Do not throw raw `Response` objects or untyped errors. Features should check `error.status` to distinguish 403/404/5xx cases and render appropriate UI.
 
 Query errors should:
 
@@ -612,7 +615,7 @@ If unsure, prefer **local scope first**.
 
 Prefer **local solutions before global abstractions**.
 
-Do not introduce shared abstractions until the pattern appears **three times**.
+Do not introduce shared abstractions until the pattern appears **three times**. This is the same threshold that governs moving code into `src/shared`.
 
 Premature abstraction increases coupling.
 

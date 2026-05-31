@@ -39,24 +39,13 @@ export class AuthService {
     });
 
     if (response.isSuccess && response.value) {
-      // Save tokens
+      // Save tokens only — user profile is fetched from /users/me and kept in
+      // memory via AuthContext. Storing PII (name, email, roles) in localStorage
+      // would expose it to XSS attacks.
       this.saveTokens({
         accessToken: response.value.accessToken,
         refreshToken: response.value.refreshToken,
         expiresIn: this.calculateExpiresIn(response.value.expiresAt),
-      });
-      // Save user info derived from the login response
-      this.saveUser({
-        id: response.value.userId,
-        email: response.value.email,
-        firstName: response.value.firstName,
-        lastName: response.value.lastName,
-        fullName: `${response.value.firstName} ${response.value.lastName}`,
-        roles: [] as UserRole[],
-        isActive: true,
-        isEmailVerified: false,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
       });
     }
 
@@ -84,17 +73,18 @@ export class AuthService {
   }
 
   /**
-   * Logout user
+   * Logout user.
+   * Accepts an optional userId from in-memory auth state — avoids reading PII
+   * from localStorage.
    */
-  static async logout(): Promise<void> {
+  static async logout(userId?: string): Promise<void> {
     try {
       const refreshToken = this.getRefreshToken();
-      const user = this.getUser();
       await request({
         url: API_ENDPOINTS.auth.logout,
         method: 'POST',
         data: {
-          userId: user?.id,
+          userId,
           refreshToken: refreshToken ?? '',
           accessToken: tokenStore.getAccessToken(),
         },
@@ -253,9 +243,10 @@ export class AuthService {
   /**
    * Check if user is actively authenticated (in-memory access token present).
    * Returns false on page reload until session is restored by AuthProvider.
+   * User profile is no longer stored in localStorage, so only the token is checked.
    */
   static isAuthenticated(): boolean {
-    return !!tokenStore.getAccessToken() && !!this.getUser();
+    return !!tokenStore.getAccessToken();
   }
 
   /**

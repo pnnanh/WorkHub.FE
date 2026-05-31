@@ -54,7 +54,7 @@ export class PerformanceMonitor {
       lcpObserver.observe({ type: 'largest-contentful-paint', buffered: true });
       this.observers.push(lcpObserver);
     } catch (e) {
-      console.warn('LCP observation not supported', e);
+      if (import.meta.env.DEV) console.warn('LCP observation not supported', e);
     }
 
     try {
@@ -76,7 +76,7 @@ export class PerformanceMonitor {
       fidObserver.observe({ type: 'first-input', buffered: true });
       this.observers.push(fidObserver);
     } catch (e) {
-      console.warn('FID observation not supported', e);
+      if (import.meta.env.DEV) console.warn('FID observation not supported', e);
     }
 
     try {
@@ -101,7 +101,7 @@ export class PerformanceMonitor {
       clsObserver.observe({ type: 'layout-shift', buffered: true });
       this.observers.push(clsObserver);
     } catch (e) {
-      console.warn('CLS observation not supported', e);
+      if (import.meta.env.DEV) console.warn('CLS observation not supported', e);
     }
   }
 
@@ -119,7 +119,7 @@ export class PerformanceMonitor {
             this.recordMetric({
               name: 'LongTask',
               value: entry.duration,
-              rating: entry.duration <= 50 ? 'good' : entry.duration <= 100 ? 'needs-improvement' : 'poor',
+              rating: entry.duration <= 100 ? 'needs-improvement' : 'poor',
               timestamp: Date.now(),
             });
           }
@@ -128,7 +128,7 @@ export class PerformanceMonitor {
       longTaskObserver.observe({ type: 'longtask', buffered: true });
       this.observers.push(longTaskObserver);
     } catch (e) {
-      console.warn('Long task observation not supported', e);
+      if (import.meta.env.DEV) console.warn('Long task observation not supported', e);
     }
   }
 
@@ -159,7 +159,7 @@ export class PerformanceMonitor {
       resourceObserver.observe({ type: 'resource', buffered: true });
       this.observers.push(resourceObserver);
     } catch (e) {
-      console.warn('Resource timing observation not supported', e);
+      if (import.meta.env.DEV) console.warn('Resource timing observation not supported', e);
     }
   }
 
@@ -236,7 +236,7 @@ export class PerformanceMonitor {
           });
         }
       } catch (e) {
-        console.warn(`Failed to measure ${name}`, e);
+        if (import.meta.env.DEV) console.warn(`Failed to measure ${name}`, e);
       }
     }
   }
