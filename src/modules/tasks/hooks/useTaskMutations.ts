@@ -227,12 +227,12 @@ export const useDeleteReminder = (taskId?: string) => {
       ensureApiResponseSuccess(response, 'Failed to delete reminder');
     },
     meta: {
-      invalidateQueries: [['task', taskId]],
+      invalidateQueries: [taskKeys.detail(taskId)],
     },
   });
 };
 
-export const useAddTaskAttachment = (taskId?: string) => {
+export const useAddTaskAttachment= (taskId?: string) => {
   return useApiMutation<TaskAttachment, ApiError, AddAttachmentRequest>({
     mutationFn: async (payload) => {
       if (!taskId) throw createClientApiError('Task ID is required', { code: 'General.BadRequest', statusCode: 400 });

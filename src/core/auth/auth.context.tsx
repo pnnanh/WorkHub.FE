@@ -7,6 +7,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import AuthService from './auth.service';
+import { graphqlClient } from '../api/graphql.config';
 import { request } from '../api/axios.config';
 import { API_ENDPOINTS } from '../../config/api.config';
 import type { AuthContextType, AuthState, LoginRequest, RegisterRequest, User } from '../types/auth.types';
@@ -97,6 +98,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const handleSessionExpired = () => {
       setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
       queryClient.clear();
+      graphqlClient.clearStore();
     };
 
     window.addEventListener('auth:session-expired', handleSessionExpired);
@@ -189,6 +191,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     setState((prev) => ({ ...prev, isLoading: true }));
     await AuthService.logout(stateRef.current.user?.id);
     queryClient.clear();
+    graphqlClient.clearStore();
     useUserStore.getState().setActiveOrganizationId(null);
     setState({ user: null, isAuthenticated: false, isLoading: false, error: null });
   }, [queryClient]);

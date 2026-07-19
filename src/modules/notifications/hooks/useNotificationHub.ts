@@ -3,13 +3,17 @@ import { notificationHub } from '../signalr/notification.hub';
 import type { Notification } from '../types/notification.types';
 import { useQueryClient } from '@tanstack/react-query';
 import { notificationKeys } from '../api/queryKeys';
-import { useUserStore } from '@/store/userStore';
+import { useAuth } from '@/core/hooks/useAuth';
 
 export const useNotificationHub = () => {
   const [isConnected, setIsConnected] = useState(false);
   const [latestNotification, setLatestNotification] = useState<Notification | null>(null);
   const queryClient = useQueryClient();
-  const userId = useUserStore((state) => state.profile?.id);
+  // Read userId from the auth context, which is populated after session restore.
+  // userStore.profile is ephemeral and not set on page reload, so it cannot be
+  // used here without causing the hub to never connect after a page refresh.
+  const { user } = useAuth();
+  const userId = user?.id;
 
   useEffect(() => {
     if (!userId) return;

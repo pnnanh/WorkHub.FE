@@ -136,6 +136,8 @@ describe('OrganizationSettingsPage Integration', () => {
       handleBulkInvite: vi.fn(),
       handleCancelInvite: vi.fn(),
       handleResendInvite: vi.fn(),
+      handleAcceptInvite: vi.fn(),
+      handleDeclineInvite: vi.fn(),
       handleTransferOwnership: vi.fn(),
       handleAddMember: vi.fn(),
     });

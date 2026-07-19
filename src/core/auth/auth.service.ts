@@ -10,7 +10,6 @@ import { request } from '../api/axios.config';
 import { tokenStore } from './token.store';
 import type {
   User,
-  UserRole,
   AuthTokens,
   RefreshTokenResponse,
   LoginRequest,

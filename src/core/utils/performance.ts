@@ -166,7 +166,12 @@ export class PerformanceMonitor {
   /**
    * Record a performance metric
    */
+  private static readonly MAX_METRICS = 100;
+
   private static recordMetric(metric: PerformanceMetric) {
+    if (this.metrics.length >= this.MAX_METRICS) {
+      this.metrics.shift();
+    }
     this.metrics.push(metric);
 
     // Log in development

@@ -61,10 +61,12 @@ export const useApiMutation = <TData = unknown, TError = unknown, TVariables = v
     ...options,
     onError: (error, variables, context) => {
       logError(error, 'useApiMutation');
-      options.onError?.(error, variables, context);
+      // TanStack Query v5 changed UseMutationOptions.onError to 4 params; cast to the
+      // 3-param signature we actually have from the internal mutation callback.
+      (options.onError as ((e: TError, v: TVariables, c: TContext | undefined) => void) | undefined)?.(error, variables, context);
     },
     onSuccess: (data, variables, context) => {
-      options.onSuccess?.(data, variables, context);
+      (options.onSuccess as ((d: TData, v: TVariables, c: TContext | undefined) => void) | undefined)?.(data, variables, context);
       if (options.meta && Array.isArray(options.meta.invalidateQueries)) {
         options.meta.invalidateQueries.forEach((key: unknown[]) => queryClient.invalidateQueries({ queryKey: key }));
       }

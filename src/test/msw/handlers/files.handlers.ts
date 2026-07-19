@@ -11,7 +11,6 @@ const mockFiles: FileMetadata[] = [
     originalFileName: 'important-document.pdf',
     fileType: FileType.Document,
     mimeType: 'application/pdf',
-    filePath: '/files/document.pdf',
     fileSize: 1024000,
     uploadedBy: 'user-1',
     uploadedByName: 'John Doe',
@@ -26,7 +25,6 @@ const mockFiles: FileMetadata[] = [
     originalFileName: 'screenshot-2026.png',
     fileType: FileType.Image,
     mimeType: 'image/png',
-    filePath: '/files/screenshot.png',
     fileSize: 512000,
     uploadedBy: 'user-2',
     uploadedByName: 'Jane Smith',
@@ -43,7 +41,6 @@ export const fileHandlers = [
       value: {
         fileId: 'new-file-id',
         fileName: 'uploaded-file.pdf',
-        fileUrl: '/api/v1/files/new-file-id/download',
         fileSize: 2048000,
       },
       isFailure: false,

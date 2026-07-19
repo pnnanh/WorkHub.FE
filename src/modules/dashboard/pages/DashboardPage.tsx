@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Card, { CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
 import Badge from '@/shared/components/ui/Badge';
 import Button from '@/shared/components/ui/Button';
+import { Skeleton } from '@/shared/components/ui/Skeleton';
 import { useTaskStatistics, useOverdueTasks, useMyTasks } from '@/modules/tasks/hooks';
 import { useUpcomingMeetings } from '@/modules/meetings/hooks';
 import { useNotifications, useUnreadCount } from '@/modules/notifications/hooks';
@@ -70,7 +71,11 @@ const DashboardPage: React.FC = () => {
           </CardHeader>
           <CardContent>
             {isStatsLoading ? (
-              <div className="text-sm text-muted-foreground">{t('common.loading')}</div>
+              <div className="space-y-2">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-4 w-1/2" />
+              </div>
             ) : statsError ? (
               <div className="text-sm text-destructive">{t('dashboard.unableToLoadTaskStats')}</div>
             ) : (
@@ -99,7 +104,10 @@ const DashboardPage: React.FC = () => {
           </CardHeader>
           <CardContent>
             {isStatsLoading ? (
-              <div className="text-sm text-muted-foreground">{t('common.loading')}</div>
+              <div className="space-y-3">
+                <Skeleton className="h-3 w-full rounded-full" />
+                <Skeleton className="h-4 w-1/2" />
+              </div>
             ) : statsError ? (
               <div className="text-sm text-destructive">{t('dashboard.unableToLoadTaskStats')}</div>
             ) : (
@@ -124,7 +132,11 @@ const DashboardPage: React.FC = () => {
           </CardHeader>
           <CardContent>
             {isUpcomingLoading ? (
-              <div className="text-sm text-muted-foreground">{t('common.loading')}</div>
+              <div className="space-y-2">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-4 w-1/2" />
+              </div>
             ) : meetingsError ? (
               <div className="text-sm text-destructive">{t('dashboard.unableToLoadMeetings')}</div>
             ) : upcomingMeetings && upcomingMeetings.length > 0 ? (
@@ -174,7 +186,11 @@ const DashboardPage: React.FC = () => {
           </CardHeader>
           <CardContent>
             {isMyTasksLoading ? (
-              <div className="text-sm text-muted-foreground">{t('common.loading')}</div>
+              <div className="space-y-2">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-4/5" />
+                <Skeleton className="h-4 w-3/5" />
+              </div>
             ) : myTasksError ? (
               <div className="text-sm text-destructive">{t('dashboard.unableToLoadMyTasks')}</div>
             ) : myTasks.length > 0 ? (
@@ -207,7 +223,11 @@ const DashboardPage: React.FC = () => {
           </CardHeader>
           <CardContent>
             {isNotificationsLoading ? (
-              <div className="text-sm text-muted-foreground">{t('common.loading')}</div>
+              <div className="space-y-3">
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+              </div>
             ) : notificationsError ? (
               <div className="text-sm text-destructive">{t('dashboard.unableToLoadNotifications')}</div>
             ) : notifications.length > 0 ? (
@@ -237,7 +257,11 @@ const DashboardPage: React.FC = () => {
           </CardHeader>
           <CardContent>
             {isOverdueLoading ? (
-              <div className="text-sm text-muted-foreground">{t('common.loading')}</div>
+              <div className="space-y-2">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-4/5" />
+                <Skeleton className="h-4 w-3/5" />
+              </div>
             ) : overdueError ? (
               <div className="text-sm text-destructive">{t('dashboard.unableToLoadOverdueTasks')}</div>
             ) : overdueTasks && overdueTasks.length > 0 ? (

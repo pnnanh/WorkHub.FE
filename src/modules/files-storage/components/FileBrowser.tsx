@@ -95,7 +95,6 @@ export const FileBrowser = ({
   const handleSaveMetadata = async () => {
     if (!activeFile) return;
     await updateFileMetadata(activeFile.id, {
-      description: metaDescription,
       visibility: metaVisibility,
     });
     await queryClient.invalidateQueries({ queryKey: ['files'] });

@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createElement } from 'react';
 import type { PropsWithChildren } from 'react';
 import { useMeetingMutations } from '../useMeetingMutations';
-import { MeetingStatus } from '../../types/meeting.types';
+import { AttendeeResponseStatus, MeetingStatus } from '../../types/meeting.types';
 
 const meetingsApiMocks = vi.hoisted(() => ({
   createMeeting: vi.fn(),
@@ -61,6 +61,7 @@ describe('useMeetingMutations — failure modes', () => {
         title: 'Stand-up',
         startTime: '2026-04-15T09:00:00Z',
         endTime: '2026-04-15T09:30:00Z',
+        attendeeIds: [],
       });
 
       await waitFor(() => expect(result.current.createMeeting.isError).toBe(true));
@@ -88,6 +89,7 @@ describe('useMeetingMutations — failure modes', () => {
         title: 'Stand-up',
         startTime: '2026-04-15T09:00:00Z',
         endTime: '2026-04-15T09:30:00Z',
+        attendeeIds: [],
       });
 
       await waitFor(() => expect(result.current.createMeeting.isSuccess).toBe(true));
@@ -180,7 +182,7 @@ describe('useMeetingMutations — failure modes', () => {
 
       const { result } = renderHook(() => useMeetingMutations(), { wrapper: createWrapper() });
 
-      result.current.respondToMeeting.mutate({ meetingId: 'meeting-1', data: { responseStatus: 1 } });
+      result.current.respondToMeeting.mutate({ meetingId: 'meeting-1', data: { status: AttendeeResponseStatus.Accepted } });
 
       await waitFor(() => expect(result.current.respondToMeeting.isError).toBe(true));
     });
