@@ -17,7 +17,6 @@ describe('useFileUpload', () => {
       await result.current.uploadAsync({
         file: mockFile,
         visibility: FileVisibility.Team,
-        description: 'Test upload',
       });
     });
 

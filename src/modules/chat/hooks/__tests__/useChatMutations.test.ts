@@ -48,7 +48,7 @@ describe('useChatMutations — failure modes', () => {
 
       const { result } = renderHook(() => useChatMutations(), { wrapper: createWrapper() });
 
-      result.current.sendMessage.mutate({ roomId: 'room-1', data: { content: 'hello', type: 0 } });
+      result.current.sendMessage.mutate({ roomId: 'room-1', data: { content: 'hello' } });
 
       await waitFor(() => expect(result.current.sendMessage.isError).toBe(true));
       expect(result.current.sendMessage.error).toBeTruthy();
@@ -59,7 +59,7 @@ describe('useChatMutations — failure modes', () => {
 
       const { result } = renderHook(() => useChatMutations(), { wrapper: createWrapper() });
 
-      result.current.sendMessage.mutate({ roomId: 'room-1', data: { content: 'hello', type: 0 } });
+      result.current.sendMessage.mutate({ roomId: 'room-1', data: { content: 'hello' } });
 
       await waitFor(() => expect(result.current.sendMessage.isSuccess).toBe(true));
     });

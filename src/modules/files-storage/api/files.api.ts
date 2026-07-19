@@ -25,7 +25,8 @@ function toFileAccessControlName(visibility: FileVisibility): string {
 
 // Upload file
 export const uploadFile = async (
-  uploadRequest: FileUploadRequest
+  uploadRequest: FileUploadRequest,
+  onUploadProgress?: (progressEvent: { loaded: number; total?: number }) => void
 ): Promise<ApiResponse<FileUploadResponse>> => {
   const formData = new FormData();
   formData.append('file', uploadRequest.file);
@@ -44,6 +45,7 @@ export const uploadFile = async (
     url: API_ENDPOINTS.files.upload,
     method: 'POST',
     data: formData,
+    onUploadProgress,
   });
 };
 

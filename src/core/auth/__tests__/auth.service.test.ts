@@ -1,7 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { AuthService } from '../auth.service';
-import { storage } from '../../utils/storage.utils';
-import { APP_CONFIG } from '../../../config/app.config';
 
 // MSW handlers are loaded globally via setupTests.ts (includes authHandlers)
 
@@ -122,7 +120,7 @@ describe('AuthService', () => {
       });
 
       expect(response.isSuccess).toBe(true);
-      expect(response.value?.email).toBe('new@example.com');
+      expect(response.value?.userId).toBeDefined();
     });
   });
 

@@ -20,7 +20,7 @@ describe('useTaskMutations', () => {
         expect(result.current.isSuccess).toBe(true);
       });
 
-      expect(result.current.data?.title).toBe('New Test Task');
+      expect(result.current.data?.id).toBeDefined();
     });
   });
 

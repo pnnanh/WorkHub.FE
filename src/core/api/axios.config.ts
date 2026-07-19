@@ -243,6 +243,7 @@ export const request = async <T>(config: {
   headers?: Record<string, string>;
   responseType?: 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream';
   signal?: AbortSignal;
+  onUploadProgress?: (progressEvent: { loaded: number; total?: number }) => void;
 }): Promise<ApiResponse<T>> => {
   // Deduplication: only deduplicate GETs without an abort signal.
   // Requests with a signal have component-scoped lifecycles and must not share a promise.
@@ -271,6 +272,7 @@ async function executeRequest<T>(config: {
   headers?: Record<string, string>;
   responseType?: 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream';
   signal?: AbortSignal;
+  onUploadProgress?: (progressEvent: { loaded: number; total?: number }) => void;
 }): Promise<ApiResponse<T>> {
   try {
     const response = await axiosInstance.request<unknown>({
@@ -281,6 +283,7 @@ async function executeRequest<T>(config: {
       headers: config.headers,
       responseType: config.responseType,
       signal: config.signal,
+      onUploadProgress: config.onUploadProgress,
     });
 
     // For non-json response types (blob, arraybuffer, etc.)

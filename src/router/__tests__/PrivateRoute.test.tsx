@@ -58,6 +58,9 @@ describe('PrivateRoute', () => {
         login: vi.fn(),
         register: vi.fn(),
         logout: vi.fn(),
+        refreshToken: vi.fn(),
+        updateUser: vi.fn(),
+        clearError: vi.fn(),
       });
 
       renderPrivateRoute();
@@ -77,6 +80,9 @@ describe('PrivateRoute', () => {
         login: vi.fn(),
         register: vi.fn(),
         logout: vi.fn(),
+        refreshToken: vi.fn(),
+        updateUser: vi.fn(),
+        clearError: vi.fn(),
       });
 
       renderPrivateRoute();
@@ -96,6 +102,9 @@ describe('PrivateRoute', () => {
         login: vi.fn(),
         register: vi.fn(),
         logout: vi.fn(),
+        refreshToken: vi.fn(),
+        updateUser: vi.fn(),
+        clearError: vi.fn(),
       });
 
       renderPrivateRoute();
@@ -114,6 +123,9 @@ describe('PrivateRoute', () => {
         login: vi.fn(),
         register: vi.fn(),
         logout: vi.fn(),
+        refreshToken: vi.fn(),
+        updateUser: vi.fn(),
+        clearError: vi.fn(),
       });
 
       renderPrivateRoute([UserRole.Admin]);
@@ -131,6 +143,9 @@ describe('PrivateRoute', () => {
         login: vi.fn(),
         register: vi.fn(),
         logout: vi.fn(),
+        refreshToken: vi.fn(),
+        updateUser: vi.fn(),
+        clearError: vi.fn(),
       });
 
       renderPrivateRoute([UserRole.Admin]);
@@ -147,6 +162,9 @@ describe('PrivateRoute', () => {
         login: vi.fn(),
         register: vi.fn(),
         logout: vi.fn(),
+        refreshToken: vi.fn(),
+        updateUser: vi.fn(),
+        clearError: vi.fn(),
       });
 
       renderPrivateRoute([UserRole.Admin, UserRole.Manager]);

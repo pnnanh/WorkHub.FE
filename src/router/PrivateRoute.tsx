@@ -33,7 +33,11 @@ const PrivateRoute: React.FC<PrivateRouteProps> = ({ requiredRoles }) => {
     return <Navigate to={ROUTES.LOGIN} state={{ from: location }} replace />;
   }
 
-  if (requiredRoles && user) {
+  if (requiredRoles) {
+    // If roles are required but profile not yet available, deny access defensively.
+    if (!user) {
+      return <Navigate to={ROUTES.FORBIDDEN} replace />;
+    }
     const hasRole = user.roles.some((role) => requiredRoles.includes(role));
     if (!hasRole) {
       return <Navigate to={ROUTES.FORBIDDEN} replace />;

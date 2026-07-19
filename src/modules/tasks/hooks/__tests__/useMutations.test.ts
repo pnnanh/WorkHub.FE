@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createElement } from 'react';
 import type { PropsWithChildren } from 'react';
 import { useCreateTask, useUpdateTask, useDeleteTask, useChangeTaskStatus } from '../useTaskMutations';
-import { TaskStatus } from '../../types';
+import { TaskStatus, TaskPriority } from '../../types';
 
 const taskApiMocks = vi.hoisted(() => ({
   createTask: vi.fn(),
@@ -63,7 +63,7 @@ describe('useCreateTask — failure modes', () => {
     result.current.mutate({
       organizationId: 'org-1',
       title: 'New Task',
-      priority: 'Medium',
+      priority: TaskPriority.Medium,
     });
 
     await waitFor(() => expect(result.current.isError).toBe(true));
@@ -78,7 +78,7 @@ describe('useCreateTask — failure modes', () => {
     result.current.mutate({
       organizationId: 'org-1',
       title: 'New Task',
-      priority: 'Medium',
+      priority: TaskPriority.Medium,
     });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -90,7 +90,7 @@ describe('useCreateTask — failure modes', () => {
 
     const { result } = renderHook(() => useCreateTask(), { wrapper: createWrapper() });
 
-    result.current.mutate({ organizationId: 'org-1', title: 'Bad Task', priority: 'Medium' });
+    result.current.mutate({ organizationId: 'org-1', title: 'Bad Task', priority: TaskPriority.Medium });
 
     await waitFor(() => expect(result.current.isError).toBe(true));
   });

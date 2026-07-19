@@ -23,9 +23,11 @@ export const SystemHealthPage = () => {
     const [metrics, setMetrics] = useState<SystemMetrics | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+    const [fetchError, setFetchError] = useState<string | null>(null);
 
     const fetchData = async () => {
         setIsLoading(true);
+        setFetchError(null);
         try {
             const [healthRes, liveRes, readyRes, metricsRes] = await Promise.all([
                 systemApi.getHealth(),
@@ -40,8 +42,9 @@ export const SystemHealthPage = () => {
             if (metricsRes.isSuccess) setMetrics(metricsRes.value as SystemMetrics);
 
             setLastUpdated(new Date());
-        } catch {
-            // Fetch error handled silently
+        } catch (err) {
+            console.error('System health fetch failed:', err);
+            setFetchError(t('systemHealth.fetchError'));
         } finally {
             setIsLoading(false);
         }
@@ -101,6 +104,13 @@ export const SystemHealthPage = () => {
                         </Button>
                     </div>
                 </div>
+
+                {/* Fetch Error Banner */}
+                {fetchError && (
+                    <div className="rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+                        {fetchError}
+                    </div>
+                )}
 
                 {/* Health Status Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

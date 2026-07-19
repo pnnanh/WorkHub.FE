@@ -10,27 +10,20 @@ export const useFileUpload = () => {
   const queryClient = useQueryClient();
 
   const uploadMutation = useApiMutation({
-    mutationFn: async (request: FileUploadRequest) => {
+    mutationFn: async (uploadRequest: FileUploadRequest) => {
       setUploadProgress(0);
-      
-      // Simulate progress for now (in real app, use XMLHttpRequest or axios onUploadProgress)
-      const progressInterval = setInterval(() => {
-        setUploadProgress((prev) => Math.min(prev + 10, 90));
-      }, 200);
 
-      try {
-        const response = await uploadFile(request);
-        clearInterval(progressInterval);
-        setUploadProgress(100);
-        
-        setTimeout(() => setUploadProgress(0), 1000);
-        
-        return response;
-      } catch (error) {
-        clearInterval(progressInterval);
-        setUploadProgress(0);
-        throw error;
-      }
+      const response = await uploadFile(uploadRequest, (progressEvent) => {
+        if (progressEvent.total && progressEvent.total > 0) {
+          const percent = Math.round((progressEvent.loaded / progressEvent.total) * 100);
+          setUploadProgress(Math.min(percent, 99));
+        }
+      });
+
+      setUploadProgress(100);
+      setTimeout(() => setUploadProgress(0), 1000);
+
+      return response;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: fileKeys.all() });

@@ -2,7 +2,7 @@
  * Kanban Board Component for Task Management
  */
 
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import {
   DndContext,
   closestCenter,
@@ -117,9 +117,16 @@ export const KanbanBoard = memo<KanbanBoardProps>(({
 }) => {
   const { t } = useTranslation('common');
   const [columns, setColumns] = useState(initialColumns);
+  const isDraggingRef = useRef(false);
 
+  // Sync external prop changes into local state, but only when no drag is in
+  // progress. Updating state mid-drag causes a 1-render desync that makes
+  // the dragged card jump to its old position before settling.
   useEffect(() => {
-    setColumns(initialColumns);
+    if (!isDraggingRef.current) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setColumns(initialColumns);
+    }
   }, [initialColumns]);
 
   const sensors = useSensors(
@@ -130,6 +137,7 @@ export const KanbanBoard = memo<KanbanBoardProps>(({
   );
 
   const handleDragEnd = (event: DragEndEvent) => {
+    isDraggingRef.current = false;
     const { active, over } = event;
 
     if (!over) return;
@@ -189,7 +197,12 @@ export const KanbanBoard = memo<KanbanBoardProps>(({
   };
 
   return (
-    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+    <DndContext
+      sensors={sensors}
+      collisionDetection={closestCenter}
+      onDragStart={() => { isDraggingRef.current = true; }}
+      onDragEnd={handleDragEnd}
+    >
       <div className="flex gap-4 overflow-x-auto pb-4" role="region" aria-label={t('a11y.kanbanBoard')}>
         {columns.map((column) => (
           <div key={column.id} className="shrink-0 w-80 bg-gray-50 rounded-lg p-4">
